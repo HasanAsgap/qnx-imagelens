@@ -1,0 +1,101 @@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+It is also possible that a host key has just been changed.
+The fingerprint for the ED25519 key sent by the remote host is
+SHA256:mIkz87/CHn1y7EzaF+FPmoC5sE0J0nmwLaBw+gYY+8w.
+Please contact your system administrator.
+Add correct host key in /root/.ssh/known_hosts to get rid of this message.
+Offending RSA key in /root/.ssh/known_hosts:2
+  remove with:
+  ssh-keygen -f '/root/.ssh/known_hosts' -R '[localhost]:2222'
+Password authentication is disabled to avoid man-in-the-middle attacks.
+Keyboard-interactive authentication is disabled to avoid man-in-the-middle attacks.
+UpdateHostkeys is disabled because the host key is not trusted.
+ability
+build
+build.date
+cam-disk.so
+cat
+chmod
+dd
+devb-eide
+devc-ser8250
+echo
+fs-dos.so
+fs-qnx6.so
+fs-qtd.so
+fsevmgr
+getconf
+grep
+io-blk.so
+ksh
+ldqnx-64.so.2
+libc.so.6
+libcam.so.2
+libcrypto.so.3
+libfsnotify.so.1
+libgcc_s.so.1
+libjail.so.1
+libjson.so.1
+libm.so.3
+libpci.so.3.0
+libpci_hw_common.so
+libpci_hw_common.so.3.0
+libqcrypto.so.1.0
+libqh.so.1
+libregex.so.1
+libsecpol.so.1
+libslog2.so
+libslog2.so.1
+libslog2parse.so.1
+libslog2shim.so.1
+libsocket.so
+libsocket.so.4
+libz.so.2
+ln
+ls
+mount
+mount_fs.sh
+on
+pci-server
+pci_bkwd_compat.so
+pci_bkwd_compat.so.3.0
+pci_cap-0x01.so
+pci_cap-0x01.so.3.0
+pci_cap-0x05.so
+pci_cap-0x05.so.3.0
+pci_cap-0x10.so
+pci_cap-0x10.so.3.0
+pci_cap-0x11.so
+pci_cap-0x11.so.3.0
+pci_debug2.so
+pci_debug2.so.3.0
+pci_hw-Intel_x86.so
+pci_hw-Intel_x86.so.3.1
+pci_hw.cfg
+pci_server.cfg
+pci_slog2.so
+pci_slog2.so.3.0
+pci_strings.so
+pci_strings.so.3.0
+pidin
+procnto-smp-instr
+qcrypto-openssl-3.so
+qcrypto.conf
+qtd_public_key.pem
+rm
+rtc
+setconf
+setfacl
+sh
+sleep
+slog2info
+slogger2
+startup-script
+startup.sh
+toybox
+umount
+waitfor

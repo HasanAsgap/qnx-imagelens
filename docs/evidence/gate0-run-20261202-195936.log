@@ -1,0 +1,114 @@
+=== Gate 0 run 20261202-195936 — 2026-12-02 19:59:36 UTC ===
+Log: /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-run-20261202-195936.log
+--- Step 0 — preflight
+No /dev/kvm — pure TCG (slow, expected on this VM)
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6509         141         295        1889        1424
+/dev/mapper/rv  150G   23G  128G  16% /home/hatch
+Preflight OK: QSC + licence Activated + QEMU + SSH key present.
+--- Step 1 — SDP installed?
+SDP present: /home/hatch/qnx800/qnxsdp-env.sh
+--- Step 2 — source SDP env + verify toolchain
+QNX_HOST=/home/hatch/qnx800/host/linux/x86_64
+QNX_TARGET=/home/hatch/qnx800/target/qnx
+MAKEFLAGS=-I/home/hatch/qnx800/target/qnx/usr/include
+  mkqnximage -> /home/hatch/qnx800/host/common/bin/mkqnximage
+  qcc -> /home/hatch/qnx800/host/linux/x86_64/usr/bin/qcc
+  mkimage -> /home/hatch/qnx800/host/linux/x86_64/usr/bin/mkimage
+  mki -> /home/hatch/qnx800/host/linux/x86_64/usr/bin/mki
+  mkifs -> /home/hatch/qnx800/host/linux/x86_64/usr/bin/mkifs
+  dumpifs (target) -> /home/hatch/qnx800/target/qnx/x86_64/bin/dumpifs
+--- Step 3 — build minimal QEMU image (mkqnximage --type=qemu --arch=x86_64)
+Options changed
+Generating output/build/mount_fs.sh
+Generating output/build/expandfs.sh
+Generating output/build/post_startup.sh
+Generating output/build/start_net.sh
+Generating output/build/startup.sh
+Generating output/build/passwd
+Generating output/build/group
+Generating output/build/shadow
+Generating output/build/ifs.build
+Generating output/build/system.build
+Generating output/build/data.build
+Generating output/build/qemu_options
+Building disk
+Generating system partition . . .
+Warning: Host file 'usr/bin/sqlite3' missing.
+Generating data partition . . .
+Generating ifs . . .
+Building boot partition . . .
+Building disk . . .
+Target type: qemu
+Architecture: x86_64
+Security: no
+Repositories:
+    
+    /home/hatch/qnx800/target/qnx
+
+Options with non-default values:
+
+
+For full list of options, run "mkqnximage --options"
+mkqnximage build finished. Output tree:
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/snippets/ifs_start.custom
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/snippets/post_start.custom
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/snippets/profile.custom
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/snippets/ifs_files.custom
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/snippets/data_files.custom
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/snippets/system_files.custom
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/misc_files/qtd_private_key.pem
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/misc_files/qtd_public_key.pem
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/misc_files/ssh_host_rsa_key
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/misc_files/ssh_host_rsa_key.pub
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/misc_files/ssh_host_ed25519_key
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/misc_files/ssh_host_ed25519_key.pub
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/misc_files/shadow
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/misc_files/part.info
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/valgrind.files
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/options
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/local/ssh-ident
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/options
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/dhcpcd-run-hooks
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/20-resolv.conf
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/generate_files
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/mount_fs.sh
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/expandfs.sh
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/post_startup.sh
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/start_net.sh
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/startup.sh
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/passwd
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/group
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/shadow
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/ifs.build
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/system.build
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/data.build
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/qemu_options
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/build.date
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/boot_part.build
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/disk.layout
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/inc/options.inc
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/inc/_generate.inc
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/inc/_definitions.inc
+/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/inc/_boot.inc
+IFS candidate: /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/ifs.bin
+--- Step 4 — boot in QEMU (headless, 512 MB, 2 vCPU, TCG)
+=== qemu-boot.sh ===
+Build dir : /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936
+Serial log: /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/evidence/boot-20261202-195936.log
+Timeout   : 600s (TCG is slow; a minimal image takes minutes)
+Kernel/IFS: /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/ifs.bin
+Disk      : /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/disk-qemu.vmdk (vmdk, if=ide)
+QEMU cmd: qemu-system-x86_64 -m 512 -smp 2 --cpu max -display none -serial file:/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/evidence/boot-20261202-195936.log -monitor unix:/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/evidence/boot-20261202-195936.log.monitor,server,nowait -no-reboot -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -kernel /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/ifs.bin -drive file=/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/disk-qemu.vmdk,if=ide,id=drv0
+QEMU PID 13523 (saved to /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/evidence/boot-20261202-195936.qemu.pid). Waiting for boot banner...
+Boot banner found after 10s.
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+QEMU still running as PID 13523 — SSH should follow (commonly localhost:2222).
+Boot banner found in /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/evidence/boot-20261202-195936.log
+--- Step 5 — SSH + pidin (localhost:2222)
+SSH OK. pidin saved to /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/evidence/pidin-20261202-195936.txt
+--- Step 6 — summary
+RESULT: GATE 0 PASSED (20261202-195936)
+Evidence: /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/evidence/boot-20261202-195936.log, /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/evidence/pidin-20261202-195936.txt
+Full log: /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-run-20261202-195936.log
+qemu-system-x86_64: terminating on signal 15 from pid 13599 (/bin/bash)

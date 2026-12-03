@@ -1,0 +1,65 @@
+# minimal.build — DRAFT minimal QNX 8.0 x86_64 QEMU image recipe for QNX ImageLens
+#
+# STATUS: DRAFT — DO NOT USE UNVALIDATED.
+#   Validate against the SDP's own sample buildfiles before use:
+#       find ~/qnx800 -name '*.build'
+#   and against the buildfile mkqnximage generates during its own build
+#   (inspect the mkqnximage output tree). The `mkqnximage --type=qemu`
+#   default path (no hand-written .build) is the Gate 0 path; this file is for
+#   the custom minimal image used on Day 3-4 (collector + a few services).
+#
+# How it is used (once validated):
+#   source ~/qnx800/qnxsdp-env.sh
+#   mkifs -v minimal.build minimal.ifs
+#   mkqnximage --type=qemu --arch=x86_64 --image=minimal.ifs --run
+#   (exact mkqnximage flags for a prebuilt IFS: check `mkqnximage --help` on the
+#   installed SDP — the flag name for supplying an IFS varies by version.)
+#
+# Reference: QNX SDP 8.0 docs — mkifs / .build file syntax; BUILD-PLAN.md §5a.
+# Terminology (BUILD-PLAN.md): a .build file is a TEXT recipe; mkifs compiles it
+# into a BINARY IFS image; mkqnximage is the higher-level wrapper that drives mkifs.
+
+[image=0x100000]
+[virtual=x86_64,elf] .bootstrap = {
+    startup-x86_64
+    PATH=/proc/boot:/bin:/usr/bin LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib:/lib/dll procnto-smp-instr -v
+}
+
+[+keeplinked]
+[type=link] /usr/lib/ldqnx.so.2=/proc/boot/libc.so
+
+# Boot script: bring up the console shell. Drivers/services for the QEMU
+# target (virtio-net for SSH, disk, etc.) are added here ONLY after checking
+# the exact driver names/options in the installed SDP's samples — the lines
+# below are placeholders, not a working driver set.
+[+script] .script = {
+    # Example (VALIDATE before use):
+    #   devc-ser8250 -e -F -b115200 -c14745600 0x3f8,4 &
+    #   waitfor /dev/ser1
+    #   reopen /dev/ser1
+    #
+    #   io-pkt-v6-hc -d virtio -p tcpip &
+    #   waitfor /dev/socket
+    #   ifconfig vtnet0 10.0.2.15 up
+    #   sshd &
+    #
+    # Minimal: a shell on the console so pidin/Hello World can be verified.
+    sh &
+}
+
+# --- binaries / libraries packed into the image -----------------------------
+# (Paths are relative to the SDP install; confirm each one exists under
+#  ~/qnx800/target/qnx/x86_64/ before building. Add only what the image needs —
+#  every extra binary is dead weight the Diff is meant to flag.)
+#
+# [type=link] /proc/boot/libc.so=/proc/boot/libc.so
+# /bin/sh
+# /bin/ls
+# /usr/bin/pidin
+# /bin/login
+# /usr/sbin/sshd
+# /bin/cat
+# /bin/echo
+#
+# The native collector (Day 3) is added here once built:
+# /bin/imagelens-collector
