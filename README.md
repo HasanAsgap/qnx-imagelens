@@ -1,60 +1,361 @@
-# QNX ImageLens — Static-vs-Runtime Dead-Weight & Attack-Surface Diff
+# QNX ImageLens
 
-Entry for the **QNX Global Hackathon 2026** — https://qnx.devpost.com/
-($50,000 prize pool, submissions close **16 Dec 2026 02:00 WIB**).
-Author: **Hasan Asgap** (aldyfitry67@gmail.com). Solo, Indonesia.
-Tracks: Developer Tooling / Host Tools + Codelab (Best Codelab bonus).
+**"See inside your QNX image."**
 
-## Concept
+QNX ImageLens is an open-source, host-based developer workbench (Node.js/TypeScript CLI + React Web UI) built for **QNX 8.0 (QNX Everywhere)**. It parses QNX `.build` / IFS (Image Filesystem) files, reads `x86_64` ELF64 `DT_NEEDED` dependency headers, maps every binary and its transitive closure footprint, flags missing shared libraries before you flash or boot an image, and provides an integrated workbench for launching QNX 8.0 in QEMU and monitoring live `pidin` telemetry.
 
-A native C collector runs on the QNX 8.0 target, snapshots the live
-process / thread / library state (pidin-class data), and diffs it against
-the static image (IFS / `.build` recipe / ELF dependencies). The Diff flags:
+---
 
-- **Dead weight** — binaries and libraries shipped in the image but never
-  loaded at runtime.
-- **Attack surface** — listening sockets, setuid binaries, services that run
-  but are never used.
+## Why ImageLens? (Differentiation)
 
-The host tool parses `.build` / IFS files, inspects ELF dependencies,
-launches QNX 8.0 in QEMU with one click, and monitors the live target.
+In QNX Neutrino, deployment is image-centric: you assemble a bootable IFS via a `.build` file (`mkifs` / `mkqnximage`) and ship the whole image to the target. When an image bloats unexpectedly or a binary fails at runtime because a transitive `.so` dependency was omitted from the `.build` file, developers usually resort to manual `readelf` pipelines and trial-and-error boots.
 
-## Status — Gate 0: PASSED (3 Dec 2026)
+Other QNX hackathon tools focus on orthogonal workflows — for example, **RT-Lab** focuses on one-command QEMU booting and running real-time scheduling experiments, while **TickWarden** and **Repair Receipt** focus on target-side real-time watchdogs and IPC/security policies.
 
-QNX 8.0 boots in QEMU (banner in 10 s), SSH works, `pidin` captured.
-Full evidence + verbatim logs: [docs/evidence/gate0.md](docs/evidence/gate0.md).
+**QNX ImageLens focuses on static image visibility and dependency analysis first:**
+- **`.build` / IFS Parser (`src/parser/buildFile.ts`)** — Zero-dependency TypeScript parser supporting `.bootstrap` and `.script` blocks, `[search=...]`, recursive `include`, `[type=link|dir]`, `[perms/uid/gid/optional/filter/data]`, backslash continuations, comments, and non-fatal diagnostics (duplicate targets, unknown attributes, missing includes).
+- **ELF64 `DT_NEEDED` Parser (`src/parser/elf.ts`)** — Pure TypeScript little-endian ELF64 reader that walks `PT_LOAD` and `PT_DYNAMIC` program headers to extract `DT_NEEDED` and `DT_SONAME` without requiring native bindings or external host tools.
+- **Dependency Graph, Closure Sizes & Missing-Library Detector (`src/analyzer.ts`)** — Computes cycle-safe transitive closure byte sizes per file and flags every `DT_NEEDED` shared library that no file in the `.build` provides.
+- **Interactive React Workbench (`web/`)** — Single-page developer console featuring an interactive SVG layered dependency graph (highlighting missing libraries in red), pure-SVG treemap + self-vs-closure size bars, searchable file/directive inventory, local CLI JSON import, and disabled QEMU Launcher + Live `pidin` Monitor shells ready for Day 3–4 SDP 8.0 integration.
 
-- Run `20261202-195936` — RESULT: GATE 0 PASSED
-- IFS `output/ifs.bin`: 10,852,928 bytes,
-  sha256 `811427522415186e41c6b4dd473a5e189b3af87a2ebb6a78e17f0f3ff093d076`
-- Boot serial log: 736 bytes, `Process count:21`; pidin snapshot: 19 processes
-- QEMU 8.2.2, TCG (no `/dev/kvm`), guest 512 MB / 2 vCPU, NIC virtio-net-pci
+---
 
-## Roadmap
+## Current Project Status (Honest Scope)
 
-- **Gate 1 — 10 Dec 2026:** native C collector + Diff end-to-end
-  (static image vs live runtime on the same boot).
-- Then: host tool + interactive Codelab, demo video, Devpost submit
-  before 16 Dec 2026 02:00 WIB.
+| Component | Status | Notes |
+|---|---|---|
+| `.build` / IFS parser (`src/parser/buildFile.ts`) | **Built & tested** | Tested against 4 sample `.build` files (24/24 unit tests green, incl. `boot = {` / `startup-script = {` from the real mkqnximage output) |
+| ELF64 `DT_NEEDED` parser (`src/parser/elf.ts`) | **Built & tested** | Tested against synthetic little-endian `x86_64` ELF64 binaries |
+| Dependency graph, closure sizes & missing-lib detector (`src/analyzer.ts`) | **Built & tested** | CLI `parse`, `analyze`, `diff`, `optimize` commands operational |
+| Static-vs-Runtime Diff + Optimizer (`src/diff/`) | **Built & tested — Gate 1 PASSED 5 Dec 2026** | Measured on a live QEMU boot of the real QNX SDP 8.0 image (IFS 10,852,928 bytes, sha256-verified): **11 dead shared objects, 518,160 bytes (4.77% of the IFS)**, 467 exported symbols removed (3.7% of 12,734), optimized IFS 10,392,388 bytes (460,540 bytes smaller compressed), 9 cold binaries reported-not-removed, 22 mapped-but-not-in-image anomalies, re-boot verified and re-diff 0 dead. Caveat: removing all 11 breaks the cold utility `slog2info` (it `DT_NEEDED`s `libslog2parse.so.1`); a safe 10-lib variant saves 477,232 bytes (4.40%) — the 10-vs-11 choice is decided 11 Dec. The `gate0-like` fixture is a synthetic model only (see the CLI examples below). |
+| Native target collector (`src/collector/`, C) | **Built & run live — Gate 1, 5 Dec 2026** | `/proc` walk + `devctl()` snapshot + `/dev/imagelens` resmgr, cross-compiled with `qcc -Vgcc_ntox86_64`; collected a live 19-process snapshot (1,055 maps) from the QEMU target. |
+| Gate 1 scripts (`tools/`) | **Executed — Gate 1 PASSED 5 Dec 2026, 07:45 WIB** | `restore-qnx-env.sh`, `collector-build.sh`, `gate1-run.sh` — full run: boot → collect → diff → optimize → re-boot proof (see `tools/README-GATE1.md`). |
+| React Web UI (`web/`) | **Built & verified** | Driven by real CLI JSON (`web/src/data/sample-analysis.json`) generated from `samples/*.build` and clearly labelled synthetic ELF64 fixtures |
+| Real QNX SDP 8.0 image parsing (`mkqnximage` + real ELFs) | **Done — Gate 1, 5 Dec 2026** | Real 10,852,928-byte IFS parsed; Diff + Optimizer run against the live runtime snapshot (see Gate 1 results above). |
+| One-click QEMU launcher & live `pidin` SSH monitor | **UI shell ready — Day 3–4** | Explicitly disabled in UI with zero fake live data |
+| Optional target-side C probe (`/dev/imagelens` resmgr) | **Stretch — Day 5** | Native `qcc` cross-compile (`ChannelCreate` / `MsgSend`) if MVP is ahead of schedule |
 
-## Reproduce Gate 0
+---
 
-Requires QNX SDP 8.0 (QNX Everywhere licence, free non-commercial —
-**not included in this repo**) and QEMU 8.2.2 on Ubuntu 24.04:
+## Gate 1 Measured Results (Live QEMU Boot, 5 Dec 2026)
+
+All numbers below are **measured on the real QNX SDP 8.0 image booted in QEMU** (IFS 10,852,928 bytes, sha256 `4a72434d…91d265`), not from a fixture. The live run: 19 processes, 53 distinct objects loaded, 83 image files.
+
+**Dead weight — 11 shared objects, 518,160 bytes (4.77% of the IFS):**
+
+| Shared object | Bytes |
+|---|---:|
+| `fs-dos.so` | 111,968 |
+| `libpci_hw_common.so.3.0` | 94,984 |
+| `fs-qtd.so` | 57,560 |
+| `libjson.so.1` | 46,912 |
+| `libslog2parse.so.1` | 40,928 |
+| `pci_cap-0x10.so` | 39,400 |
+| `pci_cap-0x05.so` | 29,352 |
+| `pci_cap-0x01.so` | 28,216 |
+| `pci_strings.so` | 26,208 |
+| `libjail.so.1` | 25,280 |
+| `libslog2shim.so.1` | 17,352 |
+
+**Attack surface:** removing those 11 files removes **467 exported symbols (3.7% of the 12,734 exported symbols in the image's 50 ELF files)** — 434 FUNC + 13 OBJECT + 20 NOTYPE.
+
+**Optimized image:** 10,392,388 bytes — **460,540 bytes smaller** (compressed) than the original 10,852,928 bytes; 72 files (83 − 11). **Re-boot proof:** the optimized image boots in QEMU (banner, PCI, mount, SSH all up), `pidin` shows the same process set, and a re-run Diff reports **0 dead, 0 inconsistencies**.
+
+**⚠️ Caveat (decided 11 Dec):** removing all 11 at once breaks the cold utility `slog2info` — it `DT_NEEDED`s `libslog2parse.so.1` (a `missing-library` anomaly appears in the re-run Diff). The safe **10-lib variant** (keep `libslog2parse.so.1`) saves **477,232 bytes (4.40%)**. The 10-vs-11 choice is a Day 3 decision (11 Dec), not made here.
+
+---
+
+## Target & Host Environment
+
+- **Host runtime (active now):** Node.js >= 20, npm, TypeScript 5.6 (tested on Ubuntu 24.04 Linux; zero runtime dependencies in the core CLI/parser).
+- **Target OS (Day 3–4 integration):** QNX Software Development Platform (**QNX SDP 8.0**, via free non-commercial [QNX Everywhere](https://qnx.software/en/developers/get-started/qnx-everywhere) licence).
+- **Target platform (Day 3–4 integration):** QEMU `x86_64` (`qemu-system-x86_64`, 512 MB RAM, 2 vCPU, TCG or KVM, SSH forwarded on `localhost:2222`).
+- **Target toolchain (Day 3–5 integration):** `mkqnximage` (SDP 8.0 IFS image builder) and `qcc -Vgcc_ntox86_64` (for compiling target binaries / optional Day 5 `/dev/imagelens` C probe).
+
+---
+
+## Install, Build & Run
+
+ImageLens has **two build commands** — one for the root parser/CLI package and one for the Vite + React web UI in `web/`.
+
+### 1. Build and test the Parser & CLI (root)
 
 ```bash
-source ~/qnx800/qnxsdp-env.sh
-bash tools/gate0-run.sh
+npm install
+npm run build
+npm test
 ```
 
-No QNX binaries, licence keys, serial numbers, or boot images are
-committed to this repo. The `tools/` scripts only ever read the licence
-key from a local file at runtime and never print it.
+Optional — regenerate `web/src/data/sample-analysis.json` and the synthetic ELF64 test fixtures by running the compiled CLI:
 
-## Layout
+```bash
+npm run generate:samples
+```
 
-- `docs/evidence/` — Gate 0 evidence: verdict, root cause, verbatim logs
-- `tools/` — `gate0-run.sh` (build + boot + SSH + pidin),
-  `qemu-boot.sh` (manual QEMU launcher)
-- `build/minimal.build` — DRAFT minimal image recipe, NOT yet validated
-  (see the header warning inside the file)
+Optional — regenerate the synthetic runtime snapshot + expected Diff + ground truth (`samples/synthetic-runtime/`):
+
+```bash
+npm run generate:runtime
+```
+
+### 2. Build and run the Web UI (`web/`)
+
+```bash
+cd web
+npm install
+npm run build
+npm run dev
+```
+
+Or build the web bundle from the repository root (after `web/node_modules` is installed):
+
+```bash
+npm run build:web
+```
+
+Open the local URL printed by Vite (default `http://127.0.0.1:5173`). Inside the UI you can:
+- Switch between `desktop.build`, `minimal-qemu.build`, `with-include.build`, and `gate0-like.build`
+- Toggle between **Synthetic ELF64 (`--elf-dir`)** mode and **Buildfile Only (CLI raw)** mode (which matches `node dist/src/cli.js analyze <file.build> --json` verbatim)
+- Click **Load CLI JSON…** to inspect any real `imagelens analyze <real.build> --elf-dir <dir> --json` file produced on a host with QNX SDP 8.0 installed.
+
+### 3. Build & boot a real QNX 8.0 QEMU image *(Day 3–4 — requires QNX SDP 8.0)*
+
+Once QNX SDP 8.0 and `qemu-system-x86` are installed on the host:
+
+```bash
+# Source the QNX SDP 8.0 environment
+source ~/qnx800/qnxsdp-env.sh
+
+# Build a QEMU x86_64 image with SSH key injection
+mkdir -p ~/qnx-vm && cd ~/qnx-vm
+mkqnximage --type=qemu --arch=x86_64 --ssh-ident=$HOME/.ssh/id_ed25519.pub
+
+# Inspect the generated buildfile & target ELF binaries with ImageLens
+node /path/to/qnx-imagelens/dist/src/cli.js analyze output/ifs.build \
+  --elf-dir "$QNX_TARGET/x86_64/lib" --json > real-image-analysis.json
+
+# Boot QEMU (reduced host footprint: 512 MB RAM, 2 vCPU, SSH on localhost:2222)
+qemu-system-x86_64 -m 512 -smp 2 -machine q35 -accel tcg -nographic \
+  -drive file=output/disk-qemu.vmdk,if=ide,format=vmdk \
+  -netdev user,id=net0,hostfwd=tcp::2222-:22 -device e1000,netdev=net0
+
+# Verify live target telemetry over SSH
+ssh -p 2222 root@localhost pidin
+ssh -p 2222 root@localhost pidin threads
+ssh -p 2222 root@localhost pidin mem
+```
+
+*(Note: exact `mkqnximage` output paths and `qemu-system-x86_64` flags will be verified against a live SDP 8.0 installation on Day 3–4.)*
+
+---
+
+## CLI Usage & Verified Examples
+
+### Parse a `.build` file
+
+```bash
+node dist/src/cli.js parse samples/minimal-qemu.build
+```
+
+Actual output:
+
+```text
+Parsed samples/minimal-qemu.build: 10 entries, 0 search path(s), 0 warning(s)
+  bootstrap .bootstrap [image=0x100000, virtual=x86_64,elf]
+  script    .script [+script]
+  link      /tmp = /dev/shmem [type=link]
+  link      /dev/console = /dev/ser1 [type=link]
+  file      libc.so.3 [data=copy]
+  file      libm.so.2
+  file      libcpp.so.1
+  file      /bin/sh = /bin/ksh [perms=0755]
+  file      /bin/ls
+  file      /bin/pidin
+```
+
+### Analyze a `.build` file with ELF64 binaries (`--elf-dir`)
+
+*(Sample below uses `samples/desktop.build` paired with synthetic ELF64 test fixtures in `samples/synthetic-elfs/desktop/` generated by `scripts/generate-sample-data.mjs` — not real QNX SDP binaries.)*
+
+```bash
+node dist/src/cli.js analyze samples/desktop.build --elf-dir samples/synthetic-elfs/desktop
+```
+
+Actual output:
+
+```text
+Image: samples/desktop.build
+  files: 14, total size: 147456 bytes
+  dependency edges: 11
+    libm.so.2 -> libc.so.3
+    libsocket.so.3 -> libc.so.3
+    libcpp.so.1 -> libc.so.3
+    libcpp.so.1 -> libm.so.2
+    /usr/bin/ssh -> libc.so.3
+    /usr/bin/ssh -> libsocket.so.3
+    /bin/ksh -> libc.so.3
+    /bin/ls -> libc.so.3
+    /bin/pidin -> libc.so.3
+    /bin/cat -> libc.so.3
+    /bin/ls -> libc.so.3
+  MISSING LIBRARIES (2):
+    libcrypto.so.3 (needed by /usr/bin/ssh)
+    libz.so.2 (needed by /usr/bin/ssh)
+  largest by closure size:
+    libcpp.so.1: 22528 bytes (closure 63488)
+    /usr/bin/ssh: 19456 bytes (closure 62464)
+    /bin/ksh: 16384 bytes (closure 45056)
+    libsocket.so.3: 14336 bytes (closure 43008)
+    libm.so.2: 12288 bytes (closure 40960)
+WARN: line 52: duplicate target '/bin/ls' (first at line 48)
+```
+
+Pass `--json` to emit machine-readable JSON for CI checks or loading into the ImageLens Web UI:
+
+```bash
+node dist/src/cli.js analyze samples/desktop.build --json
+```
+
+### Diff static image vs live runtime snapshot
+
+*(Uses `samples/gate0-like.build` — a synthetic model of the REAL Gate 0 image: same file list as the mkqnximage-generated `ifs.build`, same 19 processes as the real `pidin` listing, real sysroot sizes. Runtime snapshot in `samples/synthetic-runtime/gate0-like.snapshot.json`; ground truth in `samples/synthetic-runtime/GROUND-TRUTH.md`.)*
+
+```bash
+node dist/src/cli.js diff samples/gate0-like.build \
+  --runtime samples/synthetic-runtime/gate0-like.snapshot.json \
+  --elf-dir samples/synthetic-elfs/gate0-like \
+  --image-bytes 10852928
+```
+
+Actual output — **SYNTHETIC fixture output, not a measured result.** The `gate0-like` fixture models the Gate 0 image with designed-in dead weight; the measured Gate 1 result is in the [Gate 1 section](#gate-1-measured-results-live-qemu-boot-5-dec-2026) above (11 dead libs, 518,160 bytes, 4.77%).
+
+```text
+Diff: 85 image files, 19 live processes, 41 distinct objects loaded
+Dead weight: 12 shared object(s), 12 removable, saving 1328544 bytes (12.2% of image)
+  - /proc/boot/libgcc_s.so.1 (564832 bytes)
+  - /proc/boot/fs-dos.so (111968 bytes)
+  - /proc/boot/libz.so.2 (116320 bytes)
+  - /proc/boot/libsecpol.so.1 (26952 bytes)
+  - /proc/boot/libjson.so.1 (46912 bytes)
+  - /proc/boot/libjail.so.1 (25280 bytes)
+  - /proc/boot/libfsnotify.so.1 (55184 bytes)
+  - /proc/boot/libqcrypto.so.1.0 (47696 bytes)
+  - /proc/boot/qcrypto-openssl-3.so (101792 bytes)
+  - /proc/boot/libqh.so.1 (96432 bytes)
+  - /proc/boot/libregex.so.1 (77616 bytes)
+  - /proc/boot/fs-qtd.so (57560 bytes)
+Cold executables (reported, NOT removed): 8
+Anomalies: 10
+  ! [mapped-but-not-in-image] procnto-smp-instr: mapped by pid(s) 1 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build
+  ! [mapped-but-not-in-image] devc-pty: mapped by pid(s) 155659 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build
+  (... 8 more lines, one per disk service: dhcpcd, io-sock, io-usb-otg, mqueue, pipe, qconn, random, sshd — same wording)
+```
+
+Rules the Diff enforces: dead = shared object never mapped; cold = executable never mapped (reported, never auto-removed); a dead lib a live file `DT_NEEDED`s is KEPT with a stale-snapshot warning; disk services and the kernel are anomalies, never dead weight. Add `--json` for the machine-readable `DiffResult`.
+
+### Optimize: comment out the dead weight (reversible, byte-identical otherwise)
+
+```bash
+node dist/src/cli.js optimize samples/gate0-like.build \
+  --runtime samples/synthetic-runtime/gate0-like.snapshot.json \
+  --elf-dir samples/synthetic-elfs/gate0-like \
+  --image-bytes 10852928 \
+  --out /tmp/gate0-like-optimized.build
+```
+
+Actual output — **SYNTHETIC fixture output, not a measured result** (same fixture as the Diff example above; the measured Gate 1 optimize run removed 11 dead shared objects, saving 518,160 bytes — see the [Gate 1 section](#gate-1-measured-results-live-qemu-boot-5-dec-2026)).
+
+```text
+Optimized samples/gate0-like.build -> /tmp/gate0-like-optimized.build
+  removed 12 dead shared object(s), saving 1328544 bytes (12.2% of image)
+  verification checklist (run before shipping this image):
+    [ ] Rebuild the image: mkifs <optimized.build> <image>.ifs
+    [ ] Re-boot in QEMU; confirm the same process set comes up (pidin).
+    [ ] Re-run the collector (--once) and 'imagelens diff'; confirm zero regression.
+    [ ] Confirm no new missing-library anomaly appears in the re-run Diff.
+    [ ] Only then replace the original .build with the optimized file.
+```
+
+The optimized file re-parses with 0 warnings and re-diffs to **0 dead, 0 removable** (verified in `tests/optimizer.test.ts`). Each removed line is commented out with `# IMAGELENS-REMOVE:` — uncomment to revert. The Optimizer never touches entries from included files (line numbers belong to another file) or `[+keeplinked]` entries.
+
+---
+
+## Project Structure
+
+```text
+.
+├── LICENSE                          # MIT License (Copyright (c) 2026 HASAN ASGAP)
+├── README.md                        # Project overview, build/run guide, verified CLI output
+├── BUILD-NOTE.md                    # Honest build verification note & SDP-pending checklist
+├── package.json                     # Root TypeScript CLI/library package (zero runtime deps)
+├── tsconfig.json                    # Strict ES2022 CommonJS TypeScript configuration
+├── src/
+│   ├── index.ts                     # Public library exports
+│   ├── cli.ts                       # `imagelens parse|analyze|diff|optimize` CLI entrypoint
+│   ├── analyzer.ts                  # Dependency graph, closure sizes, missing-library detection
+│   ├── diff/
+│   │   ├── index.ts                 # Diff + Optimizer exports
+│   │   ├── types.ts                 # RuntimeSnapshot / DiffResult / OptimizerResult
+│   │   ├── diff.ts                  # Static-vs-Runtime Diff (dead / cold / anomalies / removable)
+│   │   └── optimizer.ts             # Rule-guided Optimizer (comments out dead libs, reversible)
+│   ├── collector/
+│   │   ├── main.c                   # Collector CLI: --once / --serve
+│   │   ├── collector.c / .h         # /proc walk + devctl() snapshot engine
+│   │   ├── resmgr.c / .h            # /dev/imagelens resource manager
+│   │   ├── README.md                # Collector build/run guide
+│   │   └── PORTING-NOTES.md         # 8 assumptions Gate 1 must verify + JSON schema
+│   └── parser/
+│       ├── index.ts                 # Parser exports
+│       ├── buildFile.ts             # QNX .build / IFS syntax parser
+│       └── elf.ts                   # Little-endian x86_64 ELF64 DT_NEEDED/DT_SONAME reader
+├── tools/
+│   ├── README-GATE1.md              # Gate 1 scripts: order, prerequisites, D1 banner
+│   ├── restore-qnx-env.sh           # Restore licence + SDP + QEMU + SSH key (Gate 1, needs D1)
+│   ├── collector-build.sh           # Cross-compile src/collector/ with qcc (Gate 1, needs D1)
+│   └── gate1-run.sh                 # Full Gate 1 runner: boot → collect → diff → re-boot proof (needs D1)
+├── tests/
+│   ├── helpers.ts                 # Shared builders/loaders (NOT a test file — avoids double-registered tests)
+│   ├── buildFile.test.ts            # Unit tests for .build parser (samples + edge cases)
+│   ├── elf.test.ts                  # Synthetic ELF64 builder + ELF parser unit tests
+│   ├── analyzer.test.ts             # End-to-end dependency graph, closure, missing-lib tests
+│   ├── diff.test.ts                 # Diff vs gate0-like ground truth (dead/cold/anomalies)
+│   ├── optimizer.test.ts            # Optimizer removal + round-trip + safety guards
+│   └── cli.test.ts                  # CLI smoke tests (diff/optimize end-to-end)
+├── samples/
+│   ├── minimal-qemu.build           # Minimal QNX 8.0 QEMU x86_64 sample buildfile
+│   ├── desktop.build                # Fuller sample exercising search/filter/optional/duplicate warn
+│   ├── with-include.build           # Sample exercising recursive `include`
+│   ├── gate0-like.build             # Synthetic model of the REAL Gate 0 image (file list + pidin + sizes)
+│   ├── include/common.build         # Included buildfile fragment
+│   ├── synthetic-elfs/              # Deterministic synthetic ELF64 fixtures (NOT QNX SDP binaries)
+│   └── synthetic-runtime/           # Synthetic runtime snapshot + expected-diff.json + GROUND-TRUTH.md
+├── scripts/
+│   ├── generate-sample-data.mjs     # Generates synthetic ELF64 fixtures & runs CLI -> web JSON
+│   └── generate-synthetic-runtime.mjs # Generates the gate0-like snapshot + expected Diff
+├── docs/
+│   └── codelab/
+│       └── CODELAB-OUTLINE.md       # Companion Codelab outline (Best Codelab target)
+└── web/                             # Vite + React 18 + TypeScript Web UI (plain CSS, no UI lib)
+    ├── package.json
+    ├── vite.config.ts
+    ├── index.html
+    └── src/
+        ├── App.tsx                  # Workbench shell, dataset/mode switcher, KPI strip, JSON loader
+        ├── styles.css               # Plain CSS dark systems-console theme
+        ├── data/
+        │   ├── types.ts             # Shared TypeScript data contracts
+        │   ├── loader.ts            # Sample JSON loader + user CLI JSON validator
+        │   └── sample-analysis.json # Generated directly from `dist/src/cli.js`
+        └── components/
+            ├── ImageInspectorPanel.tsx  # File table, filters, .bootstrap/.script, raw JSON drawer
+            ├── SizeBreakdownPanel.tsx   # Pure-SVG treemap + CSS self-vs-closure bars
+            ├── DependencyGraphPanel.tsx # Pure-SVG layered DAG + missing-library highlight lane
+            ├── QemuLauncherPanel.tsx    # Disabled QEMU launcher shell (connects Day 3-4)
+            └── LiveMonitorPanel.tsx     # Disabled pidin process/thread/memory shell (connects Day 3-4)
+```
+
+---
+
+## License
+
+MIT License — Copyright (c) 2026 **HASAN ASGAP** (`aldyfitry67@gmail.com`). See [LICENSE](LICENSE).

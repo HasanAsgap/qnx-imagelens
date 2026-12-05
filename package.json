@@ -1,0 +1,43 @@
+{
+  "author": "HASAN ASGAP <aldyfitry67@gmail.com>",
+  "bin": {
+    "imagelens": "./dist/src/cli.js"
+  },
+  "description": "QNX ImageLens \u2014 see inside your QNX image: parse QNX .build / IFS files, map ELF dependencies, flag missing libraries, boot QEMU and monitor the live QNX 8.0 target.",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://github.com/HasanAsgap/qnx-imagelens#readme",
+  "keywords": [
+    "qnx",
+    "qnx-8",
+    "ifs",
+    "buildfile",
+    "elf",
+    "qemu",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "main": "./dist/src/index.js",
+  "name": "qnx-imagelens",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HasanAsgap/qnx-imagelens"
+  },
+  "scripts": {
+    "analyze": "node dist/src/cli.js analyze",
+    "build": "tsc -p tsconfig.json",
+    "build:web": "npm --prefix web run build",
+    "clean": "rm -rf dist web/dist",
+    "generate:samples": "node scripts/generate-sample-data.mjs",
+    "generate:runtime": "node scripts/generate-synthetic-runtime.mjs",
+    "parse": "node dist/src/cli.js parse",
+    "test": "node --test dist/tests/*.test.js"
+  },
+  "types": "./dist/src/index.d.ts",
+  "version": "0.1.0"
+}

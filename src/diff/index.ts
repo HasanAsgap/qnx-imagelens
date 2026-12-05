@@ -1,0 +1,16 @@
+export { diffStaticVsRuntime, summarizeDiff } from "./diff";
+export type { DiffOptions } from "./diff";
+export { optimizeBuildfile } from "./optimizer";
+export type { OptimizeOptions, OptimizerResult } from "./optimizer";
+export type {
+  RuntimeMap,
+  RuntimeProcess,
+  RuntimeSnapshot,
+  FileVerdict,
+  DiffFileRow,
+  AnomalyKind,
+  DiffAnomaly,
+  DiffResult,
+  OptimizerRemoved,
+} from "./types";
+export { MAP_ELF } from "./types";

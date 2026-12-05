@@ -1,0 +1,192 @@
+#!/usr/bin/env node
+/**
+ * ImageLens CLI (Day 1–2 scope; QEMU launch + live monitor land on Days 3–4
+ * once the SDP is installed — see BUILD-PLAN.md).
+ *
+ *   imagelens parse    <file.build> [--json]
+ *   imagelens analyze  <file.build> [--elf-dir <dir>] [--json]
+ *   imagelens diff     <file.build> --runtime <snapshot.json>
+ *                      [--elf-dir <dir>] [--image-bytes N] [--json]
+ *   imagelens optimize <file.build> --runtime <snapshot.json>
+ *                      [--elf-dir <dir>] --out <file> [--image-bytes N] [--json]
+ *
+ * --elf-dir: a directory of ELF binaries named like the image files; each
+ * one is parsed for DT_NEEDED and used to build the dependency graph.
+ * --runtime: an imagelens-runtime/v1 snapshot JSON from the native target
+ * collector (src/collector/) or a synthetic fixture in
+ * samples/synthetic-runtime/.
+ * --image-bytes: the real IFS size in bytes; the headline saving % uses
+ * it as the denominator (otherwise the sum of known file sizes).
+ */
+import * as fs from "node:fs";
+import * as path from "node:path";
+import { parseBuildFile, parseElf } from "./parser";
+import { analyzeImage } from "./analyzer";
+import { diffStaticVsRuntime, summarizeDiff, optimizeBuildfile } from "./diff";
+import type { RuntimeSnapshot } from "./diff";
+
+function usage(): never {
+  console.error(
+    "Usage:\n" +
+      "  imagelens parse    <file.build> [--json]\n" +
+      "  imagelens analyze  <file.build> [--elf-dir <dir>] [--json]\n" +
+      "  imagelens diff     <file.build> --runtime <snapshot.json> [--elf-dir <dir>] [--image-bytes N] [--json]\n" +
+      "  imagelens optimize <file.build> --runtime <snapshot.json> [--elf-dir <dir>] --out <file> [--image-bytes N] [--json]",
+  );
+  process.exit(2);
+}
+
+function flagValue(args: string[], flag: string): string | undefined {
+  const i = args.indexOf(flag);
+  return i !== -1 ? args[i + 1] : undefined;
+}
+
+function readElfDir(elfDir: string): {
+  elfByPath: Map<string, ReturnType<typeof parseElf>>;
+  sizes: Map<string, number>;
+} {
+  const elfByPath = new Map<string, ReturnType<typeof parseElf>>();
+  const sizes = new Map<string, number>();
+  for (const name of fs.readdirSync(elfDir)) {
+    const full = path.join(elfDir, name);
+    if (!fs.statSync(full).isFile()) continue;
+    const buf = fs.readFileSync(full);
+    try {
+      elfByPath.set(name, parseElf(buf));
+      sizes.set(name, buf.length);
+    } catch {
+      // Not an ELF (e.g. a script or data file) — skip silently.
+    }
+  }
+  return { elfByPath, sizes };
+}
+
+function main(): void {
+  const args = process.argv.slice(2);
+  const cmd = args[0];
+  if (cmd !== "parse" && cmd !== "analyze" && cmd !== "diff" && cmd !== "optimize") usage();
+  const file = args[1];
+  if (!file) usage();
+  const asJson = args.includes("--json");
+  const elfDir = flagValue(args, "--elf-dir");
+  const runtimePath = flagValue(args, "--runtime");
+  const outPath = flagValue(args, "--out");
+  const imageBytesRaw = flagValue(args, "--image-bytes");
+  const imageBytes = imageBytesRaw !== undefined ? Number(imageBytesRaw) : undefined;
+  if (imageBytesRaw !== undefined && (!Number.isFinite(imageBytes) || imageBytes! <= 0)) {
+    console.error(`imagelens: --image-bytes must be a positive number (got '${imageBytesRaw}')`);
+    process.exit(2);
+  }
+
+  const text = fs.readFileSync(file, "utf8");
+  const dir = path.dirname(path.resolve(file));
+  const build = parseBuildFile(text, file, (inc) => {
+    const p = path.resolve(dir, inc);
+    return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : undefined;
+  });
+
+  if (cmd === "parse") {
+    if (asJson) {
+      console.log(JSON.stringify(build, null, 2));
+    } else {
+      console.log(`Parsed ${file}: ${build.entries.length} entries, ` +
+        `${build.searchPaths.length} search path(s), ${build.warnings.length} warning(s)`);
+      for (const e of build.entries) {
+        const src = e.source ? ` = ${e.source}` : "";
+        const attrs = e.attributes.length
+          ? ` [${e.attributes.map((a) => a.raw).join(", ")}]` : "";
+        console.log(`  ${e.kind.padEnd(9)} ${e.target}${src}${attrs}`);
+      }
+      for (const w of build.warnings) console.log(`  WARN: ${w}`);
+    }
+    return;
+  }
+
+  // analyze / diff / optimize share the static analysis.
+  const { elfByPath, sizes } = elfDir
+    ? readElfDir(elfDir)
+    : { elfByPath: new Map(), sizes: new Map() };
+  const analysis = analyzeImage({ build, elfByPath, sizes });
+
+  if (cmd === "analyze") {
+    if (asJson) {
+      console.log(JSON.stringify(analysis, null, 2));
+    } else {
+      console.log(`Image: ${file}`);
+      console.log(`  files: ${analysis.fileCount}, total size: ${analysis.totalSize} bytes`);
+      console.log(`  dependency edges: ${analysis.edges.length}`);
+      for (const e of analysis.edges) console.log(`    ${e.from} -> ${e.to}`);
+      if (analysis.missingLibraries.length) {
+        console.log(`  MISSING LIBRARIES (${analysis.missingLibraries.length}):`);
+        for (const m of analysis.missingLibraries) {
+          console.log(`    ${m.library} (needed by ${m.neededBy})`);
+        }
+      } else {
+        console.log("  missing libraries: none");
+      }
+      const top = [...analysis.nodes].sort((a, b) => b.closureSize - a.closureSize).slice(0, 5);
+      console.log("  largest by closure size:");
+      for (const n of top) console.log(`    ${n.path}: ${n.size} bytes (closure ${n.closureSize})`);
+    }
+    if (build.warnings.length) {
+      for (const w of build.warnings) console.error(`WARN: ${w}`);
+    }
+    return;
+  }
+
+  // diff / optimize need a runtime snapshot.
+  if (!runtimePath) {
+    console.error(`imagelens: '${cmd}' requires --runtime <snapshot.json>`);
+    process.exit(2);
+  }
+  let runtime: RuntimeSnapshot;
+  try {
+    runtime = JSON.parse(fs.readFileSync(runtimePath, "utf8")) as RuntimeSnapshot;
+  } catch (err) {
+    console.error(`imagelens: cannot read runtime snapshot '${runtimePath}': ${(err as Error).message}`);
+    process.exit(1);
+  }
+  const diff = diffStaticVsRuntime(analysis, file, runtime, { imageBytes });
+
+  if (cmd === "diff") {
+    if (asJson) {
+      console.log(JSON.stringify(diff, null, 2));
+    } else {
+      console.log(summarizeDiff(diff));
+    }
+    if (build.warnings.length) {
+      for (const w of build.warnings) console.error(`WARN: ${w}`);
+    }
+    return;
+  }
+
+  // optimize
+  if (!outPath) {
+    console.error("imagelens: 'optimize' requires --out <file>");
+    process.exit(2);
+  }
+  const result = optimizeBuildfile(build, text, diff, { imageBytes });
+  fs.writeFileSync(outPath, result.optimizedText, "utf8");
+  if (asJson) {
+    console.log(JSON.stringify({ ...result, optimizedText: undefined, out: outPath }, null, 2));
+  } else {
+    console.log(`Optimized ${file} -> ${outPath}`);
+    console.log(
+      `  removed ${result.removed.length} dead shared object(s), ` +
+        `saving ${result.savingsBytes} bytes (${result.savingsPct.toFixed(1)}% of image)`,
+    );
+    for (const r of result.removed) console.log(`  - ${r.path} (${r.size} bytes)`);
+    if (result.kept.length) {
+      console.log(`  kept (dead but not removable): ${result.kept.length}`);
+      for (const k of result.kept) console.log(`  ! ${k.path}: ${k.reason}`);
+    }
+    console.log("  verification checklist (run before shipping this image):");
+    for (const c of result.verificationChecklist) console.log(`    [ ] ${c}`);
+  }
+  for (const w of result.warnings) console.error(`WARN: ${w}`);
+  if (build.warnings.length) {
+    for (const w of build.warnings) console.error(`WARN: ${w}`);
+  }
+}
+
+main();

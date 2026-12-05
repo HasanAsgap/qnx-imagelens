@@ -1,0 +1,723 @@
+{
+  "schemaVersion": 1,
+  "generator": "imagelens-collector 0.1.0 (synthetic fixture)",
+  "target": "qnx8.0-x86_64-qemu",
+  "generatedUnix": 1764675576,
+  "generatedIso": "2026-12-02T12:59:36Z",
+  "synthetic": true,
+  "errors": 0,
+  "processes": [
+    {
+      "pid": 1,
+      "parent": 0,
+      "exe": "/proc/boot/procnto-smp-instr",
+      "threads": 16,
+      "privateMemBytes": 2097152,
+      "startTimeNs": 1764675576001000000,
+      "maps": [
+        {
+          "vaddr": 4194304,
+          "size": 2097152,
+          "flags": 0,
+          "object": ""
+        }
+      ]
+    },
+    {
+      "pid": 16387,
+      "parent": 1,
+      "exe": "/proc/boot/slogger2",
+      "threads": 1,
+      "privateMemBytes": 524288,
+      "startTimeNs": 1764675593387000000,
+      "maps": [
+        {
+          "vaddr": 6291456,
+          "size": 91528,
+          "flags": 32,
+          "object": "/proc/boot/slogger2"
+        },
+        {
+          "vaddr": 6385664,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 7430144,
+          "size": 26440,
+          "flags": 32,
+          "object": "/proc/boot/libslog2.so.1"
+        },
+        {
+          "vaddr": 7458816,
+          "size": 17352,
+          "flags": 32,
+          "object": "/proc/boot/libslog2shim.so.1"
+        },
+        {
+          "vaddr": 7479296,
+          "size": 40928,
+          "flags": 32,
+          "object": "/proc/boot/libslog2parse.so.1"
+        },
+        {
+          "vaddr": 7520256,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 28676,
+      "parent": 1,
+      "exe": "/proc/boot/pci-server",
+      "threads": 3,
+      "privateMemBytes": 1048576,
+      "startTimeNs": 1764675606676000000,
+      "maps": [
+        {
+          "vaddr": 7827456,
+          "size": 209800,
+          "flags": 32,
+          "object": "/proc/boot/pci-server"
+        },
+        {
+          "vaddr": 8040448,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 9084928,
+          "size": 199488,
+          "flags": 32,
+          "object": "/proc/boot/libpci.so.3.0"
+        },
+        {
+          "vaddr": 9285632,
+          "size": 118992,
+          "flags": 32,
+          "object": "/proc/boot/libcam.so.2"
+        },
+        {
+          "vaddr": 9408512,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        },
+        {
+          "vaddr": 9715712,
+          "size": 4096,
+          "flags": 32,
+          "object": "/proc/boot/pci_hw-Intel_x86.so"
+        },
+        {
+          "vaddr": 9719808,
+          "size": 4096,
+          "flags": 32,
+          "object": "/proc/boot/pci_slog2.so"
+        },
+        {
+          "vaddr": 9723904,
+          "size": 4096,
+          "flags": 32,
+          "object": "/proc/boot/pci_cap-0x01.so"
+        },
+        {
+          "vaddr": 9728000,
+          "size": 4096,
+          "flags": 32,
+          "object": "/proc/boot/pci_cap-0x05.so"
+        },
+        {
+          "vaddr": 9732096,
+          "size": 4096,
+          "flags": 32,
+          "object": "/proc/boot/pci_cap-0x10.so"
+        },
+        {
+          "vaddr": 9736192,
+          "size": 4096,
+          "flags": 32,
+          "object": "/proc/boot/pci_cap-0x11.so"
+        },
+        {
+          "vaddr": 9740288,
+          "size": 4096,
+          "flags": 32,
+          "object": "/proc/boot/pci_strings.so"
+        },
+        {
+          "vaddr": 9744384,
+          "size": 4096,
+          "flags": 32,
+          "object": "/proc/boot/pci_bkwd_compat.so"
+        },
+        {
+          "vaddr": 9748480,
+          "size": 4096,
+          "flags": 32,
+          "object": "/proc/boot/pci_debug2.so"
+        },
+        {
+          "vaddr": 9752576,
+          "size": 94984,
+          "flags": 32,
+          "object": "/proc/boot/libpci_hw_common.so.3.0"
+        }
+      ]
+    },
+    {
+      "pid": 49157,
+      "parent": 1,
+      "exe": "/proc/boot/devc-ser8250",
+      "threads": 3,
+      "privateMemBytes": 262144,
+      "startTimeNs": 1764675628157000000,
+      "maps": [
+        {
+          "vaddr": 9850880,
+          "size": 88344,
+          "flags": 32,
+          "object": "/proc/boot/devc-ser8250"
+        },
+        {
+          "vaddr": 9940992,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 10985472,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 57351,
+      "parent": 1,
+      "exe": "/proc/boot/ksh",
+      "threads": 1,
+      "privateMemBytes": 1048576,
+      "startTimeNs": 1764675637351000000,
+      "maps": [
+        {
+          "vaddr": 11292672,
+          "size": 299984,
+          "flags": 32,
+          "object": "/proc/boot/ksh"
+        },
+        {
+          "vaddr": 11595776,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 12640256,
+          "size": 243472,
+          "flags": 32,
+          "object": "/proc/boot/libm.so.3"
+        },
+        {
+          "vaddr": 12886016,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 61446,
+      "parent": 1,
+      "exe": "/proc/boot/fsevmgr",
+      "threads": 4,
+      "privateMemBytes": 786432,
+      "startTimeNs": 1764675642446000000,
+      "maps": [
+        {
+          "vaddr": 13193216,
+          "size": 35216,
+          "flags": 32,
+          "object": "/proc/boot/fsevmgr"
+        },
+        {
+          "vaddr": 13230080,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 14274560,
+          "size": 118992,
+          "flags": 32,
+          "object": "/proc/boot/libcam.so.2"
+        },
+        {
+          "vaddr": 14397440,
+          "size": 347176,
+          "flags": 32,
+          "object": "/proc/boot/io-blk.so"
+        },
+        {
+          "vaddr": 14745600,
+          "size": 247024,
+          "flags": 32,
+          "object": "/proc/boot/fs-qnx6.so"
+        },
+        {
+          "vaddr": 14995456,
+          "size": 19536,
+          "flags": 32,
+          "object": "/proc/boot/cam-disk.so"
+        },
+        {
+          "vaddr": 15015936,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 65544,
+      "parent": 1,
+      "exe": "/proc/boot/devb-eide",
+      "threads": 16,
+      "privateMemBytes": 1048576,
+      "startTimeNs": 1764675647544000000,
+      "maps": [
+        {
+          "vaddr": 15323136,
+          "size": 159208,
+          "flags": 32,
+          "object": "/proc/boot/devb-eide"
+        },
+        {
+          "vaddr": 15482880,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 16527360,
+          "size": 118992,
+          "flags": 32,
+          "object": "/proc/boot/libcam.so.2"
+        },
+        {
+          "vaddr": 16650240,
+          "size": 347176,
+          "flags": 32,
+          "object": "/proc/boot/io-blk.so"
+        },
+        {
+          "vaddr": 16998400,
+          "size": 247024,
+          "flags": 32,
+          "object": "/proc/boot/fs-qnx6.so"
+        },
+        {
+          "vaddr": 17248256,
+          "size": 19536,
+          "flags": 32,
+          "object": "/proc/boot/cam-disk.so"
+        },
+        {
+          "vaddr": 17268736,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 131081,
+      "parent": 1,
+      "exe": "/system/bin/random",
+      "threads": 4,
+      "privateMemBytes": 393216,
+      "startTimeNs": 1764675714081000000,
+      "maps": [
+        {
+          "vaddr": 17575936,
+          "size": 49152,
+          "flags": 32,
+          "object": "/system/bin/random"
+        },
+        {
+          "vaddr": 17625088,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 18669568,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 143370,
+      "parent": 1,
+      "exe": "/system/bin/pipe",
+      "threads": 5,
+      "privateMemBytes": 327680,
+      "startTimeNs": 1764675727370000000,
+      "maps": [
+        {
+          "vaddr": 18976768,
+          "size": 32768,
+          "flags": 32,
+          "object": "/system/bin/pipe"
+        },
+        {
+          "vaddr": 19009536,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 20054016,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 155659,
+      "parent": 1,
+      "exe": "/system/bin/devc-pty",
+      "threads": 1,
+      "privateMemBytes": 262144,
+      "startTimeNs": 1764675740659000000,
+      "maps": [
+        {
+          "vaddr": 20361216,
+          "size": 65536,
+          "flags": 32,
+          "object": "/system/bin/devc-pty"
+        },
+        {
+          "vaddr": 20426752,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 21471232,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 167948,
+      "parent": 1,
+      "exe": "/system/bin/io-sock",
+      "threads": 50,
+      "privateMemBytes": 8388608,
+      "startTimeNs": 1764675753948000000,
+      "maps": [
+        {
+          "vaddr": 21778432,
+          "size": 524288,
+          "flags": 32,
+          "object": "/system/bin/io-sock"
+        },
+        {
+          "vaddr": 22302720,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 23347200,
+          "size": 332680,
+          "flags": 32,
+          "object": "/proc/boot/libsocket.so.4"
+        },
+        {
+          "vaddr": 23683072,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 229392,
+      "parent": 1,
+      "exe": "/system/bin/dhcpcd",
+      "threads": 1,
+      "privateMemBytes": 524288,
+      "startTimeNs": 1764675816392000000,
+      "maps": [
+        {
+          "vaddr": 23990272,
+          "size": 131072,
+          "flags": 32,
+          "object": "/system/bin/dhcpcd"
+        },
+        {
+          "vaddr": 24121344,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 25165824,
+          "size": 332680,
+          "flags": 32,
+          "object": "/proc/boot/libsocket.so.4"
+        },
+        {
+          "vaddr": 25501696,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 253965,
+      "parent": 1,
+      "exe": "/system/bin/sshd",
+      "threads": 1,
+      "privateMemBytes": 1572864,
+      "startTimeNs": 1764675841965000000,
+      "maps": [
+        {
+          "vaddr": 25808896,
+          "size": 393216,
+          "flags": 32,
+          "object": "/system/bin/sshd"
+        },
+        {
+          "vaddr": 26202112,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 27246592,
+          "size": 332680,
+          "flags": 32,
+          "object": "/proc/boot/libsocket.so.4"
+        },
+        {
+          "vaddr": 27582464,
+          "size": 5256752,
+          "flags": 32,
+          "object": "/proc/boot/libcrypto.so.3"
+        },
+        {
+          "vaddr": 32841728,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 258062,
+      "parent": 1,
+      "exe": "/system/bin/qconn",
+      "threads": 2,
+      "privateMemBytes": 393216,
+      "startTimeNs": 1764675847062000000,
+      "maps": [
+        {
+          "vaddr": 33148928,
+          "size": 98304,
+          "flags": 32,
+          "object": "/system/bin/qconn"
+        },
+        {
+          "vaddr": 33247232,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 34291712,
+          "size": 332680,
+          "flags": 32,
+          "object": "/proc/boot/libsocket.so.4"
+        },
+        {
+          "vaddr": 34627584,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 262159,
+      "parent": 1,
+      "exe": "/system/bin/mqueue",
+      "threads": 1,
+      "privateMemBytes": 262144,
+      "startTimeNs": 1764675852159000000,
+      "maps": [
+        {
+          "vaddr": 34934784,
+          "size": 65536,
+          "flags": 32,
+          "object": "/system/bin/mqueue"
+        },
+        {
+          "vaddr": 35000320,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 36044800,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 286738,
+      "parent": 1,
+      "exe": "/system/bin/io-usb-otg",
+      "threads": 7,
+      "privateMemBytes": 1048576,
+      "startTimeNs": 1764675877738000000,
+      "maps": [
+        {
+          "vaddr": 36352000,
+          "size": 262144,
+          "flags": 32,
+          "object": "/system/bin/io-usb-otg"
+        },
+        {
+          "vaddr": 36614144,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 37658624,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 651281,
+      "parent": 1,
+      "exe": "/system/bin/sshd",
+      "threads": 1,
+      "privateMemBytes": 1572864,
+      "startTimeNs": 1764676243281000000,
+      "maps": [
+        {
+          "vaddr": 37965824,
+          "size": 393216,
+          "flags": 32,
+          "object": "/system/bin/sshd"
+        },
+        {
+          "vaddr": 38359040,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 39403520,
+          "size": 332680,
+          "flags": 32,
+          "object": "/proc/boot/libsocket.so.4"
+        },
+        {
+          "vaddr": 39739392,
+          "size": 5256752,
+          "flags": 32,
+          "object": "/proc/boot/libcrypto.so.3"
+        },
+        {
+          "vaddr": 44998656,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 663554,
+      "parent": 1,
+      "exe": "/proc/boot/sh",
+      "threads": 1,
+      "privateMemBytes": 1048576,
+      "startTimeNs": 1764676256554000000,
+      "maps": [
+        {
+          "vaddr": 45305856,
+          "size": 299984,
+          "flags": 32,
+          "object": "/proc/boot/ksh"
+        },
+        {
+          "vaddr": 45608960,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 46653440,
+          "size": 243472,
+          "flags": 32,
+          "object": "/proc/boot/libm.so.3"
+        },
+        {
+          "vaddr": 46899200,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    },
+    {
+      "pid": 667667,
+      "parent": 1,
+      "exe": "/proc/boot/pidin",
+      "threads": 1,
+      "privateMemBytes": 393216,
+      "startTimeNs": 1764676261667000000,
+      "maps": [
+        {
+          "vaddr": 47206400,
+          "size": 111928,
+          "flags": 32,
+          "object": "/proc/boot/pidin"
+        },
+        {
+          "vaddr": 47321088,
+          "size": 1044256,
+          "flags": 32,
+          "object": "/proc/boot/libc.so.6"
+        },
+        {
+          "vaddr": 48365568,
+          "size": 306784,
+          "flags": 32,
+          "object": "/proc/boot/ldqnx-64.so.2"
+        }
+      ]
+    }
+  ]
+}

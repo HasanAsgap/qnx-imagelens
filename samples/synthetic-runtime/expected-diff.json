@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "imageId": "gate0-like",
+  "imageBytes": 10852928,
+  "deadWeight": {
+    "paths": [
+      "fs-dos.so",
+      "fs-qtd.so",
+      "libfsnotify.so.1",
+      "libgcc_s.so.1",
+      "libjail.so.1",
+      "libjson.so.1",
+      "libqcrypto.so.1.0",
+      "libqh.so.1",
+      "libregex.so.1",
+      "libsecpol.so.1",
+      "libz.so.2",
+      "qcrypto-openssl-3.so"
+    ],
+    "totalBytes": 1328544
+  },
+  "removable": {
+    "paths": [
+      "fs-dos.so",
+      "fs-qtd.so",
+      "libfsnotify.so.1",
+      "libgcc_s.so.1",
+      "libjail.so.1",
+      "libjson.so.1",
+      "libqcrypto.so.1.0",
+      "libqh.so.1",
+      "libregex.so.1",
+      "libsecpol.so.1",
+      "libz.so.2",
+      "qcrypto-openssl-3.so"
+    ],
+    "totalBytes": 1328544
+  },
+  "savingsPct": 12.24,
+  "coldBinaries": [
+    "getconf",
+    "mount",
+    "on",
+    "rtc",
+    "setfacl",
+    "slog2info",
+    "toybox",
+    "umount"
+  ],
+  "anomalies": {
+    "mappedButNotInImage": [
+      "devc-pty",
+      "dhcpcd",
+      "io-sock",
+      "io-usb-otg",
+      "mqueue",
+      "pipe",
+      "procnto-smp-instr",
+      "qconn",
+      "random",
+      "sshd"
+    ],
+    "declaredButNotMapped": [],
+    "missingLibrary": []
+  },
+  "notes": [
+    "procnto-smp-instr is the kernel: it is started from the .bootstrap block, not a buildfile file entry, so the Diff flags it as mapped-but-not-in-image. That is correct behaviour, not a bug.",
+    "The 9 /system/bin services live on the DISK image (system.build), not the IFS — the Diff must class them mapped-but-not-in-image, never dead weight.",
+    "Cold binaries are NOT auto-removable: they are useful on demand (toybox, on, mount, umount, getconf, setfacl, rtc, slog2info)."
+  ]
+}

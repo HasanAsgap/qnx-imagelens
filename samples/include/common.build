@@ -1,0 +1,5 @@
+# Shared fragment included by with-include.build (ImageLens test fixture).
+[type=link] /tmp = /dev/shmem
+[data=copy]
+libm.so.2
+/bin/pidin

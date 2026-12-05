@@ -1,0 +1,20 @@
+# Image that pulls in a shared fragment via `include` (ImageLens test fixture).
+# The included file lives next to this one: samples/include/common.build
+
+include include/common.build
+
+[image=0x100000]
+[virtual=x86_64,elf] .bootstrap = {
+    startup-x86_64
+    PATH=/proc/boot:/bin:/usr/bin LD_LIBRARY_PATH=/proc/boot:/lib procnto-smp-instr
+}
+
+[+script] .script = {
+    display_msg "ImageLens include-sample image"
+    reopen /dev/con1
+    [+session] ksh
+}
+
+[data=copy]
+libc.so.3
+/bin/app = /bin/myapp

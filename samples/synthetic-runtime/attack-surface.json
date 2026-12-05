@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "generator": "imagelens-attack-surface 0.1.0",
+  "generatedAtIso": "2026-12-04T16:54:05.628Z",
+  "synthetic": true,
+  "provenance": {
+    "deadSet": "DESIGNED (synthetic role map, scripts/generate-synthetic-runtime.mjs): which 12 libs are dead is a designed fixture, NOT a live measurement. The real dead set comes from Gate 1 (10 Dec).",
+    "symbolCounts": "MEASURED from the real QNX SDP sysroot files with GNU readelf (same files whose sizes the gate0-like fixture models).",
+    "sysroot": "/home/hatch/qnx800/target/qnx/x86_64",
+    "readelf": "GNU readelf (GNU Binutils for Ubuntu) 2.42",
+    "buildFile": "samples/gate0-like.build",
+    "expectedDiff": "samples/synthetic-runtime/expected-diff.json"
+  },
+  "method": "readelf --dyn-syms -W; count symbols with Bind GLOBAL or WEAK and Ndx != UND (defined, exported), grouped by Type (FUNC/OBJECT/NOTYPE/other). One exported symbol = one callable entry point or exported datum an attacker could reach.",
+  "imageBytes": 10852928,
+  "deadLibs": [
+    {
+      "name": "fs-dos.so",
+      "sysrootPath": "lib/dll/fs-dos.so",
+      "sizeBytes": 111968,
+      "fixtureSizeBytes": 111968,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 103,
+        "object": 3,
+        "notype": 2,
+        "other": 0,
+        "total": 108
+      },
+      "role": "filesystem-format parser (DOS/FAT)",
+      "roleEvidence": "exported dos_lookup_codepage, dos_locale_to_utf, dos_utf_to_locale (FAT codepage / on-disk format handling)"
+    },
+    {
+      "name": "fs-qtd.so",
+      "sysrootPath": "lib/dll/fs-qtd.so",
+      "sizeBytes": 57560,
+      "fixtureSizeBytes": 57560,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 63,
+        "object": 4,
+        "notype": 2,
+        "other": 0,
+        "total": 69
+      },
+      "role": "filesystem-format parser (QTD)",
+      "roleEvidence": "exported qtd_verify_superblock, qtd_read_raw, qtd_vfs_io_read (superblock verification + raw on-disk reads)"
+    },
+    {
+      "name": "libfsnotify.so.1",
+      "sysrootPath": "lib/libfsnotify.so.1",
+      "sizeBytes": 55184,
+      "fixtureSizeBytes": 55184,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 63,
+        "object": 0,
+        "notype": 2,
+        "other": 0,
+        "total": 65
+      },
+      "role": "general-purpose library (filesystem notifications)",
+      "roleEvidence": ""
+    },
+    {
+      "name": "libgcc_s.so.1",
+      "sysrootPath": "lib/libgcc_s.so.1",
+      "sizeBytes": 564832,
+      "fixtureSizeBytes": 564832,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 155,
+        "object": 6,
+        "notype": 2,
+        "other": 0,
+        "total": 163
+      },
+      "role": "general-purpose library (GCC runtime)",
+      "roleEvidence": ""
+    },
+    {
+      "name": "libjail.so.1",
+      "sysrootPath": "lib/libjail.so.1",
+      "sizeBytes": 25280,
+      "fixtureSizeBytes": 25280,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 14,
+        "object": 1,
+        "notype": 2,
+        "other": 0,
+        "total": 17
+      },
+      "role": "sandbox/jail enforcement",
+      "roleEvidence": "jail library (process sandboxing)"
+    },
+    {
+      "name": "libjson.so.1",
+      "sysrootPath": "lib/libjson.so.1",
+      "sizeBytes": 46912,
+      "fixtureSizeBytes": 46912,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 95,
+        "object": 0,
+        "notype": 2,
+        "other": 0,
+        "total": 97
+      },
+      "role": "general-purpose library (JSON parsing)",
+      "roleEvidence": ""
+    },
+    {
+      "name": "libqcrypto.so.1.0",
+      "sysrootPath": "usr/lib/libqcrypto.so.1.0",
+      "sizeBytes": 47696,
+      "fixtureSizeBytes": 47696,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 113,
+        "object": 0,
+        "notype": 2,
+        "other": 0,
+        "total": 115
+      },
+      "role": "crypto provider (QNX qcrypto)",
+      "roleEvidence": "exported qcrypto_* entry points (QNX crypto service library)"
+    },
+    {
+      "name": "libqh.so.1",
+      "sysrootPath": "lib/libqh.so.1",
+      "sizeBytes": 96432,
+      "fixtureSizeBytes": 96432,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 125,
+        "object": 0,
+        "notype": 2,
+        "other": 0,
+        "total": 127
+      },
+      "role": "general-purpose library",
+      "roleEvidence": ""
+    },
+    {
+      "name": "libregex.so.1",
+      "sysrootPath": "lib/libregex.so.1",
+      "sizeBytes": 77616,
+      "fixtureSizeBytes": 77616,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 56,
+        "object": 2,
+        "notype": 2,
+        "other": 0,
+        "total": 60
+      },
+      "role": "general-purpose library (regex)",
+      "roleEvidence": ""
+    },
+    {
+      "name": "libsecpol.so.1",
+      "sysrootPath": "lib/libsecpol.so.1",
+      "sizeBytes": 26952,
+      "fixtureSizeBytes": 26952,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 22,
+        "object": 0,
+        "notype": 2,
+        "other": 0,
+        "total": 24
+      },
+      "role": "security-policy enforcement",
+      "roleEvidence": "security policy library (secpol = security policy)"
+    },
+    {
+      "name": "libz.so.2",
+      "sysrootPath": "usr/lib/libz.so.2",
+      "sizeBytes": 116320,
+      "fixtureSizeBytes": 116320,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 90,
+        "object": 3,
+        "notype": 2,
+        "other": 0,
+        "total": 95
+      },
+      "role": "decompression parser (zlib inflate/deflate)",
+      "roleEvidence": "exported deflateInit_, deflate, inflateInit_, inflate (untrusted-input decompression)"
+    },
+    {
+      "name": "qcrypto-openssl-3.so",
+      "sysrootPath": "lib/dll/qcrypto-openssl-3.so",
+      "sizeBytes": 101792,
+      "fixtureSizeBytes": 101792,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 42,
+        "object": 9,
+        "notype": 2,
+        "other": 0,
+        "total": 53
+      },
+      "role": "crypto provider (OpenSSL)",
+      "roleEvidence": "exported OpenSSL_init_crypto, openssl_register_aes_ciphers, openssl_register_digests"
+    }
+  ],
+  "totals": {
+    "removed": {
+      "func": 941,
+      "object": 28,
+      "notype": 24,
+      "other": 0,
+      "total": 993
+    },
+    "parsers": {
+      "func": 256,
+      "object": 10,
+      "notype": 6,
+      "other": 0,
+      "total": 272
+    },
+    "crypto": {
+      "func": 155,
+      "object": 9,
+      "notype": 4,
+      "other": 0,
+      "total": 168
+    },
+    "security": {
+      "func": 36,
+      "object": 1,
+      "notype": 4,
+      "other": 0,
+      "total": 41
+    },
+    "general": {
+      "func": 494,
+      "object": 8,
+      "notype": 10,
+      "other": 0,
+      "total": 512
+    }
+  },
+  "denominator": {
+    "imageFileEntries": 61,
+    "imageElfFilesFoundInSysroot": 41,
+    "notFoundOrNonElf": [
+      {
+        "name": "startup.sh",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "mount_fs.sh",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "pci_server.cfg",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "pci_hw.cfg",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "pci_hw-Intel_x86.so",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "pci_slog2.so",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "pci_cap-0x01.so",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "pci_cap-0x05.so",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "pci_cap-0x10.so",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "pci_cap-0x11.so",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "pci_strings.so",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "pci_bkwd_compat.so",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "pci_debug2.so",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "build-options",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "build-options.inc",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "build-ifs.build",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "build-system.build",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "build.date",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "qcrypto.conf",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "qtd_public_key.pem",
+        "reason": "not in sysroot"
+      }
+    ],
+    "totalExported": {
+      "func": 11803,
+      "object": 774,
+      "notype": 96,
+      "other": 0,
+      "total": 12673
+    }
+  },
+  "headline": {
+    "removedExportedSymbols": 993,
+    "imageExportedSymbols": 12673,
+    "removedPctOfImageExported": 7.8,
+    "removedParserSymbols": 272,
+    "removedFiles": 12,
+    "removedBytes": 1328544,
+    "removedBytesPctOfImage": 12.24
+  }
+}

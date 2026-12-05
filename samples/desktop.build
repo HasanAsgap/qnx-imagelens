@@ -1,0 +1,52 @@
+# Fuller QNX 8.0 image — sample .build file (ImageLens test fixture)
+# Exercises: [search=], [uid/gid], [optional], [type=dir], [filter=],
+# line continuations, comments, and a duplicate-target warning case.
+# Modelled on QNX docs examples; NOT yet built with mkqnximage (no SDP here).
+
+[search=/lib:/usr/lib:/proc/boot]
+
+[image=0x200000]
+[virtual=x86_64,elf] .bootstrap = {
+    startup-x86_64 -v
+    PATH=/proc/boot:/bin:/usr/bin:/sbin:/usr/sbin \
+        LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib:/lib/dll procnto-smp-instr -v
+}
+
+[+script] .script = {
+    display_msg "QNX 8.0 desktop sample image"
+    devc-ser8250 -e -F -S -b115200 -c14745600/16 0x3f8,4
+    io-pkt-v6-hc -d e1000
+    waitfor /dev/socket
+    dhcp.client -i wm0 -m -T 5
+    reopen /dev/con1
+    [+session] ksh
+}
+
+[type=dir] /etc
+[type=dir] /var
+
+[perms=0644] [uid=0] [gid=0]
+/etc/hostname = /etc/hostname.sample
+
+[type=link] /tmp = /dev/shmem
+[type=link] /dev/console = /dev/ser1
+
+[data=copy]
+libc.so.3
+libm.so.2
+libsocket.so.3
+libcpp.so.1
+
+[optional]
+/usr/bin/ssh = /usr/bin/ssh
+
+[filter=procmgr_symlink ../../proc/boot/libc.so.3 /usr/lib/ldqnx-64.so.2]
+/usr/lib/ldqnx-64.so.2 = /lib/ldqnx-64.so.2
+
+[perms=0755]
+/bin/ksh
+/bin/ls
+/bin/pidin
+/bin/cat
+# duplicate on purpose: the parser must warn, not crash
+/bin/ls

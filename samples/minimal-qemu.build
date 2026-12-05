@@ -1,0 +1,29 @@
+# Minimal QNX 8.0 QEMU x86_64 image — sample .build file (ImageLens test fixture)
+# Modelled on the standard QNX SDP 8.0 build-file layout from the QNX docs.
+# This file is a TEST FIXTURE for the ImageLens parser, not a bootable image
+# on its own: it has not been built with mkqnximage (no SDP on this host yet).
+
+[image=0x100000]
+[virtual=x86_64,elf] .bootstrap = {
+    startup-x86_64
+    PATH=/proc/boot:/bin:/usr/bin LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib:/lib/dll procnto-smp-instr
+}
+
+[+script] .script = {
+    display_msg "Welcome to QNX 8.0 (ImageLens sample)"
+    reopen /dev/con1
+    [+session] ksh
+}
+
+[type=link] /tmp = /dev/shmem
+[type=link] /dev/console = /dev/ser1
+
+[data=copy]
+libc.so.3
+libm.so.2
+libcpp.so.1
+
+[perms=0755]
+/bin/sh = /bin/ksh
+/bin/ls
+/bin/pidin

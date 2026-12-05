@@ -1,0 +1,25 @@
+{
+  "name": "qnx-imagelens-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "author": "HASAN ASGAP <aldyfitry67@gmail.com>",
+  "license": "MIT",
+  "description": "Web UI for QNX ImageLens — inspect QNX .build/IFS files, ELF DT_NEEDED dependency graphs, closure sizes, and (Day 3-4) QEMU launcher + live pidin monitor.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

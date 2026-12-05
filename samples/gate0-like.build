@@ -1,0 +1,155 @@
+# gate0-like.build — SYNTHETIC MODEL of the real Gate 0 image
+#
+# This file models the REAL QNX 8.0 QEMU image built by mkqnximage on
+# 2 Dec 2026 (IFS 10,852,928 bytes, sha256 81142752…, run 195936) whose
+# generated buildfile is
+#   hidden_files/gate0-build-20261202-195936/output/build/ifs.build
+# and whose live process list is
+#   hidden_files/evidence/pidin-20261202-195936.txt (19 PIDs)
+# and whose /proc/boot inventory is
+#   hidden_files/evidence/proc-boot-20261202-195936.txt.
+#
+# It is a MODEL, not the original: entry targets are written explicitly
+# (/proc/boot/<name> = <source>) instead of relying on mkifs search-path
+# resolution; the two config-file blocks (pci_server.cfg, pci_hw.cfg) are
+# folded to single-line data entries; [+dupignore] / [+optional] /
+# [-autolink] directives are omitted. The file list, the process list
+# and the sizes in samples/synthetic-runtime/ are the real ones.
+#
+# Purpose: end-to-end host test of `imagelens analyze`, `imagelens diff`
+# and `imagelens optimize` with KNOWN ground truth (see
+# samples/synthetic-runtime/GROUND-TRUTH.md). NOT a bootable recipe:
+# do not feed this file to mkifs.
+#
+# Real IFS size (headline % denominator for diff/optimize):
+#   --image-bytes 10852928
+
+[search=/home/hatch/qnx800/target/qnx/x86_64:/home/hatch/qnx800/target/qnx/x86_64/boot/sys:/home/hatch/qnx800/target/qnx:.]
+
+[uid=0 gid=0 dperms=0555 perms=0555]
+
+[image=20m]
+[virtual=x86_64,multiboot] boot = {
+    startup-x86 -D8250..115200 -zz
+    PATH=/proc/boot:/system/bin
+    LD_LIBRARY_PATH=/proc/boot:/system/lib:/system/lib/dll
+    [+keeplinked uid=0 gid=0 perms=0700 ] LDQNX=/proc/boot/ldqnx-64.so.2 CONFIG_PATH=/proc/boot:/system/etc procnto-smp-instr -mr -d 0777 -u 0777
+}
+
+[+script] startup-script = {
+    TERM=qansi
+    HOME=/data/home/root
+    PCI_BKWD_COMPAT_MODULE=/proc/boot/pci_bkwd_compat.so
+    PCI_SLOG_MODULE=pci_slog2.so
+    PCI_CAP_MODULE_DIR=/proc/boot
+    setconf TIMEZONE UTC0
+    mount -uo noexec /dev/shmem
+    rtc hw
+    /proc/boot/startup.sh
+    display_msg "Startup complete"
+    uname -a
+    reopen /dev/ser1
+}
+
+# --- boot scripts (data files packed in the image) ---------------------------
+/proc/boot/startup.sh = startup.sh
+/proc/boot/mount_fs.sh = mount_fs.sh
+
+# --- toybox + its links ------------------------------------------------------
+/proc/boot/toybox = toybox
+[type=link] /proc/boot/cat = toybox
+[type=link] /proc/boot/chmod = toybox
+[type=link] /proc/boot/dd = toybox
+[type=link] /proc/boot/echo = toybox
+[type=link] /proc/boot/ln = toybox
+[type=link] /proc/boot/ls = toybox
+[type=link] /proc/boot/rm = toybox
+[type=link] /proc/boot/grep = toybox
+[type=link] /proc/boot/sleep = toybox
+
+# --- utilities ---------------------------------------------------------------
+/proc/boot/on = on
+[type=link] /proc/boot/waitfor = on
+[type=link] /proc/boot/ability = on
+/proc/boot/rtc = rtc
+/proc/boot/setfacl = setfacl
+/proc/boot/ksh = ksh
+/proc/boot/pidin = pidin
+[type=link] /proc/boot/sh = ksh
+/proc/boot/mount = mount
+/proc/boot/umount = umount
+/proc/boot/getconf = getconf
+[type=link] /proc/boot/setconf = getconf
+/proc/boot/devc-ser8250 = devc-ser8250
+/proc/boot/slog2info = slog2info
+
+# --- services ----------------------------------------------------------------
+/proc/boot/devb-eide = devb-eide
+/proc/boot/slogger2 = slogger2
+/proc/boot/fsevmgr = fsevmgr
+
+# --- PCI (config blocks folded to single-line data entries) ------------------
+/proc/boot/pci_server.cfg = pci_server.cfg
+/proc/boot/pci_hw.cfg = pci_hw.cfg
+/proc/boot/pci_hw-Intel_x86.so = pci_hw-Intel_x86.so
+/proc/boot/pci_slog2.so = pci_slog2.so
+/proc/boot/pci_cap-0x01.so = pci_cap-0x01.so
+/proc/boot/pci_cap-0x05.so = pci_cap-0x05.so
+/proc/boot/pci_cap-0x10.so = pci_cap-0x10.so
+/proc/boot/pci_cap-0x11.so = pci_cap-0x11.so
+/proc/boot/pci_strings.so = pci_strings.so
+/proc/boot/pci_bkwd_compat.so = pci_bkwd_compat.so
+/proc/boot/pci_debug2.so = pci_debug2.so
+/proc/boot/libpci_hw_common.so.3.0 = libpci_hw_common.so.3.0
+/proc/boot/pci-server = pci-server
+
+# --- build metadata (data files) ---------------------------------------------
+/proc/boot/build-options = options
+/proc/boot/build-options.inc = options.inc
+/proc/boot/build-ifs.build = ifs.build
+/proc/boot/build-system.build = system.build
+/proc/boot/build.date = build.date
+
+# --- shared libraries --------------------------------------------------------
+/proc/boot/libc.so.6 = libc.so.6
+/proc/boot/ldqnx-64.so.2 = ldqnx-64.so.2
+/proc/boot/libgcc_s.so.1 = libgcc_s.so.1
+/proc/boot/libm.so.3 = libm.so.3
+/proc/boot/libcam.so.2 = libcam.so.2
+/proc/boot/io-blk.so = io-blk.so
+/proc/boot/cam-disk.so = cam-disk.so
+/proc/boot/fs-qnx6.so = fs-qnx6.so
+/proc/boot/fs-dos.so = fs-dos.so
+/proc/boot/libslog2.so.1 = libslog2.so.1
+[type=link] /proc/boot/libslog2.so = libslog2.so.1
+/proc/boot/libcrypto.so.3 = libcrypto.so.3
+/proc/boot/libsocket.so.4 = libsocket.so.4
+[type=link] /proc/boot/libsocket.so = libsocket.so.4
+/proc/boot/libz.so.2 = libz.so.2
+/proc/boot/libslog2shim.so.1 = libslog2shim.so.1
+/proc/boot/libsecpol.so.1 = libsecpol.so.1
+/proc/boot/libpci.so.3.0 = libpci.so.3.0
+/proc/boot/libjson.so.1 = libjson.so.1
+/proc/boot/libslog2parse.so.1 = libslog2parse.so.1
+/proc/boot/libjail.so.1 = libjail.so.1
+/proc/boot/libfsnotify.so.1 = libfsnotify.so.1
+/proc/boot/libqcrypto.so.1.0 = libqcrypto.so.1.0
+/proc/boot/qcrypto-openssl-3.so = qcrypto-openssl-3.so
+/proc/boot/libqh.so.1 = libqh.so.1
+/proc/boot/libregex.so.1 = libregex.so.1
+/proc/boot/qcrypto.conf = qcrypto.conf
+
+# --- convenience links (aliases into /proc/boot and /system) ------------------
+[type=link] /bin/ksh = /proc/boot/ksh
+[type=link] /bin/sh = /proc/boot/ksh
+[type=link] /bin/cp = /proc/boot/toybox
+[type=link] /bin/rm = /proc/boot/toybox
+[type=link] /usr/bin/ssh = /system/bin/ssh
+[type=link] /tmp = /data/var/tmp
+[type=link] /usr/share/terminfo = /system/etc/terminfo
+[type=link] /etc = /data/var/etc
+[type=link] /var = /data/var
+
+# --- QTD ---------------------------------------------------------------------
+/proc/boot/qtd_public_key.pem = qtd_public_key.pem
+/proc/boot/fs-qtd.so = fs-qtd.so
