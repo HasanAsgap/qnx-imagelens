@@ -73,7 +73,7 @@ test("attack-surface: headline percentage is consistent with the denominator", (
     h.removedPctOfImageExported,
     +((h.removedExportedSymbols / h.imageExportedSymbols) * 100).toFixed(1),
   );
-  assert.equal(h.imageExportedSymbols, 12673);
+  assert.equal(h.imageExportedSymbols, 12734);
   assert.equal(h.removedParserSymbols, 272);
 });
 

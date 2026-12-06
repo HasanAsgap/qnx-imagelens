@@ -334,12 +334,12 @@
       "object": 774,
       "notype": 96,
       "other": 0,
-      "total": 12673
+      "total": 12734
     }
   },
   "headline": {
     "removedExportedSymbols": 993,
-    "imageExportedSymbols": 12673,
+    "imageExportedSymbols": 12734,
     "removedPctOfImageExported": 7.8,
     "removedParserSymbols": 272,
     "removedFiles": 12,

@@ -38,10 +38,15 @@
  *    auto-removed. (A longer observation window / Snapshot-Replay is
  *    the honest way to promote a cold binary to dead — out of scope
  *    for this Diff; see the codelab.)
- * 4. REMOVABLE: a dead shared object is removable only when every file
- *    that DT_NEEDEDs it is itself dead or removable (transitive
- *    fixpoint). A dead lib that a LIVE file needs is not removable —
- *    it is an inconsistency (rule 5), never a saving.
+ * 4. REMOVABLE: a dead shared object is removable when no LIVE file
+ *    (transitively) DT_NEEDEDs it. A dead lib that a LIVE file needs
+ *    is not removable — it is an inconsistency (rule 5), never a
+ *    saving. A COLD file that DT_NEEDEDs a dead lib does NOT keep it:
+ *    the lib is removable, but the removal MUST be disclosed wherever
+ *    the saving is quoted (codelab, video, Devpost), naming the cold
+ *    needer — e.g. "keep libslog2parse.so.1 if you use slog2info".
+ *    (Gate 1, 2026-12-05: exactly one such case; the re-run Diff
+ *    flags it as a `missing-library` anomaly.)
  * 5. INCONSISTENCY: a live file DT_NEEDEDs a lib that the snapshot
  *    never saw mapped. A running process maps its NEEDED libraries at
  *    exec time (lazy binding defers symbol resolution, not mapping),
