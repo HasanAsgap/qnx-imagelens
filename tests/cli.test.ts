@@ -8,6 +8,7 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { execFileSync } from "node:child_process";
+import { buildSyntheticIfs } from "./helpers";
 
 const root = path.join(__dirname, "..", "..");
 const cli = path.join(root, "dist", "src", "cli.js");
@@ -83,4 +84,48 @@ test("cli: diff without --runtime exits non-zero with a clear error", () => {
     () => run(["diff", path.join(root, "samples", "gate0-like.build")]),
     /requires --runtime/,
   );
+});
+
+test("cli: inspect-ifs --json reports the synthetic IFS table + trailer OK", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "imagelens-ifs-"));
+  const ifsPath = path.join(tmp, "test.ifs");
+  fs.writeFileSync(
+    ifsPath,
+    buildSyntheticIfs([
+      { kind: "file", path: "proc/boot/libc.so.6", data: Buffer.alloc(100, 0x41), ino: 0x80000034 },
+      { kind: "symlink", path: "proc/boot/cat", linkTarget: "/proc/boot/toybox" },
+    ]),
+  );
+  const d = JSON.parse(run(["inspect-ifs", ifsPath, "--json"]));
+  assert.equal(d.fileCount, 1);
+  assert.equal(d.linkCount, 1);
+  assert.equal(d.entries.find((e: { path: string }) => e.path === "proc/boot/libc.so.6").size, 100);
+  assert.equal(d.entries.find((e: { path: string }) => e.path === "proc/boot/cat").linkTarget, "/proc/boot/toybox");
+  assert.equal(d.trailer.sha512Ok, true);
+  assert.equal(d.warnings.length, 0);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test("cli: inspect-ifs human output lists entries and the SHA-512 verdict", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "imagelens-ifs-"));
+  const ifsPath = path.join(tmp, "test.ifs");
+  fs.writeFileSync(
+    ifsPath,
+    buildSyntheticIfs([
+      { kind: "file", path: "proc/boot/libc.so.6", data: Buffer.alloc(100, 0x41) },
+    ]),
+  );
+  const out = run(["inspect-ifs", ifsPath]);
+  assert.ok(out.includes("IFS image:"));
+  assert.ok(out.includes("proc/boot/libc.so.6"));
+  assert.ok(out.includes("SHA-512 OK"));
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test("cli: inspect-ifs rejects a non-IFS file", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "imagelens-ifs-"));
+  const badPath = path.join(tmp, "bad.ifs");
+  fs.writeFileSync(badPath, Buffer.from("not an IFS image, just text ".repeat(4), "utf8"));
+  assert.throws(() => run(["inspect-ifs", badPath]), /cannot inspect/);
+  fs.rmSync(tmp, { recursive: true, force: true });
 });

@@ -15,6 +15,7 @@ Other QNX hackathon tools focus on orthogonal workflows — for example, **RT-La
 **QNX ImageLens focuses on static image visibility and dependency analysis first:**
 - **`.build` / IFS Parser (`src/parser/buildFile.ts`)** — Zero-dependency TypeScript parser supporting `.bootstrap` and `.script` blocks, `[search=...]`, recursive `include`, `[type=link|dir]`, `[perms/uid/gid/optional/filter/data]`, backslash continuations, comments, and non-fatal diagnostics (duplicate targets, unknown attributes, missing includes).
 - **ELF64 `DT_NEEDED` Parser (`src/parser/elf.ts`)** — Pure TypeScript little-endian ELF64 reader that walks `PT_LOAD` and `PT_DYNAMIC` program headers to extract `DT_NEEDED` and `DT_SONAME` without requiring native bindings or external host tools.
+- **IFS File-Table Reader (`src/parser/ifs.ts`, CLI `inspect-ifs`)** — Host-side reader for a real IFS image: startup header → `imagefs` header → directory of `image_dirent` entries, with trailer SHA-512 verification. Verified on both Gate 1 images: original 10,852,928 bytes = 106 dirents (64 files, 8 dirs, 34 symlinks), optimized 10,392,388 bytes = 90 dirents (53 files, 8 dirs, 29 symlinks) — all 11 dead libraries present in the first, absent in the second; SHA-512 OK on both. Stored sizes are the sizes in the image (mkifs strips ELF section/symbol tables, so a stored ELF is smaller than its host file).
 - **Dependency Graph, Closure Sizes & Missing-Library Detector (`src/analyzer.ts`)** — Computes cycle-safe transitive closure byte sizes per file and flags every `DT_NEEDED` shared library that no file in the `.build` provides.
 - **Interactive React Workbench (`web/`)** — Single-page developer console featuring an interactive SVG layered dependency graph (highlighting missing libraries in red), pure-SVG treemap + self-vs-closure size bars, searchable file/directive inventory, local CLI JSON import, and disabled QEMU Launcher + Live `pidin` Monitor shells ready for Day 3–4 SDP 8.0 integration.
 
@@ -284,6 +285,29 @@ Optimized samples/gate0-like.build -> /tmp/gate0-like-optimized.build
 
 The optimized file re-parses with 0 warnings and re-diffs to **0 dead, 0 removable** (verified in `tests/optimizer.test.ts`). Each removed line is commented out with `# IMAGELENS-REMOVE:` — uncomment to revert. The Optimizer never touches entries from included files (line numbers belong to another file) or `[+keeplinked]` entries.
 
+### Inspect a real IFS image (`inspect-ifs`)
+
+Reads the file table of a real IFS image on the host — no SDP, no target, no `mkifs` log needed. Pass `--json` for the machine-readable table.
+
+```bash
+node dist/src/cli.js inspect-ifs output/ifs.bin
+```
+
+Actual output — **measured on the real Gate 1 optimized image** (10,392,388 bytes):
+
+```text
+IFS image: 10194940 bytes, 90 dirent(s) (53 files, 8 dirs, 29 symlinks, 0 devices), flags [INO_BITS, SORTED, TRAILER_V2]
+  startup: version 1, machine 62, startup_size 196936, stored_size 10391876, imagefs at file offset 197448
+  stored file bytes: 10189818 (mkifs strips ELF section/symbol tables — stored size < host ELF size)
+  trailer v2: SHA-512 OK, cksum 0x1c63dd34
+  dir     (root) dir
+  file    proc/boot/procnto-smp-instr 983040 bytes @+7352 (processed ELF)
+  symlink bin/cp -> /proc/boot/toybox
+  ...
+```
+
+The original Gate 1 image (10,852,928 bytes) reads as 106 dirents (64 files, 8 dirs, 34 symlinks), also SHA-512 OK — the 11 dead libraries are present there and absent here, which is exactly the optimizer's proof in the image itself. Honest limits: stored sizes are image sizes (see the note above); the v1 trailer checksum is reported as-is, only the v2 SHA-512 is verified; big-endian images are rejected.
+
 ---
 
 ## Project Structure
@@ -297,7 +321,7 @@ The optimized file re-parses with 0 warnings and re-diffs to **0 dead, 0 removab
 ├── tsconfig.json                    # Strict ES2022 CommonJS TypeScript configuration
 ├── src/
 │   ├── index.ts                     # Public library exports
-│   ├── cli.ts                       # `imagelens parse|analyze|diff|optimize` CLI entrypoint
+│   ├── cli.ts                       # `imagelens parse|analyze|diff|optimize|inspect-ifs` CLI entrypoint
 │   ├── analyzer.ts                  # Dependency graph, closure sizes, missing-library detection
 │   ├── diff/
 │   │   ├── index.ts                 # Diff + Optimizer exports
@@ -313,7 +337,8 @@ The optimized file re-parses with 0 warnings and re-diffs to **0 dead, 0 removab
 │   └── parser/
 │       ├── index.ts                 # Parser exports
 │       ├── buildFile.ts             # QNX .build / IFS syntax parser
-│       └── elf.ts                   # Little-endian x86_64 ELF64 DT_NEEDED/DT_SONAME reader
+│       ├── elf.ts                   # Little-endian x86_64 ELF64 DT_NEEDED/DT_SONAME reader
+│       └── ifs.ts                   # Host-side IFS file-table reader + trailer SHA-512 check
 ├── tools/
 │   ├── README-GATE1.md              # Gate 1 scripts: order, prerequisites, D1 banner
 │   ├── restore-qnx-env.sh           # Restore licence + SDP + QEMU + SSH key (Gate 1, needs D1)
@@ -326,6 +351,7 @@ The optimized file re-parses with 0 warnings and re-diffs to **0 dead, 0 removab
 │   ├── analyzer.test.ts             # End-to-end dependency graph, closure, missing-lib tests
 │   ├── diff.test.ts                 # Diff vs gate0-like ground truth (dead/cold/anomalies)
 │   ├── optimizer.test.ts            # Optimizer removal + round-trip + safety guards
+│   ├── ifs.test.ts                  # IFS table reader (synthetic images + trailer SHA-512)
 │   └── cli.test.ts                  # CLI smoke tests (diff/optimize end-to-end)
 ├── samples/
 │   ├── minimal-qemu.build           # Minimal QNX 8.0 QEMU x86_64 sample buildfile

@@ -9,6 +9,12 @@
  *                      [--elf-dir <dir>] [--image-bytes N] [--json]
  *   imagelens optimize <file.build> --runtime <snapshot.json>
  *                      [--elf-dir <dir>] --out <file> [--image-bytes N] [--json]
+ *   imagelens inspect-ifs <file.ifs> [--json]
+ *
+ * inspect-ifs reads the FILE TABLE of a real IFS image on the host
+ * (startup header -> "imagefs" header -> dirents), verifies the
+ * trailer SHA-512, and lists every file/dir/symlink with its stored
+ * size. No SDP, no target, no mkifs log needed.
  *
  * --elf-dir: a directory of ELF binaries named like the image files; each
  * one is parsed for DT_NEEDED and used to build the dependency graph.
@@ -20,7 +26,7 @@
  */
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { parseBuildFile, parseElf } from "./parser";
+import { parseBuildFile, parseElf, parseIfs, summarizeIfs } from "./parser";
 import { analyzeImage } from "./analyzer";
 import { diffStaticVsRuntime, summarizeDiff, optimizeBuildfile } from "./diff";
 import type { RuntimeSnapshot } from "./diff";
@@ -31,7 +37,8 @@ function usage(): never {
       "  imagelens parse    <file.build> [--json]\n" +
       "  imagelens analyze  <file.build> [--elf-dir <dir>] [--json]\n" +
       "  imagelens diff     <file.build> --runtime <snapshot.json> [--elf-dir <dir>] [--image-bytes N] [--json]\n" +
-      "  imagelens optimize <file.build> --runtime <snapshot.json> [--elf-dir <dir>] --out <file> [--image-bytes N] [--json]",
+      "  imagelens optimize <file.build> --runtime <snapshot.json> [--elf-dir <dir>] --out <file> [--image-bytes N] [--json]\n" +
+      "  imagelens inspect-ifs <file.ifs> [--json]",
   );
   process.exit(2);
 }
@@ -64,10 +71,28 @@ function readElfDir(elfDir: string): {
 function main(): void {
   const args = process.argv.slice(2);
   const cmd = args[0];
-  if (cmd !== "parse" && cmd !== "analyze" && cmd !== "diff" && cmd !== "optimize") usage();
+  if (cmd !== "parse" && cmd !== "analyze" && cmd !== "diff" && cmd !== "optimize" && cmd !== "inspect-ifs") usage();
   const file = args[1];
   if (!file) usage();
   const asJson = args.includes("--json");
+
+  // inspect-ifs takes a binary IFS image, not a .build file.
+  if (cmd === "inspect-ifs") {
+    let img;
+    try {
+      img = parseIfs(fs.readFileSync(file));
+    } catch (err) {
+      console.error(`imagelens: cannot inspect '${file}': ${(err as Error).message}`);
+      process.exit(1);
+    }
+    if (asJson) {
+      console.log(JSON.stringify(img, null, 2));
+    } else {
+      console.log(summarizeIfs(img));
+    }
+    return;
+  }
+
   const elfDir = flagValue(args, "--elf-dir");
   const runtimePath = flagValue(args, "--runtime");
   const outPath = flagValue(args, "--out");
