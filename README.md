@@ -36,6 +36,23 @@ Other QNX hackathon tools focus on orthogonal workflows — for example, **RT-La
 | One-click QEMU launcher & live `pidin` SSH monitor | **UI shell ready — Day 3–4** | Explicitly disabled in UI with zero fake live data |
 | Optional target-side C probe (`/dev/imagelens` resmgr) | **Stretch — Day 5** | Native `qcc` cross-compile (`ChannelCreate` / `MsgSend`) if MVP is ahead of schedule |
 
+
+### What ImageLens proves — and what it does not
+
+ImageLens audits the image against runtime reality. It does **not** audit the trusted computing base itself — the microkernel (`procnto-smp-instr`), `startup`, and the boot chain are trusted inputs, and ImageLens never claims they are safe. What it proves, on the real Gate 1 image:
+
+- **What ships vs what runs.** The static list (83 image files, 128 `DT_NEEDED` edges) is reconciled against a live snapshot (19 processes, 53 loaded objects, 1,055 maps) — the difference is the dead set, and the removal is proven safe by rebuilding, re-booting, and re-diffing to 0 dead.
+- **The image's own table.** `inspect-ifs` reads the IFS file table plus the SHA-512 trailer and cross-checks it against an independent Python parse (0 mismatch on both Gate 1 images) — a consistency check on the image itself, not just on the `.build` recipe.
+- **Measured attack surface, not a checklist.** The 467 removed symbols are counted from the real sysroot libraries with `readelf` and reconciled against the live snapshot — a runtime remainder, not a static list.
+
+What it does **not** do:
+
+- **It does not verify the build tools.** `mkifs` / `mkqnximage`, `dumpifs`, and Momentics are trusted inputs. What ImageLens does instead is reconcile their outputs against each other — the `mkifs` build log and the CLI parser agree byte-for-byte on the file list. Those tools show you the image *or* the runtime; ImageLens is the reconciliation of the two.
+- **It is not an SBOM, and does not replace one.** An SBOM says what is *inside* an image (components and known vulnerabilities); ImageLens says what can be *removed* (runtime-proven dead weight). Both matter: a peer SBOM audit of a default QNX 8.0 image reported 74 vulnerability matches inside it; ImageLens found 518,160 bytes that need not be in the image at all.
+- **It does not shrink the kernel TCB.** The kernel TCB is unchanged by removing user-space libraries. The saving is real — fewer shipped bytes, fewer exported symbols an attacker could reach, less to flash, update, and audit — but it is a smaller *image*, not a smaller *kernel*.
+- **One snapshot window, one image.** The dead set comes from a single snapshot window (cold binaries are reported, never auto-removed) and a single validated image (the `mkqnximage` default). A second-image validation is listed under What's next.
+- **No LLM or AI inside the tool.** There are no model calls in `src/` or `web/src/`. The innovation is methodological: the static-vs-runtime diff, the rule-guided optimizer with fail-closed rules, and two publishable QNX 8.0 findings (MAPINFO refuted; the SONAME run-4 fix).
+
 ---
 
 ## Gate 1 Measured Results (Live QEMU Boot, 5 Dec 2026)
@@ -72,6 +89,47 @@ The fix, applied the same day: enumerate with **`DCMD_PROC_PAGEDATA`** — one c
 
 ---
 
+## For judges — claims, evidence, and how to verify (under 1 minute each)
+
+Every row below can be checked in under a minute with no SDP, no target, and no account — open the named file/section, run the named command, or open the workbench. Numbers are Gate 1 measured results (5 Dec 2026) unless stated otherwise.
+
+### Technological Implementation (25)
+
+| Claim | Evidence | Verify in <1 min |
+|---|---|---|
+| Static-vs-runtime Diff on a live QEMU boot: 19 processes, 53 objects, 1,055 maps, 0 errors; 11 dead libs | Gate 1 run `20261205-003940`; `docs/evidence/` (boot log, pidin); `src/collector/*.c`, `src/diff/*.ts` | README § Gate 1 Measured Results — read the dead table |
+| Shrink proven by re-boot: optimized IFS 10,392,388 (−460,540 compressed); re-boot banner + SSH + same 19 processes; re-diff 0 dead | `docs/evidence/qemu-opt.log`, `diff-optimized.json` | README § Gate 1 — "Optimized image" + "Re-boot proof" lines |
+| IFS table verified host-side: `inspect-ifs`, 106 vs 90 dirents; SHA-512 OK on both; 0 mismatch vs independent Python parse | `src/parser/ifs.ts`; CLI `inspect-ifs` | README § CLI Usage — "Inspect a real IFS image" |
+| Tests 116/116, fresh-clone verified | `tests/` (15 files); `npm test` | README § Install — "Tests: 116/116 passing" + `tests/` tree |
+| MAPINFO refuted (QNX 8.0.0): 12-call probe, same first mapping every time; fix PAGEDATA, 47 entries for sshd = `pidin -f O` | `src/collector/PORTING-NOTES.md` assumption 1 (REFUTED); README § MAPINFO | README § "A publishable QNX 8.0 finding" |
+
+### Design (25)
+
+| Claim | Evidence | Verify in <1 min |
+|---|---|---|
+| Try-out without SDP: workbench opens on the real Gate 1 image by default (83 files, 128 edges, 0 missing); no SDP, no target, no account | `web/src/data/gate1-analysis.json` (default dataset) | `cd web && npm install && npm run dev` → http://127.0.0.1:5173 — opens on Gate 1 |
+| Honest UI, no fake live data: QEMU Launcher + Live Monitor are disabled shells; boot logs are verbatim recordings; disclosures sit next to the numbers | `web/src/` panels; `web/src/data/gate1-bootlog.json` | Open the workbench — "GATE 1 — REAL QNX 8.0 IMAGE" badge + disabled live buttons |
+| Optimizer is reversible: `optimized.build` comments out exactly 11 lines (`# IMAGELENS-REMOVE:`); otherwise byte-identical | `src/diff/optimizer.ts`; `docs/evidence/optimized.build` | README § CLI Usage — "Optimize" example |
+| Evidence is verbatim: boot logs, pidin, sha256 in `docs/evidence/` — no mock logs | `docs/evidence/` | Open `docs/evidence/` and read any log |
+
+### Potential Impact (25)
+
+| Claim | Evidence | Verify in <1 min |
+|---|---|---|
+| Measured shrink: 11 dead libs, 518,160 B (4.77%); 467 symbols (3.7% of 12,734); IFS 10,852,928 → 10,392,388 | Gate 1 `diff-real.json`, `attack-surface-gate1.json` | README § Gate 1 — first table (10 seconds in) |
+| Saving is real, not static: re-boot + re-diff 0 dead prove the optimized image runs | `qemu-opt.log`, `diff-optimized.json` | README § Gate 1 — "Re-boot proof" |
+| General method, one image validated: static-vs-runtime diff applies to any QNX image (automotive, medical, robotics) — but only the `mkqnximage` default image is validated so far; a second image is What's next | README § What's next / codelab Known limits | Read the "What it does not do" box above |
+| Caveats travel with the number: 10-lib safe variant 477,232 B (4.40%); 9-lib 451,952 B (4.16%) is arithmetic, NOT measured | README caveat + codelab Step 6 | Read the ⚠️ Caveat next to the headline number |
+
+### Innovation & AI Creativity (25)
+
+| Claim | Evidence | Verify in <1 min |
+|---|---|---|
+| Static-vs-runtime diff — no rival does it: Blueprint checks contracts against traces; QSP diffs SBOMs between builds; neither diffs shipped-vs-loaded | `src/diff/`; Gate 1 | README § Why ImageLens? + § Gate 1 |
+| Two publishable QNX 8.0 findings: MAPINFO refuted (12-call probe); SONAME run-4 (5 live PCI drivers removed → re-boot failed at PCI Services → fix) | `PORTING-NOTES.md`; README § MAPINFO; Gate 1 run-4 record | README § MAPINFO + Gate 1 section |
+| No LLM in the tool — stated honestly: zero model calls in `src/` or `web/src/`; innovation is methodological (diff method, fail-closed optimizer rules, SONAME matching) | `grep -ri "openai|anthropic|gemini|claude|llm" src/ web/src/` → no hits (checked 6 Dec 2026) | Run that grep — the tool's novelty is the method, not a model |
+| Host-side IFS inspection: `inspect-ifs` + `optimize --ifs`, 11/11 removals found in the IFS table (7 exact, 4 SONAME), 0 missing | `src/parser/ifs.ts`; A5 verification | README § CLI Usage — `inspect-ifs` + `optimize --ifs` |
+
 ## Target & Host Environment
 
 - **Host runtime (active now):** Node.js >= 20, npm, TypeScript 5.6 (tested on Ubuntu 24.04 Linux; zero runtime dependencies in the core CLI/parser).
@@ -93,7 +151,7 @@ npm run build
 npm test
 ```
 
-Tests: **116/116 passing** (verified 6 Dec 2026, HEAD `ad560ed`).
+Tests: **116/116 passing** (verified 6 Dec 2026, HEAD `6661fab`).
 
 Optional — regenerate `web/src/data/sample-analysis.json` and the synthetic ELF64 test fixtures by running the compiled CLI:
 
