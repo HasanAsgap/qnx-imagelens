@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "source": "hidden_files/gate1-20261205-003940/diff-real.json + diff-optimized.json + attack-surface-gate1.json (Gate 1, run 5, 5 Dec 2026)",
+  "image": {
+    "bytes": 10852928,
+    "sha256": "4a72434d0a78597d274c2ba079e1e6ff18b61672b4a7aa961429b83d2c91d265",
+    "fileCount": 83,
+    "totalUncompressedBytes": 11895048
+  },
+  "deadRows": [
+    {
+      "path": "lib/dll/pci/pci_cap-0x01.so",
+      "name": "pci_cap-0x01.so",
+      "size": 28216,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x05.so",
+      "name": "pci_cap-0x05.so",
+      "size": 29352,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x10.so",
+      "name": "pci_cap-0x10.so",
+      "size": 39400,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_strings.so",
+      "name": "pci_strings.so",
+      "size": 26208,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent"
+    },
+    {
+      "path": "lib/libpci_hw_common.so.3.0",
+      "name": "libpci_hw_common.so.3.0",
+      "size": 94984,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent"
+    },
+    {
+      "path": "lib/dll/fs-dos.so",
+      "name": "fs-dos.so",
+      "size": 111968,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent"
+    },
+    {
+      "path": "lib/libslog2shim.so.1",
+      "name": "libslog2shim.so.1",
+      "size": 17352,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent"
+    },
+    {
+      "path": "lib/libjson.so.1",
+      "name": "libjson.so.1",
+      "size": 46912,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent"
+    },
+    {
+      "path": "lib/libslog2parse.so.1",
+      "name": "libslog2parse.so.1",
+      "size": 40928,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent"
+    },
+    {
+      "path": "lib/libjail.so.1",
+      "name": "libjail.so.1",
+      "size": 25280,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent"
+    },
+    {
+      "path": "fs-qtd.so",
+      "name": "fs-qtd.so",
+      "size": 57560,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent"
+    }
+  ],
+  "savings": {
+    "bytesUncompressed": 518160,
+    "pctOfIfs": 4.77
+  },
+  "coldBinaries": [
+    "toybox",
+    "bin/on",
+    "sbin/rtc",
+    "bin/setfacl",
+    "bin/pidin",
+    "bin/mount",
+    "bin/umount",
+    "usr/bin/getconf",
+    "bin/slog2info"
+  ],
+  "optimized": {
+    "ifsBytes": 10392388,
+    "deltaCompressedBytes": 460540,
+    "rebootDead": 0,
+    "rebootWarnings": [],
+    "rebootMissingLibraryAnomalies": [
+      {
+        "kind": "missing-library",
+        "subject": "libslog2parse.so.1",
+        "detail": "DT_NEEDED by bin/slog2info but no file of that name is in the image"
+      }
+    ],
+    "rebootMappedNotInImageCount": 22
+  },
+  "attackSurface": {
+    "removed": 467,
+    "func": 434,
+    "object": 13,
+    "notype": 20,
+    "denominator": 12734,
+    "pct": 3.7
+  },
+  "snapshot": {
+    "processes": 19,
+    "maps": 1055,
+    "errors": 0,
+    "generatedIso": "2026-12-05T00:40:32Z",
+    "rebootMaps": 1065,
+    "rebootGeneratedIso": "2026-12-05T00:40:59Z"
+  },
+  "disclosure": "11 dead libraries (518,160 bytes, 4.77%) \u2014 including libslog2parse.so.1 (40,928 bytes), needed only by the cold utility slog2info, which never ran during the snapshot. If you use slog2info, keep that library: the safe 10-library saving is 477,232 bytes (4.40%).",
+  "bootLogFinding": "The optimized image boots to 'Startup complete' with the same 19 processes and SSH up \u2014 but its serial log shows one boot-time error the original log does not: 'ldd:FATAL: Could not load library libjail.so.1'. The loader is io-sock (network stack, started by startup.sh), which dlopens libjail at startup; no image ELF declares DT_NEEDED libjail.so.1. io-sock still runs (pid 167948 in both snapshots) and networking works, so the failure is non-fatal here \u2014 but jail enforcement inside io-sock may be silently off; that impact is unmeasured. Keeping libjail.so.1 (25,280 bytes) would avoid this error; that 9-library variant has no measured rebuild/re-boot evidence yet."
+}

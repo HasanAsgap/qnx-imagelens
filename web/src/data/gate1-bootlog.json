@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "source": "hidden_files/gate1-20261205-003940/qemu-serial.log (original) + qemu-opt.log (optimized). Verbatim, only ANSI/control chars stripped.",
+  "banner": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
+  "bootSecondsToBanner": 10,
+  "sshUp": true,
+  "original": {
+    "label": "Original image \u2014 Gate 1 boot",
+    "processCountAtBanner": 22,
+    "fatalLines": [],
+    "lines": [
+      "non UEFI or UEFI+CSM boot",
+      "ACPI table not found (0x4746434d)",
+      "System behaves poorly without PCID support.",
+      "overriding mask for controller 2, vector_base 0",
+      "---> Starting slogger2",
+      "---> Starting PCI Services",
+      "---> Starting fsevmgr",
+      "---> Starting devb",
+      "# Path=0 - Intel 82371SB",
+      " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+",
+      "Path=1 - Intel 82371SB",
+      "---> Mounting file systems",
+      " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+",
+      "---> Mounting file systems",
+      "dumper: illegal option -- M",
+      "---> Starting Networking",
+      "---> Starting sshd",
+      "---> Starting misc",
+      "",
+      "To exit QEMU, type <ctrl>a x",
+      "",
+      "Process count:22",
+      "Startup complete",
+      "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"
+    ]
+  },
+  "optimized": {
+    "label": "Optimized image (11 libs removed) \u2014 Gate 1 re-boot",
+    "processCountAtBanner": 21,
+    "fatalLines": [
+      "ldd:FATAL: Could not load library libjail.so.1"
+    ],
+    "lines": [
+      "non UEFI or UEFI+CSM boot",
+      "ACPI table not found (0x4746434d)",
+      "System behaves poorly without PCID support.",
+      "overriding mask for controller 2, vector_base 0",
+      "---> Starting slogger2",
+      "---> Starting PCI Services",
+      "---> Starting fsevmgr",
+      "# ---> Starting devb",
+      "Path=0 - Intel 82371SB---> Mounting file systems",
+      "",
+      " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+",
+      "Path=1 - Intel 82371SB",
+      " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+",
+      "---> Mounting file systems",
+      "dumper: illegal option -- M",
+      "---> Starting Networking",
+      "ldd:FATAL: Could not load library libjail.so.1",
+      "---> Starting sshd",
+      "---> Starting misc",
+      "",
+      "To exit QEMU, type <ctrl>a x",
+      "",
+      "Process count:21",
+      "Startup complete",
+      "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"
+    ]
+  },
+  "phaseNote": "'Process count' at the boot banner (22 vs 21) is a boot-phase count, not the pidin snapshot count: both pidin snapshots taken later over SSH show the same 19 processes. Do not quote 22/21 as the process count."
+}

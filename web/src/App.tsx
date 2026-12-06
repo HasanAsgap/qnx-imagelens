@@ -16,6 +16,7 @@ import { SizeBreakdownPanel } from "./components/SizeBreakdownPanel";
 import { DependencyGraphPanel } from "./components/DependencyGraphPanel";
 import { QemuLauncherPanel } from "./components/QemuLauncherPanel";
 import { LiveMonitorPanel } from "./components/LiveMonitorPanel";
+import { Gate1DiffPanel } from "./components/Gate1DiffPanel";
 
 export default function App() {
   const sampleBundle = useMemo(() => getSampleBundle(), []);
@@ -46,6 +47,13 @@ export default function App() {
     setSelectedDatasetId(id);
     setSelectedPath(null);
     setImportError(null);
+    // The Gate 1 Diff view only exists for the real dataset.
+    setSubView((prev) => (prev === "diff" ? "overview" : prev));
+  };
+
+  const handleGoToInspector = () => {
+    setActiveTab("inspector");
+    setSubView("files");
   };
 
   const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -114,7 +122,7 @@ export default function App() {
             onClick={() => setActiveTab("launcher")}
           >
             <span>2. QEMU Launcher</span>
-            <span className="nav-badge-locked">Day 3–4</span>
+            <span className="nav-badge-ok">Gate 1 ✓</span>
           </button>
           <button
             type="button"
@@ -122,7 +130,7 @@ export default function App() {
             onClick={() => setActiveTab("monitor")}
           >
             <span>3. Live Monitor</span>
-            <span className="nav-badge-locked">Day 3–4</span>
+            <span className="nav-badge-ok">Gate 1 ✓</span>
           </button>
         </nav>
       </header>
@@ -163,9 +171,11 @@ export default function App() {
                 type="button"
                 className={analysisMode === "withElfs" ? "active" : ""}
                 onClick={() => setAnalysisMode("withElfs")}
-                title="Output from: imagelens analyze <file> --elf-dir <synthetic-elfs> --json"
+                title="Output from: imagelens analyze <file> --elf-dir <real sysroot ELFs> --json"
               >
-                Synthetic ELF64 (--elf-dir)
+                {activeDataset.isGate1Real
+                  ? "Real ELF64 (--elf-dir, sysroot)"
+                  : "Synthetic ELF64 (--elf-dir)"}
               </button>
               <button
                 type="button"
@@ -211,12 +221,16 @@ export default function App() {
         {/* Data Provenance Strip (Honest Labelling) */}
         <div className="provenance-strip">
           <div className="provenance-left">
-            <span className="badge badge-sample">
+            <span
+              className={`badge ${activeDataset.isGate1Real ? "badge-real" : "badge-sample"}`}
+            >
               {activeDataset.isUserImported
                 ? "USER-LOADED CLI JSON"
-                : analysisMode === "withElfs"
-                  ? "SAMPLE .build + SYNTHETIC ELF64 FIXTURES"
-                  : "SAMPLE .build — VERBATIM CLI OUTPUT"}
+                : activeDataset.isGate1Real
+                  ? "GATE 1 — REAL QNX 8.0 IMAGE · QEMU BOOT 5 DES 2026"
+                  : analysisMode === "withElfs"
+                    ? "SAMPLE .build + SYNTHETIC ELF64 FIXTURES"
+                    : "SAMPLE .build — VERBATIM CLI OUTPUT"}
             </span>
             <span className="provenance-desc">{activeDataset.description}</span>
           </div>
@@ -246,7 +260,9 @@ export default function App() {
                 ? "0 B without --elf-dir"
                 : activeDataset.isUserImported
                   ? "Sum of ELF sizes in JSON"
-                  : "Synthetic ELF64 test sizes"}
+                  : activeDataset.isGate1Real
+                    ? "Sum of real ELF sizes (uncompressed); IFS image 10,852,928 B compressed"
+                    : "Synthetic ELF64 test sizes"}
             </span>
           </div>
 
@@ -292,6 +308,9 @@ export default function App() {
                   ["graph", `Dependency Graph (${activeAnalysis.edges.length} edges${missingCount ? `, ${missingCount} missing` : ""})`],
                   ["sizes", "Size Breakdown & Closure"],
                   ["files", `File Inventory (${activeAnalysis.fileCount})`],
+                  ...(activeDataset.isGate1Real
+                    ? ([["diff", "Gate 1 Diff — 11 dead · 518,160 B"]] as [InspectorSubView, string][])
+                    : []),
                 ] as [InspectorSubView, string][]
               ).map(([key, label]) => (
                 <button
@@ -306,6 +325,8 @@ export default function App() {
                 </button>
               ))}
             </div>
+
+            {subView === "diff" && activeDataset.isGate1Real && <Gate1DiffPanel />}
 
             <div className="panels-stack">
               {(subView === "overview" || subView === "graph") && (
@@ -345,7 +366,13 @@ export default function App() {
           <QemuLauncherPanel buildFilePath={activeDataset.buildFilePath} />
         )}
 
-        {activeTab === "monitor" && <LiveMonitorPanel />}
+        {activeTab === "monitor" && (
+          <LiveMonitorPanel
+            selectedPath={selectedPath}
+            onSelectPath={setSelectedPath}
+            onGoToInspector={handleGoToInspector}
+          />
+        )}
       </main>
 
       <footer className="app-footer">
@@ -355,7 +382,8 @@ export default function App() {
         </div>
         <div className="muted">
           Data source: <code>{sampleBundle.cliBinary}</code> via{" "}
-          <code>{sampleBundle.generator}</code> · Real QNX SDP 8.0 / QEMU integration lands Day 3–4
+          <code>{sampleBundle.generator}</code> · Gate 1 recorded QEMU evidence in-app (boot
+          logs + snapshots, 5 Des 2026) · Sample datasets stay labelled as synthetic
         </div>
       </footer>
     </div>

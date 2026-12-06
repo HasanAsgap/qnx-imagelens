@@ -1,0 +1,2590 @@
+{
+  "schemaVersion": 1,
+  "source": "hidden_files/gate1-20261205-003940/imagelens-runtime.json (boot) + imagelens-runtime2.json (re-boot). Maps aggregated per (process, object); no per-thread detail is stored in the snapshot.",
+  "snapshots": [
+    {
+      "id": "gate1-boot",
+      "label": "Gate 1 boot (original image)",
+      "generatedIso": "2026-12-05T00:40:32Z",
+      "errors": 0,
+      "processes": [
+        {
+          "pid": 1,
+          "exe": "/proc/boot/procnto-smp-instr",
+          "exeImagePath": null,
+          "threads": 16,
+          "privateMemBytes": 0,
+          "mapCount": 2,
+          "objects": [
+            {
+              "name": "/proc/boot/procnto-smp-instr",
+              "size": 972012,
+              "count": 2,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 16387,
+          "exe": "proc/boot/slogger2",
+          "exeImagePath": "bin/slogger2",
+          "threads": 1,
+          "privateMemBytes": 774144,
+          "mapCount": 31,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 843776,
+              "count": 10,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 122880,
+              "count": 7,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/slogger2",
+              "size": 73728,
+              "count": 3,
+              "imagePath": "bin/slogger2"
+            },
+            {
+              "name": "/proc/boot/libslog2.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libslog2.so.1"
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 28676,
+          "exe": "proc/boot/pci-server",
+          "exeImagePath": "sbin/pci-server",
+          "threads": 3,
+          "privateMemBytes": 1638400,
+          "mapCount": 60,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 1626112,
+              "count": 24,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/pci-server",
+              "size": 167936,
+              "count": 3,
+              "imagePath": "sbin/pci-server"
+            },
+            {
+              "name": "/proc/boot/libpci.so.3.0",
+              "size": 155648,
+              "count": 2,
+              "imagePath": "lib/libpci.so.3.0"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 147456,
+              "count": 12,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/pci_hw-Intel_x86.so.3.1",
+              "size": 110592,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/pci_cap-0x11.so.3.0",
+              "size": 28672,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            },
+            {
+              "name": "/proc/boot/libslog2.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libslog2.so.1"
+            },
+            {
+              "name": "/proc/boot/pci_slog2.so.3.0",
+              "size": 12288,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/pci_debug2.so.3.0",
+              "size": 8192,
+              "count": 2,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 49157,
+          "exe": "proc/boot/devc-ser8250",
+          "exeImagePath": "sbin/devc-ser8250",
+          "threads": 3,
+          "privateMemBytes": 700416,
+          "mapCount": 22,
+          "objects": [
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "(anonymous)",
+              "size": 614400,
+              "count": 5,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/devc-ser8250",
+              "size": 81920,
+              "count": 3,
+              "imagePath": "sbin/devc-ser8250"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 53248,
+              "count": 5,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 57351,
+          "exe": "proc/boot/ksh",
+          "exeImagePath": "bin/ksh",
+          "threads": 1,
+          "privateMemBytes": 696320,
+          "mapCount": 21,
+          "objects": [
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "(anonymous)",
+              "size": 606208,
+              "count": 6,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/ksh",
+              "size": 270336,
+              "count": 3,
+              "imagePath": "bin/ksh"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 57344,
+              "count": 5,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 61446,
+          "exe": "proc/boot/fsevmgr",
+          "exeImagePath": "sbin/fsevmgr",
+          "threads": 4,
+          "privateMemBytes": 819200,
+          "mapCount": 40,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 720896,
+              "count": 14,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/libqh.so.1",
+              "size": 73728,
+              "count": 2,
+              "imagePath": "lib/libqh.so.1"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 69632,
+              "count": 8,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libfsnotify.so.1",
+              "size": 49152,
+              "count": 2,
+              "imagePath": "lib/libfsnotify.so.1"
+            },
+            {
+              "name": "/proc/boot/fsevmgr",
+              "size": 32768,
+              "count": 3,
+              "imagePath": "sbin/fsevmgr"
+            },
+            {
+              "name": "/proc/boot/libslog2.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libslog2.so.1"
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 65544,
+          "exe": "proc/boot/devb-eide",
+          "exeImagePath": "sbin/devb-eide",
+          "threads": 16,
+          "privateMemBytes": 3833856,
+          "mapCount": 123,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 71000064,
+              "count": 74,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/io-blk.so",
+              "size": 303104,
+              "count": 2,
+              "imagePath": "lib/dll/io-blk.so"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/fs-qnx6.so",
+              "size": 221184,
+              "count": 2,
+              "imagePath": "lib/dll/fs-qnx6.so"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 172032,
+              "count": 17,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libpci.so.3.0",
+              "size": 155648,
+              "count": 2,
+              "imagePath": "lib/libpci.so.3.0"
+            },
+            {
+              "name": "/proc/boot/devb-eide",
+              "size": 131072,
+              "count": 3,
+              "imagePath": "sbin/devb-eide"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/pci_hw-Intel_x86.so.3.1",
+              "size": 110592,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libcam.so.2",
+              "size": 102400,
+              "count": 2,
+              "imagePath": "lib/libcam.so.2"
+            },
+            {
+              "name": "/proc/boot/libfsnotify.so.1",
+              "size": 49152,
+              "count": 2,
+              "imagePath": "lib/libfsnotify.so.1"
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            },
+            {
+              "name": "/proc/boot/libslog2.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libslog2.so.1"
+            },
+            {
+              "name": "/proc/boot/pci_bkwd_compat.so.3.0",
+              "size": 20480,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/cam-disk.so",
+              "size": 16384,
+              "count": 2,
+              "imagePath": "lib/dll/cam-disk.so"
+            },
+            {
+              "name": "/proc/boot/pci_slog2.so.3.0",
+              "size": 12288,
+              "count": 2,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 131081,
+          "exe": "system/bin/random",
+          "exeImagePath": null,
+          "threads": 4,
+          "privateMemBytes": 2265088,
+          "mapCount": 57,
+          "objects": [
+            {
+              "name": "/proc/boot/libcrypto.so.3",
+              "size": 4239360,
+              "count": 2,
+              "imagePath": "usr/lib/libcrypto.so.3"
+            },
+            {
+              "name": "(anonymous)",
+              "size": 1789952,
+              "count": 19,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 512000,
+              "count": 14,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsocket.so.4",
+              "size": 286720,
+              "count": 2,
+              "imagePath": "lib/libsocket.so.4"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/libqh.so.1",
+              "size": 73728,
+              "count": 2,
+              "imagePath": "lib/libqh.so.1"
+            },
+            {
+              "name": "/proc/boot/qcrypto-openssl-3.so",
+              "size": 65536,
+              "count": 2,
+              "imagePath": "lib/dll/qcrypto-openssl-3.so"
+            },
+            {
+              "name": "/system/bin/random",
+              "size": 49152,
+              "count": 3,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libqcrypto.so.1.0",
+              "size": 36864,
+              "count": 2,
+              "imagePath": "usr/lib/libqcrypto.so.1.0"
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            },
+            {
+              "name": "/proc/boot/libslog2.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libslog2.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 143370,
+          "exe": "system/bin/pipe",
+          "exeImagePath": null,
+          "threads": 5,
+          "privateMemBytes": 1011712,
+          "mapCount": 32,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 942080,
+              "count": 15,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 53248,
+              "count": 5,
+              "imagePath": null
+            },
+            {
+              "name": "/system/bin/pipe",
+              "size": 32768,
+              "count": 3,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 155659,
+          "exe": "system/bin/devc-pty",
+          "exeImagePath": null,
+          "threads": 1,
+          "privateMemBytes": 700416,
+          "mapCount": 23,
+          "objects": [
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "(anonymous)",
+              "size": 614400,
+              "count": 6,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/system/bin/devc-pty",
+              "size": 77824,
+              "count": 3,
+              "imagePath": null
+            },
+            {
+              "name": "/dev/zero",
+              "size": 53248,
+              "count": 5,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 167948,
+          "exe": "system/bin/io-sock",
+          "exeImagePath": null,
+          "threads": 49,
+          "privateMemBytes": 22401024,
+          "mapCount": 313,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 25640960,
+              "count": 234,
+              "imagePath": null
+            },
+            {
+              "name": "/system/bin/io-sock",
+              "size": 4796416,
+              "count": 21,
+              "imagePath": null
+            },
+            {
+              "name": "/dev/zero",
+              "size": 1544192,
+              "count": 23,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/libsocket.so.4",
+              "size": 286720,
+              "count": 2,
+              "imagePath": "lib/libsocket.so.4"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libpci.so.3.0",
+              "size": 155648,
+              "count": 2,
+              "imagePath": "lib/libpci.so.3.0"
+            },
+            {
+              "name": "/system/lib/dll/mods-pci.so",
+              "size": 151552,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/system/lib/dll/mods-phy.so",
+              "size": 122880,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/system/lib/dll/mods-usb.so",
+              "size": 114688,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libz.so.2",
+              "size": 110592,
+              "count": 2,
+              "imagePath": "usr/lib/libz.so.2"
+            },
+            {
+              "name": "/proc/boot/pci_hw-Intel_x86.so.3.1",
+              "size": 110592,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/system/lib/dll/devs-vtnet_pci.so",
+              "size": 106496,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/system/lib/libusbdci.so.2",
+              "size": 57344,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libqcrypto.so.1.0",
+              "size": 36864,
+              "count": 2,
+              "imagePath": "usr/lib/libqcrypto.so.1.0"
+            },
+            {
+              "name": "/proc/boot/pci_cap-0x11.so.3.0",
+              "size": 28672,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libslog2.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libslog2.so.1"
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            },
+            {
+              "name": "/proc/boot/pci_slog2.so.3.0",
+              "size": 12288,
+              "count": 2,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 229392,
+          "exe": "system/bin/dhcpcd",
+          "exeImagePath": null,
+          "threads": 1,
+          "privateMemBytes": 929792,
+          "mapCount": 22,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 811008,
+              "count": 4,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/system/bin/dhcpcd",
+              "size": 303104,
+              "count": 3,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsocket.so.4",
+              "size": 286720,
+              "count": 2,
+              "imagePath": "lib/libsocket.so.4"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 81920,
+              "count": 6,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 253965,
+          "exe": "system/bin/sshd",
+          "exeImagePath": null,
+          "threads": 1,
+          "privateMemBytes": 1613824,
+          "mapCount": 49,
+          "objects": [
+            {
+              "name": "/proc/boot/libcrypto.so.3",
+              "size": 4239360,
+              "count": 2,
+              "imagePath": "usr/lib/libcrypto.so.3"
+            },
+            {
+              "name": "/system/bin/sshd",
+              "size": 1171456,
+              "count": 8,
+              "imagePath": null
+            },
+            {
+              "name": "(anonymous)",
+              "size": 1032192,
+              "count": 9,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 507904,
+              "count": 13,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsocket.so.4",
+              "size": 286720,
+              "count": 2,
+              "imagePath": "lib/libsocket.so.4"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/libz.so.2",
+              "size": 110592,
+              "count": 2,
+              "imagePath": "usr/lib/libz.so.2"
+            },
+            {
+              "name": "/proc/boot/libregex.so.1",
+              "size": 73728,
+              "count": 2,
+              "imagePath": "lib/libregex.so.1"
+            },
+            {
+              "name": "/system/lib/libpam.so.2",
+              "size": 53248,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 258062,
+          "exe": "system/bin/qconn",
+          "exeImagePath": null,
+          "threads": 2,
+          "privateMemBytes": 1032192,
+          "mapCount": 34,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 880640,
+              "count": 10,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/libsocket.so.4",
+              "size": 286720,
+              "count": 2,
+              "imagePath": "lib/libsocket.so.4"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/system/bin/qconn",
+              "size": 147456,
+              "count": 4,
+              "imagePath": null
+            },
+            {
+              "name": "/dev/zero",
+              "size": 118784,
+              "count": 9,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/system/lib/libtracelog.so.1",
+              "size": 28672,
+              "count": 2,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 262159,
+          "exe": "system/bin/mqueue",
+          "exeImagePath": null,
+          "threads": 1,
+          "privateMemBytes": 700416,
+          "mapCount": 22,
+          "objects": [
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "(anonymous)",
+              "size": 614400,
+              "count": 5,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 53248,
+              "count": 5,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            },
+            {
+              "name": "/system/bin/mqueue",
+              "size": 20480,
+              "count": 3,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 286738,
+          "exe": "system/bin/io-usb-otg",
+          "exeImagePath": null,
+          "threads": 7,
+          "privateMemBytes": 1695744,
+          "mapCount": 76,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 1732608,
+              "count": 33,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/system/bin/io-usb-otg",
+              "size": 385024,
+              "count": 7,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libm.so.3",
+              "size": 217088,
+              "count": 2,
+              "imagePath": "lib/libm.so.3"
+            },
+            {
+              "name": "/proc/boot/libpci.so.3.0",
+              "size": 155648,
+              "count": 2,
+              "imagePath": "lib/libpci.so.3.0"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/system/lib/dll/devu-hcd-xhci.so",
+              "size": 114688,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/dev/zero",
+              "size": 90112,
+              "count": 13,
+              "imagePath": null
+            },
+            {
+              "name": "/system/lib/dll/devu-hcd-ehci.so",
+              "size": 57344,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/system/lib/dll/devu-hcd-uhci.so",
+              "size": 36864,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            },
+            {
+              "name": "/proc/boot/libslog2.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libslog2.so.1"
+            },
+            {
+              "name": "/proc/boot/pci_slog2.so.3.0",
+              "size": 12288,
+              "count": 2,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 815106,
+          "exe": "system/bin/sshd",
+          "exeImagePath": null,
+          "threads": 1,
+          "privateMemBytes": 1900544,
+          "mapCount": 79,
+          "objects": [
+            {
+              "name": "/proc/boot/libcrypto.so.3",
+              "size": 4239360,
+              "count": 2,
+              "imagePath": "usr/lib/libcrypto.so.3"
+            },
+            {
+              "name": "(anonymous)",
+              "size": 1306624,
+              "count": 29,
+              "imagePath": null
+            },
+            {
+              "name": "/system/bin/sshd",
+              "size": 1171456,
+              "count": 8,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 516096,
+              "count": 20,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsocket.so.4",
+              "size": 286720,
+              "count": 2,
+              "imagePath": "lib/libsocket.so.4"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 4,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/libz.so.2",
+              "size": 110592,
+              "count": 2,
+              "imagePath": "usr/lib/libz.so.2"
+            },
+            {
+              "name": "/proc/boot/libregex.so.1",
+              "size": 73728,
+              "count": 2,
+              "imagePath": "lib/libregex.so.1"
+            },
+            {
+              "name": "/system/lib/libpam.so.2",
+              "size": 53248,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/system/lib/dll/pam/pam_qnx.so",
+              "size": 40960,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 827409,
+          "exe": "bin/sh",
+          "exeImagePath": "sh",
+          "threads": 1,
+          "privateMemBytes": 696320,
+          "mapCount": 24,
+          "objects": [
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "(anonymous)",
+              "size": 606208,
+              "count": 8,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/ksh",
+              "size": 270336,
+              "count": 3,
+              "imagePath": "bin/ksh"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 57344,
+              "count": 6,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 831507,
+          "exe": "tmp/imagelens-collector",
+          "exeImagePath": null,
+          "threads": 1,
+          "privateMemBytes": 2404352,
+          "mapCount": 25,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 2326528,
+              "count": 11,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 49152,
+              "count": 4,
+              "imagePath": null
+            },
+            {
+              "name": "/data/var/tmp/imagelens-collector",
+              "size": 20480,
+              "count": 3,
+              "imagePath": null
+            }
+          ]
+        }
+      ],
+      "totalMaps": 1055,
+      "distinctObjects": 53
+    },
+    {
+      "id": "gate1-reboot",
+      "label": "Gate 1 re-boot (optimized image)",
+      "generatedIso": "2026-12-05T00:40:59Z",
+      "errors": 0,
+      "processes": [
+        {
+          "pid": 1,
+          "exe": "/proc/boot/procnto-smp-instr",
+          "exeImagePath": null,
+          "threads": 16,
+          "privateMemBytes": 0,
+          "mapCount": 2,
+          "objects": [
+            {
+              "name": "/proc/boot/procnto-smp-instr",
+              "size": 972012,
+              "count": 2,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 16387,
+          "exe": "proc/boot/slogger2",
+          "exeImagePath": "bin/slogger2",
+          "threads": 1,
+          "privateMemBytes": 774144,
+          "mapCount": 31,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 843776,
+              "count": 10,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 122880,
+              "count": 7,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/slogger2",
+              "size": 73728,
+              "count": 3,
+              "imagePath": "bin/slogger2"
+            },
+            {
+              "name": "/proc/boot/libslog2.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libslog2.so.1"
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 28676,
+          "exe": "proc/boot/pci-server",
+          "exeImagePath": "sbin/pci-server",
+          "threads": 3,
+          "privateMemBytes": 1638400,
+          "mapCount": 59,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 1626112,
+              "count": 23,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/pci-server",
+              "size": 167936,
+              "count": 3,
+              "imagePath": "sbin/pci-server"
+            },
+            {
+              "name": "/proc/boot/libpci.so.3.0",
+              "size": 155648,
+              "count": 2,
+              "imagePath": "lib/libpci.so.3.0"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 147456,
+              "count": 12,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/pci_hw-Intel_x86.so.3.1",
+              "size": 110592,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/pci_cap-0x11.so.3.0",
+              "size": 28672,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            },
+            {
+              "name": "/proc/boot/libslog2.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libslog2.so.1"
+            },
+            {
+              "name": "/proc/boot/pci_slog2.so.3.0",
+              "size": 12288,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/pci_debug2.so.3.0",
+              "size": 8192,
+              "count": 2,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 49157,
+          "exe": "proc/boot/devc-ser8250",
+          "exeImagePath": "sbin/devc-ser8250",
+          "threads": 3,
+          "privateMemBytes": 700416,
+          "mapCount": 22,
+          "objects": [
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "(anonymous)",
+              "size": 614400,
+              "count": 5,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/devc-ser8250",
+              "size": 81920,
+              "count": 3,
+              "imagePath": "sbin/devc-ser8250"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 53248,
+              "count": 5,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 57351,
+          "exe": "proc/boot/ksh",
+          "exeImagePath": "bin/ksh",
+          "threads": 1,
+          "privateMemBytes": 696320,
+          "mapCount": 21,
+          "objects": [
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "(anonymous)",
+              "size": 606208,
+              "count": 6,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/ksh",
+              "size": 270336,
+              "count": 3,
+              "imagePath": "bin/ksh"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 57344,
+              "count": 5,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 61446,
+          "exe": "proc/boot/fsevmgr",
+          "exeImagePath": "sbin/fsevmgr",
+          "threads": 4,
+          "privateMemBytes": 819200,
+          "mapCount": 46,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 720896,
+              "count": 20,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/libqh.so.1",
+              "size": 73728,
+              "count": 2,
+              "imagePath": "lib/libqh.so.1"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 69632,
+              "count": 8,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libfsnotify.so.1",
+              "size": 49152,
+              "count": 2,
+              "imagePath": "lib/libfsnotify.so.1"
+            },
+            {
+              "name": "/proc/boot/fsevmgr",
+              "size": 32768,
+              "count": 3,
+              "imagePath": "sbin/fsevmgr"
+            },
+            {
+              "name": "/proc/boot/libslog2.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libslog2.so.1"
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 65544,
+          "exe": "proc/boot/devb-eide",
+          "exeImagePath": "sbin/devb-eide",
+          "threads": 16,
+          "privateMemBytes": 3833856,
+          "mapCount": 128,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 71000064,
+              "count": 76,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/io-blk.so",
+              "size": 303104,
+              "count": 3,
+              "imagePath": "lib/dll/io-blk.so"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/fs-qnx6.so",
+              "size": 221184,
+              "count": 2,
+              "imagePath": "lib/dll/fs-qnx6.so"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 172032,
+              "count": 19,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libpci.so.3.0",
+              "size": 155648,
+              "count": 2,
+              "imagePath": "lib/libpci.so.3.0"
+            },
+            {
+              "name": "/proc/boot/devb-eide",
+              "size": 131072,
+              "count": 3,
+              "imagePath": "sbin/devb-eide"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/pci_hw-Intel_x86.so.3.1",
+              "size": 110592,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libcam.so.2",
+              "size": 102400,
+              "count": 2,
+              "imagePath": "lib/libcam.so.2"
+            },
+            {
+              "name": "/proc/boot/libfsnotify.so.1",
+              "size": 49152,
+              "count": 2,
+              "imagePath": "lib/libfsnotify.so.1"
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            },
+            {
+              "name": "/proc/boot/libslog2.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libslog2.so.1"
+            },
+            {
+              "name": "/proc/boot/pci_bkwd_compat.so.3.0",
+              "size": 20480,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/cam-disk.so",
+              "size": 16384,
+              "count": 2,
+              "imagePath": "lib/dll/cam-disk.so"
+            },
+            {
+              "name": "/proc/boot/pci_slog2.so.3.0",
+              "size": 12288,
+              "count": 2,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 131081,
+          "exe": "system/bin/random",
+          "exeImagePath": null,
+          "threads": 4,
+          "privateMemBytes": 2260992,
+          "mapCount": 56,
+          "objects": [
+            {
+              "name": "/proc/boot/libcrypto.so.3",
+              "size": 4239360,
+              "count": 2,
+              "imagePath": "usr/lib/libcrypto.so.3"
+            },
+            {
+              "name": "(anonymous)",
+              "size": 1728512,
+              "count": 17,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 512000,
+              "count": 15,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsocket.so.4",
+              "size": 286720,
+              "count": 2,
+              "imagePath": "lib/libsocket.so.4"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/libqh.so.1",
+              "size": 73728,
+              "count": 2,
+              "imagePath": "lib/libqh.so.1"
+            },
+            {
+              "name": "/proc/boot/qcrypto-openssl-3.so",
+              "size": 65536,
+              "count": 2,
+              "imagePath": "lib/dll/qcrypto-openssl-3.so"
+            },
+            {
+              "name": "/system/bin/random",
+              "size": 49152,
+              "count": 3,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libqcrypto.so.1.0",
+              "size": 36864,
+              "count": 2,
+              "imagePath": "usr/lib/libqcrypto.so.1.0"
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            },
+            {
+              "name": "/proc/boot/libslog2.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libslog2.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 143370,
+          "exe": "system/bin/pipe",
+          "exeImagePath": null,
+          "threads": 5,
+          "privateMemBytes": 1011712,
+          "mapCount": 32,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 942080,
+              "count": 15,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 53248,
+              "count": 5,
+              "imagePath": null
+            },
+            {
+              "name": "/system/bin/pipe",
+              "size": 32768,
+              "count": 3,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 155659,
+          "exe": "system/bin/devc-pty",
+          "exeImagePath": null,
+          "threads": 1,
+          "privateMemBytes": 700416,
+          "mapCount": 23,
+          "objects": [
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "(anonymous)",
+              "size": 614400,
+              "count": 6,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/system/bin/devc-pty",
+              "size": 77824,
+              "count": 3,
+              "imagePath": null
+            },
+            {
+              "name": "/dev/zero",
+              "size": 53248,
+              "count": 5,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 167948,
+          "exe": "system/bin/io-sock",
+          "exeImagePath": null,
+          "threads": 49,
+          "privateMemBytes": 22175744,
+          "mapCount": 318,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 25415680,
+              "count": 253,
+              "imagePath": null
+            },
+            {
+              "name": "/system/bin/io-sock",
+              "size": 4796416,
+              "count": 5,
+              "imagePath": null
+            },
+            {
+              "name": "/dev/zero",
+              "size": 1544192,
+              "count": 25,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/libsocket.so.4",
+              "size": 286720,
+              "count": 2,
+              "imagePath": "lib/libsocket.so.4"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libpci.so.3.0",
+              "size": 155648,
+              "count": 2,
+              "imagePath": "lib/libpci.so.3.0"
+            },
+            {
+              "name": "/system/lib/dll/mods-pci.so",
+              "size": 151552,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/system/lib/dll/mods-phy.so",
+              "size": 122880,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/system/lib/dll/mods-usb.so",
+              "size": 114688,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libz.so.2",
+              "size": 110592,
+              "count": 2,
+              "imagePath": "usr/lib/libz.so.2"
+            },
+            {
+              "name": "/proc/boot/pci_hw-Intel_x86.so.3.1",
+              "size": 110592,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/system/lib/dll/devs-vtnet_pci.so",
+              "size": 106496,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/system/lib/libusbdci.so.2",
+              "size": 57344,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libqcrypto.so.1.0",
+              "size": 36864,
+              "count": 2,
+              "imagePath": "usr/lib/libqcrypto.so.1.0"
+            },
+            {
+              "name": "/proc/boot/pci_cap-0x11.so.3.0",
+              "size": 28672,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libslog2.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libslog2.so.1"
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            },
+            {
+              "name": "/proc/boot/pci_slog2.so.3.0",
+              "size": 12288,
+              "count": 2,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 229392,
+          "exe": "system/bin/dhcpcd",
+          "exeImagePath": null,
+          "threads": 1,
+          "privateMemBytes": 929792,
+          "mapCount": 22,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 811008,
+              "count": 4,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/system/bin/dhcpcd",
+              "size": 303104,
+              "count": 3,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsocket.so.4",
+              "size": 286720,
+              "count": 2,
+              "imagePath": "lib/libsocket.so.4"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 81920,
+              "count": 6,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 253966,
+          "exe": "system/bin/sshd",
+          "exeImagePath": null,
+          "threads": 1,
+          "privateMemBytes": 1613824,
+          "mapCount": 53,
+          "objects": [
+            {
+              "name": "/proc/boot/libcrypto.so.3",
+              "size": 4239360,
+              "count": 3,
+              "imagePath": "usr/lib/libcrypto.so.3"
+            },
+            {
+              "name": "/system/bin/sshd",
+              "size": 1171456,
+              "count": 7,
+              "imagePath": null
+            },
+            {
+              "name": "(anonymous)",
+              "size": 1032192,
+              "count": 8,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 507904,
+              "count": 18,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsocket.so.4",
+              "size": 286720,
+              "count": 2,
+              "imagePath": "lib/libsocket.so.4"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/libz.so.2",
+              "size": 110592,
+              "count": 2,
+              "imagePath": "usr/lib/libz.so.2"
+            },
+            {
+              "name": "/proc/boot/libregex.so.1",
+              "size": 73728,
+              "count": 2,
+              "imagePath": "lib/libregex.so.1"
+            },
+            {
+              "name": "/system/lib/libpam.so.2",
+              "size": 53248,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 258061,
+          "exe": "system/bin/qconn",
+          "exeImagePath": null,
+          "threads": 2,
+          "privateMemBytes": 1032192,
+          "mapCount": 33,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 880640,
+              "count": 11,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/libsocket.so.4",
+              "size": 286720,
+              "count": 2,
+              "imagePath": "lib/libsocket.so.4"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/system/bin/qconn",
+              "size": 147456,
+              "count": 3,
+              "imagePath": null
+            },
+            {
+              "name": "/dev/zero",
+              "size": 118784,
+              "count": 8,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/system/lib/libtracelog.so.1",
+              "size": 28672,
+              "count": 2,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 262159,
+          "exe": "system/bin/mqueue",
+          "exeImagePath": null,
+          "threads": 1,
+          "privateMemBytes": 700416,
+          "mapCount": 22,
+          "objects": [
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "(anonymous)",
+              "size": 614400,
+              "count": 5,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 53248,
+              "count": 5,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            },
+            {
+              "name": "/system/bin/mqueue",
+              "size": 20480,
+              "count": 3,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 286738,
+          "exe": "system/bin/io-usb-otg",
+          "exeImagePath": null,
+          "threads": 7,
+          "privateMemBytes": 1695744,
+          "mapCount": 82,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 1732608,
+              "count": 40,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/system/bin/io-usb-otg",
+              "size": 385024,
+              "count": 4,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libm.so.3",
+              "size": 217088,
+              "count": 2,
+              "imagePath": "lib/libm.so.3"
+            },
+            {
+              "name": "/proc/boot/libpci.so.3.0",
+              "size": 155648,
+              "count": 2,
+              "imagePath": "lib/libpci.so.3.0"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/system/lib/dll/devu-hcd-xhci.so",
+              "size": 114688,
+              "count": 3,
+              "imagePath": null
+            },
+            {
+              "name": "/dev/zero",
+              "size": 90112,
+              "count": 13,
+              "imagePath": null
+            },
+            {
+              "name": "/system/lib/dll/devu-hcd-ehci.so",
+              "size": 57344,
+              "count": 3,
+              "imagePath": null
+            },
+            {
+              "name": "/system/lib/dll/devu-hcd-uhci.so",
+              "size": 36864,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            },
+            {
+              "name": "/proc/boot/libslog2.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libslog2.so.1"
+            },
+            {
+              "name": "/proc/boot/pci_slog2.so.3.0",
+              "size": 12288,
+              "count": 2,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 647170,
+          "exe": "system/bin/sshd",
+          "exeImagePath": null,
+          "threads": 1,
+          "privateMemBytes": 1900544,
+          "mapCount": 64,
+          "objects": [
+            {
+              "name": "/proc/boot/libcrypto.so.3",
+              "size": 4239360,
+              "count": 2,
+              "imagePath": "usr/lib/libcrypto.so.3"
+            },
+            {
+              "name": "(anonymous)",
+              "size": 1306624,
+              "count": 17,
+              "imagePath": null
+            },
+            {
+              "name": "/system/bin/sshd",
+              "size": 1171456,
+              "count": 7,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 516096,
+              "count": 19,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsocket.so.4",
+              "size": 286720,
+              "count": 2,
+              "imagePath": "lib/libsocket.so.4"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/proc/boot/libz.so.2",
+              "size": 110592,
+              "count": 2,
+              "imagePath": "usr/lib/libz.so.2"
+            },
+            {
+              "name": "/proc/boot/libregex.so.1",
+              "size": 73728,
+              "count": 2,
+              "imagePath": "lib/libregex.so.1"
+            },
+            {
+              "name": "/system/lib/libpam.so.2",
+              "size": 53248,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/system/lib/dll/pam/pam_qnx.so",
+              "size": 40960,
+              "count": 2,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libsecpol.so.1",
+              "size": 24576,
+              "count": 2,
+              "imagePath": "lib/libsecpol.so.1"
+            }
+          ]
+        },
+        {
+          "pid": 655377,
+          "exe": "bin/sh",
+          "exeImagePath": "sh",
+          "threads": 1,
+          "privateMemBytes": 696320,
+          "mapCount": 23,
+          "objects": [
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "(anonymous)",
+              "size": 606208,
+              "count": 8,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/ksh",
+              "size": 270336,
+              "count": 3,
+              "imagePath": "bin/ksh"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 57344,
+              "count": 5,
+              "imagePath": null
+            }
+          ]
+        },
+        {
+          "pid": 667667,
+          "exe": "tmp/imagelens-collector",
+          "exeImagePath": null,
+          "threads": 1,
+          "privateMemBytes": 2338816,
+          "mapCount": 28,
+          "objects": [
+            {
+              "name": "(anonymous)",
+              "size": 2260992,
+              "count": 14,
+              "imagePath": null
+            },
+            {
+              "name": "/proc/boot/libc.so.6",
+              "size": 692224,
+              "count": 2,
+              "imagePath": "lib/libc.so.6"
+            },
+            {
+              "name": "/proc/boot/ldqnx-64.so.2",
+              "size": 241664,
+              "count": 3,
+              "imagePath": "usr/lib/ldqnx-64.so.2"
+            },
+            {
+              "name": "/proc/boot/libgcc_s.so.1",
+              "size": 118784,
+              "count": 2,
+              "imagePath": "lib/libgcc_s.so.1"
+            },
+            {
+              "name": "/dev/zero",
+              "size": 49152,
+              "count": 4,
+              "imagePath": null
+            },
+            {
+              "name": "/data/var/tmp/imagelens-collector",
+              "size": 20480,
+              "count": 3,
+              "imagePath": null
+            }
+          ]
+        }
+      ],
+      "totalMaps": 1065,
+      "distinctObjects": 53
+    }
+  ]
+}

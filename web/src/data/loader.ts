@@ -1,14 +1,51 @@
 import rawSampleData from "./sample-analysis.json";
-import type { Analysis, BuildFile, SampleBundle, SampleImageDataset } from "./types";
+import rawGate1Data from "./gate1-analysis.json";
+import rawGate1Diff from "./gate1-diff.json";
+import rawGate1Snapshots from "./gate1-snapshots.json";
+import rawGate1BootLog from "./gate1-bootlog.json";
+import type {
+  Analysis,
+  BuildFile,
+  Gate1BootLogData,
+  Gate1DiffData,
+  Gate1SnapshotsData,
+  SampleBundle,
+  SampleImageDataset,
+} from "./types";
 
 const bundle = rawSampleData as unknown as SampleBundle;
+const gate1Dataset = rawGate1Data as unknown as SampleImageDataset;
+const gate1Diff = rawGate1Diff as unknown as Gate1DiffData;
+const gate1Snapshots = rawGate1Snapshots as unknown as Gate1SnapshotsData;
+const gate1BootLog = rawGate1BootLog as unknown as Gate1BootLogData;
 
 export function getSampleBundle(): SampleBundle {
   return bundle;
 }
 
+/**
+ * The Gate 1 real-image dataset is FIRST (and therefore the default):
+ * the workbench now opens on measured QEMU-boot data, not on synthetic
+ * fixtures. Sample datasets follow, still clearly labelled as samples.
+ */
 export function getSampleImages(): SampleImageDataset[] {
-  return bundle.images;
+  return [gate1Dataset, ...bundle.images];
+}
+
+export function getGate1Dataset(): SampleImageDataset {
+  return gate1Dataset;
+}
+
+export function getGate1Diff(): Gate1DiffData {
+  return gate1Diff;
+}
+
+export function getGate1Snapshots(): Gate1SnapshotsData {
+  return gate1Snapshots;
+}
+
+export function getGate1BootLog(): Gate1BootLogData {
+  return gate1BootLog;
 }
 
 export function formatBytes(bytes: number): string {

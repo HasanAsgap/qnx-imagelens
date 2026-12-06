@@ -76,6 +76,111 @@ export interface SampleImageDataset {
   analysisWithElfs: Analysis;
   /** True for user-imported CLI JSON files (non-sample). */
   isUserImported?: boolean;
+  /** True for the Gate 1 real-image dataset (measured QEMU boot, not a sample). */
+  isGate1Real?: boolean;
+}
+
+export interface Gate1DeadRow {
+  path: string;
+  name: string;
+  size: number;
+  reason: string;
+}
+
+export interface Gate1DiffData {
+  schemaVersion: number;
+  source: string;
+  image: {
+    bytes: number;
+    sha256: string;
+    fileCount: number;
+    totalUncompressedBytes: number;
+  };
+  deadRows: Gate1DeadRow[];
+  savings: { bytesUncompressed: number; pctOfIfs: number };
+  coldBinaries: string[];
+  optimized: {
+    ifsBytes: number;
+    deltaCompressedBytes: number;
+    rebootDead: number;
+    rebootWarnings: string[];
+    rebootMissingLibraryAnomalies: { kind: string; subject: string; detail: string }[];
+    rebootMappedNotInImageCount: number;
+  };
+  attackSurface: {
+    removed: number;
+    func: number;
+    object: number;
+    notype: number;
+    denominator: number;
+    pct: number;
+  };
+  snapshot: {
+    processes: number;
+    maps: number;
+    errors: number;
+    generatedIso: string;
+    rebootMaps: number;
+    rebootGeneratedIso: string;
+  };
+  disclosure: string;
+  bootLogFinding: string;
+}
+
+export interface Gate1SnapshotObject {
+  name: string;
+  size: number;
+  count: number;
+  /** Image node path for cross-linking into the Inspector, or null when the
+   * object is not part of this IFS image (disk service, /dev/zero, ...). */
+  imagePath: string | null;
+}
+
+export interface Gate1SnapshotProcess {
+  pid: number;
+  exe: string;
+  exeImagePath: string | null;
+  threads: number;
+  privateMemBytes: number;
+  mapCount: number;
+  objects: Gate1SnapshotObject[];
+}
+
+export interface Gate1Snapshot {
+  id: string;
+  label: string;
+  generatedIso: string;
+  errors: number;
+  processes: Gate1SnapshotProcess[];
+  totalMaps: number;
+  distinctObjects: number;
+}
+
+export interface Gate1SnapshotsData {
+  schemaVersion: number;
+  source: string;
+  snapshots: Gate1Snapshot[];
+}
+
+export interface Gate1BootLogData {
+  schemaVersion: number;
+  source: string;
+  banner: string;
+  bootSecondsToBanner: number;
+  sshUp: boolean;
+  original: {
+    label: string;
+    processCountAtBanner: number;
+    fatalLines: string[];
+    lines: string[];
+  };
+  optimized: {
+    label: string;
+    processCountAtBanner: number;
+    fatalLines: string[];
+    lines: string[];
+  };
+  phaseNote: string;
 }
 
 export interface SampleBundle {
@@ -89,4 +194,4 @@ export interface SampleBundle {
 export type AnalysisMode = "withElfs" | "buildOnly";
 
 export type WorkspaceTab = "inspector" | "launcher" | "monitor";
-export type InspectorSubView = "overview" | "files" | "sizes" | "graph";
+export type InspectorSubView = "overview" | "files" | "sizes" | "graph" | "diff";
