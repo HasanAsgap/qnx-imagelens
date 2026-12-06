@@ -2,7 +2,7 @@
 
 > **Target Prize:** Best Codelab / Tutorial ($3,500) — QNX Global Hackathon 2026  
 > **Author:** HASAN ASGAP (`aldyfitry67@gmail.com`)  
-> **Status:** Complete structured outline (pre-SDP phase). Host-only CLI steps have verified outputs below; all real QNX SDP 8.0 / `mkqnximage` / QEMU / `pidin` outputs are explicitly marked **`[VERIFY ON REAL RUN]`** and will be replaced with verbatim terminal captures on **Day 6 (13 Dec 2026)**.
+> **Status:** Outline + verified outputs (7 Dec 2026, HEAD `273a669`). Host-only CLI steps verified verbatim in a fresh-clone cold-run; QNX SDP 8.0 / `mkqnximage` / QEMU / `pidin` outputs are verbatim excerpts from the frozen Gate 1 run `20261205-003940` (5 Dec 2026). The full codelab text was submitted as PR #105 to `qnx/codelabs` (6 Dec 2026, OPEN).
 
 ---
 
@@ -94,17 +94,19 @@ By the end of this codelab, the reader will be able to:
   qcc -V
   qemu-system-x86_64 --version
   ```
-- **Expected Output Template — `[VERIFY ON REAL RUN]`:**
+- **Expected Output (verbatim from Gate 1 run `20261205-003940`, `gate1-run.log:8-21` — replace `<user>` with your own home path):**
   ```text
-  [VERIFY ON REAL RUN]
+  QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
   QNX_HOST=/home/<user>/qnx800/host/linux/x86_64
   QNX_TARGET=/home/<user>/qnx800/target/qnx
   /home/<user>/qnx800/host/common/bin/mkqnximage
   /home/<user>/qnx800/host/linux/x86_64/usr/bin/qcc
+  /home/<user>/qnx800/host/linux/x86_64/usr/bin/mkifs
   cc: targets available in /home/<user>/qnx800/host/linux/x86_64/etc/qcc:
+      12.2.0,gcc_ntox86_64_cxx
+      12.2.0,gcc_ntoaarch64le
+      12.2.0,gcc_ntox86_64_gpp
       12.2.0,gcc_ntox86_64   (default)
-      ...
-  QEMU emulator version 8.2.2 (...)
   ```
 - **Troubleshooting box:** WSL2 disk/memory tips; note that `source ~/qnx800/qnxsdp-env.sh` must be run in each new terminal shell.
 
@@ -118,14 +120,17 @@ By the end of this codelab, the reader will be able to:
   cd qnx-imagelens
 
   # Build and test the parser + ELF analyzer + CLI
-  npm install
+  # (npm ci = lockfile-pinned install; verified in the 7 Dec 2026 fresh-clone cold-run)
+  npm ci
   npm run build
   npm test
 
-  # Build the React Web UI
-  cd web && npm install && npm run build && cd ..
+  # Build the React Web UI (web/node_modules is NOT installed by the root npm ci —
+  # install it first, or `npm run build:web` fails with `Cannot find module 'react'`)
+  npm --prefix web ci
+  npm run build:web
   ```
-- **Expected Output (verified on host Node 24.22.1 / npm 10.9.4; re-verify after final Day 6 commits):**
+- **Expected Output (verified 7 Dec 2026 in a fresh-clone cold-run, HEAD `273a669`, host Node 24.22.1 / npm 10.9.4):**
   ```text
   > qnx-imagelens@0.1.0 build
   > tsc -p tsconfig.json
@@ -134,15 +139,16 @@ By the end of this codelab, the reader will be able to:
   > node --test dist/tests/*.test.js
 
   ...
-  ℹ tests 13
-  ℹ pass 13
+  ℹ tests 116
+  ℹ pass 116
   ℹ fail 0
   ```
   And for `web/`:
   ```text
   > qnx-imagelens-web@0.1.0 build
   > tsc --noEmit && vite build
-  ✓ built in ~5s
+  ✓ 43 modules transformed.
+  ✓ built in ~10s
   ```
 
 ---
@@ -184,11 +190,11 @@ By the end of this codelab, the reader will be able to:
     file      /bin/ls
     WARN: line 52: duplicate target '/bin/ls' (first at line 48)
   ```
-- **Real SDP `.build` verification (Day 6):**
+- **Real SDP `.build` verification (reproduced 7 Dec 2026, host-side, from the frozen Gate 1 staging `elf-flat/ifs.build` — the real `mkqnximage`-generated buildfile):**
   ```bash
-  node dist/src/cli.js parse ~/qnx-vm/output/ifs.build --json > /tmp/real-parse.json
+  node dist/src/cli.js parse <path-to>/elf-flat/ifs.build
   ```
-  - **Expected Output:** `[VERIFY ON REAL RUN]` — verify entry count, `.bootstrap`, `.script`, and 0 unexpected parser errors on the real `mkqnximage`-generated `.build` file.
+  - **Expected Output (verbatim):** `Parsed elf-flat/ifs.build: 88 entries, 4 search path(s), 6 warning(s)` — bootstrap `.bootstrap [+dupignore, +optional, …, image=20m, virtual=x86_64,multiboot]`, script `startup-script [+script]`, and 6 non-fatal warnings (`+dupignore`, `+optional`, `pci_server.cfg` / `pci_hw.cfg` / `qcrypto.conf` blocks treated as script, `-autolink`). Warnings, not errors: the parse succeeds.
 
 ---
 
@@ -218,19 +224,38 @@ By the end of this codelab, the reader will be able to:
       /bin/pidin: 9216 bytes (closure 37888)
       /bin/ls: 5120 bytes (closure 33792)
   ```
-- **Command B — Run against REAL QNX SDP 8.0 target ELFs (`[VERIFY ON REAL RUN]`):**
+- **Command B — Run against REAL QNX SDP 8.0 target ELFs (reproduced 7 Dec 2026, host-side, from the frozen Gate 1 staging — same command the Gate 1 run used, with the real `ifs.build` + staged sysroot ELFs):**
   ```bash
-  source ~/qnx800/qnxsdp-env.sh
-  node dist/src/cli.js analyze ~/qnx-vm/output/ifs.build \
-    --elf-dir "$QNX_TARGET/x86_64/lib" --json > real-analysis.json
+  node dist/src/cli.js analyze <path-to>/elf-flat/ifs.build \
+    --elf-dir <path-to>/elf-flat
   ```
-  - **Expected Output:** `[VERIFY ON REAL RUN]` — capture exact file count, real byte totals (MB), real `DT_NEEDED` edges (e.g., `libc.so.6` / `libm.so.3` / `libsocket.so.4` exact SONAMEs shipped in SDP 8.0), and top 5 binaries by closure size.
+  - **Expected Output (verbatim head + tail):**
+  ```text
+  Image: elf-flat/ifs.build
+    files: 83, total size: 11895048 bytes
+    dependency edges: 128
+      toybox -> lib/libfsnotify.so.1
+      toybox -> lib/libsecpol.so.1
+      toybox -> lib/libm.so.3
+      ...
+      bin/slog2info -> lib/libslog2parse.so.1
+      bin/slog2info -> lib/libc.so.6
+      bin/slog2info -> lib/libgcc_s.so.1
+    missing libraries: none
+    largest by closure size:
+      lib/dll/qcrypto-openssl-3.so: 101792 bytes (closure 7374448)
+      usr/lib/libcrypto.so.3: 5256752 bytes (closure 7198520)
+      toybox: 395208 bytes (closure 2446224)
+      sbin/pci-server: 209800 bytes (closure 2045328)
+      lib/dll/io-blk.so: 347176 bytes (closure 2011448)
+  ```
+  Real SONAMEs shipped in SDP 8.0: `libc.so.6`, `libm.so.3`, `libsocket.so.4`, `libgcc_s.so.1`, `libcrypto.so.3`, `libz.so.2`. (The frozen Gate 1 artifacts are not in the repo — the repo ships the same numbers in `web/src/data/gate1-analysis.json`.)
 - **Launch the React Web UI:**
   ```bash
   cd web && npm run dev
   ```
   - Open `http://127.0.0.1:5173`, switch to `minimal-qemu.build`, click `/bin/pidin` in the Dependency Graph to highlight its closure, and inspect the Size Breakdown treemap + self-vs-closure bars.
-  - *(On Day 6, also click **Load CLI JSON…** and load `real-analysis.json` to inspect the real SDP 8.0 image.)*
+  - *(Also click **Load CLI JSON…** and load a `real-analysis.json` produced by Command B above — or just open the workbench, which loads the real Gate 1 dataset by default.)*
 
 ---
 
@@ -265,76 +290,101 @@ By the end of this codelab, the reader will be able to:
   2. Add `libcrypto.so.3` and `libz.so.2` under `[data=copy]`, and remove the duplicate `/bin/ls` on line 52.
   3. Re-run `node dist/src/cli.js analyze /tmp/desktop-fixed.build --elf-dir samples/synthetic-elfs/desktop`.
 - **Expected Outcome:** `missing libraries: none` and zero parser warnings!
-- **Real-image variant (Day 6 — `[VERIFY ON REAL RUN]`):** Cross-compile a tiny C program linking `-lm` with `qcc -Vgcc_ntox86_64`, intentionally omit `libm.so.*` from a copy of the `.build`, confirm ImageLens flags it, then restore `libm.so.*` and confirm the fix.
+- **Real-image variant (reader exercise — not a verified output; the Gate 1 Hello World `hello.c` was cross-compiled with `qcc -Vgcc_ntox86_64`, run on the target, and printed `Hello from ImageLens Gate 1 (QNX 8.0 x86_64)`):** Cross-compile a tiny C program linking `-lm` with `qcc -Vgcc_ntox86_64`, intentionally omit `libm.so.*` from a copy of the `.build`, confirm ImageLens flags it, then restore `libm.so.*` and confirm the fix.
 
 ---
 
 ### Step 6 — Build a Real QNX 8.0 QEMU Image with `mkqnximage` (10 min)
 - **Objective:** Generate a bootable QNX 8.0 `x86_64` disk/IFS image with SSH enabled.
-- **Commands (`[VERIFY ON REAL RUN]`):**
+- **Commands (verbatim outputs below are from the frozen Gate 1 run `20261205-003940`):**
   ```bash
   source ~/qnx800/qnxsdp-env.sh
   mkdir -p ~/qnx-vm && cd ~/qnx-vm
   mkqnximage --type=qemu --arch=x86_64 --ssh-ident=$HOME/.ssh/id_ed25519.pub
   ls -lh output/
   ```
-- **Expected Output Template — `[VERIFY ON REAL RUN]`:**
+- **Expected Output (verbatim from Gate 1 run `20261205-003940`, `mkqnximage-build.log` + `ls -l` of the built image):**
   ```text
-  [VERIFY ON REAL RUN]
-  Building QNX 8.0 qemu x86_64 image...
-  Created output/ifs.bin, output/disk-qemu.vmdk ...
+  Options changed
+  Generating output/build/mount_fs.sh
+  Generating output/build/expandfs.sh
+  Generating output/build/post_startup.sh
+  Generating output/build/start_net.sh
+  Generating output/build/startup.sh
+  Generating output/build/passwd
+  Generating output/build/group
+  Generating output/build/shadow
+  Generating output/build/ifs.build
+  Generating output/build/system.build
+  Generating output/build/data.build
+  Generating output/build/qemu_options
+  Building disk
+  Generating system partition . . .
+  Warning: Host file 'usr/bin/sqlite3' missing.
+  Generating data partition . . .
+  Generating ifs . . .
+  Building boot partition . . .
+  Building disk . . .
+  Target type: qemu
+  Architecture: x86_64
   ```
+  Then `ls -l output/ifs.bin` shows **10,852,928 bytes** (sha256 `4a72434d…91d265` for the Gate 1 build; the Gate 0 build of the same recipe is `81142752…093d076`, same size). Your hash will differ if your SDP package set differs.
 - **Checkpoint:** Verify the generated `.build` file exists in `output/` and inspect it with `imagelens parse` to see the exact kernel, drivers, and shared objects QNX SDP 8.0 selected.
 
 ---
 
 ### Step 7 — Boot QNX 8.0 in QEMU & Stream the Boot Log (8 min)
 - **Objective:** Boot the freshly built QNX 8.0 image using reduced guest resources (`512 MB` RAM, `2 vCPU`, TCG-safe) and verify SSH connectivity.
-- **Commands (`[VERIFY ON REAL RUN]`):**
+- **Commands (verbatim outputs below are from the frozen Gate 1 run `20261205-003940`):**
   ```bash
   cd ~/qnx-vm
+  # -kernel is REQUIRED: every verified boot (Gate 0 + Gate 1) passed the IFS
+  # as the kernel (see tools/qemu-boot.sh); booting from the disk alone was
+  # never verified. virtio-net-pci is the NIC the verified runs used.
   qemu-system-x86_64 \
     -m 512 -smp 2 -machine q35 -accel tcg -nographic \
+    -kernel output/ifs.bin \
     -drive file=output/disk-qemu.vmdk,if=ide,format=vmdk \
     -netdev user,id=net0,hostfwd=tcp::2222-:22 \
-    -device e1000,netdev=net0
+    -device virtio-net-pci,netdev=net0
   ```
   *(Or launch directly from the **2. QEMU Launcher** tab inside the ImageLens Web UI once the Day 3–4 host backend is active.)*
-- **Expected Output Template — `[VERIFY ON REAL RUN]`:**
+- **Expected Output (verbatim from Gate 1 run `20261205-003940`, `qemu-serial.log:23-25`):**
   ```text
-  [VERIFY ON REAL RUN]
-  QNX noname 8.0.0 ... x86pc x86_64
-  Starting sshd...
-  login:
+  Process count:22
+  Startup complete
+  QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
   ```
+  (`Process count` is a boot-phase count and varies run to run — 21 in the Gate 0 run, 22 here, 21 in the optimized re-boot. Do not quote it as the process count; the `pidin` snapshot in Step 8 is the process count: 19.)
 - **Verify SSH from a second terminal:**
   ```bash
   ssh -p 2222 root@localhost uname -a
   ```
-  - **Expected Output:** `[VERIFY ON REAL RUN]` — `QNX localhost 8.0.0 ... x86pc x86_64`.
+  - **Expected Output (verbatim, Gate 1 `uname.txt`):** `QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64`.
 
 ---
 
 ### Step 8 — Monitor the Live QNX 8.0 Target (`pidin`) (8 min)
 - **Objective:** Connect static image inspection ("what did I put in my `.build`?") with live target reality ("what is actually running and consuming memory right now?").
-- **CLI Commands (`[VERIFY ON REAL RUN]`):**
+- **CLI Commands (verbatim output below is the head of the frozen Gate 1 `pidin` snapshot):**
   ```bash
   ssh -p 2222 root@localhost pidin
   ssh -p 2222 root@localhost pidin threads
   ssh -p 2222 root@localhost pidin mem
   ```
-- **Expected Output Template — `[VERIFY ON REAL RUN]`:**
+- **Expected Output (verbatim head of the Gate 1 `pidin` snapshot, `pidin-before.txt` — 119 lines, 19 distinct PIDs):**
   ```text
-  [VERIFY ON REAL RUN]
-       pid tid name                         prio STATE       Blocked
-         1   1 procnto-smp-instr               0f READY
+       pid tid name                         prio STATE          Blocked
+         1   1 /proc/boot/procnto-smp-instr   0f READY
+         1   2 /proc/boot/procnto-smp-instr   0f RUNNING
+         1   3 /proc/boot/procnto-smp-instr 255i INTR
          ...
   ```
 - **In the ImageLens Web UI (Day 4+):**
   1. Switch to **3. Live Monitor**.
   2. Click **Connect Monitor** (`localhost:2222`, `root`, poll interval `2.0 s`).
   3. Inspect live **Processes (`pidin`)**, **Threads (`pidin threads`)**, and **Memory (`pidin mem`)** tables, and cross-reference running binaries against the static file inventory from Step 4.
-- **Optional Stretch Note (Day 5 — if implemented):** Show how the tiny QNX C resource manager probe (`qcc -Vgcc_ntox86_64`, `resmgr_attach` at `/dev/imagelens`, `ChannelCreate` / `MsgSend`) streams telemetry using native QNX IPC instead of spawning SSH `pidin` processes. *(Remove this subsection on Day 6 if the Day 5 stretch probe is cut.)*
+- **Native probe (implemented — Gate 1):** the tiny QNX C resource manager (`src/collector/`, `qcc -Vgcc_ntox86_64`, `resmgr_attach` at `/dev/imagelens`, `ChannelCreate` / `MsgSend`) is how the live snapshot in Step 6 was taken — it walks `/proc` with `DCMD_PROC_PAGEDATA` instead of spawning SSH `pidin` processes. See `src/collector/PORTING-NOTES.md` for the refuted MAPINFO assumption.
 
 ---
 
@@ -351,10 +401,10 @@ By the end of this codelab, the reader will be able to:
 
 ---
 
-## Day 6 Publishing & Quality Verification Plan (for Best Codelab $3,500)
+## Publishing & Quality Verification Plan (for Best Codelab $3,500)
 
 To meet the bar set by top published entries (verbatim outputs, zero broken commands, polished static presentation):
-1. **Replace every `[VERIFY ON REAL RUN]` block** with exact, unedited terminal outputs captured on a clean run against real QNX SDP 8.0 + QEMU `x86_64`.
+1. **Outputs are verbatim** — host steps re-verified 7 Dec 2026 in a fresh-clone cold-run (HEAD `273a669`); SDP/QEMU/`pidin` outputs are verbatim excerpts from the frozen Gate 1 run `20261205-003940`. No output in this codelab is invented.
 2. **Add annotated screenshots** of the ImageLens Web UI (Dependency Graph highlighting missing libraries, Size Breakdown treemap, QEMU boot log, Live `pidin` Monitor).
 3. **Render as a clean static Codelab site** (Google Codelabs format / stepped HTML+CSS with progress sidebar and copyable command blocks) hosted live on GitHub Pages or Cloudflare Pages **and** committed under `docs/codelab/`.
-4. **Cold-run verification:** Re-execute every single command in Steps 2–8 from a fresh directory/clone and record the verification date and commit SHA at the bottom of the published Codelab.
+4. **Cold-run verification:** Re-execute every single command in Steps 2–8 from a fresh directory/clone and record the verification date and commit SHA at the bottom of the published Codelab. — **DONE 7 Dec 2026:** fresh clone of HEAD `273a669`, `npm ci` → `npm run build` → `npm test` **116/116**, `npm --prefix web ci` → `npm run build:web` (43 modules), Steps 3–5 outputs verbatim, Gate 1 diff/optimize/inspect-ifs/re-diff reproduced from frozen artifacts (see `A7-COLD-RUN-20261207.md` in the goal workspace).

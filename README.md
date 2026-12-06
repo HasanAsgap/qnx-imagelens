@@ -28,7 +28,7 @@ Other QNX hackathon tools focus on orthogonal workflows — for example, **RT-La
 | `.build` / IFS parser (`src/parser/buildFile.ts`) | **Built & tested** | Tested against 4 sample `.build` files (24/24 unit tests green, incl. `boot = {` / `startup-script = {` from the real mkqnximage output) |
 | ELF64 `DT_NEEDED` parser (`src/parser/elf.ts`) | **Built & tested** | Tested against synthetic little-endian `x86_64` ELF64 binaries |
 | Dependency graph, closure sizes & missing-lib detector (`src/analyzer.ts`) | **Built & tested** | CLI `parse`, `analyze`, `diff`, `optimize` commands operational |
-| Static-vs-Runtime Diff + Optimizer (`src/diff/`) | **Built & tested — Gate 1 PASSED 5 Dec 2026** | Measured on a live QEMU boot of the real QNX SDP 8.0 image (IFS 10,852,928 bytes, sha256-verified): **11 dead shared objects, 518,160 bytes (4.77% of the IFS)**, 467 exported symbols removed (3.7% of 12,734), optimized IFS 10,392,388 bytes (460,540 bytes smaller compressed), 9 cold binaries reported-not-removed, 22 mapped-but-not-in-image anomalies, re-boot verified and re-diff 0 dead. Caveat: removing all 11 breaks the cold utility `slog2info` (it `DT_NEEDED`s `libslog2parse.so.1`); a safe 10-lib variant saves 477,232 bytes (4.40%) — the 10-vs-11 choice is decided 11 Dec. Second finding (6 Dec): the optimized boot log shows one `ldd:FATAL: Could not load library libjail.so.1` (io-sock loads it at startup; networking still works, impact unmeasured). The `gate0-like` fixture is a synthetic model only (see the CLI examples below). |
+| Static-vs-Runtime Diff + Optimizer (`src/diff/`) | **Built & tested — Gate 1 PASSED 5 Dec 2026** | Measured on a live QEMU boot of the real QNX SDP 8.0 image (IFS 10,852,928 bytes, sha256-verified): **11 dead shared objects, 518,160 bytes (4.77% of the IFS)**, 467 exported symbols removed (3.7% of 12,734), optimized IFS 10,392,388 bytes (460,540 bytes smaller compressed), 9 cold binaries reported-not-removed, 22 mapped-but-not-in-image anomalies, re-boot verified and re-diff 0 dead. Caveat: removing all 11 breaks the cold utility `slog2info` (it `DT_NEEDED`s `libslog2parse.so.1`); a safe 10-lib variant saves 477,232 bytes (4.40%) — the headline choice was decided 6 Dec 2026: **11-lib + disclosure** (the 10-lib fallback still awaits a measured rebuild/re-boot, planned 11 Dec). Second finding (6 Dec): the optimized boot log shows one `ldd:FATAL: Could not load library libjail.so.1` (io-sock loads it at startup; networking still works, impact unmeasured). The `gate0-like` fixture is a synthetic model only (see the CLI examples below). |
 | Native target collector (`src/collector/`, C) | **Built & run live — Gate 1, 5 Dec 2026** | `/proc` walk + `devctl()` snapshot + `/dev/imagelens` resmgr, cross-compiled with `qcc -Vgcc_ntox86_64`; collected a live 19-process snapshot (1,055 maps) from the QEMU target. |
 | Gate 1 scripts (`tools/`) | **Executed — Gate 1 PASSED 5 Dec 2026, 07:45 WIB** | `restore-qnx-env.sh`, `collector-build.sh`, `gate1-run.sh` — full run: boot → collect → diff → optimize → re-boot proof (see `tools/README-GATE1.md`). |
 | React Web UI (`web/`) | **Built & verified — Gate 1 data live 6 Dec 2026** | Opens on the REAL Gate 1 image by default (`web/src/data/gate1-analysis.json`: 83 files, 128 DT_NEEDED edges, 0 missing libs — CLI output on the real `.build` + sysroot ELFs). Gate 1 Diff view (11 dead, 518,160 B, re-boot 0 dead, both disclosures), Live Monitor with recorded-snapshot Replay (19 processes, 1,055 → 1,065 maps) + cross-link to the Inspector, QEMU Launcher with the verbatim recorded boot logs (incl. the `ldd:FATAL libjail.so.1` finding). Sample datasets remain, still labelled synthetic. |
@@ -79,7 +79,7 @@ All numbers below are **measured on the real QNX SDP 8.0 image booted in QEMU** 
 
 **Optimized image:** 10,392,388 bytes — **460,540 bytes smaller** (compressed) than the original 10,852,928 bytes; 72 files (83 − 11). **Re-boot proof:** the optimized image boots in QEMU (banner, PCI, mount, SSH all up), `pidin` shows the same process set, and a re-run Diff reports **0 dead, 0 inconsistencies**.
 
-**⚠️ Caveat (decided 11 Dec):** removing all 11 at once breaks the cold utility `slog2info` — it `DT_NEEDED`s `libslog2parse.so.1` (a `missing-library` anomaly appears in the re-run Diff). The safe **10-lib variant** (keep `libslog2parse.so.1`) saves **477,232 bytes (4.40%)**. The 10-vs-11 choice is a Day 3 decision (11 Dec), not made here. **Second finding (6 Dec, from the re-boot log):** the optimized image prints `ldd:FATAL: Could not load library libjail.so.1` once at startup — `io-sock` loads `libjail.so.1` at boot. Networking still comes up and all 19 processes are present, but jail enforcement inside `io-sock` may be silently off (unmeasured). Keeping `libjail.so.1` too (a 9-library variant) has no measured rebuild/re-boot evidence yet.
+**⚠️ Caveat (decided 6 Dec 2026 — headline is 11-lib + disclosure):** removing all 11 at once breaks the cold utility `slog2info` — it `DT_NEEDED`s `libslog2parse.so.1` (a `missing-library` anomaly appears in the re-run Diff). The safe **10-lib variant** (keep `libslog2parse.so.1`) saves **477,232 bytes (4.40%)**; its measured rebuild/re-boot evidence is still pending (planned 11 Dec). **Second finding (6 Dec, from the re-boot log):** the optimized image prints `ldd:FATAL: Could not load library libjail.so.1` once at startup — `io-sock` loads `libjail.so.1` at boot. Networking still comes up and all 19 processes are present, but jail enforcement inside `io-sock` may be silently off (unmeasured). Keeping `libjail.so.1` too (a 9-library variant) has no measured rebuild/re-boot evidence yet.
 
 ### A publishable QNX 8.0 finding: `DCMD_PROC_MAPINFO` ignores its input
 
@@ -151,7 +151,7 @@ npm run build
 npm test
 ```
 
-Tests: **116/116 passing** (verified 6 Dec 2026, HEAD `6661fab`).
+Tests: **116/116 passing** (verified 7 Dec 2026, HEAD `273a669`, fresh-clone cold-run).
 
 Optional — regenerate `web/src/data/sample-analysis.json` and the synthetic ELF64 test fixtures by running the compiled CLI:
 
@@ -202,9 +202,12 @@ node /path/to/qnx-imagelens/dist/src/cli.js analyze output/ifs.build \
   --elf-dir "$QNX_TARGET/x86_64/lib" --json > real-image-analysis.json
 
 # Boot QEMU (reduced host footprint: 512 MB RAM, 2 vCPU, SSH on localhost:2222)
+# -kernel is REQUIRED: every verified boot (Gate 0 + Gate 1) passed the IFS
+# as the kernel; booting from the disk alone was never verified.
 qemu-system-x86_64 -m 512 -smp 2 -machine q35 -accel tcg -nographic \
+  -kernel output/ifs.bin \
   -drive file=output/disk-qemu.vmdk,if=ide,format=vmdk \
-  -netdev user,id=net0,hostfwd=tcp::2222-:22 -device e1000,netdev=net0
+  -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0
 
 # Verify live target telemetry over SSH
 ssh -p 2222 root@localhost pidin
@@ -212,7 +215,7 @@ ssh -p 2222 root@localhost pidin threads
 ssh -p 2222 root@localhost pidin mem
 ```
 
-*(Note: exact `mkqnximage` output paths and `qemu-system-x86_64` flags will be verified against a live SDP 8.0 installation on Day 3–4.)*
+*(The `mkqnximage` output paths and `qemu-system-x86_64` flags above are the verified Gate 0 / Gate 1 ones — see `tools/qemu-boot.sh`, which discovers the kernel/disk and waits for the boot banner.)*
 
 ---
 
