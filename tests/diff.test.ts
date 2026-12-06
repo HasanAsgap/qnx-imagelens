@@ -217,6 +217,201 @@ test("diff: versioned SONAME maps to the short-named image file (live driver, ne
   assert.equal(diff.savingsBytes, 28216, "only the truly dead lib counts");
 });
 
+test("diff: SONAME prefix trap — libfoo.so.20 must NOT resolve to libfoo.so.2", () => {
+  // Exact matching only: the runtime object libfoo.so.20 is a DIFFERENT
+  // library from the image file libfoo.so.2 (a newer major version).
+  // A prefix/substring match would wrongly verdict the image file
+  // "loaded" and hide both the dead file and the missing library.
+  const build = parseBuildFile("[data=copy]\nlibfoo.so.2\n", "t.build");
+  const elfByPath = new Map<string, ElfInfo>([
+    ["libfoo.so.2", { needed: [], soname: "libfoo.so.2", type: 3, machine: 62, is64Bit: true, isLittleEndian: true }],
+  ]);
+  const sizes = new Map<string, number>([["libfoo.so.2", 5000]]);
+  const analysis = analyzeImage({ build, elfByPath, sizes });
+  const runtime: RuntimeSnapshot = {
+    schemaVersion: 1,
+    generator: "test",
+    target: "qnx8.0-x86_64-qemu",
+    generatedUnix: 0,
+    generatedIso: "2026-12-05T00:00:00Z",
+    synthetic: true,
+    errors: 0,
+    processes: [
+      {
+        pid: 100,
+        parent: 1,
+        exe: "/proc/boot/procnto-smp-instr",
+        threads: 1,
+        privateMemBytes: 0,
+        startTimeNs: 0,
+        maps: [{ vaddr: 0x1000, size: 4096, flags: MAP_ELF, object: "/proc/boot/libfoo.so.20" }],
+      },
+    ],
+  };
+  const diff = diffStaticVsRuntime(analysis, "t.build", runtime);
+  assert.equal(
+    diff.rows.find((r) => r.name === "libfoo.so.2")!.verdict, "dead",
+    "libfoo.so.2 was never mapped — libfoo.so.20 is a different library",
+  );
+  assert.ok(
+    diff.anomalies.some(
+      (a) => a.kind === "mapped-but-not-in-image" && a.subject.includes("libfoo.so.20"),
+    ),
+    "the unmapped runtime object must surface as an anomaly, not vanish",
+  );
+  assert.equal(diff.savingsBytes, 5000);
+});
+
+test("diff: runtime SONAME with no image file is an anomaly, not a verdict flip", () => {
+  // A library-looking object the image never shipped (e.g. a driver
+  // loaded from a mounted filesystem) must be reported, and must not
+  // flip any image row to loaded.
+  const build = parseBuildFile("[data=copy]\nlibc.so.6\n", "t.build");
+  const elfByPath = new Map<string, ElfInfo>([
+    ["libc.so.6", { needed: [], soname: "libc.so.6", type: 3, machine: 62, is64Bit: true, isLittleEndian: true }],
+  ]);
+  const sizes = new Map<string, number>([["libc.so.6", 1000]]);
+  const analysis = analyzeImage({ build, elfByPath, sizes });
+  const runtime: RuntimeSnapshot = {
+    schemaVersion: 1,
+    generator: "test",
+    target: "qnx8.0-x86_64-qemu",
+    generatedUnix: 0,
+    generatedIso: "2026-12-05T00:00:00Z",
+    synthetic: true,
+    errors: 0,
+    processes: [
+      {
+        pid: 100,
+        parent: 1,
+        exe: "/proc/boot/procnto-smp-instr",
+        threads: 1,
+        privateMemBytes: 0,
+        startTimeNs: 0,
+        maps: [{ vaddr: 0x1000, size: 4096, flags: MAP_ELF, object: "/proc/boot/libghost.so.9" }],
+      },
+    ],
+  };
+  const diff = diffStaticVsRuntime(analysis, "t.build", runtime);
+  assert.equal(diff.rows.find((r) => r.name === "libc.so.6")!.verdict, "dead");
+  assert.ok(
+    diff.anomalies.some(
+      (a) => a.kind === "mapped-but-not-in-image" && a.subject.includes("libghost.so.9"),
+    ),
+  );
+});
+
+test("diff: versioned FILE name matches its own versioned SONAME", () => {
+  // Mirror of the Gate 1 run-4 test, the other direction: mkifs stores
+  // libraries under their SONAME, so the image file itself can carry
+  // the version (pci_hw-Intel_x86.so.3.1). A runtime map of that exact
+  // name must verdict loaded by basename match — no SONAME fallback
+  // needed, and no anomaly.
+  const build = parseBuildFile(
+    "[data=copy]\nlib/dll/pci/pci_hw-Intel_x86.so.3.1\n",
+    "t.build",
+  );
+  const elfByPath = new Map<string, ElfInfo>([
+    ["lib/dll/pci/pci_hw-Intel_x86.so.3.1", { needed: [], soname: "pci_hw-Intel_x86.so.3.1", type: 3, machine: 62, is64Bit: true, isLittleEndian: true }],
+  ]);
+  const sizes = new Map<string, number>([["lib/dll/pci/pci_hw-Intel_x86.so.3.1", 133032]]);
+  const analysis = analyzeImage({ build, elfByPath, sizes });
+  const runtime: RuntimeSnapshot = {
+    schemaVersion: 1,
+    generator: "test",
+    target: "qnx8.0-x86_64-qemu",
+    generatedUnix: 0,
+    generatedIso: "2026-12-05T00:00:00Z",
+    synthetic: true,
+    errors: 0,
+    processes: [
+      {
+        pid: 28676,
+        parent: 1,
+        exe: "/proc/boot/pci-server",
+        threads: 1,
+        privateMemBytes: 0,
+        startTimeNs: 0,
+        maps: [{ vaddr: 0x1000, size: 4096, flags: MAP_ELF, object: "/proc/boot/pci_hw-Intel_x86.so.3.1" }],
+      },
+    ],
+  };
+  const diff = diffStaticVsRuntime(analysis, "t.build", runtime);
+  assert.equal(
+    diff.rows.find((r) => r.name === "pci_hw-Intel_x86.so.3.1")!.verdict, "loaded",
+  );
+  assert.ok(
+    !diff.anomalies.some((a) => a.subject.includes("pci_hw-Intel_x86.so.3.1")),
+  );
+  assert.equal(diff.savingsBytes, 0);
+});
+
+test("diff: mapped PIE executable is loaded, with its pid", () => {
+  // The PIE test above covers unmapped -> cold. The mirror case: a PIE
+  // executable (ET_DYN, no SONAME, no .so name) that IS mapped must be
+  // loaded, and the pid must be recorded — otherwise the workbench
+  // would show a running binary as cold.
+  const build = parseBuildFile("[data=copy]\n/bin/toybox = /bin/toybox\n", "t.build");
+  const elfByPath = new Map<string, ElfInfo>([
+    ["/bin/toybox", { needed: ["libz.so.2"], type: 3, machine: 62, is64Bit: true, isLittleEndian: true }],
+  ]);
+  const sizes = new Map<string, number>([["/bin/toybox", 3000]]);
+  const analysis = analyzeImage({ build, elfByPath, sizes });
+  const runtime: RuntimeSnapshot = {
+    schemaVersion: 1,
+    generator: "test",
+    target: "qnx8.0-x86_64-qemu",
+    generatedUnix: 0,
+    generatedIso: "2026-12-05T00:00:00Z",
+    synthetic: true,
+    errors: 0,
+    processes: [
+      {
+        pid: 42,
+        parent: 1,
+        exe: "/bin/toybox",
+        threads: 1,
+        privateMemBytes: 0,
+        startTimeNs: 0,
+        maps: [{ vaddr: 0x1000, size: 4096, flags: MAP_ELF, object: "/bin/toybox" }],
+      },
+    ],
+  };
+  const diff = diffStaticVsRuntime(analysis, "t.build", runtime);
+  const row = diff.rows.find((r) => r.name === "toybox")!;
+  assert.equal(row.verdict, "loaded");
+  assert.deepEqual(row.loadedByPids, [42]);
+  assert.ok(!diff.removable.some((r) => r.name === "toybox"));
+});
+
+test("diff: .soX name is not a library marker — cold, never dead", () => {
+  // Rule 2 marks a file a library only when it has a DT_SONAME or its
+  // name matches /\.so(\.|$)/. A name like libfoo.soX matches neither,
+  // so an unmapped ET_DYN with that name is a cold executable, never
+  // dead weight — the Optimizer must not delete it. (ET_EXEC unmapped
+  // -> cold is covered in tests/diff-properties.test.ts.)
+  const build = parseBuildFile("[data=copy]\nlibfoo.soX\n", "t.build");
+  const elfByPath = new Map<string, ElfInfo>([
+    ["libfoo.soX", { needed: [], type: 3, machine: 62, is64Bit: true, isLittleEndian: true }],
+  ]);
+  const sizes = new Map<string, number>([["libfoo.soX", 4000]]);
+  const analysis = analyzeImage({ build, elfByPath, sizes });
+  const runtime: RuntimeSnapshot = {
+    schemaVersion: 1,
+    generator: "test",
+    target: "qnx8.0-x86_64-qemu",
+    generatedUnix: 0,
+    generatedIso: "2026-12-05T00:00:00Z",
+    synthetic: true,
+    errors: 0,
+    processes: [],
+  };
+  const diff = diffStaticVsRuntime(analysis, "t.build", runtime);
+  assert.equal(diff.rows.find((r) => r.name === "libfoo.soX")!.verdict, "cold");
+  assert.equal(diff.savingsBytes, 0);
+  assert.equal(diff.removable.length, 0);
+});
+
 test("diff: declared-but-not-mapped fires and keeps the lib (stale-snapshot guard)", () => {
   // A live executable DT_NEEDEDs a lib no process mapped: the lib is
   // dead by verdict, but the snapshot may be stale — it must be KEPT

@@ -129,6 +129,90 @@ test("optimizer: [+keeplinked] dead lib is KEPT", () => {
   assert.ok(result.kept[0].reason.includes("keeplinked"));
 });
 
+test("optimizer: byte-preservation — comments and blank lines survive untouched", () => {
+  // The optimizer must change NOTHING but the removed lines: comments,
+  // blank lines and surviving entries stay byte-identical and in order.
+  const text =
+    "# header comment\n" +
+    "\n" +
+    "[data=copy]\n" +
+    "/proc/boot/libz.so.2 = libz.so.2\n" +
+    "# a comment between entries\n" +
+    "/proc/boot/libc.so.6 = libc.so.6\n" +
+    "\n" +
+    "/proc/boot/ksh = ksh\n";
+  const build = parseBuildFile(text, "t.build");
+  const { elfByPath, sizes } = loadElfDir(
+    path.join(samplesDir, "synthetic-elfs", "gate0-like"),
+  );
+  const analysis = analyzeImage({ build, elfByPath, sizes });
+  const { runtime } = loadGate0();
+  const diff = diffStaticVsRuntime(analysis, "t.build", runtime, {
+    imageBytes: IMAGE_BYTES,
+  });
+  const result = optimizeBuildfile(build, text, diff, { imageBytes: IMAGE_BYTES });
+  assert.equal(result.removed.length, 1);
+  // Header is 12 lines (no --ifs); the body must be the original lines
+  // with exactly the removed line replaced by the REMOVE comment.
+  const body = result.optimizedText.split("\n").slice(12);
+  const originalLines = text.split("\n");
+  assert.equal(body.length, originalLines.length);
+  for (let i = 0; i < originalLines.length; i++) {
+    if (originalLines[i].includes("libz.so.2")) {
+      // The removed line is commented out with '#' and the marker is
+      // appended: `#/proc/boot/libz.so.2 = libz.so.2 # IMAGELENS-REMOVE: ...`
+      assert.ok(body[i].startsWith("#/proc/boot/libz.so.2"));
+      assert.ok(body[i].includes("# IMAGELENS-REMOVE: /proc/boot/libz.so.2"));
+    } else {
+      assert.equal(body[i], originalLines[i], `line ${i} must be byte-identical`);
+    }
+  }
+  assert.ok(result.optimizedText.includes("# header comment"));
+  assert.ok(result.optimizedText.includes("# a comment between entries"));
+});
+
+test("optimizer: two dead libs in an included file are both KEPT", () => {
+  // Same guard as the single-lib include test, with two dead libs in
+  // the include — both must be refused, not just the first.
+  const mainText =
+    "include sub.build\n" +
+    "/proc/boot/libc.so.6 = libc.so.6\n" +
+    "/proc/boot/ksh = ksh\n";
+  const subText =
+    "/proc/boot/libz.so.2 = libz.so.2\n" +
+    "/proc/boot/libjson.so.1 = libjson.so.1\n";
+  const build = parseBuildFile(mainText, "main.build", (inc) =>
+    inc === "sub.build" ? subText : undefined,
+  );
+  const { elfByPath, sizes } = loadElfDir(
+    path.join(samplesDir, "synthetic-elfs", "gate0-like"),
+  );
+  const analysis = analyzeImage({ build, elfByPath, sizes });
+  const { runtime } = loadGate0();
+  const diff = diffStaticVsRuntime(analysis, "main.build", runtime, {
+    imageBytes: IMAGE_BYTES,
+  });
+  assert.equal(diff.rows.filter((r) => r.verdict === "dead").length, 2);
+  const result = optimizeBuildfile(build, mainText, diff, { imageBytes: IMAGE_BYTES });
+  assert.equal(result.removed.length, 0);
+  assert.equal(result.kept.length, 2);
+  assert.ok(result.kept.every((k) => k.reason.includes("included file sub.build")));
+  // No removed LINE for either lib (the header text itself mentions
+  // '# IMAGELENS-REMOVE:' as documentation — that is not a removal).
+  assert.ok(!result.optimizedText.includes("IMAGELENS-REMOVE: /proc/boot/libz.so.2"));
+  assert.ok(!result.optimizedText.includes("IMAGELENS-REMOVE: /proc/boot/libjson.so.1"));
+});
+
+test("optimizer: --image-bytes changes only the percentage, not the bytes", () => {
+  const { text, build, diff } = loadGate0();
+  const a = optimizeBuildfile(build, text, diff, { imageBytes: IMAGE_BYTES });
+  const b = optimizeBuildfile(build, text, diff, { imageBytes: IMAGE_BYTES * 2 });
+  assert.equal(a.savingsBytes, b.savingsBytes);
+  assert.equal(a.removed.length, b.removed.length);
+  assert.ok(Math.abs(b.savingsPct - a.savingsPct / 2) < 0.01);
+  assert.ok(Math.abs(a.savingsPct - 12.24) < 0.01);
+});
+
 test("optimizer: --ifs cross-check matches all removed files + uses the IFS size", () => {
   // Synthetic IFS table holding every gate0-like file (by basename under
   // proc/boot/) — the stored sizes are fixture values, only the names
