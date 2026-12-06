@@ -8,7 +8,7 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { execFileSync } from "node:child_process";
-import { buildSyntheticIfs } from "./helpers";
+import { buildSyntheticIfs, DEAD_WEIGHT } from "./helpers";
 
 const root = path.join(__dirname, "..", "..");
 const cli = path.join(root, "dist", "src", "cli.js");
@@ -127,5 +127,55 @@ test("cli: inspect-ifs rejects a non-IFS file", () => {
   const badPath = path.join(tmp, "bad.ifs");
   fs.writeFileSync(badPath, Buffer.from("not an IFS image, just text ".repeat(4), "utf8"));
   assert.throws(() => run(["inspect-ifs", badPath]), /cannot inspect/);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test("cli: optimize --ifs reports the cross-check + rebuild command", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "imagelens-ifs-"));
+  const ifsPath = path.join(tmp, "test.ifs");
+  fs.writeFileSync(
+    ifsPath,
+    buildSyntheticIfs(
+      DEAD_WEIGHT.map((n: string) => ({
+        kind: "file" as const,
+        path: `proc/boot/${n}`,
+        data: Buffer.alloc(100),
+      })),
+    ),
+  );
+  const outPath = path.join(tmp, "optimized.build");
+  const out = run([
+    "optimize",
+    path.join(root, "samples", "gate0-like.build"),
+    "--runtime",
+    path.join(root, "samples", "synthetic-runtime", "gate0-like.snapshot.json"),
+    "--elf-dir",
+    path.join(root, "samples", "synthetic-elfs", "gate0-like"),
+    "--ifs",
+    ifsPath,
+    "--out",
+    outPath,
+  ]);
+  assert.ok(out.includes("IFS cross-check"));
+  assert.ok(out.includes("12/12 removed files found in the IFS table"));
+  assert.ok(out.includes("rebuild: mkifs"));
+  const json = JSON.parse(
+    run([
+      "optimize",
+      path.join(root, "samples", "gate0-like.build"),
+      "--runtime",
+      path.join(root, "samples", "synthetic-runtime", "gate0-like.snapshot.json"),
+      "--elf-dir",
+      path.join(root, "samples", "synthetic-elfs", "gate0-like"),
+      "--ifs",
+      ifsPath,
+      "--out",
+      path.join(tmp, "optimized2.build"),
+      "--json",
+    ]),
+  );
+  assert.equal(json.ifsCheck.matched.length, 12);
+  assert.deepEqual(json.ifsCheck.missingInIfs, []);
+  assert.ok(json.rebuildCommand.startsWith("mkifs "));
   fs.rmSync(tmp, { recursive: true, force: true });
 });

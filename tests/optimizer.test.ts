@@ -7,10 +7,11 @@ import * as assert from "node:assert/strict";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { parseBuildFile } from "../src/parser/buildFile";
+import { parseIfs } from "../src/parser/ifs";
 import { analyzeImage } from "../src/analyzer";
 import { diffStaticVsRuntime } from "../src/diff/diff";
 import { optimizeBuildfile } from "../src/diff/optimizer";
-import { loadGate0, loadElfDir, DEAD_WEIGHT, COLD_BINARIES, IMAGE_BYTES } from "./helpers";
+import { loadGate0, loadElfDir, buildSyntheticIfs, DEAD_WEIGHT, COLD_BINARIES, IMAGE_BYTES } from "./helpers";
 
 const samplesDir = path.join(__dirname, "..", "..", "samples");
 
@@ -126,4 +127,92 @@ test("optimizer: [+keeplinked] dead lib is KEPT", () => {
   assert.equal(result.removed.length, 0);
   assert.equal(result.kept.length, 1);
   assert.ok(result.kept[0].reason.includes("keeplinked"));
+});
+
+test("optimizer: --ifs cross-check matches all removed files + uses the IFS size", () => {
+  // Synthetic IFS table holding every gate0-like file (by basename under
+  // proc/boot/) — the stored sizes are fixture values, only the names
+  // matter for the cross-check.
+  const ifs = parseIfs(
+    buildSyntheticIfs([
+      ...DEAD_WEIGHT.map((n) => ({ kind: "file" as const, path: `proc/boot/${n}`, data: Buffer.alloc(100) })),
+      { kind: "file" as const, path: "proc/boot/libc.so.6", data: Buffer.alloc(100) },
+      { kind: "file" as const, path: "proc/boot/ksh", data: Buffer.alloc(100) },
+    ]),
+  );
+  const { text, build, diff } = loadGate0();
+  const result = optimizeBuildfile(build, text, diff, { ifs });
+  assert.equal(result.ifsCheck?.matched.length, 12, "all 12 removed files found in the IFS table");
+  assert.deepEqual(result.ifsCheck?.missingInIfs, []);
+  assert.equal(result.ifsCheck?.imageSize, ifs.totalFileSize);
+  assert.ok(Math.abs(result.savingsPct - (1328544 / ifs.totalFileSize) * 100) < 0.01);
+  assert.ok(result.rebuildCommand.startsWith("mkifs "));
+  assert.ok(result.optimizedText.includes("IFS cross-check: 12/12 removed files found"));
+});
+
+test("optimizer: --ifs flags a removed file missing from the IFS table", () => {
+  const ifs = parseIfs(
+    buildSyntheticIfs(
+      DEAD_WEIGHT.filter((n) => n !== "libz.so.2").map((n) => ({
+        kind: "file" as const,
+        path: `proc/boot/${n}`,
+        data: Buffer.alloc(100),
+      })),
+    ),
+  );
+  const { text, build, diff } = loadGate0();
+  const result = optimizeBuildfile(build, text, diff, { ifs });
+  assert.equal(result.ifsCheck?.matched.length, 11);
+  assert.deepEqual(result.ifsCheck?.missingInIfs, ["/proc/boot/libz.so.2"]);
+  assert.ok(
+    result.warnings.some((w) => w.includes("libz.so.2") && w.includes("NOT in the IFS table")),
+  );
+  // The saving still counts the file (the .build is the recipe) — but the
+  // warning makes the disagreement visible instead of silent.
+  assert.equal(result.savingsBytes, 1328544);
+});
+
+test("optimizer: --ifs SONAME fallback matches a versioned stored name", () => {
+  // mkifs stores a library under its SONAME: .build target libjson.so.1
+  // is stored as libjson.so.1.2 in this fixture, and plain .build target
+  // fs-qtd.so is stored as fs-qtd.so.1.0. The cross-check must still
+  // find both (match: "soname"), not report them missing.
+  const ifs = parseIfs(
+    buildSyntheticIfs([
+      ...DEAD_WEIGHT.filter((n) => n !== "libjson.so.1" && n !== "fs-qtd.so").map((n) => ({
+        kind: "file" as const,
+        path: `proc/boot/${n}`,
+        data: Buffer.alloc(100),
+      })),
+      { kind: "file" as const, path: "proc/boot/libjson.so.1.2", data: Buffer.alloc(100) },
+      { kind: "file" as const, path: "proc/boot/fs-qtd.so.1.0", data: Buffer.alloc(100) },
+    ]),
+  );
+  const { text, build, diff } = loadGate0();
+  const result = optimizeBuildfile(build, text, diff, { ifs });
+  assert.equal(result.ifsCheck?.matched.length, 12);
+  assert.deepEqual(result.ifsCheck?.missingInIfs, []);
+  const json = result.ifsCheck!.matched.find((m) => m.path === "/proc/boot/libjson.so.1")!;
+  assert.equal(json.match, "soname");
+  assert.equal(json.ifsPath, "proc/boot/libjson.so.1.2");
+  const qtd = result.ifsCheck!.matched.find((m) => m.path === "/proc/boot/fs-qtd.so")!;
+  assert.equal(qtd.match, "soname", "plain .build name vs versioned IFS name");
+  assert.equal(qtd.ifsPath, "proc/boot/fs-qtd.so.1.0");
+  assert.equal(
+    result.ifsCheck!.matched.filter((m) => m.match === "exact").length,
+    10,
+  );
+});
+
+test("optimizer: explicit --image-bytes wins over --ifs size (with warning)", () => {
+  const ifs = parseIfs(
+    buildSyntheticIfs([
+      ...DEAD_WEIGHT.map((n) => ({ kind: "file" as const, path: `proc/boot/${n}`, data: Buffer.alloc(100) })),
+    ]),
+  );
+  const { text, build, diff } = loadGate0();
+  const result = optimizeBuildfile(build, text, diff, { ifs, imageBytes: IMAGE_BYTES });
+  assert.ok(Math.abs(result.savingsPct - 12.24) < 0.01, "explicit --image-bytes is the denominator");
+  assert.ok(result.warnings.some((w) => w.includes("disagrees with the IFS file size")));
+  assert.equal(result.ifsCheck?.matched.length, 12, "cross-check still runs");
 });

@@ -128,6 +128,11 @@ export interface IfsImage {
   deviceCount: number;
   /** Total stored bytes of all file entries. */
   totalStoredBytes: number;
+  /** Total .ifs file size (imagefs offset + image_size) — the headline
+   * % denominator. NOTE: `imageSize` alone excludes the preboot +
+   * startup region (197,448 bytes on the Gate 1 images), so it must
+   * NOT be used as the denominator. */
+  totalFileSize: number;
   trailer: IfsTrailer | null;
   warnings: string[];
 }
@@ -392,6 +397,7 @@ export function parseIfs(buf: Buffer): IfsImage {
     linkCount,
     deviceCount,
     totalStoredBytes: entries.reduce((s, e) => s + e.size, 0),
+    totalFileSize: imagefsOffset + imageSize,
     trailer,
     warnings,
   };
@@ -406,7 +412,8 @@ export function summarizeIfs(img: IfsImage): string {
   if (img.flags & IMAGE_FLAGS_SORTED) flagNames.push("SORTED");
   if (img.flags & IMAGE_FLAGS_TRAILER_V2) flagNames.push("TRAILER_V2");
   lines.push(
-    `IFS image: ${img.imageSize} bytes, ${img.entries.length} dirent(s) ` +
+    `IFS image: ${img.totalFileSize} bytes (file), imagefs ${img.imageSize} bytes, ` +
+      `${img.entries.length} dirent(s) ` +
       `(${img.fileCount} files, ${img.dirCount} dirs, ${img.linkCount} symlinks, ` +
       `${img.deviceCount} devices), flags [${flagNames.join(", ") || "none"}]`,
   );

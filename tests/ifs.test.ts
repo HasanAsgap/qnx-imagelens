@@ -38,6 +38,10 @@ test("ifs: parses the synthetic image — header, counts, entry fields", () => {
   assert.equal(img.linkCount, 1);
   assert.equal(img.deviceCount, 1);
   assert.equal(img.totalStoredBytes, 8 + 100 + 10);
+  // totalFileSize = imagefs offset + image_size = the .ifs file size
+  // (the headline % denominator — imageSize alone excludes preboot+startup).
+  assert.equal(img.totalFileSize, img.imagefsOffset + img.imageSize);
+  assert.equal(img.imagefsOffset, 512 + img.startup.startupSize);
 
   const procnto = img.entries.find((e) => e.path === "proc/boot/procnto-smp-instr")!;
   assert.equal(procnto.kind, "file");

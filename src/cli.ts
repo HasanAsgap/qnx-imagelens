@@ -8,8 +8,13 @@
  *   imagelens diff     <file.build> --runtime <snapshot.json>
  *                      [--elf-dir <dir>] [--image-bytes N] [--json]
  *   imagelens optimize <file.build> --runtime <snapshot.json>
- *                      [--elf-dir <dir>] --out <file> [--image-bytes N] [--json]
+ *                      [--elf-dir <dir>] [--ifs <file.ifs>] --out <file>
+ *                      [--image-bytes N] [--json]
  *   imagelens inspect-ifs <file.ifs> [--json]
+ *
+ * --ifs: cross-check every removed file against the real IFS table and
+ * use the IFS image_size as the headline % denominator (unless
+ * --image-bytes is given explicitly).
  *
  * inspect-ifs reads the FILE TABLE of a real IFS image on the host
  * (startup header -> "imagefs" header -> dirents), verifies the
@@ -37,7 +42,7 @@ function usage(): never {
       "  imagelens parse    <file.build> [--json]\n" +
       "  imagelens analyze  <file.build> [--elf-dir <dir>] [--json]\n" +
       "  imagelens diff     <file.build> --runtime <snapshot.json> [--elf-dir <dir>] [--image-bytes N] [--json]\n" +
-      "  imagelens optimize <file.build> --runtime <snapshot.json> [--elf-dir <dir>] --out <file> [--image-bytes N] [--json]\n" +
+      "  imagelens optimize <file.build> --runtime <snapshot.json> [--elf-dir <dir>] [--ifs <file.ifs>] --out <file> [--image-bytes N] [--json]\n" +
       "  imagelens inspect-ifs <file.ifs> [--json]",
   );
   process.exit(2);
@@ -190,7 +195,21 @@ function main(): void {
     console.error("imagelens: 'optimize' requires --out <file>");
     process.exit(2);
   }
-  const result = optimizeBuildfile(build, text, diff, { imageBytes });
+  const ifsPath = flagValue(args, "--ifs");
+  let ifs;
+  if (ifsPath) {
+    try {
+      ifs = parseIfs(fs.readFileSync(ifsPath));
+    } catch (err) {
+      console.error(`imagelens: cannot read IFS '${ifsPath}': ${(err as Error).message}`);
+      process.exit(1);
+    }
+  }
+  const result = optimizeBuildfile(build, text, diff, {
+    imageBytes,
+    ...(ifs ? { ifs, ifsFile: ifsPath } : {}),
+    outFile: outPath,
+  });
   fs.writeFileSync(outPath, result.optimizedText, "utf8");
   if (asJson) {
     console.log(JSON.stringify({ ...result, optimizedText: undefined, out: outPath }, null, 2));
@@ -205,6 +224,18 @@ function main(): void {
       console.log(`  kept (dead but not removable): ${result.kept.length}`);
       for (const k of result.kept) console.log(`  ! ${k.path}: ${k.reason}`);
     }
+    if (result.ifsCheck) {
+      const soname = result.ifsCheck.matched.filter((m) => m.match === "soname").length;
+      console.log(
+        `  IFS cross-check (${result.ifsCheck.imageFile}): ` +
+          `${result.ifsCheck.matched.length}/${result.removed.length} removed files ` +
+          `found in the IFS table` +
+          (soname ? ` (${soname} by SONAME versioned name)` : "") +
+          `, ${result.ifsCheck.missingInIfs.length} missing`,
+      );
+      for (const m of result.ifsCheck.missingInIfs) console.log(`  ! NOT in IFS: ${m}`);
+    }
+    console.log(`  rebuild: ${result.rebuildCommand}`);
     console.log("  verification checklist (run before shipping this image):");
     for (const c of result.verificationChecklist) console.log(`    [ ] ${c}`);
   }

@@ -25,10 +25,42 @@
 
 import type { BuildFile } from "../parser/buildFile";
 import type { DiffResult } from "./types";
+import type { IfsImage } from "../parser/ifs";
 
 export interface OptimizeOptions {
   /** Real IFS size in bytes (headline % denominator). */
   imageBytes?: number;
+  /**
+   * Parsed IFS image (from `imagelens inspect-ifs` / `--ifs`): its
+   * image_size becomes the denominator when --image-bytes is absent,
+   * and every removed file is cross-checked against the IFS table
+   * (matched by basename — mkifs stores files under proc/boot/).
+   */
+  ifs?: IfsImage;
+  /** IFS file path, for the report (CLI only). */
+  ifsFile?: string;
+  /** Output .build path, for the rebuild command (CLI only). */
+  outFile?: string;
+}
+
+export interface IfsCrossCheck {
+  /** IFS file the check ran against (CLI path, when known). */
+  imageFile?: string;
+  /** Real IFS file size in bytes (the denominator actually used). */
+  imageSize: number;
+  /** Removed files found in the IFS table, with their stored size. */
+  matched: {
+    path: string;
+    ifsPath: string;
+    storedSize: number;
+    /** `exact`: same basename. `soname`: IFS stores the SONAME-versioned
+     * name (e.g. .build `pci_cap-0x01.so` -> IFS `pci_cap-0x01.so.3.0`). */
+    match: "exact" | "soname";
+  }[];
+  /** Removed files NOT found in the IFS table (stale .build? wrong IFS?). */
+  missingInIfs: string[];
+  /** Kept (dead but not removable) files found in the IFS table. */
+  keptMatched: string[];
 }
 
 export interface OptimizerResult {
@@ -42,6 +74,10 @@ export interface OptimizerResult {
   optimizedText: string;
   verificationChecklist: string[];
   warnings: string[];
+  /** Cross-check against the IFS table (only when --ifs was given). */
+  ifsCheck?: IfsCrossCheck;
+  /** Exact command that rebuilds the optimized IFS from the output. */
+  rebuildCommand: string;
 }
 
 const MB = 1024 * 1024;
@@ -124,8 +160,96 @@ export function optimizeBuildfile(
   }
 
   const savingsBytes = removed.reduce((s, r) => s + r.size, 0);
-  const denom = opts.imageBytes ?? diff.image.totalSizeBytes;
+  // Denominator precedence: explicit --image-bytes > --ifs total file
+  // size > the Diff's summed file sizes. A mismatch between
+  // --image-bytes and --ifs is warned — the IFS table is the ground
+  // truth. NOTE: the denominator is totalFileSize (imagefs offset +
+  // image_size = the .ifs file size), NOT imageSize alone — imageSize
+  // excludes the 197,448-byte preboot+startup region on the Gate 1
+  // images, and using it would inflate the headline % (4.86% vs the
+  // published 4.77%).
+  let ifsCheck: IfsCrossCheck | undefined;
+  let denom = diff.image.totalSizeBytes;
+  if (opts.ifs) {
+    denom = opts.ifs.totalFileSize;
+    if (opts.imageBytes !== undefined && opts.imageBytes !== opts.ifs.totalFileSize) {
+      warnings.push(
+        `--image-bytes ${opts.imageBytes} disagrees with the IFS file size ` +
+          `${opts.ifs.totalFileSize} — using --image-bytes`,
+      );
+    }
+  }
+  if (opts.imageBytes !== undefined) denom = opts.imageBytes;
   const savingsPct = denom > 0 ? (savingsBytes / denom) * 100 : 0;
+
+  // Cross-check every removed/kept file against the IFS table (by
+  // basename: mkifs stores files under proc/boot/). A removed file the
+  // IFS never shipped means the .build and the IFS disagree — flag it,
+  // do not silently claim the saving. Stored sizes differ from ELF
+  // sizes for processed ELFs (mkifs strips sections/symbols), so the
+  // stored size is reported, never asserted equal.
+  //
+  // SONAME fallback: mkifs stores a library under its SONAME when the
+  // SONAME is versioned, e.g. .build target `pci_cap-0x01.so` is stored
+  // as `pci_cap-0x01.so.3.0`. An exact-basename miss therefore retries
+  // with the version suffix stripped from BOTH sides (`.so.<digits...>`
+  // -> `.so`). The match kind is recorded per file so the report can
+  // tell an exact match from a SONAME match.
+  if (opts.ifs) {
+    const byBasename = new Map<string, { path: string; size: number }>();
+    for (const e of opts.ifs.entries) {
+      if (e.kind !== "file") continue;
+      const base = e.path.slice(e.path.lastIndexOf("/") + 1);
+      if (!byBasename.has(base)) byBasename.set(base, { path: e.path, size: e.size });
+    }
+    const stripSonameVersion = (name: string): string =>
+      name.replace(/\.so(\.\d+)+$/, ".so");
+    const matched: IfsCrossCheck["matched"] = [];
+    const missingInIfs: string[] = [];
+    for (const r of removed) {
+      const base = r.path.slice(r.path.lastIndexOf("/") + 1);
+      const exact = byBasename.get(base);
+      if (exact) {
+        matched.push({ path: r.path, ifsPath: exact.path, storedSize: exact.size, match: "exact" });
+        continue;
+      }
+      const stripped = stripSonameVersion(base);
+      // Either side may carry the version: .build `pci_cap-0x01.so`
+      // vs IFS `pci_cap-0x01.so.3.0` (real Gate 1 case), or .build
+      // `libjson.so.1` vs IFS `libjson.so.1.2`. Compare the stripped
+      // stems, and require the raw names to differ (exact matches were
+      // handled above). Residual risk: two same-stem different-version
+      // files in one image would collide — none exist in the Gate 1
+      // image, and a collision would surface as a wrong ifsPath, not
+      // as a silent saving.
+      const sonameHit = [...byBasename.entries()].find(
+        ([k]) => k !== base && stripSonameVersion(k) === stripped,
+      );
+      if (sonameHit) {
+        matched.push({
+          path: r.path,
+          ifsPath: sonameHit[1].path,
+          storedSize: sonameHit[1].size,
+          match: "soname",
+        });
+      } else {
+        missingInIfs.push(r.path);
+        warnings.push(
+          `${r.path}: counted as removed but NOT in the IFS table — .build and IFS disagree`,
+        );
+      }
+    }
+    const keptMatched = kept
+      .map((k) => k.path.slice(k.path.lastIndexOf("/") + 1))
+      .filter((b) => byBasename.has(b));
+    ifsCheck = {
+      imageFile: opts.ifsFile,
+      imageSize: opts.ifs.totalFileSize,
+      matched,
+      missingInIfs,
+      keptMatched,
+    };
+  }
 
   const header = [
     `# Optimized by ImageLens (rule-guided Optimizer) — ${diff.image.buildFile}`,
@@ -134,6 +258,13 @@ export function optimizeBuildfile(
       `${savingsPct.toFixed(1)}% of image).`,
     `#   Source: Static-vs-Runtime Diff against live snapshot ${diff.runtime.snapshotTime} ` +
       `(${diff.runtime.processes} processes, ${diff.runtime.distinctLoadedObjects} objects loaded).`,
+    ...(ifsCheck
+      ? [
+          `#   IFS cross-check: ${ifsCheck.matched.length}/${removed.length} removed files ` +
+            `found in the IFS table (${ifsCheck.imageFile ?? "image"}), ` +
+            `${ifsCheck.missingInIfs.length} missing.`,
+        ]
+      : []),
     `#   Each removed line below is commented out with '# IMAGELENS-REMOVE:' —`,
     `#   revert by uncommenting. NOTHING else in this file was changed.`,
     `#   DO NOT SHIP this image before the verification checklist passes:`,
@@ -176,5 +307,7 @@ export function optimizeBuildfile(
       "Only then replace the original .build with the optimized file.",
     ],
     warnings,
+    ...(ifsCheck ? { ifsCheck } : {}),
+    rebuildCommand: `mkifs ${opts.outFile ?? "<optimized.build>"} <image>.ifs`,
   };
 }

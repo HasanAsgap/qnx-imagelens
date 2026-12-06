@@ -1,7 +1,7 @@
 export { diffStaticVsRuntime, summarizeDiff } from "./diff";
 export type { DiffOptions } from "./diff";
 export { optimizeBuildfile } from "./optimizer";
-export type { OptimizeOptions, OptimizerResult } from "./optimizer";
+export type { OptimizeOptions, OptimizerResult, IfsCrossCheck } from "./optimizer";
 export type {
   RuntimeMap,
   RuntimeProcess,

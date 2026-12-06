@@ -285,6 +285,14 @@ Optimized samples/gate0-like.build -> /tmp/gate0-like-optimized.build
 
 The optimized file re-parses with 0 warnings and re-diffs to **0 dead, 0 removable** (verified in `tests/optimizer.test.ts`). Each removed line is commented out with `# IMAGELENS-REMOVE:` — uncomment to revert. The Optimizer never touches entries from included files (line numbers belong to another file) or `[+keeplinked]` entries.
 
+**Cross-check against the real IFS (`--ifs`):** pass the built image and the optimizer verifies every removed file against the real IFS table (same reader as `inspect-ifs`) and uses the IFS file size as the headline % denominator — explicit `--image-bytes` still wins if given. Four of the Gate 1 removals match by SONAME versioned name (`.build` `pci_cap-0x01.so` is stored as `pci_cap-0x01.so.3.0`); a removed file the IFS never shipped is warned, not silently claimed. Verified on the real Gate 1 data (6 Dec 2026): re-running `optimize` on the original `ifs.build` + live snapshot + `ifs.bin` reproduces the frozen `optimized.build` byte-identically (same 11 removals, 518,160 bytes, 4.8%) plus one added header line — **11/11 removed files found in the IFS table (7 exact, 4 by SONAME), 0 missing**:
+
+```bash
+node dist/src/cli.js optimize <ifs.build> \
+  --runtime <snapshot.json> --elf-dir <elf-flat-dir> \
+  --ifs <ifs.bin> --out <optimized.build>
+```
+
 ### Inspect a real IFS image (`inspect-ifs`)
 
 Reads the file table of a real IFS image on the host — no SDP, no target, no `mkifs` log needed. Pass `--json` for the machine-readable table.
@@ -296,7 +304,7 @@ node dist/src/cli.js inspect-ifs output/ifs.bin
 Actual output — **measured on the real Gate 1 optimized image** (10,392,388 bytes):
 
 ```text
-IFS image: 10194940 bytes, 90 dirent(s) (53 files, 8 dirs, 29 symlinks, 0 devices), flags [INO_BITS, SORTED, TRAILER_V2]
+IFS image: 10392388 bytes (file), imagefs 10194940 bytes, 90 dirent(s) (53 files, 8 dirs, 29 symlinks, 0 devices), flags [INO_BITS, SORTED, TRAILER_V2]
   startup: version 1, machine 62, startup_size 196936, stored_size 10391876, imagefs at file offset 197448
   stored file bytes: 10189818 (mkifs strips ELF section/symbol tables — stored size < host ELF size)
   trailer v2: SHA-512 OK, cksum 0x1c63dd34

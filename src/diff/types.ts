@@ -118,20 +118,3 @@ export interface OptimizerRemoved {
   size: number;
   reason: string;
 }
-
-export interface OptimizerResult {
-  schemaVersion: 1;
-  generator: string;
-  originalBuildFile: string;
-  removed: OptimizerRemoved[];
-  /** Dead files deliberately KEPT (not removable) with reasons. */
-  kept: { path: string; reason: string }[];
-  savingsBytes: number;
-  savingsPct: number;
-  /** The optimized .build text (original lines preserved; removed lines
-   * commented out with `# IMAGELENS-REMOVE:`). */
-  optimizedText: string;
-  /** Checks the builder must run after applying (rebuild, re-boot, re-diff). */
-  verificationChecklist: string[];
-  warnings: string[];
-}
