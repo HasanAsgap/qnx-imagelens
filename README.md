@@ -93,6 +93,8 @@ npm run build
 npm test
 ```
 
+Tests: **116/116 passing** (verified 6 Dec 2026, HEAD `ad560ed`).
+
 Optional — regenerate `web/src/data/sample-analysis.json` and the synthetic ELF64 test fixtures by running the compiled CLI:
 
 ```bash
@@ -353,14 +355,21 @@ The original Gate 1 image (10,852,928 bytes) reads as 106 dirents (64 files, 8 d
 │   ├── collector-build.sh           # Cross-compile src/collector/ with qcc (Gate 1, needs D1)
 │   └── gate1-run.sh                 # Full Gate 1 runner: boot → collect → diff → re-boot proof (needs D1)
 ├── tests/
-│   ├── helpers.ts                 # Shared builders/loaders (NOT a test file — avoids double-registered tests)
-│   ├── buildFile.test.ts            # Unit tests for .build parser (samples + edge cases)
-│   ├── elf.test.ts                  # Synthetic ELF64 builder + ELF parser unit tests
+│   ├── helpers.ts                   # Shared builders/loaders (NOT a test file — avoids double-registered tests)
 │   ├── analyzer.test.ts             # End-to-end dependency graph, closure, missing-lib tests
+│   ├── attackSurface.test.ts        # Attack-surface symbol counting
+│   ├── buildFile.test.ts            # Unit tests for .build parser (samples + edge cases)
+│   ├── buildFile-boundary.test.ts   # Boundary cases for .build parser
+│   ├── cli.test.ts                  # CLI smoke tests (diff/optimize end-to-end)
 │   ├── diff.test.ts                 # Diff vs gate0-like ground truth (dead/cold/anomalies)
-│   ├── optimizer.test.ts            # Optimizer removal + round-trip + safety guards
+│   ├── diff-properties.test.ts      # Diff invariants (dead/cold/anomalies properties)
+│   ├── elf.test.ts                  # Synthetic ELF64 builder + ELF parser unit tests
+│   ├── elf-boundary.test.ts         # Boundary cases for ELF parser
+│   ├── fuzz.test.ts                 # Fuzz tests for parser/CLI
+│   ├── gate1Data.test.ts            # Real Gate 1 dataset integrity (A2)
 │   ├── ifs.test.ts                  # IFS table reader (synthetic images + trailer SHA-512)
-│   └── cli.test.ts                  # CLI smoke tests (diff/optimize end-to-end)
+│   ├── optimizer.test.ts            # Optimizer removal + round-trip + safety guards
+│   └── snapshot.test.ts             # Snapshot round-trip + live-map deletion flips (A2)
 ├── samples/
 │   ├── minimal-qemu.build           # Minimal QNX 8.0 QEMU x86_64 sample buildfile
 │   ├── desktop.build                # Fuller sample exercising search/filter/optional/duplicate warn
