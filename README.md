@@ -63,6 +63,12 @@ All numbers below are **measured on the real QNX SDP 8.0 image booted in QEMU** 
 
 **⚠️ Caveat (decided 11 Dec):** removing all 11 at once breaks the cold utility `slog2info` — it `DT_NEEDED`s `libslog2parse.so.1` (a `missing-library` anomaly appears in the re-run Diff). The safe **10-lib variant** (keep `libslog2parse.so.1`) saves **477,232 bytes (4.40%)**. The 10-vs-11 choice is a Day 3 decision (11 Dec), not made here. **Second finding (6 Dec, from the re-boot log):** the optimized image prints `ldd:FATAL: Could not load library libjail.so.1` once at startup — `io-sock` loads `libjail.so.1` at boot. Networking still comes up and all 19 processes are present, but jail enforcement inside `io-sock` may be silently off (unmeasured). Keeping `libjail.so.1` too (a 9-library variant) has no measured rebuild/re-boot evidence yet.
 
+### A publishable QNX 8.0 finding: `DCMD_PROC_MAPINFO` ignores its input
+
+While building the native collector (`src/collector/`), the code assumed the documented iteration convention for `DCMD_PROC_MAPINFO`: set `mi.vaddr` to the search start, each call returns the next mapping at or after it, advance with `vaddr + size`. **That assumption is refuted on QNX 8.0.0 — measured, not guessed.** A probe program (`/tmp/qnx-probe/probe.c`, Gate 1, 5 Dec 2026) issued **12 calls with advancing `vaddr`, including addresses inside `sshd`'s executable and `libsecpol`, and got the SAME first (lowest) mapping every time** (`vaddr=0x1148000000`, size 4096): MAPINFO ignores its input `vaddr` entirely and cannot iterate. The consequence was visible immediately — the run-3 snapshot held exactly **1 map per process** and the Diff reported a false **0 dead**.
+
+The fix, applied the same day: enumerate with **`DCMD_PROC_PAGEDATA`** — one call returns the process's whole page-table map list (`info` = total count; entries are segment chunks, `MAP_ELF`-flagged for ELF mappings); each ELF chunk's object is still resolved with `DCMD_PROC_MAPDEBUG`. Verified live: PAGEDATA returned **47 entries for `sshd`** (executable + 9 libraries + stack/heap), matching **`pidin -f O` exactly**. The full record is `src/collector/PORTING-NOTES.md` assumption 1 (marked REFUTED); the companion codelab (Step 6) and the Devpost draft carry the same finding.
+
 ---
 
 ## Target & Host Environment
