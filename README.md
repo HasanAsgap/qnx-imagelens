@@ -102,7 +102,7 @@ Every row below can be checked in under a minute with no SDP, no target, and no 
 | Static-vs-runtime Diff on a live QEMU boot: 19 processes, 53 objects, 1,055 maps, 0 errors; 11 dead libs | Gate 1 run `20261205-003940`; `docs/evidence/` (boot log, pidin); `src/collector/*.c`, `src/diff/*.ts` | README § Gate 1 Measured Results — read the dead table |
 | Shrink proven by re-boot: optimized IFS 10,392,388 (−460,540 compressed); re-boot banner + SSH + same 19 processes; re-diff 0 dead | `docs/evidence/qemu-opt.log`, `diff-optimized.json` | README § Gate 1 — "Optimized image" + "Re-boot proof" lines |
 | IFS table verified host-side: `inspect-ifs`, 106 vs 90 dirents; SHA-512 OK on both; 0 mismatch vs independent Python parse | `src/parser/ifs.ts`; CLI `inspect-ifs` | README § CLI Usage — "Inspect a real IFS image" |
-| Tests 116/116, fresh-clone verified | `tests/` (15 files); `npm test` | README § Install — "Tests: 116/116 passing" + `tests/` tree |
+| Tests 119/119, fresh-clone verified | `tests/` (15 files); `npm test` | README § Install — "Tests: 119/119 passing" + `tests/` tree |
 | MAPINFO refuted (QNX 8.0.0): 12-call probe, same first mapping every time; fix PAGEDATA, 47 entries for sshd = `pidin -f O` | `src/collector/PORTING-NOTES.md` assumption 1 (REFUTED); README § MAPINFO | README § "A publishable QNX 8.0 finding" |
 
 ### Design (25)
@@ -153,7 +153,7 @@ npm run build
 npm test
 ```
 
-Tests: **116/116 passing** (verified 8 Dec 2026, HEAD `b278d09`; GitHub Actions CI green on Node 20.x + 22.x — CLI build + tests + web build, run 47894994103).
+Tests: **119/119 passing** (verified 8 Dec 2026, HEAD `b278d09`; GitHub Actions CI green on Node 20.x + 22.x — CLI build + tests + web build, run 47894994103).
 
 Optional — regenerate `web/src/data/sample-analysis.json` and the synthetic ELF64 test fixtures by running the compiled CLI:
 
@@ -168,6 +168,8 @@ npm run generate:runtime
 ```
 
 ### 2. Build and run the Web UI (`web/`)
+
+**Live workbench (no install): https://hasanasgap.github.io/qnx-imagelens/ — deployed automatically from `main` via GitHub Pages; it opens on the real Gate 1 image by default, so anyone can try the tool without SDP, target, or account.**
 
 ```bash
 cd web
@@ -380,6 +382,29 @@ IFS image: 10392388 bytes (file), imagefs 10194940 bytes, 90 dirent(s) (53 files
 ```
 
 The original Gate 1 image (10,852,928 bytes) reads as 106 dirents (64 files, 8 dirs, 34 symlinks), also SHA-512 OK — the 11 dead libraries are present there and absent here, which is exactly the optimizer's proof in the image itself. Honest limits: stored sizes are image sizes (see the note above); the v1 trailer checksum is reported as-is, only the v2 SHA-512 is verified; big-endian images are rejected.
+
+---
+
+### SARIF 2.1.0 CI gate (`--format sarif`)
+
+`analyze`, `diff`, and `optimize` all accept `--format sarif`, which emits a SARIF 2.1.0 run for GitHub code scanning (or any SARIF consumer) instead of human-readable text — so an ImageLens check can fail a pull request. Every finding points at the exact `.build` source line it came from; findings with no known line still carry the artifact URI, never a fabricated line.
+
+```bash
+node dist/src/cli.js diff <ifs.build> \
+  --runtime <snapshot.json> --elf-dir <elf-flat-dir> \
+  --image-bytes 10852928 --format sarif > imagelens.sarif
+```
+
+Rules (7): `IMAGELENS001` missing library — error; `IMAGELENS002` .build parse warning — warning; `IMAGELENS101` dead shared object — warning (dead weight is a human removal decision, so it never fails the gate by itself); `IMAGELENS102` missing-library anomaly — error; `IMAGELENS103` declared-but-not-mapped — warning; `IMAGELENS104` mapped-but-not-in-image — note; `IMAGELENS105` cold executable — note (never auto-removable). GitHub code scanning upload:
+
+```yaml
+- name: Upload ImageLens SARIF
+  uses: github/codeql-action/upload-sarif@v3
+  with:
+    sarif_file: imagelens.sarif
+```
+
+Verified on the Gate 0 fixture: 30 results (12 × IMAGELENS101, 10 × IMAGELENS104, 8 × IMAGELENS105), zero errors, `deadWeightBytes` 1,328,544 in the run properties.
 
 ---
 

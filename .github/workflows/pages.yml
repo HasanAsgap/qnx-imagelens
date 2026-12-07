@@ -1,0 +1,55 @@
+# Deploy the ImageLens web workbench to GitHub Pages.
+#
+# The workbench opens on the real Gate 1 image by default (bundled JSON),
+# so the deployed site is a live, zero-setup try-out — the same bar the
+# rival QNX tooling entries set with their Pages-hosted workbenches and
+# codelabs. No SDP, no target, no account needed to open it.
+#
+# Requires Pages enabled with build type "workflow" (one-time repo setting).
+
+name: Deploy workbench to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install web dependencies
+        run: npm ci
+        working-directory: web
+      - name: Build web UI
+        run: npm run build
+        working-directory: web
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

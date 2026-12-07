@@ -8,3 +8,5 @@ export { analyzeImage } from "./analyzer";
 export type { Analysis, GraphNode, GraphEdge, AnalyzerInput } from "./analyzer";
 export { diffStaticVsRuntime, summarizeDiff, optimizeBuildfile } from "./diff";
 export type { RuntimeSnapshot, DiffResult, OptimizerResult } from "./diff";
+export { analysisToSarif, diffToSarif } from "./sarif";
+export { SARIF_VERSION, TOOL_NAME, TOOL_VERSION } from "./sarif";

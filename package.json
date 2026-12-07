@@ -24,6 +24,14 @@
   "license": "MIT",
   "main": "./dist/src/index.js",
   "name": "qnx-imagelens",
+  "files": [
+    "dist/",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/HasanAsgap/qnx-imagelens"
@@ -36,6 +44,7 @@
     "generate:samples": "node scripts/generate-sample-data.mjs",
     "generate:runtime": "node scripts/generate-synthetic-runtime.mjs",
     "parse": "node dist/src/cli.js parse",
+    "prepublishOnly": "npm run build",
     "test": "node --test dist/tests/*.test.js"
   },
   "types": "./dist/src/index.d.ts",

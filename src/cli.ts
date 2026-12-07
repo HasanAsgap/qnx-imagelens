@@ -4,13 +4,16 @@
  * once the SDP is installed — see BUILD-PLAN.md).
  *
  *   imagelens parse    <file.build> [--json]
- *   imagelens analyze  <file.build> [--elf-dir <dir>] [--json]
+ *   imagelens analyze  <file.build> [--elf-dir <dir>] [--json | --format sarif]
  *   imagelens diff     <file.build> --runtime <snapshot.json>
- *                      [--elf-dir <dir>] [--image-bytes N] [--json]
+ *                      [--elf-dir <dir>] [--image-bytes N] [--json | --format sarif]
  *   imagelens optimize <file.build> --runtime <snapshot.json>
  *                      [--elf-dir <dir>] [--ifs <file.ifs>] --out <file>
- *                      [--image-bytes N] [--json]
+ *                      [--image-bytes N] [--json | --format sarif]
  *   imagelens inspect-ifs <file.ifs> [--json]
+ *
+ * --format sarif emits a SARIF 2.1.0 run (see src/sarif.ts) for GitHub
+ * code scanning / CI gates instead of the human-readable text.
  *
  * --ifs: cross-check every removed file against the real IFS table and
  * use the IFS image_size as the headline % denominator (unless
@@ -34,15 +37,16 @@ import * as path from "node:path";
 import { parseBuildFile, parseElf, parseIfs, summarizeIfs } from "./parser";
 import { analyzeImage } from "./analyzer";
 import { diffStaticVsRuntime, summarizeDiff, optimizeBuildfile } from "./diff";
+import { analysisToSarif, diffToSarif } from "./sarif";
 import type { RuntimeSnapshot } from "./diff";
 
 function usage(): never {
   console.error(
     "Usage:\n" +
       "  imagelens parse    <file.build> [--json]\n" +
-      "  imagelens analyze  <file.build> [--elf-dir <dir>] [--json]\n" +
-      "  imagelens diff     <file.build> --runtime <snapshot.json> [--elf-dir <dir>] [--image-bytes N] [--json]\n" +
-      "  imagelens optimize <file.build> --runtime <snapshot.json> [--elf-dir <dir>] [--ifs <file.ifs>] --out <file> [--image-bytes N] [--json]\n" +
+      "  imagelens analyze  <file.build> [--elf-dir <dir>] [--json | --format sarif]\n" +
+      "  imagelens diff     <file.build> --runtime <snapshot.json> [--elf-dir <dir>] [--image-bytes N] [--json | --format sarif]\n" +
+      "  imagelens optimize <file.build> --runtime <snapshot.json> [--elf-dir <dir>] [--ifs <file.ifs>] --out <file> [--image-bytes N] [--json | --format sarif]\n" +
       "  imagelens inspect-ifs <file.ifs> [--json]",
   );
   process.exit(2);
@@ -80,6 +84,12 @@ function main(): void {
   const file = args[1];
   if (!file) usage();
   const asJson = args.includes("--json");
+  const format = flagValue(args, "--format");
+  if (format !== undefined && format !== "sarif") {
+    console.error(`imagelens: --format must be 'sarif' (got '${format}')`);
+    process.exit(2);
+  }
+  const asSarif = format === "sarif";
 
   // inspect-ifs takes a binary IFS image, not a .build file.
   if (cmd === "inspect-ifs") {
@@ -139,7 +149,9 @@ function main(): void {
   const analysis = analyzeImage({ build, elfByPath, sizes });
 
   if (cmd === "analyze") {
-    if (asJson) {
+    if (asSarif) {
+      console.log(JSON.stringify(analysisToSarif(analysis, build, file), null, 2));
+    } else if (asJson) {
       console.log(JSON.stringify(analysis, null, 2));
     } else {
       console.log(`Image: ${file}`);
@@ -179,7 +191,9 @@ function main(): void {
   const diff = diffStaticVsRuntime(analysis, file, runtime, { imageBytes });
 
   if (cmd === "diff") {
-    if (asJson) {
+    if (asSarif) {
+      console.log(JSON.stringify(diffToSarif(diff, build, file), null, 2));
+    } else if (asJson) {
       console.log(JSON.stringify(diff, null, 2));
     } else {
       console.log(summarizeDiff(diff));
@@ -211,7 +225,9 @@ function main(): void {
     outFile: outPath,
   });
   fs.writeFileSync(outPath, result.optimizedText, "utf8");
-  if (asJson) {
+  if (asSarif) {
+    console.log(JSON.stringify(diffToSarif(diff, build, file), null, 2));
+  } else if (asJson) {
     console.log(JSON.stringify({ ...result, optimizedText: undefined, out: outPath }, null, 2));
   } else {
     console.log(`Optimized ${file} -> ${outPath}`);
