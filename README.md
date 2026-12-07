@@ -153,7 +153,7 @@ npm run build
 npm test
 ```
 
-Tests: **116/116 passing** (verified 7 Dec 2026, HEAD `273a669`, fresh-clone cold-run).
+Tests: **116/116 passing** (verified 8 Dec 2026, HEAD `b278d09`; GitHub Actions CI green on Node 20.x + 22.x — CLI build + tests + web build, run 47894994103).
 
 Optional — regenerate `web/src/data/sample-analysis.json` and the synthetic ELF64 test fixtures by running the compiled CLI:
 
