@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    name: Node ${{ matrix.node-version }} — CLI + web
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20.x, 22.x]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - name: Install CLI dependencies
+        run: npm ci
+      - name: Build CLI (TypeScript)
+        run: npm run build
+      - name: Run CLI tests
+        run: npm test
+      - name: Install web dependencies
+        run: npm ci
+        working-directory: web
+      - name: Build web UI (tsc + Vite)
+        run: npm run build
+        working-directory: web

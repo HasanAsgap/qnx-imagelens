@@ -1,5 +1,7 @@
 # QNX ImageLens
 
+[![CI](https://github.com/HasanAsgap/qnx-imagelens/actions/workflows/ci.yml/badge.svg)](https://github.com/HasanAsgap/qnx-imagelens/actions/workflows/ci.yml)
+
 **"See inside your QNX image."**
 
 QNX ImageLens is an open-source, host-based developer workbench (Node.js/TypeScript CLI + React Web UI) built for **QNX 8.0 (QNX Everywhere)**. It parses QNX `.build` / IFS (Image Filesystem) files, reads `x86_64` ELF64 `DT_NEEDED` dependency headers, maps every binary and its transitive closure footprint, flags missing shared libraries before you flash or boot an image, and provides an integrated workbench for launching QNX 8.0 in QEMU and monitoring live `pidin` telemetry.
