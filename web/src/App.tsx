@@ -121,7 +121,7 @@ export default function App() {
             className={`nav-tab ${activeTab === "launcher" ? "active" : ""}`}
             onClick={() => setActiveTab("launcher")}
           >
-            <span>2. QEMU Launcher</span>
+            <span>2. Recorded Boot</span>
             <span className="nav-badge-ok">Gate 1 ✓</span>
           </button>
           <button
@@ -129,7 +129,7 @@ export default function App() {
             className={`nav-tab ${activeTab === "monitor" ? "active" : ""}`}
             onClick={() => setActiveTab("monitor")}
           >
-            <span>3. Live Monitor</span>
+            <span>3. Snapshot Replay</span>
             <span className="nav-badge-ok">Gate 1 ✓</span>
           </button>
         </nav>

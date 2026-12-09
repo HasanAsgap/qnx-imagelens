@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "source": "hidden_files/gate1-20261205-003940/diff-real.json + diff-optimized.json + attack-surface-gate1.json (Gate 1, run 5, 5 Dec 2026)",
+  "source": "hidden_files/gate1-20261205-003940/diff-real.json + diff-optimized.json + attack-surface-gate1.json (Gate 1, run 5, 5 Dec 2026) + hidden_files/fix-a8/rediff-9lib.json + rediff-second.json (9-lib shipped + second image, 10 Dec 2026)",
   "image": {
     "bytes": 10852928,
     "sha256": "4a72434d0a78597d274c2ba079e1e6ff18b61672b4a7aa961429b83d2c91d265",
@@ -104,6 +104,60 @@
     ],
     "rebootMappedNotInImageCount": 22
   },
+  "shipped": {
+    "removedLibs": 9,
+    "bytesUncompressed": 451952,
+    "pctOfIfs": 4.16,
+    "ifsBytes": 10453972,
+    "deltaCompressedBytes": 398956,
+    "symbolsRemoved": 441,
+    "symbolsFunc": 411,
+    "symbolsObject": 12,
+    "symbolsNotype": 18,
+    "symbolsPct": 3.5,
+    "rebootFatalLines": [],
+    "rebootMissingLibraryAnomalies": [],
+    "rebootWarnings": [],
+    "rebootDeadVerdicts": 2,
+    "rebootDeadKept": ["lib/libslog2parse.so.1", "lib/libjail.so.1"],
+    "fixpoint": true,
+    "kept": [
+      {
+        "name": "libslog2parse.so.1",
+        "size": 40928,
+        "reason": "DT_NEEDED by cold bin/slog2info — the Optimizer's closure guard keeps it"
+      },
+      {
+        "name": "libjail.so.1",
+        "size": 25280,
+        "reason": "loaded at runtime by disk-loaded io-sock — kept via --protect (removing it prints ldd:FATAL)"
+      }
+    ],
+    "comparison10lib": {
+      "removedLibs": 10,
+      "bytesUncompressed": 477232,
+      "pctOfIfs": 4.4,
+      "ifsBytes": 10429268,
+      "deltaCompressedBytes": 423660,
+      "symbolsRemoved": 458,
+      "note": "still removes libjail.so.1, so the same ldd:FATAL is expected; no separate 10-lib boot log was captured"
+    },
+    "secondImage": {
+      "buildFile": "second.build",
+      "ifsBytes": 10400844,
+      "rebootDead": 0,
+      "rebootRemovable": 0,
+      "rebootWarnings": [],
+      "rebootMissingLibraryAnomalies": [
+        {
+          "kind": "missing-library",
+          "subject": "libslog2parse.so.1",
+          "detail": "DT_NEEDED by bin/slog2info but no file of that name is in the image"
+        }
+      ],
+      "rebootFatalLines": ["ldd:FATAL: Could not load library libjail.so.1"]
+    }
+  },
   "attackSurface": {
     "removed": 467,
     "func": 434,
@@ -120,6 +174,6 @@
     "rebootMaps": 1065,
     "rebootGeneratedIso": "2026-12-05T00:40:59Z"
   },
-  "disclosure": "11 dead libraries (518,160 bytes, 4.77%) \u2014 including libslog2parse.so.1 (40,928 bytes), needed only by the cold utility slog2info, which never ran during the snapshot. If you use slog2info, keep that library: the safe 10-library saving is 477,232 bytes (4.40%).",
-  "bootLogFinding": "The optimized image boots to 'Startup complete' with the same 19 processes and SSH up \u2014 but its serial log shows one boot-time error the original log does not: 'ldd:FATAL: Could not load library libjail.so.1'. The loader is io-sock (network stack, started by startup.sh), which dlopens libjail at startup; no image ELF declares DT_NEEDED libjail.so.1. io-sock still runs (pid 167948 in both snapshots) and networking works, so the failure is non-fatal here \u2014 but jail enforcement inside io-sock may be silently off; that impact is unmeasured. Keeping libjail.so.1 (25,280 bytes) would avoid this error; that 9-library variant has no measured rebuild/re-boot evidence yet."
+  "disclosure": "11 dead libraries found (518,160 bytes, 4.77%). The shipped variant removes 9 of them (451,952 bytes, 4.16%, 441 symbols): libslog2parse.so.1 (40,928 bytes) is kept because cold slog2info DT_NEEDEDs it, and libjail.so.1 (25,280 bytes) is kept because io-sock loads it at runtime \u2014 removing it prints ldd:FATAL at boot. The 10-library variant (keeps only libslog2parse.so.1) saves 477,232 bytes (4.40%).",
+  "bootLogFinding": "The shipped 9-library image boots to 'Startup complete' with the same 19 processes, SSH up, and 0 ldd:FATAL; its re-diff has 0 missing-library anomalies. The 11-library comparison image also boots \u2014 but its serial log shows one boot-time error the original log does not: 'ldd:FATAL: Could not load library libjail.so.1'. The loader is io-sock (network stack), which dlopens libjail at startup; no image ELF declares DT_NEEDED libjail.so.1. io-sock still runs (pid 167948 in both snapshots) and networking works, so the failure is non-fatal here \u2014 but jail enforcement inside io-sock may be silently off; that impact is unmeasured. That is why the shipped variant keeps libjail.so.1."
 }

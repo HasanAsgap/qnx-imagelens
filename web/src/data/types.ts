@@ -99,6 +99,7 @@ export interface Gate1DiffData {
   deadRows: Gate1DeadRow[];
   savings: { bytesUncompressed: number; pctOfIfs: number };
   coldBinaries: string[];
+  /** 11-lib comparison variant (Gate 1, 5–6 Dec 2026) — kept for comparison only. */
   optimized: {
     ifsBytes: number;
     deltaCompressedBytes: number;
@@ -106,6 +107,46 @@ export interface Gate1DiffData {
     rebootWarnings: string[];
     rebootMissingLibraryAnomalies: { kind: string; subject: string; detail: string }[];
     rebootMappedNotInImageCount: number;
+  };
+  /** 9-lib shipped variant (10 Dec 2026) — the headline result. */
+  shipped: {
+    removedLibs: number;
+    bytesUncompressed: number;
+    pctOfIfs: number;
+    ifsBytes: number;
+    deltaCompressedBytes: number;
+    symbolsRemoved: number;
+    symbolsFunc: number;
+    symbolsObject: number;
+    symbolsNotype: number;
+    symbolsPct: number;
+    rebootFatalLines: string[];
+    rebootMissingLibraryAnomalies: { kind: string; subject: string; detail: string }[];
+    rebootWarnings: string[];
+    /** Dead verdicts in the shipped re-diff — exactly the guard-kept libs. */
+    rebootDeadVerdicts: number;
+    rebootDeadKept: string[];
+    /** Re-running the Optimizer with the same guards removes 0 more. */
+    fixpoint: boolean;
+    kept: { name: string; size: number; reason: string }[];
+    comparison10lib: {
+      removedLibs: number;
+      bytesUncompressed: number;
+      pctOfIfs: number;
+      ifsBytes: number;
+      deltaCompressedBytes: number;
+      symbolsRemoved: number;
+      note: string;
+    };
+    secondImage: {
+      buildFile: string;
+      ifsBytes: number;
+      rebootDead: number;
+      rebootRemovable: number;
+      rebootWarnings: string[];
+      rebootMissingLibraryAnomalies: { kind: string; subject: string; detail: string }[];
+      rebootFatalLines: string[];
+    };
   };
   attackSurface: {
     removed: number;
@@ -175,6 +216,13 @@ export interface Gate1BootLogData {
     lines: string[];
   };
   optimized: {
+    label: string;
+    processCountAtBanner: number;
+    fatalLines: string[];
+    lines: string[];
+  };
+  /** Shipped 9-lib re-boot (10 Dec 2026) — 0 ldd:FATAL. */
+  shipped: {
     label: string;
     processCountAtBanner: number;
     fatalLines: string[];

@@ -1,0 +1,24 @@
+Optimized /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate1-20261205-003940/elf-flat/ifs.build -> /home/hatch/workspace/goals/qnx-global-hackathon/repo/docs/evidence/optimized-9lib.build
+  removed 9 dead shared object(s), saving 451952 bytes (4.2% of image)
+  - lib/dll/pci/pci_cap-0x01.so (28216 bytes)
+  - lib/dll/pci/pci_cap-0x05.so (29352 bytes)
+  - lib/dll/pci/pci_cap-0x10.so (39400 bytes)
+  - lib/dll/pci/pci_strings.so (26208 bytes)
+  - lib/libpci_hw_common.so.3.0 (94984 bytes)
+  - lib/dll/fs-dos.so (111968 bytes)
+  - lib/libslog2shim.so.1 (17352 bytes)
+  - lib/libjson.so.1 (46912 bytes)
+  - fs-qtd.so (57560 bytes)
+  kept (dead but not removable): 2
+  ! lib/libjail.so.1: protected: runtime-observed load (no DT_NEEDED edge exists — dlopen/lazy load by a disk service or at runtime); removing it breaks the boot (Gate 1: libjail.so.1, io-sock, ldd:FATAL on re-boot)
+  ! lib/libslog2parse.so.1: Diff says removable, but DT_NEEDED by surviving bin/slog2info (cold) — keeping it: a cold binary may run later and break without it
+  IFS cross-check (/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate1-20261205-003940/mkqnximage-out/output/ifs.bin): 9/9 removed files found in the IFS table (4 by SONAME versioned name), 0 missing
+  rebuild: mkifs /home/hatch/workspace/goals/qnx-global-hackathon/repo/docs/evidence/optimized-9lib.build <image>.ifs
+  verification checklist (run before shipping this image):
+    [ ] Rebuild the image: mkifs <optimized.build> <image>.ifs
+    [ ] Re-boot in QEMU; confirm the same process set comes up (pidin).
+    [ ] Re-run the collector (--once) and 'imagelens diff'; confirm zero regression.
+    [ ] Confirm no new missing-library anomaly appears in the re-run Diff.
+    [ ] Only then replace the original .build with the optimized file.
+WARN: lib/libjail.so.1: kept — on the protected list (runtime load)
+WARN: lib/libslog2parse.so.1: kept — DT_NEEDED by surviving bin/slog2info (cold)

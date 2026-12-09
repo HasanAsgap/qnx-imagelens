@@ -4,7 +4,7 @@
 
 **"See inside your QNX image."**
 
-QNX ImageLens is an open-source, host-based developer workbench (Node.js/TypeScript CLI + React Web UI) built for **QNX 8.0 (QNX Everywhere)**. It parses QNX `.build` / IFS (Image Filesystem) files, reads `x86_64` ELF64 `DT_NEEDED` dependency headers, maps every binary and its transitive closure footprint, flags missing shared libraries before you flash or boot an image, and provides an integrated workbench for launching QNX 8.0 in QEMU and monitoring live `pidin` telemetry.
+QNX ImageLens is an open-source, host-based developer workbench (Node.js/TypeScript CLI + React Web UI) built for **QNX 8.0 (QNX Everywhere)**. It parses QNX `.build` / IFS (Image Filesystem) files, reads `x86_64` ELF64 `DT_NEEDED` dependency headers, maps every binary and its transitive closure footprint, flags missing shared libraries before you flash or boot an image, and provides an integrated workbench with the recorded QEMU boot log and snapshot-replay views of the live `pidin` telemetry.
 
 ---
 
@@ -17,9 +17,9 @@ Other QNX hackathon tools focus on orthogonal workflows — for example, **RT-La
 **QNX ImageLens focuses on static image visibility and dependency analysis first:**
 - **`.build` / IFS Parser (`src/parser/buildFile.ts`)** — Zero-dependency TypeScript parser supporting `.bootstrap` and `.script` blocks, `[search=...]`, recursive `include`, `[type=link|dir]`, `[perms/uid/gid/optional/filter/data]`, backslash continuations, comments, and non-fatal diagnostics (duplicate targets, unknown attributes, missing includes).
 - **ELF64 `DT_NEEDED` Parser (`src/parser/elf.ts`)** — Pure TypeScript little-endian ELF64 reader that walks `PT_LOAD` and `PT_DYNAMIC` program headers to extract `DT_NEEDED` and `DT_SONAME` without requiring native bindings or external host tools.
-- **IFS File-Table Reader (`src/parser/ifs.ts`, CLI `inspect-ifs`)** — Host-side reader for a real IFS image: startup header → `imagefs` header → directory of `image_dirent` entries, with trailer SHA-512 verification. Verified on both Gate 1 images: original 10,852,928 bytes = 106 dirents (64 files, 8 dirs, 34 symlinks), optimized 10,392,388 bytes = 90 dirents (53 files, 8 dirs, 29 symlinks) — all 11 dead libraries present in the first, absent in the second; SHA-512 OK on both. Stored sizes are the sizes in the image (mkifs strips ELF section/symbol tables, so a stored ELF is smaller than its host file).
+- **IFS File-Table Reader (`src/parser/ifs.ts`, CLI `inspect-ifs`)** — Host-side reader for a real IFS image: startup header → `imagefs` header → directory of `image_dirent` entries, with trailer SHA-512 verification. Verified on the Gate 1 images: original 10,852,928 bytes = 106 dirents (64 files, 8 dirs, 34 symlinks); shipped 9-library image 10,453,972 bytes = 92 dirents (55 files, 8 dirs, 29 symlinks); 11-library comparison image 10,392,388 bytes = 90 dirents (53 files, 8 dirs, 29 symlinks) — all 11 dead libraries present in the first, 9 absent in the shipped image, all 11 absent in the comparison image; SHA-512 OK on all three. Stored sizes are the sizes in the image (mkifs strips ELF section/symbol tables, so a stored ELF is smaller than its host file).
 - **Dependency Graph, Closure Sizes & Missing-Library Detector (`src/analyzer.ts`)** — Computes cycle-safe transitive closure byte sizes per file and flags every `DT_NEEDED` shared library that no file in the `.build` provides.
-- **Interactive React Workbench (`web/`)** — Single-page developer console featuring an interactive SVG layered dependency graph (highlighting missing libraries in red), pure-SVG treemap + self-vs-closure size bars, searchable file/directive inventory, local CLI JSON import, and disabled QEMU Launcher + Live `pidin` Monitor shells ready for SDP 8.0 integration.
+- **Interactive React Workbench (`web/`)** — Single-page developer console featuring an interactive SVG layered dependency graph (highlighting missing libraries in red), pure-SVG treemap + self-vs-closure size bars, searchable file/directive inventory, local CLI JSON import, plus Recorded Boot (verbatim Gate 1 serial logs: original, 11-library comparison, and shipped 9-library re-boot with 0 `ldd:FATAL`) and Snapshot Replay of the recorded `pidin` snapshots — live launch/monitor need a host backend and stay honestly disabled.
 
 ---
 
@@ -27,32 +27,32 @@ Other QNX hackathon tools focus on orthogonal workflows — for example, **RT-La
 
 | Component | Status | Notes |
 |---|---|---|
-| `.build` / IFS parser (`src/parser/buildFile.ts`) | **Built & tested** | Tested against 4 sample `.build` files (24/24 unit tests green, incl. `boot = {` / `startup-script = {` from the real mkqnximage output) |
+| `.build` / IFS parser (`src/parser/buildFile.ts`) | **Built & tested** | Tested against 4 sample `.build` files (28/28 parser unit tests green, incl. `boot = {` / `startup-script = {` from the real mkqnximage output; the real `ifs.build`, `second.build` and `optimized-9lib.build` all parse with 0 warnings) |
 | ELF64 `DT_NEEDED` parser (`src/parser/elf.ts`) | **Built & tested** | Tested against synthetic little-endian `x86_64` ELF64 binaries |
 | Dependency graph, closure sizes & missing-lib detector (`src/analyzer.ts`) | **Built & tested** | CLI `parse`, `analyze`, `diff`, `optimize` commands operational |
-| Static-vs-Runtime Diff + Optimizer (`src/diff/`) | **Built & tested — Gate 1 PASSED 5 Dec 2026** | Measured on a live QEMU boot of the real QNX SDP 8.0 image (IFS 10,852,928 bytes, sha256-verified): **11 dead shared objects, 518,160 bytes (4.77% of the IFS)**, 467 exported symbols removed (3.7% of 12,734), optimized IFS 10,392,388 bytes (460,540 bytes smaller compressed), 9 cold binaries reported-not-removed, 22 mapped-but-not-in-image anomalies, re-boot verified and re-diff 0 dead. Caveat: removing all 11 breaks the cold utility `slog2info` (it `DT_NEEDED`s `libslog2parse.so.1`); a safe 10-lib variant saves 477,232 bytes (4.40%) — the headline choice was decided 6 Dec 2026: **11-lib + disclosure** (the 10-lib fallback still awaits a measured rebuild/re-boot, planned 11 Dec). Second finding (6 Dec): the optimized boot log shows one `ldd:FATAL: Could not load library libjail.so.1` (io-sock loads it at startup; networking still works, impact unmeasured). The `gate0-like` fixture is a synthetic model only (see the CLI examples below). |
-| Native target collector (`src/collector/`, C) | **Built & run live — Gate 1, 5 Dec 2026** | `/proc` walk + `devctl()` snapshot + `/dev/imagelens` resmgr, cross-compiled with `qcc -Vgcc_ntox86_64`; collected a live 19-process snapshot (1,055 maps) from the QEMU target. |
+| Static-vs-Runtime Diff + Optimizer (`src/diff/`) | **Built & tested — Gate 1 PASSED 5 Dec 2026** | Measured on live QEMU boots of the real QNX SDP 8.0 image (IFS 10,852,928 bytes, sha256-verified): **11 dead shared objects found, 518,160 bytes (4.77% of the IFS)**. **Shipped variant: 9 libraries removed, 451,952 bytes (4.16%), 441 exported symbols (3.5% of 12,734)** — IFS 10,453,972 bytes (398,956 bytes smaller compressed), re-boot 0 `ldd:FATAL`, re-diff 0 `[missing-lib]` anomalies, 0 parser warnings, and the Optimizer run again on the shipped image with the same guards removes 0 more (fixpoint). The other two dead libraries are kept by the Optimizer's safety guards: `libslog2parse.so.1` is `DT_NEEDED` by cold `slog2info`, and `libjail.so.1` is loaded at runtime by disk-loaded `io-sock` (removing it prints `ldd:FATAL` at boot). 10-lib comparison variant measured too (477,232 bytes, 4.40%, IFS 10,429,268 bytes) — it still removes `libjail.so.1`, so the same `ldd:FATAL` is expected; no separate 10-lib boot log was captured. 9 cold binaries reported-not-removed, 22 mapped-but-not-in-image anomalies. The `gate0-like` fixture is a synthetic model only (see the CLI examples below). |
+| Native target collector (`src/collector/`, C) | **Built & run live — Gate 1, 5 Dec 2026** | `/proc` walk + `devctl()` snapshot, cross-compiled with `qcc -Vgcc_ntox86_64`; collected a live 19-process snapshot (1,055 maps) from the QEMU target. Gate 1 ran the collector with `--once` (snapshot mode, no daemon); the `/dev/imagelens` resmgr (`resmgr.c/.h`, `--serve` mode) is implemented in code and not yet run live — see the resmgr row below. |
 | Gate 1 scripts (`tools/`) | **Executed — Gate 1 PASSED 5 Dec 2026, 07:45 WIB** | `restore-qnx-env.sh`, `collector-build.sh`, `gate1-run.sh` — full run: boot → collect → diff → optimize → re-boot proof (see `tools/README-GATE1.md`). |
-| React Web UI (`web/`) | **Built & verified — Gate 1 data live 6 Dec 2026** | Opens on the REAL Gate 1 image by default (`web/src/data/gate1-analysis.json`: 83 files, 128 DT_NEEDED edges, 0 missing libs — CLI output on the real `.build` + sysroot ELFs). Gate 1 Diff view (11 dead, 518,160 B, re-boot 0 dead, both disclosures), Live Monitor with recorded-snapshot Replay (19 processes, 1,055 → 1,065 maps) + cross-link to the Inspector, QEMU Launcher with the verbatim recorded boot logs (incl. the `ldd:FATAL libjail.so.1` finding). Sample datasets remain, still labelled synthetic. |
+| React Web UI (`web/`) | **Built & verified — Gate 1 data live 6 Dec 2026** | Opens on the REAL Gate 1 image by default (`web/src/data/gate1-analysis.json`: 83 files, 128 DT_NEEDED edges, 0 missing libs — CLI output on the real `.build` + sysroot ELFs). Gate 1 Diff view (11 dead found, 518,160 B; shipped 9-lib: re-boot 0 `ldd:FATAL`, re-diff 0 `[missing-lib]`, both disclosures), Live Monitor with recorded-snapshot Replay (19 processes, 1,055 → 1,065 maps) + cross-link to the Inspector, QEMU Launcher with the verbatim recorded boot logs (incl. the `ldd:FATAL libjail.so.1` finding in the 11-lib comparison log). Sample datasets remain, still labelled synthetic. |
 | Real QNX SDP 8.0 image parsing (`mkqnximage` + real ELFs) | **Done — Gate 1, 5 Dec 2026** | Real 10,852,928-byte IFS parsed; Diff + Optimizer run against the live runtime snapshot (see Gate 1 results above). |
-| One-click QEMU launcher & live `pidin` SSH monitor | **UI shell ready — SDP 8.0 integration pending** | Explicitly disabled in UI with zero fake live data |
-| Optional target-side C probe (`/dev/imagelens` resmgr) | **Stretch — future work** | Native `qcc` cross-compile (`ChannelCreate` / `MsgSend`) if MVP is ahead of schedule |
+| One-click QEMU launcher & live `pidin` SSH monitor | **Recorded Boot + Snapshot Replay live in UI** | Verbatim Gate 1 boot logs (original, 11-lib comparison, shipped 9-lib) and recorded `pidin` snapshot replay (19 processes, 1,055 → 1,065 maps); live launch/monitor need a host backend and stay honestly disabled with zero fake live data |
+| Optional target-side C probe (`/dev/imagelens` resmgr) | **Implemented in code, not yet run live** | `resmgr.c/.h` (`ChannelCreate` / `MsgSend`) + `--serve` mode; Gate 1 used `--once` snapshot mode, so no resmgr was running on the target during the measured runs. A live `--serve` run is a next step. |
 
 
 ### What ImageLens proves — and what it does not
 
 ImageLens audits the image against runtime reality. It does **not** audit the trusted computing base itself — the microkernel (`procnto-smp-instr`), `startup`, and the boot chain are trusted inputs, and ImageLens never claims they are safe. What it proves, on the real Gate 1 image:
 
-- **What ships vs what runs.** The static list (83 image files, 128 `DT_NEEDED` edges) is reconciled against a live snapshot (19 processes, 53 loaded objects, 1,055 maps) — the difference is the dead set, and the removal is proven safe by rebuilding, re-booting, and re-diffing to 0 dead.
+- **What ships vs what runs.** The static list (83 image files, 128 `DT_NEEDED` edges) is reconciled against a live snapshot (19 processes, 53 loaded objects, 1,055 maps) — the difference is the dead set, and the removal is proven safe by rebuilding, re-booting, and re-diffing to 0 removable beyond the two guard-kept libraries.
 - **The image's own table.** `inspect-ifs` reads the IFS file table plus the SHA-512 trailer and cross-checks it against an independent Python parse (0 mismatch on both Gate 1 images) — a consistency check on the image itself, not just on the `.build` recipe.
-- **Measured attack surface, not a checklist.** The 467 removed symbols are counted from the real sysroot libraries with `readelf` and reconciled against the live snapshot — a runtime remainder, not a static list.
+- **Measured attack surface, not a checklist.** The 441 removed symbols (shipped 9-lib variant) are counted from the real sysroot libraries with `readelf` and reconciled against the live snapshot — a runtime remainder, not a static list. The 11 found libraries carry 467 symbols; the other 26 belong to the two kept libraries.
 
 What it does **not** do:
 
 - **It does not verify the build tools.** `mkifs` / `mkqnximage`, `dumpifs`, and Momentics are trusted inputs. What ImageLens does instead is reconcile their outputs against each other — the `mkifs` build log and the CLI parser agree byte-for-byte on the file list. Those tools show you the image *or* the runtime; ImageLens is the reconciliation of the two.
 - **It is not an SBOM, and does not replace one.** An SBOM says what is *inside* an image (components and known vulnerabilities); ImageLens says what can be *removed* (runtime-proven dead weight). Both matter: a peer SBOM audit of a default QNX 8.0 image reported 74 vulnerability matches inside it; ImageLens found 518,160 bytes that need not be in the image at all.
 - **It does not shrink the kernel TCB.** The kernel TCB is unchanged by removing user-space libraries. The saving is real — fewer shipped bytes, fewer exported symbols an attacker could reach, less to flash, update, and audit — but it is a smaller *image*, not a smaller *kernel*.
-- **One snapshot window, one image.** The dead set comes from a single snapshot window (cold binaries are reported, never auto-removed) and a single validated image (the `mkqnximage` default). A second-image validation is listed under What's next.
+- **One snapshot window, two images.** The dead set comes from a single snapshot window (cold binaries are reported, never auto-removed). Two images are validated end-to-end: the `mkqnximage` default image and a second stock image plus a custom hello app (0 dead / 0 removable / 0 warnings on re-diff — see the Gate 1 section). A longer observation window (Snapshot-Replay) is still the honest way to grow the dead set beyond 11.
 - **No LLM or AI inside the tool.** There are no model calls in `src/` or `web/src/`. The innovation is methodological: the static-vs-runtime diff, the rule-guided optimizer with fail-closed rules, and two publishable QNX 8.0 findings (MAPINFO refuted; the SONAME run-4 fix).
 
 ---
@@ -77,11 +77,11 @@ All numbers below are **measured on the real QNX SDP 8.0 image booted in QEMU** 
 | `libjail.so.1` | 25,280 |
 | `libslog2shim.so.1` | 17,352 |
 
-**Attack surface:** removing those 11 files removes **467 exported symbols (3.7% of the 12,734 exported symbols in the image's 50 ELF files)** — 434 FUNC + 13 OBJECT + 20 NOTYPE.
+**Attack surface:** the 11 found files carry **467 exported symbols (3.7% of the 12,734 exported symbols in the image's 50 ELF files)** — 434 FUNC + 13 OBJECT + 20 NOTYPE. The **shipped 9-library variant removes 441 of them (411 FUNC + 12 OBJECT + 18 NOTYPE, 3.5% of 12,734)** — the other 26 belong to the two kept libraries.
 
-**Optimized image:** 10,392,388 bytes — **460,540 bytes smaller** (compressed) than the original 10,852,928 bytes; 72 files (83 − 11). **Re-boot proof:** the optimized image boots in QEMU (banner, PCI, mount, SSH all up), `pidin` shows the same process set, and a re-run Diff reports **0 dead, 0 inconsistencies**.
+**Shipped image (9-library variant):** 10,453,972 bytes — **398,956 bytes smaller** (compressed) than the original 10,852,928 bytes; 74 files (83 − 9), 92 dirents (55 files, 8 dirs, 29 symlinks), SHA-512 OK. **Re-boot proof:** the shipped image boots in QEMU (banner, `Startup complete`, PCI, mount, SSH all up, 0 `ldd:FATAL`), `pidin` shows the same 19 processes, and a re-run Diff reports **0 `[missing-lib]` anomalies and 0 parser warnings** — the only dead verdicts are the two kept libraries themselves, and re-running the Optimizer with the same guards removes **0 more** (fixpoint). **Comparison image (11-library variant):** 10,392,388 bytes — 460,540 bytes smaller compressed; 72 files (83 − 11). Its re-boot prints one `ldd:FATAL: Could not load library libjail.so.1` and its re-diff flags one `[missing-lib]` anomaly (`libslog2parse.so.1`, needed by `slog2info`) — that is why it is kept for comparison only and not shipped. **Second image validated:** a stock `mkqnximage` image plus a custom hello app was built, optimized the same way (all 11 dead removed), booted, and diffed end-to-end: parse 0 warnings, re-diff 0 dead / 0 removable / 0 warnings. It reproduces both known edges (1 `ldd:FATAL libjail.so.1` at boot, 1 `[missing-lib]` anomaly for `libslog2parse.so.1`) — independent confirmation that the two caveats are systematic, and that keeping those two libraries is the fix.
 
-**⚠️ Caveat (decided 6 Dec 2026 — headline is 11-lib + disclosure):** removing all 11 at once breaks the cold utility `slog2info` — it `DT_NEEDED`s `libslog2parse.so.1` (a `missing-library` anomaly appears in the re-run Diff). The safe **10-lib variant** (keep `libslog2parse.so.1`) saves **477,232 bytes (4.40%)**; its measured rebuild/re-boot evidence is still pending (planned 11 Dec). **Second finding (6 Dec, from the re-boot log):** the optimized image prints `ldd:FATAL: Could not load library libjail.so.1` once at startup — `io-sock` loads `libjail.so.1` at boot. Networking still comes up and all 19 processes are present, but jail enforcement inside `io-sock` may be silently off (unmeasured). Keeping `libjail.so.1` too (a 9-library variant) has no measured rebuild/re-boot evidence yet.
+**⚠️ Two caveats, printed next to the headline numbers:** (1) removing all 11 at once breaks the cold utility `slog2info` — it `DT_NEEDED`s `libslog2parse.so.1` (a `missing-library` anomaly appears in the 11-lib re-run Diff). The **10-lib variant** (keep `libslog2parse.so.1` only) saves **477,232 bytes (4.40%)**, IFS 10,429,268 bytes measured — but it still removes `libjail.so.1`, so the same `ldd:FATAL` is expected (no separate 10-lib boot log was captured). (2) The 11-lib re-boot log prints `ldd:FATAL: Could not load library libjail.so.1` once at startup — `io-sock` loads `libjail.so.1` at boot. Networking still comes up and all 19 processes are present, but jail enforcement inside `io-sock` may be silently off (unmeasured). **The shipped 9-lib variant keeps both libraries and its re-boot log has 0 `ldd:FATAL`; its re-diff has 0 `[missing-lib]` anomalies.** 'Re-booted clean' means: banner, `Startup complete`, SSH, same 19 processes, 0 `ldd:FATAL`, re-diff 0 removable beyond the two kept libraries — measured on the shipped 9-lib image (10 Dec 2026).
 
 ### A publishable QNX 8.0 finding: `DCMD_PROC_MAPINFO` ignores its input
 
@@ -100,9 +100,9 @@ Every row below can be checked in under a minute with no SDP, no target, and no 
 | Claim | Evidence | Verify in <1 min |
 |---|---|---|
 | Static-vs-runtime Diff on a live QEMU boot: 19 processes, 53 objects, 1,055 maps, 0 errors; 11 dead libs | Gate 1 run `20261205-003940`; `docs/evidence/` (boot log, pidin); `src/collector/*.c`, `src/diff/*.ts` | README § Gate 1 Measured Results — read the dead table |
-| Shrink proven by re-boot: optimized IFS 10,392,388 (−460,540 compressed); re-boot banner + SSH + same 19 processes; re-diff 0 dead | `docs/evidence/qemu-opt.log`, `diff-optimized.json` | README § Gate 1 — "Optimized image" + "Re-boot proof" lines |
-| IFS table verified host-side: `inspect-ifs`, 106 vs 90 dirents; SHA-512 OK on both; 0 mismatch vs independent Python parse | `src/parser/ifs.ts`; CLI `inspect-ifs` | README § CLI Usage — "Inspect a real IFS image" |
-| Tests 119/119, fresh-clone verified | `tests/` (15 files); `npm test` | README § Install — "Tests: 119/119 passing" + `tests/` tree |
+| Shrink proven by re-boot: shipped 9-lib IFS 10,453,972 (−398,956 compressed), 0 `ldd:FATAL`; re-boot banner + SSH + same 19 processes; re-diff 0 `[missing-lib]`, 0 warnings; optimizer fixpoint (re-run with same guards removes 0). 11-lib comparison: 10,392,388 (−460,540), 1 `ldd:FATAL`, 1 `[missing-lib]` — kept in `docs/evidence/` only | `docs/evidence/qemu-9lib.log`, `rediff-9lib.json`, `optimized-9lib.build` | README § Gate 1 — "Shipped image" + "Re-boot proof" lines |
+| IFS table verified host-side: `inspect-ifs`, 106 vs 92 dirents (shipped 9-lib) / 90 (11-lib comparison); SHA-512 OK on all three; 0 mismatch vs independent Python parse | `src/parser/ifs.ts`; CLI `inspect-ifs`; `docs/evidence/inspect-ifs-9lib.txt` | README § CLI Usage — "Inspect a real IFS image" |
+| Tests 128/128, fresh-clone verified | `tests/` (15 files); `npm test` | README § Install — "Tests: 128/128 passing" + `tests/` tree |
 | MAPINFO refuted (QNX 8.0.0): 12-call probe, same first mapping every time; fix PAGEDATA, 47 entries for sshd = `pidin -f O` | `src/collector/PORTING-NOTES.md` assumption 1 (REFUTED); README § MAPINFO | README § "A publishable QNX 8.0 finding" |
 
 ### Design (25)
@@ -110,18 +110,18 @@ Every row below can be checked in under a minute with no SDP, no target, and no 
 | Claim | Evidence | Verify in <1 min |
 |---|---|---|
 | Try-out without SDP: workbench opens on the real Gate 1 image by default (83 files, 128 edges, 0 missing); no SDP, no target, no account | `web/src/data/gate1-analysis.json` (default dataset) | `cd web && npm install && npm run dev` → http://127.0.0.1:5173 — opens on Gate 1 |
-| Honest UI, no fake live data: QEMU Launcher + Live Monitor are disabled shells; boot logs are verbatim recordings; disclosures sit next to the numbers | `web/src/` panels; `web/src/data/gate1-bootlog.json` | Open the workbench — "GATE 1 — REAL QNX 8.0 IMAGE" badge + disabled live buttons |
-| Optimizer is reversible: `optimized.build` comments out exactly 11 lines (`# IMAGELENS-REMOVE:`); otherwise byte-identical | `src/diff/optimizer.ts`; `docs/evidence/optimized.build` | README § CLI Usage — "Optimize" example |
+| Honest UI, no fake live data: Recorded Boot + Snapshot Replay panels show verbatim Gate 1 logs and snapshots (original / 11-lib / shipped 9-lib); live launch/monitor stay honestly disabled; disclosures sit next to the numbers | `web/src/` panels; `web/src/data/gate1-bootlog.json` | Open the workbench — "GATE 1 — REAL QNX 8.0 IMAGE" badge + "RECORDED BOOT" badge |
+| Optimizer is reversible: `optimized-9lib.build` comments out exactly the 9 shipped lines (`# IMAGELENS-REMOVE:`); otherwise byte-identical. The 11-lib comparison build is in `docs/evidence/optimized.build` | `src/diff/optimizer.ts`; `docs/evidence/optimized-9lib.build` | README § CLI Usage — "Optimize" example |
 | Evidence is verbatim: boot logs, pidin, sha256 in `docs/evidence/` — no mock logs | `docs/evidence/` | Open `docs/evidence/` and read any log |
 
 ### Potential Impact (25)
 
 | Claim | Evidence | Verify in <1 min |
 |---|---|---|
-| Measured shrink: 11 dead libs, 518,160 B (4.77%); 467 symbols (3.7% of 12,734); IFS 10,852,928 → 10,392,388 | Gate 1 `diff-real.json`, `attack-surface-gate1.json` | README § Gate 1 — first table (10 seconds in) |
-| Saving is real, not static: re-boot + re-diff 0 dead prove the optimized image runs | `qemu-opt.log`, `diff-optimized.json` | README § Gate 1 — "Re-boot proof" |
-| General method, one image validated: static-vs-runtime diff applies to any QNX image (automotive, medical, robotics) — but only the `mkqnximage` default image is validated so far; a second image is What's next | README § What's next / codelab Known limits | Read the "What it does not do" box above |
-| Caveats travel with the number: 10-lib safe variant 477,232 B (4.40%); 9-lib 451,952 B (4.16%) is arithmetic, NOT measured | README caveat + codelab Step 6 | Read the ⚠️ Caveat next to the headline number |
+| Measured shrink: 11 dead libs found, 518,160 B (4.77%); shipped 9 libs, 451,952 B (4.16%), 441 symbols (3.5% of 12,734); IFS 10,852,928 → 10,453,972 | Gate 1 `diff-real.json`, `attack-surface-gate1.json`; `docs/evidence/rediff-9lib.json` | README § Gate 1 — first table (10 seconds in) |
+| Saving is real, not static: re-boot (0 `ldd:FATAL`) + re-diff 0 `[missing-lib]` + optimizer fixpoint prove the shipped image runs | `docs/evidence/qemu-9lib.log`, `rediff-9lib.json` | README § Gate 1 — "Re-boot proof" |
+| General method, two images validated: static-vs-runtime diff applies to any QNX image (automotive, medical, robotics) — the `mkqnximage` default image and a second stock + custom-hello image (0 dead / 0 removable / 0 warnings on re-diff) | README § Gate 1 — "Second image validated"; `docs/evidence/rediff-second.json` | Read the "What it does not do" box above |
+| Caveats travel with the number: both kept libraries named with their reasons; 10-lib comparison 477,232 B (4.40%) still removes `libjail.so.1` (same `ldd:FATAL` expected); shipped 9-lib 451,952 B (4.16%) measured 10 Dec 2026 (re-boot 0 `ldd:FATAL`, re-diff 0 `[missing-lib]`) | README caveat + codelab Step 6 | Read the ⚠️ Caveat next to the headline number |
 
 ### Innovation & AI Creativity (25)
 
@@ -153,7 +153,7 @@ npm run build
 npm test
 ```
 
-Tests: **119/119 passing** (verified 8 Dec 2026, HEAD `b278d09`; GitHub Actions CI green on Node 20.x + 22.x — CLI build + tests + web build, run 47894994103).
+Tests: **128/128 passing** (verified 10 Dec 2026, HEAD `f9c8361`; GitHub Actions CI green on Node 20.x + 22.x — CLI build + tests + web build, run 48378491552).
 
 Optional — regenerate `web/src/data/sample-analysis.json` and the synthetic ELF64 test fixtures by running the compiled CLI:
 
@@ -337,7 +337,7 @@ node dist/src/cli.js optimize samples/gate0-like.build \
   --out /tmp/gate0-like-optimized.build
 ```
 
-Actual output — **SYNTHETIC fixture output, not a measured result** (same fixture as the Diff example above; the measured Gate 1 optimize run removed 11 dead shared objects, saving 518,160 bytes — see the [Gate 1 section](#gate-1-measured-results-live-qemu-boot-5-dec-2026)).
+Actual output — **SYNTHETIC fixture output, not a measured result** (same fixture as the Diff example above; the measured Gate 1 optimize runs: 11 dead found, 518,160 bytes — the shipped 9-lib run removes 9, 451,952 bytes, with the closure guard + `--protect libjail.so.1`; see the [Gate 1 section](#gate-1-measured-results-live-qemu-boot-5-dec-2026)).
 
 ```text
 Optimized samples/gate0-like.build -> /tmp/gate0-like-optimized.build
@@ -352,7 +352,7 @@ Optimized samples/gate0-like.build -> /tmp/gate0-like-optimized.build
 
 The optimized file re-parses with 0 warnings and re-diffs to **0 dead, 0 removable** (verified in `tests/optimizer.test.ts`). Each removed line is commented out with `# IMAGELENS-REMOVE:` — uncomment to revert. The Optimizer never touches entries from included files (line numbers belong to another file) or `[+keeplinked]` entries.
 
-**Cross-check against the real IFS (`--ifs`):** pass the built image and the optimizer verifies every removed file against the real IFS table (same reader as `inspect-ifs`) and uses the IFS file size as the headline % denominator — explicit `--image-bytes` still wins if given. Four of the Gate 1 removals match by SONAME versioned name (`.build` `pci_cap-0x01.so` is stored as `pci_cap-0x01.so.3.0`); a removed file the IFS never shipped is warned, not silently claimed. Verified on the real Gate 1 data (6 Dec 2026): re-running `optimize` on the original `ifs.build` + live snapshot + `ifs.bin` reproduces the frozen `optimized.build` byte-identically (same 11 removals, 518,160 bytes, 4.8%) plus one added header line — **11/11 removed files found in the IFS table (7 exact, 4 by SONAME), 0 missing**:
+**Cross-check against the real IFS (`--ifs`):** pass the built image and the optimizer verifies every removed file against the real IFS table (same reader as `inspect-ifs`) and uses the IFS file size as the headline % denominator — explicit `--image-bytes` still wins if given. Four of the Gate 1 removals match by SONAME versioned name (`.build` `pci_cap-0x01.so` is stored as `pci_cap-0x01.so.3.0`); a removed file the IFS never shipped is warned, not silently claimed. Verified on the real Gate 1 data with the current HEAD: re-running `optimize` on the original `ifs.build` + live snapshot + `ifs.bin` reproduces the frozen builds — **9 removals, 451,952 bytes** with `--protect libjail.so.1` (identical to `docs/evidence/optimized-9lib.build` apart from the header's source path) and **10 removals, 477,232 bytes** without it (identical to `docs/evidence/optimized-10lib.build` apart from the header). The pre-guard 11-removal run (`docs/evidence/optimized.build`, 6 Dec 2026) is kept for comparison only — the current Optimizer's closure guard keeps `libslog2parse.so.1` automatically and `--protect` keeps `libjail.so.1`, so 11 removals no longer reproduce. **IFS cross-check: 9/9 (or 10/10) removed files found in the IFS table (4 by SONAME versioned name in the 9-lib run), 0 missing**:
 
 ```bash
 node dist/src/cli.js optimize <ifs.build> \
@@ -368,7 +368,7 @@ Reads the file table of a real IFS image on the host — no SDP, no target, no `
 node dist/src/cli.js inspect-ifs output/ifs.bin
 ```
 
-Actual output — **measured on the real Gate 1 optimized image** (10,392,388 bytes):
+Actual output — **measured on the real Gate 1 11-lib comparison image** (10,392,388 bytes):
 
 ```text
 IFS image: 10392388 bytes (file), imagefs 10194940 bytes, 90 dirent(s) (53 files, 8 dirs, 29 symlinks, 0 devices), flags [INO_BITS, SORTED, TRAILER_V2]
@@ -381,7 +381,7 @@ IFS image: 10392388 bytes (file), imagefs 10194940 bytes, 90 dirent(s) (53 files
   ...
 ```
 
-The original Gate 1 image (10,852,928 bytes) reads as 106 dirents (64 files, 8 dirs, 34 symlinks), also SHA-512 OK — the 11 dead libraries are present there and absent here, which is exactly the optimizer's proof in the image itself. Honest limits: stored sizes are image sizes (see the note above); the v1 trailer checksum is reported as-is, only the v2 SHA-512 is verified; big-endian images are rejected.
+The original Gate 1 image (10,852,928 bytes) reads as 106 dirents (64 files, 8 dirs, 34 symlinks), also SHA-512 OK — the 11 dead libraries are present there and absent here, which is exactly the optimizer's proof in the image itself. The shipped 9-lib image (10,453,972 bytes) reads as 92 dirents (55 files, 8 dirs, 29 symlinks), also SHA-512 OK — see `docs/evidence/inspect-ifs-9lib.txt`. Honest limits: stored sizes are image sizes (see the note above); the v1 trailer checksum is reported as-is, only the v2 SHA-512 is verified; big-endian images are rejected.
 
 ---
 
@@ -487,8 +487,8 @@ Verified on the Gate 0 fixture: 30 results (12 × IMAGELENS101, 10 × IMAGELENS1
             ├── ImageInspectorPanel.tsx  # File table, filters, .bootstrap/.script, raw JSON drawer
             ├── SizeBreakdownPanel.tsx   # Pure-SVG treemap + CSS self-vs-closure bars
             ├── DependencyGraphPanel.tsx # Pure-SVG layered DAG + missing-library highlight lane
-            ├── QemuLauncherPanel.tsx    # Disabled QEMU launcher shell (connects to the SDP 8.0 host backend)
-            └── LiveMonitorPanel.tsx     # Disabled pidin process/thread/memory shell (connects to the SDP 8.0 host backend)
+            ├── QemuLauncherPanel.tsx    # Recorded Boot: verbatim Gate 1 serial logs (original / 11-lib / shipped 9-lib) + reproduce commands
+            └── LiveMonitorPanel.tsx     # Snapshot Replay: recorded pidin snapshots (processes/threads/memory) + cross-link to Inspector
 ```
 
 ---

@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "generator": "imagelens-attack-surface 0.1.0",
+  "generatedAtIso": "2026-12-05T00:43:45.704Z",
+  "synthetic": false,
+  "provenance": {
+    "deadSet": "MEASURED (Gate 1, live QEMU snapshot + Diff, ../hidden_files/gate1-20261205-003940/diff-real.json): the 11 removable libs from the real Diff result — NOT a designed fixture.",
+    "symbolCounts": "MEASURED from the real QNX SDP sysroot files with GNU readelf (same files whose sizes the gate0-like fixture models).",
+    "sysroot": "/home/hatch/qnx800/target/qnx/x86_64",
+    "readelf": "GNU readelf (GNU Binutils for Ubuntu) 2.42",
+    "buildFile": "../hidden_files/gate0-build-20261202-195936/output/build/ifs.build",
+    "expectedDiff": "../hidden_files/gate1-20261205-003940/diff-real.json"
+  },
+  "method": "readelf --dyn-syms -W; count symbols with Bind GLOBAL or WEAK and Ndx != UND (defined, exported), grouped by Type (FUNC/OBJECT/NOTYPE/other). One exported symbol = one callable entry point or exported datum an attacker could reach.",
+  "imageBytes": 10852928,
+  "deadLibs": [
+    {
+      "name": "fs-dos.so",
+      "sysrootPath": "lib/dll/fs-dos.so",
+      "sizeBytes": 111968,
+      "fixtureSizeBytes": 111968,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 103,
+        "object": 3,
+        "notype": 2,
+        "other": 0,
+        "total": 108
+      },
+      "role": "filesystem-format parser (DOS/FAT)",
+      "roleEvidence": "exported dos_lookup_codepage, dos_locale_to_utf, dos_utf_to_locale (FAT codepage / on-disk format handling)"
+    },
+    {
+      "name": "fs-qtd.so",
+      "sysrootPath": "lib/dll/fs-qtd.so",
+      "sizeBytes": 57560,
+      "fixtureSizeBytes": 57560,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 63,
+        "object": 4,
+        "notype": 2,
+        "other": 0,
+        "total": 69
+      },
+      "role": "filesystem-format parser (QTD)",
+      "roleEvidence": "exported qtd_verify_superblock, qtd_read_raw, qtd_vfs_io_read (superblock verification + raw on-disk reads)"
+    },
+    {
+      "name": "libjail.so.1",
+      "sysrootPath": "lib/libjail.so.1",
+      "sizeBytes": 25280,
+      "fixtureSizeBytes": 25280,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 14,
+        "object": 1,
+        "notype": 2,
+        "other": 0,
+        "total": 17
+      },
+      "role": "sandbox/jail enforcement",
+      "roleEvidence": "jail library (process sandboxing)"
+    },
+    {
+      "name": "libjson.so.1",
+      "sysrootPath": "lib/libjson.so.1",
+      "sizeBytes": 46912,
+      "fixtureSizeBytes": 46912,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 95,
+        "object": 0,
+        "notype": 2,
+        "other": 0,
+        "total": 97
+      },
+      "role": "general-purpose library (JSON parsing)",
+      "roleEvidence": ""
+    },
+    {
+      "name": "libpci_hw_common.so.3.0",
+      "sysrootPath": "lib/libpci_hw_common.so.3.0",
+      "sizeBytes": 94984,
+      "fixtureSizeBytes": 94984,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 115,
+        "object": 2,
+        "notype": 2,
+        "other": 0,
+        "total": 119
+      },
+      "role": "general-purpose library (PCI hardware common)",
+      "roleEvidence": "PCI hardware common library, never mapped"
+    },
+    {
+      "name": "libslog2parse.so.1",
+      "sysrootPath": "lib/libslog2parse.so.1",
+      "sizeBytes": 40928,
+      "fixtureSizeBytes": 40928,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 9,
+        "object": 0,
+        "notype": 0,
+        "other": 0,
+        "total": 9
+      },
+      "role": "general-purpose library",
+      "roleEvidence": ""
+    },
+    {
+      "name": "libslog2shim.so.1",
+      "sysrootPath": "lib/libslog2shim.so.1",
+      "sizeBytes": 17352,
+      "fixtureSizeBytes": 17352,
+      "sizeMatchesFixture": true,
+      "exported": {
+        "func": 23,
+        "object": 0,
+        "notype": 2,
+        "other": 0,
+        "total": 25
+      },
+      "role": "general-purpose library",
+      "roleEvidence": ""
+    },
+    {
+      "name": "pci_cap-0x01.so",
+      "sysrootPath": "lib/dll/pci/pci_cap-0x01.so",
+      "sizeBytes": 28216,
+      "fixtureSizeBytes": 4096,
+      "sizeMatchesFixture": false,
+      "exported": {
+        "func": 2,
+        "object": 1,
+        "notype": 2,
+        "other": 0,
+        "total": 5
+      },
+      "role": "general-purpose library (PCI capability module)",
+      "roleEvidence": "pci-server capability module, never mapped"
+    },
+    {
+      "name": "pci_cap-0x05.so",
+      "sysrootPath": "lib/dll/pci/pci_cap-0x05.so",
+      "sizeBytes": 29352,
+      "fixtureSizeBytes": 4096,
+      "sizeMatchesFixture": false,
+      "exported": {
+        "func": 2,
+        "object": 1,
+        "notype": 2,
+        "other": 0,
+        "total": 5
+      },
+      "role": "general-purpose library (PCI capability module)",
+      "roleEvidence": "pci-server capability module, never mapped"
+    },
+    {
+      "name": "pci_cap-0x10.so",
+      "sysrootPath": "lib/dll/pci/pci_cap-0x10.so",
+      "sizeBytes": 39400,
+      "fixtureSizeBytes": 4096,
+      "sizeMatchesFixture": false,
+      "exported": {
+        "func": 3,
+        "object": 1,
+        "notype": 2,
+        "other": 0,
+        "total": 6
+      },
+      "role": "general-purpose library (PCI capability module)",
+      "roleEvidence": "pci-server capability module, never mapped"
+    },
+    {
+      "name": "pci_strings.so",
+      "sysrootPath": "lib/dll/pci/pci_strings.so",
+      "sizeBytes": 26208,
+      "fixtureSizeBytes": 4096,
+      "sizeMatchesFixture": false,
+      "exported": {
+        "func": 5,
+        "object": 0,
+        "notype": 2,
+        "other": 0,
+        "total": 7
+      },
+      "role": "general-purpose library (PCI strings)",
+      "roleEvidence": "pci-server strings table, never mapped"
+    }
+  ],
+  "totals": {
+    "removed": {
+      "func": 434,
+      "object": 13,
+      "notype": 20,
+      "other": 0,
+      "total": 467
+    },
+    "parsers": {
+      "func": 166,
+      "object": 7,
+      "notype": 4,
+      "other": 0,
+      "total": 177
+    },
+    "crypto": {
+      "func": 0,
+      "object": 0,
+      "notype": 0,
+      "other": 0,
+      "total": 0
+    },
+    "security": {
+      "func": 14,
+      "object": 1,
+      "notype": 2,
+      "other": 0,
+      "total": 17
+    },
+    "general": {
+      "func": 254,
+      "object": 5,
+      "notype": 14,
+      "other": 0,
+      "total": 273
+    }
+  },
+  "denominator": {
+    "imageFileEntries": 59,
+    "imageElfFilesFoundInSysroot": 50,
+    "notFoundOrNonElf": [
+      {
+        "name": "startup.sh",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "mount_fs.sh",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "options",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "options.inc",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "ifs.build",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "system.build",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "data.build",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "build.date",
+        "reason": "not in sysroot"
+      },
+      {
+        "name": "qtd_public_key.pem",
+        "reason": "not in sysroot"
+      }
+    ],
+    "totalExported": {
+      "func": 11836,
+      "object": 784,
+      "notype": 114,
+      "other": 0,
+      "total": 12734
+    }
+  },
+  "headline": {
+    "removedExportedSymbols": 467,
+    "imageExportedSymbols": 12734,
+    "removedPctOfImageExported": 3.7,
+    "removedParserSymbols": 177,
+    "removedFiles": 11,
+    "removedBytes": 518160,
+    "removedBytesPctOfImage": 4.77
+  }
+}

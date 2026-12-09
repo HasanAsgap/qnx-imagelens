@@ -1,0 +1,96 @@
+IFS image: 10453972 bytes (file), imagefs 10256524 bytes, 92 dirent(s) (55 files, 8 dirs, 29 symlinks, 0 devices), flags [INO_BITS, SORTED, TRAILER_V2]
+  startup: version 1, machine 62, startup_size 196936, stored_size 10453460, imagefs at file offset 197448
+  stored file bytes: 10251258 (mkifs strips ELF section/symbol tables — stored size < host ELF size)
+  trailer v2: SHA-512 OK, cksum 0x9c77463a
+  dir     (root) dir
+  file    proc/boot/procnto-smp-instr 983040 bytes @+7352 (processed ELF)
+  dir     bin dir
+  symlink bin/cp -> /proc/boot/toybox
+  symlink bin/ksh -> /proc/boot/ksh
+  symlink bin/rm -> /proc/boot/toybox
+  symlink bin/sh -> /proc/boot/ksh
+  symlink etc -> /data/var/etc
+  dir     proc dir
+  dir     proc/boot dir
+  symlink proc/boot/ability -> on
+  dir     proc/boot/build dir
+  file    proc/boot/build.date 26 bytes @+7230
+  file    proc/boot/build/data.build 4398 bytes @+10243102
+  file    proc/boot/build/ifs.build 4934 bytes @+10238168
+  file    proc/boot/build/options 2568 bytes @+10250743
+  file    proc/boot/build/options.inc 3243 bytes @+10247500
+  file    proc/boot/build/system.build 11296 bytes @+10226872
+  file    proc/boot/cam-disk.so 16384 bytes @+4353208 (processed ELF)
+  symlink proc/boot/cat -> toybox
+  symlink proc/boot/chmod -> toybox
+  symlink proc/boot/dd -> toybox
+  file    proc/boot/devb-eide 139264 bytes @+2010296 (processed ELF)
+  file    proc/boot/devc-ser8250 77824 bytes @+1903800 (processed ELF)
+  symlink proc/boot/echo -> toybox
+  file    proc/boot/fs-qnx6.so 221184 bytes @+4369592 (processed ELF)
+  file    proc/boot/fsevmgr 28672 bytes @+2227384 (processed ELF)
+  file    proc/boot/getconf 32768 bytes @+1871032 (processed ELF)
+  symlink proc/boot/grep -> toybox
+  file    proc/boot/io-blk.so 315392 bytes @+4037816 (processed ELF)
+  file    proc/boot/ksh 274432 bytes @+1465528 (processed ELF)
+  file    proc/boot/ldqnx-64.so.2 241664 bytes @+3349688 (processed ELF)
+  file    proc/boot/libc.so.6 708608 bytes @+2641080 (processed ELF)
+  file    proc/boot/libcam.so.2 106496 bytes @+3931320 (processed ELF)
+  file    proc/boot/libcrypto.so.3 4612096 bytes @+4615352 (processed ELF)
+  file    proc/boot/libfsnotify.so.1 49152 bytes @+9895096 (processed ELF)
+  file    proc/boot/libgcc_s.so.1 122880 bytes @+3591352 (processed ELF)
+  file    proc/boot/libjail.so.1 24576 bytes @+9870520 (processed ELF)
+  file    proc/boot/libm.so.3 217088 bytes @+3714232 (processed ELF)
+  file    proc/boot/libpci.so.3.0 176128 bytes @+9657528 (processed ELF)
+  file    proc/boot/libqcrypto.so.1.0 40960 bytes @+9944248 (processed ELF)
+  file    proc/boot/libqh.so.1 81920 bytes @+10071224 (processed ELF)
+  file    proc/boot/libregex.so.1 73728 bytes @+10153144 (processed ELF)
+  file    proc/boot/libsecpol.so.1 24576 bytes @+9632952 (processed ELF)
+  symlink proc/boot/libslog2.so -> libslog2.so.1
+  file    proc/boot/libslog2.so.1 24576 bytes @+4590776 (processed ELF)
+  file    proc/boot/libslog2parse.so.1 36864 bytes @+9833656 (processed ELF)
+  symlink proc/boot/libsocket.so -> libsocket.so.4
+  file    proc/boot/libsocket.so.4 294912 bytes @+9227448 (processed ELF)
+  file    proc/boot/libz.so.2 110592 bytes @+9522360 (processed ELF)
+  symlink proc/boot/ln -> toybox
+  symlink proc/boot/ls -> toybox
+  file    proc/boot/mount 20480 bytes @+1842360 (processed ELF)
+  file    proc/boot/mount_fs.sh 1628 bytes @+10253311
+  file    proc/boot/on 36864 bytes @+1350840 (processed ELF)
+  file    proc/boot/pci-server 188416 bytes @+2452664 (processed ELF)
+  symlink proc/boot/pci_bkwd_compat.so -> pci_bkwd_compat.so.3.0
+  file    proc/boot/pci_bkwd_compat.so.3.0 24576 bytes @+2415800 (processed ELF)
+  symlink proc/boot/pci_cap-0x11.so -> pci_cap-0x11.so.3.0
+  file    proc/boot/pci_cap-0x11.so.3.0 32768 bytes @+2383032 (processed ELF)
+  symlink proc/boot/pci_debug2.so -> pci_debug2.so.3.0
+  file    proc/boot/pci_debug2.so.3.0 12288 bytes @+2440376 (processed ELF)
+  symlink proc/boot/pci_hw-Intel_x86.so -> pci_hw-Intel_x86.so.3.1
+  file    proc/boot/pci_hw-Intel_x86.so.3.1 114688 bytes @+2256056 (processed ELF)
+  file    proc/boot/pci_hw.cfg 181 bytes @+6903
+  file    proc/boot/pci_server.cfg 142 bytes @+10256311
+  symlink proc/boot/pci_slog2.so -> pci_slog2.so.3.0
+  file    proc/boot/pci_slog2.so.3.0 12288 bytes @+2370744 (processed ELF)
+  file    proc/boot/pidin 102400 bytes @+1739960 (processed ELF)
+  file    proc/boot/qcrypto-openssl-3.so 86016 bytes @+9985208 (processed ELF)
+  file    proc/boot/qcrypto.conf 17 bytes @+7256
+  file    proc/boot/qtd_public_key.pem 146 bytes @+7084
+  symlink proc/boot/rm -> toybox
+  file    proc/boot/rtc 61440 bytes @+1387704 (processed ELF)
+  symlink proc/boot/setconf -> getconf
+  file    proc/boot/setfacl 16384 bytes @+1449144 (processed ELF)
+  symlink proc/boot/sh -> ksh
+  symlink proc/boot/sleep -> toybox
+  file    proc/boot/slog2info 28672 bytes @+1981624 (processed ELF)
+  file    proc/boot/slogger2 77824 bytes @+2149560 (processed ELF)
+  file    proc/boot/startup-script 1372 bytes @+10254939
+  file    proc/boot/startup.sh 1787 bytes @+5116
+  file    proc/boot/toybox 360448 bytes @+990392 (processed ELF)
+  file    proc/boot/umount 8192 bytes @+1862840 (processed ELF)
+  symlink proc/boot/waitfor -> on
+  symlink tmp -> /data/var/tmp
+  dir     usr dir
+  dir     usr/bin dir
+  symlink usr/bin/ssh -> /system/bin/ssh
+  dir     usr/share dir
+  symlink usr/share/terminfo -> /system/etc/terminfo
+  symlink var -> /data/var

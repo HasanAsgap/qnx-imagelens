@@ -12,7 +12,7 @@ interface Props {
 }
 
 /**
- * Live QNX Target Monitor — now populated with the REAL Gate 1 snapshots
+ * Recorded Snapshot Replay — populated with the REAL Gate 1 snapshots
  * captured by imagelens-collector on the QEMU target (5 Dec 2026), instead of
  * the empty placeholder.
  *
@@ -67,11 +67,11 @@ export const LiveMonitorPanel: React.FC<Props> = ({
   const exeBase = (exe: string) => exe.split("/").pop() ?? exe;
 
   return (
-    <section className="panel" aria-label="Live Target Monitor">
+    <section className="panel" aria-label="Recorded Snapshot Replay">
       <div className="panel-header">
         <div>
           <div className="title-with-badge">
-            <h2 className="panel-title">Live QNX Target Monitor (pidin)</h2>
+            <h2 className="panel-title">Recorded Snapshot Replay — QNX Target (pidin)</h2>
             <span className="badge badge-real">RECORDED SNAPSHOT — GATE 1</span>
           </div>
           <p className="panel-subtitle">

@@ -6,14 +6,15 @@ interface Props {
 }
 
 /**
- * QEMU Target Launcher — the console now shows the REAL recorded Gate 1
- * boot logs (qemu-serial.log + qemu-opt.log, 5 Dec 2026) instead of the
- * empty placeholder.
+ * Recorded Boot — the console shows the REAL recorded Gate 1 boot logs
+ * (qemu-serial.log + qemu-opt.log, 5 Dec 2026; qemu-9lib.log, 10 Dec 2026)
+ * instead of a live session.
  *
  * Honesty contract:
- * - The logs are verbatim (only ANSI/control chars stripped). The optimized
- *   log's `ldd:FATAL: Could not load library libjail.so.1` is shown and
- *   called out — it is real evidence, not hidden.
+ * - The logs are verbatim (only ANSI/control chars stripped). The 11-lib
+ *   comparison log's `ldd:FATAL: Could not load library libjail.so.1` is
+ *   shown and called out — it is real evidence, not hidden. The shipped
+ *   9-lib log (default tab) has 0 `ldd:FATAL`.
  * - Live build/boot buttons stay DISABLED: this static build has no host
  *   backend, so it cannot launch QEMU. The exact commands to reproduce the
  *   boot locally are shown instead (they ran on 5 Dec 2026).
@@ -22,8 +23,9 @@ interface Props {
  */
 export const QemuLauncherPanel: React.FC<Props> = ({ buildFilePath }) => {
   const bootLog = useMemo(() => getGate1BootLog(), []);
-  const [logTab, setLogTab] = useState<"original" | "optimized">("optimized");
-  const activeLog = logTab === "original" ? bootLog.original : bootLog.optimized;
+  const [logTab, setLogTab] = useState<"original" | "optimized" | "shipped">("shipped");
+  const activeLog =
+    logTab === "original" ? bootLog.original : logTab === "optimized" ? bootLog.optimized : bootLog.shipped;
 
   const mkqnxCmd = "mkqnximage --type=qemu --arch=x86_64 --ssh-ident=$HOME/.ssh/id_ed25519.pub";
   const qemuCmd =
@@ -32,18 +34,20 @@ export const QemuLauncherPanel: React.FC<Props> = ({ buildFilePath }) => {
     "-netdev user,id=net0,hostfwd=tcp::2222-:22 -device e1000,netdev=net0";
 
   return (
-    <section className="panel" aria-label="QEMU Launcher">
+    <section className="panel" aria-label="Recorded Boot">
       <div className="panel-header">
         <div>
           <div className="title-with-badge">
-            <h2 className="panel-title">QEMU Target Launcher</h2>
-            <span className="badge badge-real">RECORDED BOOT — GATE 1</span>
+            <h2 className="panel-title">Recorded Boot — QEMU Target</h2>
+            <span className="badge badge-real">RECORDED BOOT — GATE 1 + SHIPPED 9-LIB</span>
           </div>
           <p className="panel-subtitle">
             Build a QNX 8.0 x86_64 IFS image via <code>mkqnximage</code> and boot it in QEMU with
-            serial boot-log streaming and localhost SSH forwarding. The boot below is the real Gate
-            1 run (5 Dec 2026): <code>{bootLog.banner}</code>, banner after{" "}
-            {bootLog.bootSecondsToBanner} s, SSH up.
+            serial boot-log streaming and localhost SSH forwarding. The boot below is a real
+            recorded run: <code>{bootLog.banner}</code>, banner after{" "}
+            {bootLog.bootSecondsToBanner} s, SSH up. Default tab is the <strong>shipped 9-lib
+            re-boot (10 Dec 2026, 0 <code>ldd:FATAL</code>)</strong>; the 11-lib comparison tab
+            shows the one <code>ldd:FATAL</code> that is why it is not shipped.
           </p>
         </div>
       </div>
@@ -170,6 +174,13 @@ export const QemuLauncherPanel: React.FC<Props> = ({ buildFilePath }) => {
           <div className="filter-bar">
             <button
               type="button"
+              className={`filter-pill ${logTab === "shipped" ? "active" : ""}`}
+              onClick={() => setLogTab("shipped")}
+            >
+              Shipped 9-lib image · 0 ldd:FATAL (10 Dec 2026)
+            </button>
+            <button
+              type="button"
               className={`filter-pill ${logTab === "original" ? "active" : ""}`}
               onClick={() => setLogTab("original")}
             >
@@ -180,13 +191,23 @@ export const QemuLauncherPanel: React.FC<Props> = ({ buildFilePath }) => {
               className={`filter-pill ${logTab === "optimized" ? "active" : ""}`}
               onClick={() => setLogTab("optimized")}
             >
-              Optimized image ({bootLog.optimized.processCountAtBanner} procs at banner)
+              11-lib comparison ({bootLog.optimized.processCountAtBanner} procs at banner · 1 ldd:FATAL)
             </button>
           </div>
 
           <pre className="console-log" aria-label={`${activeLog.label} — recorded serial log`}>
             {activeLog.lines.join("\n")}
           </pre>
+
+          {logTab === "shipped" && (
+            <div className="ok-callout" role="note">
+              <strong>No boot-time errors in this log:</strong> 0 <code>ldd:FATAL</code>,{" "}
+              <code>Startup complete</code>, same 19 processes in the pidin snapshot. This is the
+              shipped variant — the two guard-kept libraries (<code>libjail.so.1</code>,{" "}
+              <code>libslog2parse.so.1</code>) are what make the re-boot clean. See the Gate 1 Diff
+              panel.
+            </div>
+          )}
 
           {activeLog.fatalLines.length > 0 && (
             <div className="fatal-callout" role="note">
