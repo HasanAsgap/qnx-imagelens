@@ -14,7 +14,7 @@ interface Props {
 /**
  * Live QNX Target Monitor — now populated with the REAL Gate 1 snapshots
  * captured by imagelens-collector on the QEMU target (5 Dec 2026), instead of
- * the empty Day 3–4 placeholder.
+ * the empty placeholder.
  *
  * Honesty contract of this panel:
  * - Every row comes from imagelens-runtime.json / imagelens-runtime2.json.

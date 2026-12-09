@@ -9,8 +9,18 @@
  *                      [--elf-dir <dir>] [--image-bytes N] [--json | --format sarif]
  *   imagelens optimize <file.build> --runtime <snapshot.json>
  *                      [--elf-dir <dir>] [--ifs <file.ifs>] --out <file>
- *                      [--image-bytes N] [--json | --format sarif]
+ *                      [--image-bytes N] [--protect <lib> ...] [--json | --format sarif]
  *   imagelens inspect-ifs <file.ifs> [--json]
+ *
+ * --protect <lib> (repeatable, optimize only): a library basename that
+ * must never be removed, even when the Diff says it is removable.
+ * Covers runtime (dlopen) loads no static analysis can see — a library
+ * loaded by a disk service or lazily at runtime has no DT_NEEDED edge
+ * anywhere in the image (Gate 1: libjail.so.1, dlopen'd by disk-loaded
+ * io-sock; the unprotected 11-library image printed ldd:FATAL on
+ * re-boot). The DT_NEEDED closure guard (any image file, live or cold)
+ * is automatic and needs no flag; --protect is only for the dlopen
+ * case, and each entry must cite its runtime evidence in the report.
  *
  * --format sarif emits a SARIF 2.1.0 run (see src/sarif.ts) for GitHub
  * code scanning / CI gates instead of the human-readable text.
@@ -46,7 +56,7 @@ function usage(): never {
       "  imagelens parse    <file.build> [--json]\n" +
       "  imagelens analyze  <file.build> [--elf-dir <dir>] [--json | --format sarif]\n" +
       "  imagelens diff     <file.build> --runtime <snapshot.json> [--elf-dir <dir>] [--image-bytes N] [--json | --format sarif]\n" +
-      "  imagelens optimize <file.build> --runtime <snapshot.json> [--elf-dir <dir>] [--ifs <file.ifs>] --out <file> [--image-bytes N] [--json | --format sarif]\n" +
+      "  imagelens optimize <file.build> --runtime <snapshot.json> [--elf-dir <dir>] [--ifs <file.ifs>] --out <file> [--image-bytes N] [--protect <lib> ...] [--json | --format sarif]\n" +
       "  imagelens inspect-ifs <file.ifs> [--json]",
   );
   process.exit(2);
@@ -55,6 +65,15 @@ function usage(): never {
 function flagValue(args: string[], flag: string): string | undefined {
   const i = args.indexOf(flag);
   return i !== -1 ? args[i + 1] : undefined;
+}
+
+/** All values of a repeatable `--flag <value>` flag, in order. */
+function flagValues(args: string[], flag: string): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < args.length - 1; i++) {
+    if (args[i] === flag) out.push(args[i + 1]);
+  }
+  return out;
 }
 
 function readElfDir(elfDir: string): {
@@ -222,6 +241,9 @@ function main(): void {
   const result = optimizeBuildfile(build, text, diff, {
     imageBytes,
     ...(ifs ? { ifs, ifsFile: ifsPath } : {}),
+    ...(cmd === "optimize"
+      ? { protectedLibraries: flagValues(args, "--protect") }
+      : {}),
     outFile: outPath,
   });
   fs.writeFileSync(outPath, result.optimizedText, "utf8");

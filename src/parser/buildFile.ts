@@ -14,10 +14,17 @@
  *   - `[type=link] /tmp = /dev/shmem` symlinks, `[type=dir] /path` dirs
  *   - `.bootstrap = { ... }` and `[+script] .script = { ... }` blocks
  *     (mkqnximage also spells them `boot = {` and `startup-script = {`)
+ *   - `[+dupignore]`, `[+optional]`, `[-autolink]` standalone flags
+ *     (mkqnximage emits them; they apply to following entries)
+ *   - `NAME.cfg = { ... }` / `NAME.conf = { ... }` inline config blocks
+ *     (e.g. pci_server.cfg, pci_hw.cfg, qcrypto.conf in the default
+ *     mkqnximage buildfile) — parsed as `config` entries, never as
+ *     file entries, and their inner lines never leak out
  *
  * Known attributes (others are kept verbatim and produce a warning):
  *   image, virtual, boot, data, perms, dperms, type, uid, gid, optional,
- *   search, filter, +script, +compress, +keeplinked, +need, +raw
+ *   search, filter, +script, +compress, +keeplinked, +need, +raw,
+ *   +dupignore, +optional, -autolink
  */
 
 export interface BuildAttribute {
@@ -29,7 +36,7 @@ export interface BuildAttribute {
   raw: string;
 }
 
-export type EntryKind = "file" | "link" | "dir" | "bootstrap" | "script" | "include";
+export type EntryKind = "file" | "link" | "dir" | "bootstrap" | "script" | "config" | "include";
 
 export interface BuildEntry {
   kind: EntryKind;
@@ -42,7 +49,7 @@ export interface BuildEntry {
   line: number;
   /** File the entry was read from (main file or an included file). */
   sourceFile?: string;
-  /** Raw lines inside a .bootstrap / .script block (without braces). */
+  /** Raw lines inside a .bootstrap / .script / config block (without braces). */
   blockLines?: string[];
 }
 
@@ -83,6 +90,9 @@ const KNOWN_ATTRIBUTES = new Set([
   "+keeplinked",
   "+need",
   "+raw",
+  "+dupignore",
+  "+optional",
+  "-autolink",
 ]);
 
 export function parseAttributes(text: string, lineNo: number, warnings: string[]): BuildAttribute[] {
@@ -258,19 +268,35 @@ export function parseBuildFile(
     // Block: `NAME = {` ... `}`. mkifs spells the bootstrap block
     // `boot = {` and the startup script `[+script] startup-script = {`;
     // the classic forms are `.bootstrap = {` and `.script = {`.
+    // mkqnximage also emits inline config blocks `NAME.cfg = { ... }`
+    // and `NAME.conf = { ... }` (pci_server.cfg, pci_hw.cfg,
+    // qcrypto.conf): those are `config` entries, no warning.
     // Any other NAME = { is consumed as a script-kind block with a
     // warning, so its inner lines never leak out as fake file entries.
+    // Config blocks track brace depth, so a nested `X.cfg = {` inside
+    // one is consumed as part of the outer block instead of closing it
+    // early and leaking its `}` as a fake entry.
     const blockMatch = rest.match(/^([A-Za-z0-9_.\-]+)\s*=\s*\{\s*$/);
     if (blockMatch) {
       const name = blockMatch[1];
+      const isConfig = name.endsWith(".cfg") || name.endsWith(".conf");
       const blockLines: string[] = [];
       let closed = false;
+      let depth = 1;
       i++;
       for (; i < lines.length; i++) {
         const innerLine = stripComment(lines[i].text).trim();
         if (innerLine === "}") {
-          closed = true;
-          break;
+          depth--;
+          if (depth === 0 || !isConfig) {
+            closed = true;
+            break;
+          }
+          blockLines.push(lines[i].text.trimEnd());
+          continue;
+        }
+        if (isConfig && /^([A-Za-z0-9_.\-]+)\s*=\s*\{\s*$/.test(innerLine)) {
+          depth++;
         }
         blockLines.push(lines[i].text.trimEnd());
       }
@@ -282,6 +308,9 @@ export function parseBuildFile(
         target = ".bootstrap";
       } else if (name === ".script" || name === "startup-script") {
         kind = "script";
+        target = name;
+      } else if (isConfig) {
+        kind = "config";
         target = name;
       } else {
         warnings.push(`line ${lineNo}: unknown block '${name}' — treating as script`);
@@ -297,7 +326,7 @@ export function parseBuildFile(
         blockLines,
       };
       if (kind === "bootstrap") bootstrap = entry;
-      else script = entry;
+      else if (kind === "script") script = entry;
       entries.push(entry);
       continue;
     }

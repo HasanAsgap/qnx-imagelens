@@ -120,3 +120,99 @@ test("parser: unknown NAME = { block is consumed, inner lines never leak", () =>
   assert.ok(!build.entries.some((e) => e.target === "TERM"));
   assert.ok(!build.entries.some((e) => e.target === "/proc/boot/startup.sh"));
 });
+
+// --- A8 parser grammar (10 Dec 2026): mkqnximage-native constructs ------
+
+test("parser: +dupignore, +optional and -autolink are known attributes", () => {
+  const build = parseBuildFile(
+    "[+dupignore]\n[+optional]\n[-autolink]\nlibc.so.6\n[+optional] libm.so.2\n",
+    "t.build",
+  );
+  assert.equal(build.warnings.length, 0, build.warnings.join("; "));
+  assert.ok(build.entries.some((e) => e.target === "libc.so.6"));
+  const libm = build.entries.find((e) => e.target === "libm.so.2");
+  assert.ok(libm!.attributes.some((a) => a.name === "+optional" && a.value === true));
+});
+
+test("parser: .cfg block parses as config without warnings", () => {
+  const build = parseBuildFile(
+    "[perms=0444] pci_server.cfg = {\n" +
+      "[buscfg]\n" +
+      "DO_BUS_CONFIG=no\n" +
+      "\n" +
+      "[envars]\n" +
+      "PCI_DEBUG_MODULE=pci_debug2.so\n" +
+      "PCI_HW_CONFIG_FILE=/proc/boot/pci_hw.cfg\n" +
+      "}\n" +
+      "/proc/boot/ksh = ksh\n",
+    "t.build",
+  );
+  assert.equal(build.warnings.length, 0, build.warnings.join("; "));
+  assert.equal(build.entries.length, 2, "config block + one real file");
+  assert.equal(build.entries[0].kind, "config");
+  assert.equal(build.entries[0].target, "pci_server.cfg");
+  assert.equal(build.entries[0].attributes.find((a) => a.name === "perms")?.value, "0444");
+  assert.ok(build.entries[0].blockLines!.some((l) => l.includes("DO_BUS_CONFIG=no")));
+  assert.ok(!build.entries.some((e) => e.target === "DO_BUS_CONFIG"));
+  assert.ok(!build.entries.some((e) => e.target === "PCI_DEBUG_MODULE"));
+  // A config block must NOT overwrite build.script.
+  assert.equal(build.script, undefined);
+});
+
+test("parser: .conf block with no space before brace parses as config", () => {
+  const build = parseBuildFile(
+    "[uid=0 gid=0 perms=0444] qcrypto.conf={\n" +
+      "openssl-3 tags=*\n" +
+      "}\n" +
+      "[type=link] /bin/ksh=/proc/boot/ksh\n",
+    "t.build",
+  );
+  assert.equal(build.warnings.length, 0, build.warnings.join("; "));
+  assert.equal(build.entries.length, 2);
+  assert.equal(build.entries[0].kind, "config");
+  assert.equal(build.entries[0].target, "qcrypto.conf");
+  assert.ok(build.entries[0].blockLines!.some((l) => l.includes("openssl-3 tags=*")));
+});
+
+test("parser: nested .cfg block is consumed, inner lines never leak", () => {
+  const build = parseBuildFile(
+    "outer.cfg = {\n" +
+      "mode=fast\n" +
+      "inner.cfg = {\n" +
+      "  key=val\n" +
+      "}\n" +
+      "tail=1\n" +
+      "}\n" +
+      "libc.so.6\n",
+    "t.build",
+  );
+  assert.equal(build.warnings.length, 0, build.warnings.join("; "));
+  assert.equal(build.entries.length, 2, "one config block + one real file");
+  assert.equal(build.entries[0].kind, "config");
+  assert.ok(!build.entries.some((e) => e.target === "}"));
+  assert.ok(!build.entries.some((e) => e.target === "inner.cfg"));
+  assert.ok(build.entries[0].blockLines!.some((l) => l.includes("inner.cfg = {")));
+});
+
+test("parser: unterminated .cfg block warns but keeps the block", () => {
+  const build = parseBuildFile(
+    "broken.cfg = {\n" + "key=val\n" + "libc.so.6\n",
+    "t.build",
+  );
+  assert.equal(build.entries.length, 1, "block swallows the rest; no leak");
+  assert.equal(build.entries[0].kind, "config");
+  assert.ok(build.warnings.some((w) => w.includes("unterminated broken.cfg block")));
+});
+
+test("mkqnximage default ifs.build: 0 warnings, 88 entries", () => {
+  const build = parseBuildFile(readSample("mkqnximage-default.build"), "mkqnximage-default.build");
+  assert.equal(build.warnings.length, 0, build.warnings.join("; "));
+  assert.equal(build.entries.length, 88);
+  assert.equal(imageFiles(build).length, 83);
+  assert.ok(build.bootstrap, "expected bootstrap block");
+  assert.ok(build.script, "expected script block");
+  assert.equal(build.script!.target, "startup-script");
+  assert.deepEqual(build.searchPaths.length, 4);
+  const configs = build.entries.filter((e) => e.kind === "config").map((e) => e.target);
+  assert.deepEqual(configs, ["pci_server.cfg", "pci_hw.cfg", "qcrypto.conf"]);
+});

@@ -227,7 +227,7 @@ export default function App() {
               {activeDataset.isUserImported
                 ? "USER-LOADED CLI JSON"
                 : activeDataset.isGate1Real
-                  ? "GATE 1 — REAL QNX 8.0 IMAGE · QEMU BOOT 5 DES 2026"
+                  ? "GATE 1 — REAL QNX 8.0 IMAGE · QEMU BOOT 5 DEC 2026"
                   : analysisMode === "withElfs"
                     ? "SAMPLE .build + SYNTHETIC ELF64 FIXTURES"
                     : "SAMPLE .build — VERBATIM CLI OUTPUT"}
@@ -383,7 +383,7 @@ export default function App() {
         <div className="muted">
           Data source: <code>{sampleBundle.cliBinary}</code> via{" "}
           <code>{sampleBundle.generator}</code> · Gate 1 recorded QEMU evidence in-app (boot
-          logs + snapshots, 5 Des 2026) · Sample datasets stay labelled as synthetic
+          logs + snapshots, 5 Dec 2026) · Sample datasets stay labelled as synthetic
         </div>
       </footer>
     </div>

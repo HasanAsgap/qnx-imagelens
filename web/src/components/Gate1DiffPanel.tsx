@@ -18,7 +18,7 @@ export const Gate1DiffPanel: React.FC = () => {
         <div>
           <div className="title-with-badge">
             <h2 className="panel-title">Gate 1 Diff — Dead Weight, Measured on a Live Boot</h2>
-            <span className="badge badge-real">REAL · QEMU BOOT 5 DES 2026</span>
+            <span className="badge badge-real">REAL · QEMU BOOT 5 DEC 2026</span>
           </div>
           <p className="panel-subtitle">
             Static image (<code>{diff.image.fileCount} files</code>, IFS{" "}

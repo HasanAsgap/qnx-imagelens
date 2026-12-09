@@ -5,7 +5,7 @@
   "type": "module",
   "author": "HASAN ASGAP <aldyfitry67@gmail.com>",
   "license": "MIT",
-  "description": "Web UI for QNX ImageLens — inspect QNX .build/IFS files, ELF DT_NEEDED dependency graphs, closure sizes, and (Day 3-4) QEMU launcher + live pidin monitor.",
+  "description": "Web UI for QNX ImageLens — inspect QNX .build/IFS files, ELF DT_NEEDED dependency graphs, closure sizes, and QEMU launcher + live pidin monitor shells.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

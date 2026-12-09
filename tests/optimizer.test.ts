@@ -7,11 +7,13 @@ import * as assert from "node:assert/strict";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { parseBuildFile } from "../src/parser/buildFile";
+import { parseElf } from "../src/parser/elf";
 import { parseIfs } from "../src/parser/ifs";
 import { analyzeImage } from "../src/analyzer";
 import { diffStaticVsRuntime } from "../src/diff/diff";
 import { optimizeBuildfile } from "../src/diff/optimizer";
-import { loadGate0, loadElfDir, buildSyntheticIfs, DEAD_WEIGHT, COLD_BINARIES, IMAGE_BYTES } from "./helpers";
+import type { RuntimeSnapshot } from "../src/diff/types";
+import { loadGate0, loadElfDir, buildSyntheticIfs, buildSyntheticElf, DEAD_WEIGHT, COLD_BINARIES, IMAGE_BYTES } from "./helpers";
 
 const samplesDir = path.join(__dirname, "..", "..", "samples");
 
@@ -299,4 +301,115 @@ test("optimizer: explicit --image-bytes wins over --ifs size (with warning)", ()
   assert.ok(Math.abs(result.savingsPct - 12.24) < 0.01, "explicit --image-bytes is the denominator");
   assert.ok(result.warnings.some((w) => w.includes("disagrees with the IFS file size")));
   assert.equal(result.ifsCheck?.matched.length, 12, "cross-check still runs");
+});
+
+// --- A8 closure guard (10 Dec 2026): a dead lib DT_NEEDED by ANY
+// image file — live or cold — is kept, and a library on the explicit
+// protected list (runtime/dlopen load) is kept too. ------------------
+
+/** Minimal image: live libc, dead libvictim (needed by cold coldapp),
+ * dead liborphan (needed by nobody), cold PIE coldapp. Only libc is
+ * mapped in the snapshot. */
+function loadClosureFixture() {
+  const text =
+    "/proc/boot/libc.so.6 = libc.so.6\n" +
+    "/proc/boot/libvictim.so.1 = libvictim.so.1\n" +
+    "/proc/boot/liborphan.so.1 = liborphan.so.1\n" +
+    "/proc/boot/coldapp = coldapp\n";
+  const build = parseBuildFile(text, "closure.build");
+  const bufs = new Map([
+    ["/proc/boot/libc.so.6", buildSyntheticElf([], "libc.so.6")],
+    ["/proc/boot/libvictim.so.1", buildSyntheticElf(["libc.so.6"], "libvictim.so.1")],
+    ["/proc/boot/liborphan.so.1", buildSyntheticElf(["libc.so.6"], "liborphan.so.1")],
+    // PIE executable (ET_DYN, no SONAME, no .so name) that needs the victim.
+    ["/proc/boot/coldapp", buildSyntheticElf(["libvictim.so.1", "libc.so.6"])],
+  ]);
+  const elfByPath = new Map(
+    [...bufs.entries()].map(([p, b]) => [p, parseElf(b)] as const),
+  );
+  const sizes = new Map([...bufs.entries()].map(([p, b]) => [p, b.length] as const));
+  const analysis = analyzeImage({ build, elfByPath, sizes });
+  const runtime: RuntimeSnapshot = {
+    schemaVersion: 1,
+    generator: "closure-fixture",
+    target: "test",
+    generatedUnix: 0,
+    generatedIso: "2026-12-10T00:00:00.000Z",
+    synthetic: true,
+    processes: [
+      {
+        pid: 1,
+        parent: 0,
+        exe: "/proc/boot/libc.so.6",
+        threads: 1,
+        privateMemBytes: 0,
+        startTimeNs: 0,
+        maps: [
+          { vaddr: 0x1000, size: 4096, flags: 0x20, object: "/proc/boot/libc.so.6" },
+        ],
+      },
+    ],
+  };
+  const diff = diffStaticVsRuntime(analysis, "closure.build", runtime, {
+    imageBytes: IMAGE_BYTES,
+  });
+  return { text, build, analysis, diff, bufs };
+}
+
+test("optimizer: dead lib DT_NEEDED by a COLD binary is KEPT (closure guard)", () => {
+  // libvictim.so.1 is dead in the snapshot, but cold binary `coldapp`
+  // DT_NEEDEDs it. The old policy removed it (with a disclosure); the
+  // A8 fix keeps it — a cold binary may run later and break without
+  // its library (Gate 1: libslog2parse.so.1 / bin/slog2info).
+  const { text, build, diff, bufs } = loadClosureFixture();
+  assert.equal(diff.rows.find((r) => r.name === "libvictim.so.1")!.verdict, "dead");
+  assert.equal(diff.rows.find((r) => r.name === "libvictim.so.1")!.removable, true);
+  assert.equal(diff.rows.find((r) => r.name === "coldapp")!.verdict, "cold");
+  // The Diff exposes the reverse index the guard reads.
+  assert.deepEqual(diff.neededBy["libvictim.so.1"], ["/proc/boot/coldapp"]);
+  assert.deepEqual(diff.neededBy["liborphan.so.1"] ?? [], []);
+
+  const result = optimizeBuildfile(build, text, diff, { imageBytes: IMAGE_BYTES });
+  assert.deepEqual(
+    result.removed.map((r) => r.path),
+    ["/proc/boot/liborphan.so.1"],
+    "only the lib with no needer at all is removed",
+  );
+  assert.equal(result.savingsBytes, bufs.get("/proc/boot/liborphan.so.1")!.length);
+  const keptVictim = result.kept.find((k) => k.path === "/proc/boot/libvictim.so.1");
+  assert.ok(keptVictim, "libvictim must be kept");
+  assert.ok(keptVictim!.reason.includes("DT_NEEDED"), keptVictim!.reason);
+  assert.ok(keptVictim!.reason.includes("coldapp"), keptVictim!.reason);
+  assert.ok(
+    !result.optimizedText.includes("IMAGELENS-REMOVE: /proc/boot/libvictim.so.1"),
+    "victim line must not be commented out",
+  );
+});
+
+test("optimizer: protected library is KEPT even with no static needer", () => {
+  // liborphan.so.1 has no DT_NEEDED edge at all — the closure guard
+  // alone would let it go. The protected list (runtime/dlopen loads,
+  // e.g. Gate 1 libjail.so.1 dlopen'd by disk-loaded io-sock) keeps it.
+  const { text, build, diff } = loadClosureFixture();
+  const result = optimizeBuildfile(build, text, diff, {
+    imageBytes: IMAGE_BYTES,
+    protectedLibraries: ["liborphan.so.1"],
+  });
+  assert.deepEqual(result.removed, [], "nothing is removed when the only candidate is protected");
+  const kept = result.kept.find((k) => k.path === "/proc/boot/liborphan.so.1");
+  assert.ok(kept, "liborphan must be kept");
+  assert.ok(kept!.reason.includes("protected"), kept!.reason);
+  // The closure-kept victim is still kept, by the closure reason.
+  const victim = result.kept.find((k) => k.path === "/proc/boot/libvictim.so.1");
+  assert.ok(victim && victim.reason.includes("DT_NEEDED"), victim?.reason);
+});
+
+test("optimizer: protected match works by basename, not full path", () => {
+  const { text, build, diff } = loadClosureFixture();
+  const result = optimizeBuildfile(build, text, diff, {
+    imageBytes: IMAGE_BYTES,
+    protectedLibraries: ["/proc/boot/liborphan.so.1"],
+  });
+  assert.deepEqual(result.removed, []);
+  assert.ok(result.kept.some((k) => k.path === "/proc/boot/liborphan.so.1"));
 });

@@ -41,12 +41,20 @@
  * 4. REMOVABLE: a dead shared object is removable when no LIVE file
  *    (transitively) DT_NEEDEDs it. A dead lib that a LIVE file needs
  *    is not removable — it is an inconsistency (rule 5), never a
- *    saving. A COLD file that DT_NEEDEDs a dead lib does NOT keep it:
- *    the lib is removable, but the removal MUST be disclosed wherever
- *    the saving is quoted (codelab, video, Devpost), naming the cold
- *    needer — e.g. "keep libslog2parse.so.1 if you use slog2info".
+ *    saving. A COLD file that DT_NEEDEDs a dead lib does NOT keep it
+ *    in THIS Diff (the lib stays `removable` here), but the OPTIMIZER
+ *    applies the full closure guard on top: it keeps any removable lib
+ *    that ANY image file — live or cold — DT_NEEDEDs (see
+ *    `neededBy` and src/diff/optimizer.ts rule 1b). The old policy
+ *    ("removable, but disclose the cold needer wherever the saving is
+ *    quoted") is SUPERSEDED: the re-judge (A8, 10 Dec 2026) proved
+ *    that removing a cold-needer lib is a real safety bug — the
+ *    11-library Gate 1 image broke slog2info (libslog2parse.so.1)
+ *    and printed ldd:FATAL for libjail.so.1 on re-boot. The
+ *    headline variant is now the one the Optimizer actually ships:
+ *    9 libraries, with both guards applied.
  *    (Gate 1, 2026-12-05: exactly one such case; the re-run Diff
- *    flags it as a `missing-library` anomaly.)
+ *    flags it as a `missing-library` anomaly when the lib is gone.)
  * 5. INCONSISTENCY: a live file DT_NEEDEDs a lib that the snapshot
  *    never saw mapped. A running process maps its NEEDED libraries at
  *    exec time (lazy binding defers symbol resolution, not mapping),
@@ -306,6 +314,15 @@ export function diffStaticVsRuntime(
   const denom = opts.imageBytes ?? analysis.totalSize;
   const savingsPct = denom > 0 ? (savingsBytes / denom) * 100 : 0;
 
+  // Reverse DT_NEEDED index for the Optimizer's closure guard
+  // (rule 4): every needer, live or cold, sorted, by lib basename.
+  // The `neededBy` map above is keyed by basename already (it was
+  // built from baseName(e.to)); sort each needer list for stable output.
+  const neededByRecord: Record<string, string[]> = {};
+  for (const [lib, needers] of [...neededBy.entries()].sort()) {
+    neededByRecord[lib] = [...needers].sort();
+  }
+
   if (runtime.errors && runtime.errors > 0) {
     warnings.push(
       `collector skipped ${runtime.errors} process(es) during the walk — ` +
@@ -333,6 +350,7 @@ export function diffStaticVsRuntime(
     deadWeight,
     coldBinaries,
     removable: removableRows,
+    neededBy: neededByRecord,
     anomalies,
     savingsBytes,
     savingsPct,

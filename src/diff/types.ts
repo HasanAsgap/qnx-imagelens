@@ -105,6 +105,17 @@ export interface DiffResult {
   coldBinaries: DiffFileRow[];
   /** Dead files the Optimizer may remove (transitive closure, see diff.ts). */
   removable: DiffFileRow[];
+  /**
+   * Reverse DT_NEEDED index: library basename -> image paths that
+   * DT_NEEDED it (live AND cold needers, sorted). The Optimizer uses
+   * this for its closure guard: a removable lib with ANY needer in the
+   * image is kept, because a cold binary may run later and break
+   * (Gate 1: libslog2parse.so.1 is DT_NEEDED by cold bin/slog2info).
+   * A lib with no entry here has no static needer at all — the only
+   * remaining risk is a runtime (dlopen) load, which the Optimizer
+   * covers with its explicit protected-libraries list.
+   */
+  neededBy: Record<string, string[]>;
   anomalies: DiffAnomaly[];
   /** Bytes the Optimizer would save by removing `removable`. */
   savingsBytes: number;

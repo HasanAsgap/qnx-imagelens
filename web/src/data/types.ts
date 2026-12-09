@@ -4,7 +4,7 @@ export interface BuildAttribute {
   raw: string;
 }
 
-export type EntryKind = "file" | "link" | "dir" | "bootstrap" | "script" | "include";
+export type EntryKind = "file" | "link" | "dir" | "bootstrap" | "script" | "config" | "include";
 
 export interface BuildEntry {
   kind: EntryKind;

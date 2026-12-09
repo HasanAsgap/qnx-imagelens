@@ -19,7 +19,7 @@ Other QNX hackathon tools focus on orthogonal workflows — for example, **RT-La
 - **ELF64 `DT_NEEDED` Parser (`src/parser/elf.ts`)** — Pure TypeScript little-endian ELF64 reader that walks `PT_LOAD` and `PT_DYNAMIC` program headers to extract `DT_NEEDED` and `DT_SONAME` without requiring native bindings or external host tools.
 - **IFS File-Table Reader (`src/parser/ifs.ts`, CLI `inspect-ifs`)** — Host-side reader for a real IFS image: startup header → `imagefs` header → directory of `image_dirent` entries, with trailer SHA-512 verification. Verified on both Gate 1 images: original 10,852,928 bytes = 106 dirents (64 files, 8 dirs, 34 symlinks), optimized 10,392,388 bytes = 90 dirents (53 files, 8 dirs, 29 symlinks) — all 11 dead libraries present in the first, absent in the second; SHA-512 OK on both. Stored sizes are the sizes in the image (mkifs strips ELF section/symbol tables, so a stored ELF is smaller than its host file).
 - **Dependency Graph, Closure Sizes & Missing-Library Detector (`src/analyzer.ts`)** — Computes cycle-safe transitive closure byte sizes per file and flags every `DT_NEEDED` shared library that no file in the `.build` provides.
-- **Interactive React Workbench (`web/`)** — Single-page developer console featuring an interactive SVG layered dependency graph (highlighting missing libraries in red), pure-SVG treemap + self-vs-closure size bars, searchable file/directive inventory, local CLI JSON import, and disabled QEMU Launcher + Live `pidin` Monitor shells ready for Day 3–4 SDP 8.0 integration.
+- **Interactive React Workbench (`web/`)** — Single-page developer console featuring an interactive SVG layered dependency graph (highlighting missing libraries in red), pure-SVG treemap + self-vs-closure size bars, searchable file/directive inventory, local CLI JSON import, and disabled QEMU Launcher + Live `pidin` Monitor shells ready for SDP 8.0 integration.
 
 ---
 
@@ -35,8 +35,8 @@ Other QNX hackathon tools focus on orthogonal workflows — for example, **RT-La
 | Gate 1 scripts (`tools/`) | **Executed — Gate 1 PASSED 5 Dec 2026, 07:45 WIB** | `restore-qnx-env.sh`, `collector-build.sh`, `gate1-run.sh` — full run: boot → collect → diff → optimize → re-boot proof (see `tools/README-GATE1.md`). |
 | React Web UI (`web/`) | **Built & verified — Gate 1 data live 6 Dec 2026** | Opens on the REAL Gate 1 image by default (`web/src/data/gate1-analysis.json`: 83 files, 128 DT_NEEDED edges, 0 missing libs — CLI output on the real `.build` + sysroot ELFs). Gate 1 Diff view (11 dead, 518,160 B, re-boot 0 dead, both disclosures), Live Monitor with recorded-snapshot Replay (19 processes, 1,055 → 1,065 maps) + cross-link to the Inspector, QEMU Launcher with the verbatim recorded boot logs (incl. the `ldd:FATAL libjail.so.1` finding). Sample datasets remain, still labelled synthetic. |
 | Real QNX SDP 8.0 image parsing (`mkqnximage` + real ELFs) | **Done — Gate 1, 5 Dec 2026** | Real 10,852,928-byte IFS parsed; Diff + Optimizer run against the live runtime snapshot (see Gate 1 results above). |
-| One-click QEMU launcher & live `pidin` SSH monitor | **UI shell ready — Day 3–4** | Explicitly disabled in UI with zero fake live data |
-| Optional target-side C probe (`/dev/imagelens` resmgr) | **Stretch — Day 5** | Native `qcc` cross-compile (`ChannelCreate` / `MsgSend`) if MVP is ahead of schedule |
+| One-click QEMU launcher & live `pidin` SSH monitor | **UI shell ready — SDP 8.0 integration pending** | Explicitly disabled in UI with zero fake live data |
+| Optional target-side C probe (`/dev/imagelens` resmgr) | **Stretch — future work** | Native `qcc` cross-compile (`ChannelCreate` / `MsgSend`) if MVP is ahead of schedule |
 
 
 ### What ImageLens proves — and what it does not
@@ -135,9 +135,9 @@ Every row below can be checked in under a minute with no SDP, no target, and no 
 ## Target & Host Environment
 
 - **Host runtime (active now):** Node.js >= 20, npm, TypeScript 5.6 (tested on Ubuntu 24.04 Linux; zero runtime dependencies in the core CLI/parser).
-- **Target OS (Day 3–4 integration):** QNX Software Development Platform (**QNX SDP 8.0**, via free non-commercial [QNX Everywhere](https://qnx.software/en/developers/get-started/qnx-everywhere) licence).
-- **Target platform (Day 3–4 integration):** QEMU `x86_64` (`qemu-system-x86_64`, 512 MB RAM, 2 vCPU, TCG or KVM, SSH forwarded on `localhost:2222`).
-- **Target toolchain (Day 3–5 integration):** `mkqnximage` (SDP 8.0 IFS image builder) and `qcc -Vgcc_ntox86_64` (for compiling target binaries / optional Day 5 `/dev/imagelens` C probe).
+- **Target OS (SDP 8.0 integration):** QNX Software Development Platform (**QNX SDP 8.0**, via free non-commercial [QNX Everywhere](https://qnx.software/en/developers/get-started/qnx-everywhere) licence).
+- **Target platform (SDP 8.0 integration):** QEMU `x86_64` (`qemu-system-x86_64`, 512 MB RAM, 2 vCPU, TCG or KVM, SSH forwarded on `localhost:2222`).
+- **Target toolchain (SDP 8.0 integration):** `mkqnximage` (SDP 8.0 IFS image builder) and `qcc -Vgcc_ntox86_64` (for compiling target binaries / optional `/dev/imagelens` C probe).
 
 ---
 
@@ -189,7 +189,7 @@ Open the local URL printed by Vite (default `http://127.0.0.1:5173`). Inside the
 - Toggle between **Synthetic ELF64 (`--elf-dir`)** mode and **Buildfile Only (CLI raw)** mode (which matches `node dist/src/cli.js analyze <file.build> --json` verbatim)
 - Click **Load CLI JSON…** to inspect any real `imagelens analyze <real.build> --elf-dir <dir> --json` file produced on a host with QNX SDP 8.0 installed.
 
-### 3. Build & boot a real QNX 8.0 QEMU image *(Day 3–4 — requires QNX SDP 8.0)*
+### 3. Build & boot a real QNX 8.0 QEMU image *(requires QNX SDP 8.0)*
 
 Once QNX SDP 8.0 and `qemu-system-x86` are installed on the host:
 
@@ -487,8 +487,8 @@ Verified on the Gate 0 fixture: 30 results (12 × IMAGELENS101, 10 × IMAGELENS1
             ├── ImageInspectorPanel.tsx  # File table, filters, .bootstrap/.script, raw JSON drawer
             ├── SizeBreakdownPanel.tsx   # Pure-SVG treemap + CSS self-vs-closure bars
             ├── DependencyGraphPanel.tsx # Pure-SVG layered DAG + missing-library highlight lane
-            ├── QemuLauncherPanel.tsx    # Disabled QEMU launcher shell (connects Day 3-4)
-            └── LiveMonitorPanel.tsx     # Disabled pidin process/thread/memory shell (connects Day 3-4)
+            ├── QemuLauncherPanel.tsx    # Disabled QEMU launcher shell (connects to the SDP 8.0 host backend)
+            └── LiveMonitorPanel.tsx     # Disabled pidin process/thread/memory shell (connects to the SDP 8.0 host backend)
 ```
 
 ---

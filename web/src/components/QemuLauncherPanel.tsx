@@ -8,7 +8,7 @@ interface Props {
 /**
  * QEMU Target Launcher — the console now shows the REAL recorded Gate 1
  * boot logs (qemu-serial.log + qemu-opt.log, 5 Dec 2026) instead of the
- * empty Day 3–4 placeholder.
+ * empty placeholder.
  *
  * Honesty contract:
  * - The logs are verbatim (only ANSI/control chars stripped). The optimized
@@ -131,7 +131,7 @@ export const QemuLauncherPanel: React.FC<Props> = ({ buildFilePath }) => {
           </div>
 
           <div className="command-preview-box">
-            <div className="command-preview-label">Reproduce this boot locally (verified 5 Des 2026)</div>
+            <div className="command-preview-label">Reproduce this boot locally (verified 5 Dec 2026)</div>
             <pre className="code-block">
               {`# 1. Source QNX SDP 8.0 environment & build image\nsource ~/qnx800/qnxsdp-env.sh\n${mkqnxCmd}\n\n# 2. Boot reduced-footprint QEMU guest (512 MB, 2 vCPU, SSH :2222)\n${qemuCmd}`}
             </pre>
@@ -164,7 +164,7 @@ export const QemuLauncherPanel: React.FC<Props> = ({ buildFilePath }) => {
         <div className="console-card">
           <div className="console-header">
             <span className="card-section-title">Serial Boot Console — Recorded</span>
-            <span className="status-dot status-recorded">Recorded · Gate 1, 5 Des 2026</span>
+            <span className="status-dot status-recorded">Recorded · Gate 1, 5 Dec 2026</span>
           </div>
 
           <div className="filter-bar">

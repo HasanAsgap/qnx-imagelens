@@ -9,6 +9,24 @@
  *    never remove data files, never remove links, never remove
  *    `.bootstrap` / `.script` blocks, never remove an entry carrying
  *    `[+keeplinked]` (the buildfile author explicitly asked to keep it).
+ * 1b. CLOSURE GUARD (A8 fix, 10 Dec 2026): never remove a library
+ *    that ANY image file DT_NEEDEDs — live or cold. The Diff's
+ *    `removable` list only excludes live-reachable libs; a cold
+ *    binary may run later, and removing its library breaks it at
+ *    that moment (Gate 1: libslog2parse.so.1 is DT_NEEDED by cold
+ *    bin/slog2info — the 11-library image broke slog2info). The
+ *    guard reads the Diff's `neededBy` reverse index and keeps the
+ *    lib, naming every needer. The old "remove but disclose the cold
+ *    needer" policy is superseded.
+ * 1c. PROTECTED LIST (A8 fix, 10 Dec 2026): never remove a library
+ *    named in `opts.protectedLibraries` (basename match). This covers
+ *    runtime (dlopen) loads that NO static analysis can see: a
+ *    library loaded by a disk service or lazily at runtime has no
+ *    DT_NEEDED edge anywhere in the image (Gate 1: libjail.so.1 is
+ *    dlopen'd by disk-loaded io-sock — the 11-library image printed
+ *    ldd:FATAL on re-boot). Protected entries must cite their runtime
+ *    evidence (boot log, snapshot) in the kept reason; the list is
+ *    explicit per invocation (CLI --protect), never silent.
  * 2. PRESERVE the original file byte-for-byte except for the removed
  *    lines: removed entries are commented out in place with a
  *    `# IMAGELENS-REMOVE:` marker (revert = uncomment). A header block
@@ -41,6 +59,18 @@ export interface OptimizeOptions {
   ifsFile?: string;
   /** Output .build path, for the rebuild command (CLI only). */
   outFile?: string;
+  /**
+   * Libraries that must never be removed, by basename (or full image
+   * path — matched by basename). Covers runtime (dlopen) loads that
+   * static analysis cannot see: a library loaded by a disk service or
+   * lazily at runtime has no DT_NEEDED edge anywhere in the image
+   * (Gate 1: libjail.so.1, dlopen'd by disk-loaded io-sock — the
+   * 11-library image printed ldd:FATAL on re-boot). Each entry must
+   * cite its runtime evidence; the list is explicit per invocation
+   * (CLI --protect), never silent. Matched entries are kept with a
+   * "protected" reason naming the evidence.
+   */
+  protectedLibraries?: string[];
 }
 
 export interface IfsCrossCheck {
@@ -97,9 +127,34 @@ export function optimizeBuildfile(
     diff.removable.map((r) => [r.path, r]),
   );
 
-  // Decide per entry. The parser records the 1-based start line of
-  // every entry, so removal is a line operation on the original text.
-  const removeLines = new Set<number>(); // 1-based physical lines to comment out
+  // Rule 1c: explicit protected list (runtime/dlopen loads) — match by
+  // basename so `--protect libjail.so.1` covers any image path.
+  const baseName = (p: string): string => {
+    const i = p.lastIndexOf("/");
+    return i === -1 ? p : p.slice(i + 1);
+  };
+  const protectedSet = new Set(
+    (opts.protectedLibraries ?? []).map((p) => baseName(p)),
+  );
+  // Rule 1b: verdicts of every image file, so the closure guard can
+  // name each needer and say whether it is live or cold.
+  const verdictByPath = new Map(diff.rows.map((r) => [r.path, r.verdict]));
+  // The Diff's reverse DT_NEEDED index (lib basename -> needer paths);
+  // absent for DiffResults built before the field existed.
+  const neededBy: Record<string, string[]> = diff.neededBy ?? {};
+
+  // --- Pass A: non-closure guards ---------------------------------------
+  // Apply every guard except the DT_NEEDED closure: included-file,
+  // protected list, [+keeplinked], unknown size. Survivors of this
+  // pass are removal CANDIDATES; the closure guard (Pass B) decides
+  // which of them actually go.
+  interface Candidate {
+    path: string;
+    size: number;
+    reason: string;
+    line: number;
+  }
+  const candidates: Candidate[] = [];
   const physical = originalText.split(/\r?\n/);
 
   for (const entry of build.entries) {
@@ -116,6 +171,19 @@ export function optimizeBuildfile(
       warnings.push(
         `${entry.target}: kept — lives in included file ${entry.sourceFile}`,
       );
+      continue;
+    }
+    // Rule 1c: never remove a protected library (runtime/dlopen load,
+    // invisible to static analysis). The caller cites the evidence.
+    if (protectedSet.has(baseName(entry.target))) {
+      kept.push({
+        path: entry.target,
+        reason:
+          "protected: runtime-observed load (no DT_NEEDED edge exists — " +
+          "dlopen/lazy load by a disk service or at runtime); removing it " +
+          "breaks the boot (Gate 1: libjail.so.1, io-sock, ldd:FATAL on re-boot)",
+      });
+      warnings.push(`${entry.target}: kept — on the protected list (runtime load)`);
       continue;
     }
     // Rule 1: never remove a [+keeplinked] entry.
@@ -139,10 +207,71 @@ export function optimizeBuildfile(
       warnings.push(`${entry.target}: kept — size unknown, cannot prove a saving`);
       continue;
     }
-    removed.push({ path: entry.target, size: row.size, reason: row.reason });
-    // Comment out the entry's physical lines: the start line, plus any
-    // \-continued lines that belong to the same logical line.
-    let ln = entry.line;
+    candidates.push({ path: entry.target, size: row.size, reason: row.reason, line: entry.line });
+  }
+
+  // --- Pass B: DT_NEEDED closure guard (fixpoint) ------------------------
+  // Rule 1b: never remove a library that a SURVIVING image file
+  // DT_NEEDEDs. Survivors are every file entry that is not a removal
+  // candidate (live, cold, data, dead-but-not-removable, kept by a
+  // Pass A guard) plus any candidate the guard itself keeps. A needer
+  // that is itself being removed protects nothing — its library goes
+  // with it (a chain of dead libs with no surviving needer is removed
+  // as a group). A needer that survives — cold binary, kept dead lib,
+  // live file — protects its libraries, and a kept library in turn
+  // protects ITS dependencies, so iterate to a fixpoint. (Gate 1:
+  // libslog2parse.so.1 is DT_NEEDED by cold bin/slog2info, which
+  // survives — so the lib is kept; libqcrypto.so.1.0 is needed only
+  // by dead-and-removed qcrypto-openssl-3.so — so it goes.)
+  const allFilePaths = new Set(
+    build.entries.filter((e) => e.kind === "file").map((e) => e.target),
+  );
+  const candidatePaths = new Set(candidates.map((c) => c.path));
+  const survivors = new Set(
+    [...allFilePaths].filter((p) => !candidatePaths.has(p)),
+  );
+  let remaining = [...candidates];
+  let changed = true;
+  while (changed) {
+    changed = false;
+    const next: Candidate[] = [];
+    for (const c of remaining) {
+      const needers = neededBy[baseName(c.path)] ?? [];
+      const protectors = needers.filter((n) => survivors.has(n));
+      if (protectors.length > 0) {
+        const labelled = protectors.map(
+          (n) => `${n} (${verdictByPath.get(n) ?? "unknown"})`,
+        );
+        kept.push({
+          path: c.path,
+          reason:
+            `Diff says removable, but DT_NEEDED by surviving ${labelled.join(", ")} — ` +
+            `keeping it: a cold binary may run later and break without it`,
+        });
+        warnings.push(
+          `${c.path}: kept — DT_NEEDED by surviving ${labelled.join(", ")}`,
+        );
+        survivors.add(c.path);
+        changed = true;
+      } else {
+        next.push(c);
+      }
+    }
+    remaining = next;
+  }
+  for (const c of remaining) {
+    removed.push({ path: c.path, size: c.size, reason: c.reason });
+  }
+
+  // Removal is a line operation on the original text: the entry's start
+  // line, plus any \-continued lines that belong to the same logical line.
+  const removeLines = new Set<number>(); // 1-based physical lines to comment out
+  const lineByPath = new Map(
+    build.entries.filter((e) => e.kind === "file").map((e) => [e.target, e.line]),
+  );
+  for (const r of removed) {
+    let ln = lineByPath.get(r.path);
+    if (ln === undefined) continue;
     removeLines.add(ln);
     while (ln <= physical.length && /\\\s*$/.test(physical[ln - 1])) {
       ln++;
