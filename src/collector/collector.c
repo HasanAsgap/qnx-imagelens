@@ -276,7 +276,11 @@ int il_snapshot_to_json(const il_snapshot_t *snap, FILE *out, int synthetic) {
 
     fprintf(out, "{\n  \"schemaVersion\": 1,\n");
     fprintf(out, "  \"generator\": \"imagelens-collector 0.1.0\",\n");
+#ifdef __aarch64__
+    fprintf(out, "  \"target\": \"qnx8.0-aarch64le-qemu\",\n");
+#else
     fprintf(out, "  \"target\": \"qnx8.0-x86_64-qemu\",\n");
+#endif
     fprintf(out, "  \"generatedUnix\": %llu,\n",
             (unsigned long long)snap->generated_unix);
     fprintf(out, "  \"generatedIso\": ");

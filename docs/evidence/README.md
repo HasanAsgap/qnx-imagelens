@@ -67,6 +67,26 @@ with `mkifs` from the `.build` files below (see "Reproducibility").
 | `imagelens-runtime-second.json` | Collector snapshot from the second boot: 19 processes, 53 objects. |
 | `rediff-second.json` | Re-diff: **0 dead / 0 removable / 0 warnings**; 1 `[missing-lib]` anomaly (`libslog2parse.so.1`, needed by cold `slog2info`) — the same edge as the 11-lib case, reproduced independently. |
 
+### Gate 2 — aarch64 validation (10 Dec 2026)
+
+The same collector + the same static-vs-runtime method, on a second
+architecture (QNX 8.0 aarch64le, QEMU `virt`, custom board startup —
+`startup-qemu-virt` is missing from this SDP, so Gate 2 wrote it from
+scratch). Full story and reproduction: `aarch64/README.md`. Raw
+evidence: `docs/evidence/aarch64/`.
+
+| | Full image | Optimized image |
+|---|---|---|
+| IFS (mkifs, measured) | 9,588,804 B | **3,760,196 B** |
+| Saving | — | **5,828,608 B (60.79%)** |
+| Dead libs (live diff) | 18 / 7,215,768 B (75.25%) | 3 latent only (kept: libm, libz, libslog2parse) |
+| Snapshot | 5 processes, 0 errors | 5 processes, 0 errors |
+
+Honest limit: diskless + no network stack, so the disk/network/crypto
+stacks are dead *in this configuration* — 75.25% / 60.79% are not a
+claim about a full production image. The generic timer (PPI 27/28)
+appears not to tick (`sleep` / `mount /dev/shmem` hang).
+
 ## Reproducibility
 
 From the repo root, with QNX SDP 8.0 sourced and the working directory set to

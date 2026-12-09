@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "generator": "imagelens-collector 0.1.0",
+  "target": "qnx8.0-aarch64le-qemu",
+  "generatedUnix": 0,
+  "generatedIso": "1970-01-01T00:00:00Z",
+  "synthetic": false,
+  "errors": 0,
+  "processes": [
+    {
+      "pid": 1,
+      "parent": 1,
+      "exe": "/proc/boot/procnto-smp-instr",
+      "threads": 10,
+      "privateMemBytes": 0,
+      "startTimeNs": 0,
+      "maps": [
+        {"vaddr": 18446743525564444672, "size": 669208, "flags": 6292785, "object": "/proc/boot/procnto-smp-instr"},
+        {"vaddr": 18446743525565136896, "size": 230072, "flags": 7340849, "object": "/proc/boot/procnto-smp-instr"}
+      ]
+    },
+    {
+      "pid": 2,
+      "parent": 1,
+      "exe": "proc/boot/devc-serpl011",
+      "threads": 2,
+      "privateMemBytes": 700416,
+      "startTimeNs": 188048080,
+      "maps": [
+        {"vaddr": 108288163840, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 108288167936, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 108288176128, "size": 73728, "flags": 23593730, "object": ""},
+        {"vaddr": 173236064256, "size": 233472, "flags": 6358321, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 173236297728, "size": 8192, "flags": 6357298, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 173236305920, "size": 4096, "flags": 6357810, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 173236310016, "size": 4096, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 173236314112, "size": 20480, "flags": 6358321, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 173236334592, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 173236338688, "size": 4096, "flags": 6357810, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 173236342784, "size": 684032, "flags": 6358321, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 173237026816, "size": 16384, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 173237043200, "size": 8192, "flags": 6357810, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 173237051392, "size": 24576, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 173237075968, "size": 77824, "flags": 6358321, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 173237153792, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 173237157888, "size": 4096, "flags": 6357810, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 267559309312, "size": 65536, "flags": 6358321, "object": "/proc/boot/devc-serpl011"},
+        {"vaddr": 267559374848, "size": 4096, "flags": 6357298, "object": "/proc/boot/devc-serpl011"},
+        {"vaddr": 267559378944, "size": 4096, "flags": 6357810, "object": "/proc/boot/devc-serpl011"},
+        {"vaddr": 313108840448, "size": 4096, "flags": 6359809, "object": ""},
+        {"vaddr": 406575304704, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 406575308800, "size": 524288, "flags": 23597826, "object": ""}
+      ]
+    },
+    {
+      "pid": 3,
+      "parent": 1,
+      "exe": "proc/boot/imagelens-collector",
+      "threads": 1,
+      "privateMemBytes": 749568,
+      "startTimeNs": 283879536,
+      "maps": [
+        {"vaddr": 90138320896, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 90138324992, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 90138333184, "size": 131072, "flags": 23593730, "object": ""},
+        {"vaddr": 187142885376, "size": 12288, "flags": 6358321, "object": "/proc/boot/imagelens-collector"},
+        {"vaddr": 187142897664, "size": 4096, "flags": 6357298, "object": "/proc/boot/imagelens-collector"},
+        {"vaddr": 187142901760, "size": 4096, "flags": 6357810, "object": "/proc/boot/imagelens-collector"},
+        {"vaddr": 263674658816, "size": 233472, "flags": 6358321, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 263674892288, "size": 8192, "flags": 6357298, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 263674900480, "size": 4096, "flags": 6357810, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 263674904576, "size": 4096, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 263674908672, "size": 684032, "flags": 6358321, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 263675592704, "size": 16384, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 263675609088, "size": 8192, "flags": 6357810, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 263675617280, "size": 24576, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 263675641856, "size": 77824, "flags": 6358321, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 263675719680, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 263675723776, "size": 4096, "flags": 6357810, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 366003843072, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 366003847168, "size": 524288, "flags": 23597826, "object": ""}
+      ]
+    }
+  ]
+}

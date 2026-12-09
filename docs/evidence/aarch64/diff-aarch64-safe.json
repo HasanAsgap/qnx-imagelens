@@ -1,0 +1,26 @@
+{
+  "safe": [
+    "cam-disk.so",
+    "fs-dos.so",
+    "fs-qnx6.so",
+    "fs-qtd.so",
+    "io-blk.so",
+    "libcam.so.2",
+    "libcrypto.so.3",
+    "libjail.so.1",
+    "libjson.so.1",
+    "libpci.so.3.0",
+    "libqcrypto.so.1.0",
+    "libregex.so.1",
+    "libslog2shim.so.1",
+    "libsocket.so.4",
+    "qcrypto-openssl-3.so"
+  ],
+  "safeBytes": 6766016,
+  "latent": [
+    "libm.so.3",
+    "libslog2parse.so.1",
+    "libz.so.2"
+  ],
+  "latentBytes": 449752
+}

@@ -1,0 +1,40 @@
+###############################################################################
+# ImageLens Gate 2 — minimal aarch64 QEMU virt boot image (FIRST BOOT TEST)
+#
+# Uses the from-scratch startup-qemu-virt (hidden_files/.../startup/).
+# RAM-only image: no disk driver (devb-virtio is missing from this SDP),
+# no network yet — just the kernel + serial console + ksh.
+# Image address 0x40200000 (sensorhub-proven; QEMU reserves 1 MB DTB
+# region at RAM base 0x40000000).
+###############################################################################
+
+[search=startup:/home/hatch/qnx800/target/qnx/aarch64le:/home/hatch/qnx800/target/qnx/aarch64le/boot/sys:/home/hatch/qnx800/target/qnx:.]
+
+[image=0x40200000]
+[virtual=aarch64le,raw] boot = {
+    startup-qemu-virt
+    PATH=/proc/boot:/system/bin
+    LD_LIBRARY_PATH=/proc/boot:/system/lib:/system/lib/dll
+    [+keeplinked] LDQNX=/proc/boot/ldqnx-64.so.2 procnto-smp-instr -mr
+}
+
+[+script] startup-script = {
+    TERM=qansi
+    display_msg "=== ImageLens Gate 2 aarch64: kernel up ==="
+    devc-serpl011 -F 0x9000000,33 &
+    waitfor /dev/ser1 10
+    reopen /dev/ser1
+    display_msg "=== serial console up, starting ksh ==="
+    imagelens-collector --once
+    ksh
+}
+
+[type=link] /bin/sh=bin/ksh
+
+lib/libc.so.6
+lib/libgcc_s.so.1
+lib/libsecpol.so.1
+usr/lib/ldqnx-64.so.2
+sbin/devc-serpl011
+bin/ksh
+imagelens-collector

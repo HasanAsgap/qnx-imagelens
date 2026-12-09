@@ -1,0 +1,906 @@
+{
+  "sourceName": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build",
+  "entries": [
+    {
+      "kind": "bootstrap",
+      "target": ".bootstrap",
+      "attributes": [
+        {
+          "name": "+dupignore",
+          "value": true,
+          "raw": "+dupignore"
+        },
+        {
+          "name": "+optional",
+          "value": true,
+          "raw": "+optional"
+        },
+        {
+          "name": "uid",
+          "value": "0 gid=0 dperms=0555 perms=0555",
+          "raw": "uid=0 gid=0 dperms=0555 perms=0555"
+        },
+        {
+          "name": "image",
+          "value": "0x40080000",
+          "raw": "image=0x40080000"
+        },
+        {
+          "name": "virtual",
+          "value": "aarch64le,raw",
+          "raw": "virtual=aarch64le,raw"
+        }
+      ],
+      "line": 16,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build",
+      "blockLines": [
+        "    startup-qemu-virt",
+        "    # Setting PATH and LD_LIBRARY_PATH here allows them to be set both for",
+        "    # procnto as well as programs run from the IFS startup script.",
+        "    PATH=/proc/boot:/system/bin",
+        "    LD_LIBRARY_PATH=/proc/boot:/system/lib:/system/lib/dll",
+        "    [+keeplinked uid=0 gid=0 perms=0700 ] LDQNX=/proc/boot/ldqnx-64.so.2 CONFIG_PATH=/proc/boot:/system/etc procnto-smp-instr -mr -d 0777 -u 0777"
+      ]
+    },
+    {
+      "kind": "script",
+      "target": "startup-script",
+      "attributes": [
+        {
+          "name": "+script",
+          "value": true,
+          "raw": "+script"
+        }
+      ],
+      "line": 25,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build",
+      "blockLines": [
+        "",
+        "    TERM=qansi",
+        "    HOME=/data/home/root",
+        "    #50.builtin",
+        "    setconf TIMEZONE UTC0",
+        "    mount -uo noexec /dev/shmem",
+        "    # ARM Motherboard Express uATX features a PrimeCell PL031 RTC as per:",
+        "    # - http://infocenter.arm.com/help/topic/com.arm.doc.dui0447j/Caccaigc.html",
+        "    # - http://infocenter.arm.com/help/topic/com.arm.doc.dui0447j/ch04s02s02.html",
+        "    rtc -b 0x9010000 primecell",
+        "# local/snippets/ifs_start.custom",
+        "# Commands executed from ifs start-up script prior to invoking main start-up script or slm",
+        "    #~30.builtin",
+        "    /proc/boot/startup.sh",
+        "    #~80.builtin",
+        "",
+        "    display_msg \"Startup complete\"",
+        "    uname -a",
+        "",
+        "    reopen /dev/ser1"
+      ]
+    },
+    {
+      "kind": "file",
+      "target": "startup.sh",
+      "source": "output/build/startup.sh",
+      "attributes": [],
+      "line": 48,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "mount_fs.sh",
+      "source": "output/build/mount_fs.sh",
+      "attributes": [],
+      "line": 49,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "toybox",
+      "source": "usr/bin/toybox",
+      "attributes": [],
+      "line": 54,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "cat",
+      "source": "toybox",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 55,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "chmod",
+      "source": "toybox",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 56,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "dd",
+      "source": "toybox",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 57,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "echo",
+      "source": "toybox",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 58,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "ln",
+      "source": "toybox",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 59,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "ls",
+      "source": "toybox",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 60,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "rm",
+      "source": "toybox",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 61,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "grep",
+      "source": "toybox",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 62,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "sleep",
+      "source": "toybox",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 63,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "bin/on",
+      "attributes": [],
+      "line": 68,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "waitfor",
+      "source": "on",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 70,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "ability",
+      "source": "on",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 71,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "sbin/rtc",
+      "attributes": [],
+      "line": 72,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "bin/setfacl",
+      "attributes": [],
+      "line": 73,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "bin/ksh",
+      "attributes": [],
+      "line": 74,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "bin/pidin",
+      "attributes": [],
+      "line": 75,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "sh",
+      "source": "ksh",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 77,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "bin/mount",
+      "attributes": [],
+      "line": 78,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "bin/umount",
+      "attributes": [],
+      "line": 79,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "usr/bin/getconf",
+      "attributes": [],
+      "line": 80,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "setconf",
+      "source": "getconf",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 82,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "sbin/devc-serpl011",
+      "attributes": [],
+      "line": 83,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "bin/slog2info",
+      "attributes": [],
+      "line": 84,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "sbin/devb-virtio",
+      "attributes": [],
+      "line": 90,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "bin/slogger2",
+      "attributes": [],
+      "line": 91,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "sbin/fsevmgr",
+      "attributes": [],
+      "line": 92,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "build/options",
+      "source": "local/options",
+      "attributes": [
+        {
+          "name": "perms",
+          "value": "0444",
+          "raw": "perms=0444"
+        }
+      ],
+      "line": 101,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "build/options.inc",
+      "source": "output/inc/options.inc",
+      "attributes": [
+        {
+          "name": "perms",
+          "value": "0444",
+          "raw": "perms=0444"
+        }
+      ],
+      "line": 102,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "build/ifs.build",
+      "source": "output/build/ifs.build",
+      "attributes": [
+        {
+          "name": "perms",
+          "value": "0444",
+          "raw": "perms=0444"
+        }
+      ],
+      "line": 103,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "build/system.build",
+      "source": "output/build/system.build",
+      "attributes": [
+        {
+          "name": "perms",
+          "value": "0444",
+          "raw": "perms=0444"
+        }
+      ],
+      "line": 104,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "build/data.build",
+      "source": "output/build/data.build",
+      "attributes": [
+        {
+          "name": "perms",
+          "value": "0444",
+          "raw": "perms=0444"
+        }
+      ],
+      "line": 105,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "build.date",
+      "source": "output/build/build.date",
+      "attributes": [
+        {
+          "name": "perms",
+          "value": "0444",
+          "raw": "perms=0444"
+        }
+      ],
+      "line": 107,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libc.so.6",
+      "attributes": [
+        {
+          "name": "-autolink",
+          "value": true,
+          "raw": "-autolink"
+        }
+      ],
+      "line": 115,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "usr/lib/ldqnx-64.so.2",
+      "attributes": [],
+      "line": 116,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libgcc_s.so.1",
+      "attributes": [],
+      "line": 117,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libm.so.3",
+      "attributes": [],
+      "line": 118,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libcam.so.2",
+      "attributes": [],
+      "line": 119,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/dll/io-blk.so",
+      "attributes": [],
+      "line": 120,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/dll/cam-disk.so",
+      "attributes": [],
+      "line": 121,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/dll/fs-qnx6.so",
+      "attributes": [],
+      "line": 122,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/dll/fs-dos.so",
+      "attributes": [],
+      "line": 123,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libslog2.so.1",
+      "attributes": [],
+      "line": 124,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "libslog2.so",
+      "source": "libslog2.so.1",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 125,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "usr/lib/libcrypto.so.3",
+      "attributes": [],
+      "line": 126,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libsocket.so.4",
+      "attributes": [],
+      "line": 127,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "libsocket.so",
+      "source": "libsocket.so.4",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 128,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "usr/lib/libz.so.2",
+      "attributes": [],
+      "line": 129,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libslog2shim.so.1",
+      "attributes": [],
+      "line": 130,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libsecpol.so.1",
+      "attributes": [],
+      "line": 131,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libpci.so.3.0",
+      "attributes": [],
+      "line": 132,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libjson.so.1",
+      "attributes": [],
+      "line": 133,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libslog2parse.so.1",
+      "attributes": [],
+      "line": 134,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libjail.so.1",
+      "attributes": [],
+      "line": 135,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libfsnotify.so.1",
+      "attributes": [],
+      "line": 136,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "usr/lib/libqcrypto.so.1.0",
+      "attributes": [],
+      "line": 139,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/dll/qcrypto-openssl-3.so",
+      "attributes": [],
+      "line": 140,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libqh.so.1",
+      "attributes": [],
+      "line": 141,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "lib/libregex.so.1",
+      "attributes": [],
+      "line": 142,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "config",
+      "target": "qcrypto.conf",
+      "attributes": [
+        {
+          "name": "uid",
+          "value": "0 gid=0 perms=0444",
+          "raw": "uid=0 gid=0 perms=0444"
+        }
+      ],
+      "line": 144,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build",
+      "blockLines": [
+        "openssl-3 tags=*"
+      ]
+    },
+    {
+      "kind": "link",
+      "target": "/bin/ksh",
+      "source": "/proc/boot/ksh",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 148,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "/bin/sh",
+      "source": "/proc/boot/ksh",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 149,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "/bin/cp",
+      "source": "/proc/boot/toybox",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 150,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "/bin/rm",
+      "source": "/proc/boot/toybox",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 151,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "/usr/bin/ssh",
+      "source": "/system/bin/ssh",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 152,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "/tmp",
+      "source": "/data/var/tmp",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 153,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "/usr/share/terminfo",
+      "source": "/system/etc/terminfo",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 154,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "/etc",
+      "source": "/data/var/etc",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 155,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "link",
+      "target": "/var",
+      "source": "/data/var",
+      "attributes": [
+        {
+          "name": "type",
+          "value": "link",
+          "raw": "type=link"
+        }
+      ],
+      "line": 156,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "qtd_public_key.pem",
+      "source": "local/misc_files/qtd_public_key.pem",
+      "attributes": [],
+      "line": 162,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    },
+    {
+      "kind": "file",
+      "target": "fs-qtd.so",
+      "source": "lib/dll/fs-qtd.so",
+      "attributes": [],
+      "line": 163,
+      "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build"
+    }
+  ],
+  "searchPaths": [
+    "/home/hatch/qnx800/target/qnx/aarch64le",
+    "/home/hatch/qnx800/target/qnx/aarch64le/boot/sys",
+    "/home/hatch/qnx800/target/qnx",
+    "."
+  ],
+  "includes": [],
+  "bootstrap": {
+    "kind": "bootstrap",
+    "target": ".bootstrap",
+    "attributes": [
+      {
+        "name": "+dupignore",
+        "value": true,
+        "raw": "+dupignore"
+      },
+      {
+        "name": "+optional",
+        "value": true,
+        "raw": "+optional"
+      },
+      {
+        "name": "uid",
+        "value": "0 gid=0 dperms=0555 perms=0555",
+        "raw": "uid=0 gid=0 dperms=0555 perms=0555"
+      },
+      {
+        "name": "image",
+        "value": "0x40080000",
+        "raw": "image=0x40080000"
+      },
+      {
+        "name": "virtual",
+        "value": "aarch64le,raw",
+        "raw": "virtual=aarch64le,raw"
+      }
+    ],
+    "line": 16,
+    "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build",
+    "blockLines": [
+      "    startup-qemu-virt",
+      "    # Setting PATH and LD_LIBRARY_PATH here allows them to be set both for",
+      "    # procnto as well as programs run from the IFS startup script.",
+      "    PATH=/proc/boot:/system/bin",
+      "    LD_LIBRARY_PATH=/proc/boot:/system/lib:/system/lib/dll",
+      "    [+keeplinked uid=0 gid=0 perms=0700 ] LDQNX=/proc/boot/ldqnx-64.so.2 CONFIG_PATH=/proc/boot:/system/etc procnto-smp-instr -mr -d 0777 -u 0777"
+    ]
+  },
+  "script": {
+    "kind": "script",
+    "target": "startup-script",
+    "attributes": [
+      {
+        "name": "+script",
+        "value": true,
+        "raw": "+script"
+      }
+    ],
+    "line": 25,
+    "sourceFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate2-aarch64-20261210/aarch64.build",
+    "blockLines": [
+      "",
+      "    TERM=qansi",
+      "    HOME=/data/home/root",
+      "    #50.builtin",
+      "    setconf TIMEZONE UTC0",
+      "    mount -uo noexec /dev/shmem",
+      "    # ARM Motherboard Express uATX features a PrimeCell PL031 RTC as per:",
+      "    # - http://infocenter.arm.com/help/topic/com.arm.doc.dui0447j/Caccaigc.html",
+      "    # - http://infocenter.arm.com/help/topic/com.arm.doc.dui0447j/ch04s02s02.html",
+      "    rtc -b 0x9010000 primecell",
+      "# local/snippets/ifs_start.custom",
+      "# Commands executed from ifs start-up script prior to invoking main start-up script or slm",
+      "    #~30.builtin",
+      "    /proc/boot/startup.sh",
+      "    #~80.builtin",
+      "",
+      "    display_msg \"Startup complete\"",
+      "    uname -a",
+      "",
+      "    reopen /dev/ser1"
+    ]
+  },
+  "warnings": []
+}

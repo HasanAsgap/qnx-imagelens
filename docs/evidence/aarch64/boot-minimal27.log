@@ -1,0 +1,28 @@
+imagelens-startup: syspage build at 0x000000004044c048
+imagelens-startup: system_private section set
+imagelens-startup: DTB at 0x0000000040000000
+imagelens-startup: RAM 0x0000000040000000 + 0x0000000010000000
+imagelens-startup: GICD 0x0000000008000000 GICC 0x0000000008010000
+imagelens-startup: debug callout set (pl011 0x9000000)
+imagelens-startup: qtime init done
+imagelens-startup: procnto entry phys 0x000000004025c4d0 va 0xffffff806005c4d0
+imagelens-startup: cpu/cache/mmu/hwinfo done
+imagelens-startup: RAM mapped
+imagelens-startup: GICv2 init done, gicd_vaddr 0xffffff8040201000 gicc_vaddr 0xffffff8040202000
+imagelens-startup: next program set (VA)
+imagelens-startup: kernel segments mapped 0x0000000000000002
+imagelens-startup: imagefs at 0x00000000402150e8
+imagelens-startup: handing off to procnto
+imagelens-startup: image protected
+imagelens-startup: imagefs asinfo at 0x00000000402150e8 size 0x0000000000235f5c
+imagelens-startup: sysram added
+imagelens-startup: system_private pagesize set, section0 0x0000000040000358
+imagelens-startup: syspage allocated, _syspage_ptr 0x0000000040096000 (&_syspage_ptr 0x0000000040214810)
+imagelens-startup: lsp+0x118 (calloc result) 0x0000000040096000
+imagelens-startup: lsp (build addr) 0x0000000040000000 section0 0x0000000040000358
+imagelens-startup: kern_syspageptr 0xffffff8040204000
+=== ImageLens Gate 2 aarch64: kernel up ===
+=== serial console up, starting ksh ===
+ksh: No controlling tty (open /dev/tty: No such device or address)
+ksh: warning: won't have full job control
+# 

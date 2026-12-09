@@ -1,0 +1,86 @@
+###############################################################################
+# ImageLens Gate 2 — FULL aarch64 QEMU virt boot image (stock library set)
+#
+# Same proven boot path as minimal.build (hand-written startup-qemu-virt,
+# kernel + serial console + ksh + collector), but with the FULL stock
+# aarch64 library set from mkqnximage (aarch64.build [-autolink] section)
+# so the collector can measure which stock libraries are actually loaded
+# at runtime on aarch64 (Gate 2 diff/optimize, mirroring Gate 1).
+#
+# Diskless / RAM-only: no devb-virtio (missing from this SDP), no disk,
+# no network (io-sock/vtnet not in the stock aarch64 buildfile), no sshd.
+# Workload = boot script: devc-serpl011 + ksh + collector.
+###############################################################################
+
+[search=startup:/home/hatch/qnx800/target/qnx/aarch64le:/home/hatch/qnx800/target/qnx/aarch64le/boot/sys:/home/hatch/qnx800/target/qnx:.]
+
+[image=0x40200000]
+[virtual=aarch64le,raw] boot = {
+    startup-qemu-virt
+    PATH=/proc/boot:/system/bin
+    LD_LIBRARY_PATH=/proc/boot:/system/lib:/system/lib/dll
+    [+keeplinked] LDQNX=/proc/boot/ldqnx-64.so.2 procnto-smp-instr -mr
+}
+
+[+script] startup-script = {
+    TERM=qansi
+    display_msg "=== ImageLens Gate 2 aarch64: kernel up ==="
+    devc-serpl011 -F 0x9000000,33 &
+    waitfor /dev/ser1 10
+    reopen /dev/ser1
+    display_msg "=== serial console up, starting ksh ==="
+    slogger2 &
+    fsevmgr &
+    ls /proc/boot
+    pidin
+    imagelens-collector --once
+    ksh
+}
+
+[type=link] /bin/sh=bin/ksh
+
+#############################################
+### Toybox
+#############################################
+toybox=usr/bin/toybox
+[type=link] cat=toybox
+[type=link] chmod=toybox
+[type=link] dd=toybox
+[type=link] echo=toybox
+[type=link] ln=toybox
+[type=link] ls=toybox
+[type=link] rm=toybox
+[type=link] grep=toybox
+[type=link] sleep=toybox
+
+#############################################
+### Utilities
+#############################################
+bin/pidin
+bin/mount
+bin/umount
+usr/bin/getconf
+[type=link] setconf=getconf
+sbin/rtc
+bin/setfacl
+bin/ksh
+sbin/devc-serpl011
+bin/slog2info
+bin/slogger2
+sbin/fsevmgr
+imagelens-collector
+
+#############################################
+### Full stock library set (aarch64.build [-autolink])
+#############################################
+lib/libc.so.6
+usr/lib/ldqnx-64.so.2
+lib/libgcc_s.so.1
+lib/libm.so.3
+lib/libslog2.so.1
+[type=link] libslog2.so=libslog2.so.1
+usr/lib/libz.so.2
+lib/libsecpol.so.1
+lib/libslog2parse.so.1
+lib/libfsnotify.so.1
+lib/libqh.so.1
