@@ -70,8 +70,10 @@ runs:
       uses: actions/setup-node@v4
       with:
         node-version: ${{ inputs.node-version }}
-        cache: npm
-        cache-dependency-path: ${{ github.action_path }}/package-lock.json
+      # No npm cache here: cache-dependency-path under github.action_path
+      # is resolved relative to the step working directory by setup-node
+      # and fails with "Relative pathing '.' and '..' is not allowed".
+      # npm ci on 3 packages is fast enough without a cache.
     - name: Install dependencies
       shell: bash
       run: npm ci
