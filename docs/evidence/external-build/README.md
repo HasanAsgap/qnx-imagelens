@@ -30,10 +30,10 @@ node dist/src/cli.js analyze docs/evidence/external-build/rpi4.build --json
 Tool HEAD at run time: uncommitted A17 working tree on top of `bab67c57`
 (2-decimal percent fix + Boot Latency IQR panel). Both commands exit 0.
 Outputs: `analyze-rpi4.log` (human) and `analyze-rpi4.json` (machine).
-A18 re-run (10 Dec 2026, same day): uncommitted A18 working tree on top
-of `7a1b040a`, after the parser fix below — both commands exit 0, outputs
-regenerated in place (`analyze-rpi4.json` byte-identical to the A17 run:
-only the 5 warning lines left the log).
+A18 re-run (10 Dec 2026, same day): code at commit `bc2da9fd` (A18 part 1),
+after the parser fix below — both commands exit 0, outputs regenerated in
+place (`analyze-rpi4.json` byte-identical to the A17 run: only the 5 warning
+lines left the log).
 
 ## Result — the parser handles a real 30 KB BSP buildfile
 
