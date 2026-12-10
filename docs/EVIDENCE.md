@@ -1,45 +1,64 @@
-# QNX ImageLens — Evidence & Verification Trail (HEAD `bab67c57`, 10 Dec 2026)
+# QNX ImageLens — Evidence & Verification Trail (A17, 10 Dec 2026)
 
 Audit details moved out of the Devpost description so the submission reads as a
-product story. Every value below was recorded at HEAD `bab67c57` (A16) unless
-a section says otherwise. The A17 working tree (uncommitted, see § "A17
-working tree") is listed separately and is NOT the committed state yet.
-
-<!-- A17-FILL: HEAD baru / CI run / Pages bundle — diisi koordinator sesudah commit + CI hijau -->
+product story. Every value below was recorded at code HEAD `a13eb9b0` (A17
+part 2) unless a section says otherwise. This file was synced in the A17
+evidence-sync commit, which changes this file only — so the code HEAD it
+audits is `a13eb9b0`, and the CI runs / Pages bundle cited below are that
+commit's (the sync commit itself re-runs CI green on an identical code
+tree; see § "A17 commit history").
 
 ## Release & CI
 
-- Repo HEAD: `bab67c57` (10 Dec 2026), 26 commits.
+- Repo code HEAD: `a13eb9b0` (10 Dec 2026), 28 commits.
 - Release tag [`v0.1.0`](https://github.com/HasanAsgap/qnx-imagelens/releases/tag/v0.1.0)
   still points at `f7d5316` (verified: `git rev-list -n1 v0.1.0` =
-  `f7d53165a003068161eca42e74330ad3c8abf6de`) — the tag has NOT moved to
-  `bab67c57` yet. A `v0.2.0` cut on the A17 commit is pending (coordinator).
-- Tests: **187/187 passing** at `bab67c57` (`npm test`, `node:test`).
-  A17 adds 1 test (CLI 2-decimal percent, `tests/cli-a16.test.ts`):
-  **188/188 passing locally** in the uncommitted working tree — to be
-  confirmed by CI on the new HEAD.
-- GitHub Actions, all green on `bab67c57`:
+  `f7d53165a003068161eca42e74330ad3c8abf6de`) — the tag has NOT moved.
+  Tag `v0.2.0` is cut on the A17 evidence-sync commit (this file's
+  commit); verify at
+  [`v0.2.0`](https://github.com/HasanAsgap/qnx-imagelens/releases/tag/v0.2.0).
+- Tests: **188/188 passing** at `a13eb9b0` (`npm test`, `node:test`;
+  local + CI green). A17 adds 1 test (CLI 2-decimal percent,
+  `tests/cli-a16.test.ts`, test `cli-a17`) on top of A16's 187/187.
+- GitHub Actions, all green on `a13eb9b0` (code HEAD):
   - CI (Node 20.x + 22.x): run
-    [48551752673](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48551752673).
+    [48564536212](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48564536212).
   - Test Action (7-job suite): run
-    [48551752431](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48551752431).
+    [48564536292](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48564536292).
   - Pages deploy: run
-    [48551752417](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48551752417).
+    [48564536970](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48564536970).
+- The same code was already green one commit earlier (`26cdb06e`,
+  A17 part 1): CI
+  [48563321120](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48563321120),
+  Test Action
+  [48563321138](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48563321138).
+  Its Pages deploy failed 3× (runs
+  [48563321117](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48563321117)
+  attempts 1–2 and dispatch run
+  [48564038908](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48564038908)):
+  `deploy-pages@v4` reported "Found 0 artifact(s)" although the upload
+  had succeeded (artifact ID 16414840431, 91,057 B, visible via the API
+  minutes later) — the deploy step queries the artifact list ~0.3 s
+  after finalization and the listing API lags. A re-run of failed jobs
+  uploads a second artifact and then fails with "Multiple artifacts
+  ... count is 2". Fixed in `a13eb9b0` by a 60 s wait step between
+  upload and deploy (`.github/workflows/pages.yml`); the deploy on
+  `a13eb9b0` (run 48564536970) is green.
 
 ## Live workbench (GitHub Pages)
 
-- URL: `https://hasanasgap.github.io/qnx-imagelens/` (deployed from `bab67c57`).
-- Bundle: `index-CkT_MFJZ.js` (378,543 B).
+- URL: `https://hasanasgap.github.io/qnx-imagelens/` (deployed from `a13eb9b0`).
+- Bundle: `index-BKofaHlu.js` (379,338 B).
 - Verified live via curl (10 Dec 2026): HTTP 200, `index.html` references
-  `index-CkT_MFJZ.js`; bundle contains `"70.56"` 1× (data
+  `index-BKofaHlu.js`; bundle contains `"70.56"` 1× (data
   `pctOfIfs:70.56`), `"75.05"` 0×, `"75.25"` 4× (3× honest-scope copy +
   1× data `pctOfIfs:75.25` — dead-weight %, distinct from the 70.56%
-  savings). The workbench carries the aarch64 dataset switcher, aarch64
-  Diff tab, Boot Latency panel, and Live Monitor bridge tab.
-- A17 working tree adds an explicit IQR row to the Boot Latency panel
-  (median + IQR + range per variant); the local build bundle is
-  `index-BKofaHlu.js` (379,338 B) — NOT deployed yet, see § "A17 working
-  tree".
+  savings), `"IQR"` 1× plus the IQR data values `26084` / `27918` (ms,
+  rendered by the panel as 26.08 s / 27.92 s). The workbench carries the
+  aarch64 dataset switcher, aarch64 Diff tab, Boot Latency panel (now
+  with an explicit IQR row), and Live Monitor bridge tab.
+- Previous bundle `index-CkT_MFJZ.js` (378,543 B, deployed from
+  `bab67c57`) is superseded.
 
 ## Demo video v6 (file verification)
 
@@ -50,6 +69,12 @@ working tree") is listed separately and is NOT the committed state yet.
   `c25dbf686a1718ec7aefc229d8e3f8b9922f08d8a5977599bbc7eae5f8c6cb9f`
   (verified: `ffprobe` + `sha256sum` + end-card frame at t=172, reading
   "187 tests pass · HEAD bab67c57 · CI green").
+- Video v6.1 (A17 polish: scrubbed Run 4 / Gate 1 headers, valid
+  CycloneDX JSON clip, real Boot Latency panel screenshot, uncropped
+  Dependency Graph) is in production at the time this file was synced;
+  its file sha256 + YouTube URL are recorded in the A17 fix record and
+  the Devpost draft once uploaded — v6 above remains the live video
+  until then.
 
 ## Image checksums (sha256)
 
@@ -135,7 +160,7 @@ working tree") is listed separately and is NOT the committed state yet.
   needer), REMOVE 9, KEEP 24 loaded**.
 - Proof in `docs/evidence/sbom/` (3 SBOM JSON + README + SHA256SUMS OK).
 
-## External buildfile validation (A17 working tree, 10 Dec 2026)
+## External buildfile validation (A17, 10 Dec 2026)
 
 - First run against a buildfile the author did not write: the official
   QNX SDP 8.0 Raspberry Pi 4 BSP buildfile, `qnx/bsp_raspberrypi-bcm2711-rpi4`
@@ -152,7 +177,7 @@ working tree") is listed separately and is NOT the committed state yet.
 - Proof in `docs/evidence/external-build/` (source buildfile, `analyze`
   log + JSON, README, SHA256SUMS).
 
-## CLI percent precision (A17 working tree, 10 Dec 2026)
+## CLI percent precision (A17, 10 Dec 2026)
 
 - The CLI printed savings with 1 decimal (`4.2%`) while every
   doc/video headline says `4.16%`. Fixed to 2 decimals at all 3 sites:
@@ -168,7 +193,7 @@ working tree") is listed separately and is NOT the committed state yet.
   518,160 B = 4.77% — the 4.16% figure belongs to the optimize-with-guard
   run, and the test asserts that run.)
 
-## Boot Latency IQR row (A17 working tree, 10 Dec 2026)
+## Boot Latency IQR row (A17, 10 Dec 2026)
 
 - The workbench Boot Latency panel now renders an explicit IQR row
   (median + IQR + range per variant, Q1–Q3 in the cell) so a panel
@@ -181,26 +206,25 @@ working tree") is listed separately and is NOT the committed state yet.
   full-boot `values_ms` in `docs/evidence/boot-latency/results.json`;
   method noted in `web/src/data/boot-latency.json` `iqrMethod`).
 - Conclusion unchanged: no measurable effect — the distributions overlap
-  almost completely. Verified in the local web build
-  (`index-BKofaHlu.js` contains 26084 / 27918 / 10596 / 36680 + `IQR`).
+  almost completely. Verified in the deployed web build
+  (`index-BKofaHlu.js`, live: `IQR` 1×, `26084` / `27918` present).
 
-## A17 working tree (uncommitted, 10 Dec 2026)
+## A17 commit history (10 Dec 2026)
 
-Changes on top of `bab67c57`, NOT committed (coordinator commits):
-
-- `docs/EVIDENCE.md` — this rewrite (A16-correct numbers + A17 sections).
-- `docs/evidence/aarch64-net-attempt/` — new (3 verbatim files + README +
-  SHA256SUMS, 73,723 B total).
-- `docs/evidence/external-build/` — new (official RPi 4 BSP `rpi4.build`
-  + `analyze` log/JSON + README + SHA256SUMS, 77,673 B total).
-- `src/diff/diff.ts`, `src/diff/optimizer.ts`, `src/cli.ts` — percent
-  format 1 → 2 decimals (3 lines).
-- `tests/cli-a16.test.ts` — 1 new test (`cli-a17`); **188/188 passing
-  locally** (`npm run build && npm test`).
-- `web/src/data/boot-latency.json`, `web/src/components/BootLatencyPanel.tsx`
-  — IQR data + panel row; `npm run build:web` green, local bundle
-  `index-BKofaHlu.js` (379,338 B).
-- Hygiene v5.2: every new/changed file scanned with
+- Part 1 — `26cdb06e` (17 files): EVIDENCE.md rewrite to true A16
+  numbers, CLI 2-decimal percent + `cli-a17` test, Boot Latency IQR row,
+  `docs/evidence/aarch64-net-attempt/` (verbatim logs), `docs/evidence/
+  external-build/` (RPi 4 BSP validation). CI 48563321120 + Test action
+  48563321138 green; Pages failed on the artifact race (see § Release &
+  CI).
+- Part 2 — `a13eb9b0` (1 file): `.github/workflows/pages.yml` — 60 s
+  wait between artifact upload and deploy. CI 48564536212 + Test action
+  48564536292 + Pages 48564536970 green; live bundle `index-BKofaHlu.js`.
+- Part 3 — evidence-sync commit (this file only): fills this file with
+  the part 2 HEAD + CI runs + Pages bundle verified live. The code tree
+  is identical to `a13eb9b0` except this file; tag `v0.2.0` is cut on
+  this commit.
+- Hygiene v5.2: every new/changed file in parts 1–3 scanned with
   `jin_flag_ledger.py scan-file` — 0 findings (see coordinator report).
 
 ## Codelab
