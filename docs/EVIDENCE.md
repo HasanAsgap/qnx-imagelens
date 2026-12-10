@@ -126,9 +126,11 @@ tree; see § "A21 commit history").
   (11 Dec 2026, 02:13–02:15 WIB) and the live Devpost video URL was
   updated to it the same morning. CORRECTION (A21, kept): an earlier
   draft of the v6.1 note wrongly said "the video shows storage RW
-  failing EROFS" — that sentence was false; the video shows no storage
+  failing EROFS" — that sentence was false; the v6.1 video shows no storage
   at all — RW failing EROFS was the A19 state, FIXED in A20 via
   `sync=optional`, evidence in `docs/evidence/aarch64-net-mmio/`.
+  (v6.2 DOES show storage: labelled stills at t=112/117 with
+  MOUNT/WRITE/READBACK-EXIT:0 — see the frame list above.)
 - Previous video v6.1: `https://www.youtube.com/watch?v=1MCdP1LEZEo`
   (superseded 11 Dec 2026; file sha256
   `b289f29d6068e62cfe93f7df92926fb119d930bb697ddac1d1cfc072fdfbc884`,
