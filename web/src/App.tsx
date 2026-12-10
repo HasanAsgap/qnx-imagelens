@@ -18,6 +18,7 @@ import { QemuLauncherPanel } from "./components/QemuLauncherPanel";
 import { LiveMonitorPanel } from "./components/LiveMonitorPanel";
 import { Gate1DiffPanel } from "./components/Gate1DiffPanel";
 import { Aarch64DiffPanel } from "./components/Aarch64DiffPanel";
+import { ComplexDiffPanel } from "./components/ComplexDiffPanel";
 import { BootLatencyPanel } from "./components/BootLatencyPanel";
 
 export default function App() {
@@ -49,7 +50,7 @@ export default function App() {
     setSelectedDatasetId(id);
     setSelectedPath(null);
     setImportError(null);
-    // The Diff view only exists for the real datasets (x86_64, aarch64).
+    // The Diff view only exists for the real datasets (x86_64, aarch64, complex).
     setSubView((prev) => (prev === "diff" ? "overview" : prev));
   };
 
@@ -99,7 +100,7 @@ export default function App() {
           <div>
             <div className="brand-title-row">
               <span className="brand-name">QNX ImageLens</span>
-              <span className="version-pill mono">v0.1.0</span>
+              <span className="version-pill mono">v0.3.0</span>
             </div>
             <div className="brand-tagline">
               See inside your QNX 8.0 image — IFS/.build parser, ELF DT_NEEDED graph &amp; target
@@ -179,7 +180,9 @@ export default function App() {
                   ? "Real ELF64 (--elf-dir, sysroot)"
                   : activeDataset.isAarch64Real
                     ? "Real ELF64 (--elf-dir, aarch64 sysroot)"
-                    : "Synthetic ELF64 (--elf-dir)"}
+                    : activeDataset.isComplexReal
+                      ? "Measured diff sizes (no --elf-dir graph)"
+                      : "Synthetic ELF64 (--elf-dir)"}
               </button>
               <button
                 type="button"
@@ -226,7 +229,7 @@ export default function App() {
         <div className="provenance-strip">
           <div className="provenance-left">
             <span
-              className={`badge ${activeDataset.isGate1Real || activeDataset.isAarch64Real ? "badge-real" : "badge-sample"}`}
+              className={`badge ${activeDataset.isGate1Real || activeDataset.isAarch64Real || activeDataset.isComplexReal ? "badge-real" : "badge-sample"}`}
             >
               {activeDataset.isUserImported
                 ? "USER-LOADED CLI JSON"
@@ -234,9 +237,11 @@ export default function App() {
                   ? "X86_64 — REAL QNX 8.0 IMAGE · QEMU BOOT 5 DEC 2026"
                   : activeDataset.isAarch64Real
                     ? "AARCH64 — REAL QNX 8.0 IMAGE · QEMU VIRT BOOT 10 DEC 2026"
-                    : analysisMode === "withElfs"
-                      ? "SAMPLE .build + SYNTHETIC ELF64 FIXTURES"
-                      : "SAMPLE .build — VERBATIM CLI OUTPUT"}
+                    : activeDataset.isComplexReal
+                      ? "COMPLEX — REAL QNX 8.0 IMAGE · PYTHON 3.13 APP SERVER · QEMU BOOT 10 DEC 2026"
+                      : analysisMode === "withElfs"
+                        ? "SAMPLE .build + SYNTHETIC ELF64 FIXTURES"
+                        : "SAMPLE .build — VERBATIM CLI OUTPUT"}
             </span>
             <span className="provenance-desc">{activeDataset.description}</span>
           </div>
@@ -270,7 +275,9 @@ export default function App() {
                     ? "Sum of real ELF sizes (uncompressed); IFS image 10,852,928 B compressed"
                     : activeDataset.isAarch64Real
                       ? "Sum of real ELF sizes (uncompressed); IFS image 9,588,804 B"
-                      : "Synthetic ELF64 test sizes"}
+                      : activeDataset.isComplexReal
+                        ? "Sum of measured file sizes (uncompressed); IFS image 40,089,740 B"
+                        : "Synthetic ELF64 test sizes"}
             </span>
           </div>
 
@@ -323,6 +330,9 @@ export default function App() {
                   ...(activeDataset.isAarch64Real
                     ? ([["diff", "Diff — 18 dead · 7,215,768 B"]] as [InspectorSubView, string][])
                     : []),
+                  ...(activeDataset.isComplexReal
+                    ? ([["diff", "Diff — 87 dead · 13,314,640 B"]] as [InspectorSubView, string][])
+                    : []),
                 ] as [InspectorSubView, string][]
               ).map(([key, label]) => (
                 <button
@@ -342,6 +352,8 @@ export default function App() {
 
             {subView === "diff" && activeDataset.isAarch64Real && <Aarch64DiffPanel />}
 
+            {subView === "diff" && activeDataset.isComplexReal && <ComplexDiffPanel />}
+
             {subView === "latency" && <BootLatencyPanel />}
 
             <div className="panels-stack">
@@ -359,7 +371,7 @@ export default function App() {
                 <SizeBreakdownPanel
                   analysis={activeAnalysis}
                   mode={analysisMode}
-                  isRealDataset={activeDataset.isGate1Real === true || activeDataset.isAarch64Real === true}
+                  isRealDataset={activeDataset.isGate1Real === true || activeDataset.isAarch64Real === true || activeDataset.isComplexReal === true}
                   selectedPath={selectedPath}
                   onSelectPath={setSelectedPath}
                   onSwitchToElfMode={() => setAnalysisMode("withElfs")}

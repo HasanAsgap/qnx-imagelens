@@ -1,0 +1,45 @@
+stock sha256: 8dbbc65f3c51ec93766a303a06612255107dc3aa1abcd84b9a7eeae114dea240 size 40089740
+opt   sha256: 2607b9ed811db6792ccddea5de38b879b2f1cce2c321b0d78b03184e750f7a8d size 29727972
+disk: /home/hatch/workspace/qnx-imagelens/docs/evidence/benchmark-complex/../complex-image/disk-qemu.vmdk size 512
+qemu: QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20) @ /usr/bin/qemu-system-x86_64
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+stock-1: status=ok ms=12560 marker=Startup complete rss_hwm_kb=464204 rss_kb=464508 boot_class=full
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+optimized-1: status=ok ms=15998 marker=Startup complete rss_hwm_kb=435296 rss_kb=435332 boot_class=full
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+stock-2: status=ok ms=17188 marker=Startup complete rss_hwm_kb=477148 rss_kb=477168 boot_class=full
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+optimized-2: status=ok ms=7410 marker=Startup complete rss_hwm_kb=435680 rss_kb=435696 boot_class=full
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+stock-3: status=ok ms=10288 marker=Startup complete rss_hwm_kb=465980 rss_kb=465996 boot_class=full
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+optimized-3: status=ok ms=7574 marker=Startup complete rss_hwm_kb=448344 rss_kb=448392 boot_class=full
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+stock-4: status=ok ms=8191 marker=Startup complete rss_hwm_kb=470576 rss_kb=470592 boot_class=full
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+optimized-4: status=ok ms=6613 marker=Startup complete rss_hwm_kb=426508 rss_kb=430608 boot_class=full
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+stock-5: status=ok ms=6886 marker=Startup complete rss_hwm_kb=465908 rss_kb=465912 boot_class=full
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+optimized-5: status=ok ms=6745 marker=Startup complete rss_hwm_kb=435356 rss_kb=435364 boot_class=full
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+stock-6: status=ok ms=9540 marker=Startup complete rss_hwm_kb=469384 rss_kb=469664 boot_class=full
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+optimized-6: status=ok ms=9570 marker=Startup complete rss_hwm_kb=432404 rss_kb=432792 boot_class=full
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+stock-7: status=ok ms=6547 marker=Startup complete rss_hwm_kb=451700 rss_kb=451808 boot_class=full
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+optimized-7: status=ok ms=2030 marker=Startup complete rss_hwm_kb=293192 rss_kb=293192 boot_class=degraded
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+stock-8: status=ok ms=2103 marker=Startup complete rss_hwm_kb=321960 rss_kb=321960 boot_class=degraded
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+optimized-8: status=ok ms=2097 marker=Startup complete rss_hwm_kb=293420 rss_kb=293420 boot_class=degraded
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+stock-9: status=ok ms=2393 marker=Startup complete rss_hwm_kb=318276 rss_kb=318276 boot_class=degraded
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+optimized-9: status=ok ms=2206 marker=Startup complete rss_hwm_kb=293388 rss_kb=293388 boot_class=degraded
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+stock-10: status=ok ms=2054 marker=Startup complete rss_hwm_kb=321640 rss_kb=321640 boot_class=degraded
+qemu-system-x86_64: terminating on signal 15 from pid 24498 (bash)
+optimized-10: status=ok ms=2040 marker=Startup complete rss_hwm_kb=293484 rss_kb=293484 boot_class=degraded
+DONE. 20 runs recorded.

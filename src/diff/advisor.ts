@@ -38,6 +38,20 @@
  * library with a needer is KEEP; a library with none is
  * INVESTIGATE (a removal candidate statically, unproven without a
  * runtime snapshot — never a bare REMOVE).
+ *
+ * Symbol-level dead-export grouping (Rank 6, A18): for every
+ * REMOVE entry, `buildAdvice` also groups the exported dynamic
+ * symbols the removal takes out of the image, by type (FUNC /
+ * OBJECT / NOTYPE / OTHER) with counts and up to
+ * MAX_DEAD_EXPORT_EXAMPLES example names per group. The data comes
+ * from `parseExportedSymbols` — a pure-TypeScript ELF64
+ * little-endian `.dynsym` reader (section headers when present,
+ * PT_DYNAMIC + GNU_HASH when mkifs stripped them). No CVE/OSV
+ * claim is ever made: there is no offline CVE data in this repo,
+ * and the grouping says only which exported entry points disappear.
+ * When no symbol data exists for a library the entry says so
+ * honestly ("symbols unknown (no --elf-dir)" / "(not in --elf-dir)"
+ * / "(no .dynsym in ELF file)") instead of inventing counts.
  */
 
 import type { Analysis } from "../analyzer";
@@ -63,11 +77,330 @@ export interface AdviceEntry {
   reasons: string[];
   /** Verbatim evidence strings (trace lines, log lines, needer paths). */
   evidence: string[];
+  /**
+   * Symbol-level dead-export grouping (A18) — only on REMOVE
+   * entries: which exported entry points disappear with the library.
+   * Absent on KEEP/INVESTIGATE entries (their symbols stay shipped).
+   */
+  deadExports?: DeadExports;
 }
 
 export interface DlopenReference {
   library: string;
   evidence: string;
+}
+
+/**
+ * One exported dynamic symbol, as `readelf --dyn-syms` reports it:
+ * defined in the file (Ndx != UND), Bind GLOBAL or WEAK, with a name.
+ * Type is the ELF symbol type: FUNC (callable entry point), OBJECT
+ * (exported datum), NOTYPE (no type recorded), OTHER (e.g. GNU_IFUNC,
+ * TLS, COMMON — anything else).
+ */
+export type ExportedSymbolType = "FUNC" | "OBJECT" | "NOTYPE" | "OTHER";
+
+export interface ExportedSymbol {
+  name: string;
+  type: ExportedSymbolType;
+}
+
+/** Exported symbols of one type, with example names (alphabetical). */
+export interface DeadExportGroup {
+  type: ExportedSymbolType;
+  count: number;
+  /** Up to MAX_DEAD_EXPORT_EXAMPLES names, alphabetical (deterministic). */
+  examples: string[];
+}
+
+/**
+ * Symbol-level grouping attached to a REMOVE entry: `known` when the
+ * library's exported symbols were read from an ELF file, `unknown`
+ * with an honest reason otherwise. Never fabricated.
+ */
+export type DeadExports =
+  | { known: true; groups: DeadExportGroup[]; total: number }
+  | { known: false; reason: string };
+
+/** Totals over all REMOVE entries with known symbol data. */
+export interface DeadExportSummary {
+  func: number;
+  object: number;
+  notype: number;
+  other: number;
+  total: number;
+  /** REMOVE libraries whose symbols were known (counted above). */
+  knownLibraries: number;
+  /** REMOVE libraries with no symbol data (not counted above). */
+  unknownLibraries: number;
+}
+
+/** Example names shown per dead-export group (A18: keep output compact). */
+export const MAX_DEAD_EXPORT_EXAMPLES = 3;
+
+/** Fixed group order, so output is identical on every run. */
+const EXPORT_TYPE_ORDER: ExportedSymbolType[] = ["FUNC", "OBJECT", "NOTYPE", "OTHER"];
+
+/**
+ * Group exported symbols by type. Empty groups are omitted; example
+ * names are the alphabetically first MAX_DEAD_EXPORT_EXAMPLES names
+ * of the group, so the result depends only on the symbol set, never
+ * on input order. Deterministic, offline, no network.
+ */
+export function groupExportedSymbols(symbols: ExportedSymbol[]): DeadExportGroup[] {
+  const namesByType = new Map<ExportedSymbolType, string[]>();
+  for (const s of symbols) {
+    if (!s.name) continue;
+    const list = namesByType.get(s.type) ?? [];
+    list.push(s.name);
+    namesByType.set(s.type, list);
+  }
+  const groups: DeadExportGroup[] = [];
+  for (const type of EXPORT_TYPE_ORDER) {
+    const names = namesByType.get(type);
+    if (!names || names.length === 0) continue;
+    const sorted = [...new Set(names)].sort();
+    groups.push({ type, count: names.length, examples: sorted.slice(0, MAX_DEAD_EXPORT_EXAMPLES) });
+  }
+  return groups;
+}
+
+/** One-line rendering of a REMOVE entry's dead-export grouping. */
+export function formatDeadExports(dead: DeadExports): string {
+  if (!dead.known) return `dead exports: ${dead.reason}`;
+  if (dead.total === 0) return "dead exports: 0 (library exports nothing)";
+  const parts = dead.groups.map((g) => `${g.count} ${g.type} (e.g. ${g.examples.join(", ")})`);
+  return `dead exports: ${dead.total} total — ${parts.join(", ")}`;
+}
+
+/**
+ * Sum known dead-export groups over REMOVE entries. Returns null when
+ * there is no REMOVE entry or none of them has known symbol data
+ * (callers then print no totals line rather than a fabricated zero).
+ */
+export function summarizeDeadExportTotals(advice: AdviceEntry[]): DeadExportSummary | null {
+  const summary: DeadExportSummary = {
+    func: 0,
+    object: 0,
+    notype: 0,
+    other: 0,
+    total: 0,
+    knownLibraries: 0,
+    unknownLibraries: 0,
+  };
+  let anyRemove = false;
+  for (const entry of advice) {
+    if (entry.recommendation !== "remove") continue;
+    anyRemove = true;
+    const dead = entry.deadExports;
+    if (!dead || !dead.known) {
+      summary.unknownLibraries++;
+      continue;
+    }
+    summary.knownLibraries++;
+    for (const g of dead.groups) {
+      if (g.type === "FUNC") summary.func += g.count;
+      else if (g.type === "OBJECT") summary.object += g.count;
+      else if (g.type === "NOTYPE") summary.notype += g.count;
+      else summary.other += g.count;
+      summary.total += g.count;
+    }
+  }
+  if (!anyRemove || summary.knownLibraries === 0) return null;
+  return summary;
+}
+
+/** One-line rendering of `summarizeDeadExportTotals` (advice-section footer). */
+export function formatDeadExportSummary(summary: DeadExportSummary): string {
+  const parts = [`${summary.func} FUNC`, `${summary.object} OBJECT`, `${summary.notype} NOTYPE`];
+  if (summary.other > 0) parts.push(`${summary.other} OTHER`);
+  const noun = (n: number): string => (n === 1 ? "library" : "libraries");
+  const line =
+    `Dead exports removed: ${summary.total} total — ${parts.join(" / ")} ` +
+    `(across ${summary.knownLibraries} ${noun(summary.knownLibraries)} with known symbols).`;
+  return summary.unknownLibraries > 0
+    ? `${line} (${summary.unknownLibraries} REMOVE ${noun(summary.unknownLibraries)} without symbol data — not counted.)`
+    : line;
+}
+
+// ---------------------------------------------------------------------------
+// ELF64 .dynsym reader (pure TypeScript, offline, no subprocess).
+//
+// Reads defined, GLOBAL/WEAK, named dynamic symbols — exactly the set
+// `readelf --dyn-syms` counts as exported (Bind GLOBAL or WEAK and
+// Ndx != UND), grouped by Type. Two paths, in order:
+//   1. section headers: `.dynsym` (SHT_DYNSYM) + its linked `.dynstr`.
+//   2. PT_DYNAMIC: DT_SYMTAB + DT_STRTAB, symbol count from DT_HASH
+//      (nchain) or DT_GNU_HASH (bucket/chain walk) — the path that
+//      still works when mkifs stripped the section headers.
+// Returns null when the buffer is not an ELF64 little-endian file, has
+// no usable dynamic symbol table, or is malformed — never a partial
+// count. Callers render that as "symbols unknown", never as zero.
+// ---------------------------------------------------------------------------
+
+function symbolTypeName(infoType: number): ExportedSymbolType {
+  if (infoType === 2) return "FUNC";
+  if (infoType === 1) return "OBJECT";
+  if (infoType === 0) return "NOTYPE";
+  return "OTHER";
+}
+
+function readCString(buf: Buffer, start: number, limit: number): string | null {
+  if (start < 0 || start >= limit || start >= buf.length) return null;
+  const end = Math.min(limit, buf.length);
+  let nul = start;
+  while (nul < end && buf[nul] !== 0) nul++;
+  if (nul >= end) return null;
+  return buf.toString("utf8", start, nul);
+}
+
+/** Parse `count` 24-byte Elf64_Sym entries at `off`, using `strtab`. */
+function readDynsymEntries(
+  buf: Buffer,
+  off: number,
+  count: number,
+  strtabOff: number,
+  strtabSize: number,
+): ExportedSymbol[] | null {
+  if (off < 0 || count < 0 || off + count * 24 > buf.length) return null;
+  if (strtabOff < 0 || strtabOff + strtabSize > buf.length) return null;
+  const out: ExportedSymbol[] = [];
+  for (let i = 0; i < count; i++) {
+    const o = off + i * 24;
+    const stName = buf.readUInt32LE(o);
+    const stInfo = buf[o + 4];
+    const stShndx = buf.readUInt16LE(o + 6);
+    if (stShndx === 0) continue; // SHN_UNDEF — imported, not exported
+    const bind = stInfo >> 4;
+    if (bind !== 1 && bind !== 2) continue; // GLOBAL or WEAK only
+    if (stName === 0) continue;
+    const name = readCString(buf, strtabOff + stName, strtabOff + strtabSize);
+    if (name === null || name.length === 0) continue;
+    out.push({ name, type: symbolTypeName(stInfo & 0xf) });
+  }
+  return out;
+}
+
+/**
+ * Parse exported dynamic symbols from an ELF64 little-endian buffer.
+ * Returns null when no dynamic symbol table can be read (not an ELF,
+ * wrong class/encoding, no .dynsym and no usable PT_DYNAMIC, or
+ * malformed tables) — callers must render that as unknown, not zero.
+ */
+export function parseExportedSymbols(buf: Buffer): ExportedSymbol[] | null {
+  try {
+    if (buf.length < 64) return null;
+    if (buf[0] !== 0x7f || buf[1] !== 0x45 || buf[2] !== 0x4c || buf[3] !== 0x46) return null;
+    if (buf[4] !== 2 || buf[5] !== 1) return null; // ELFCLASS64, little-endian only
+    const e_phoff = Number(buf.readBigUInt64LE(32));
+    const e_shoff = Number(buf.readBigUInt64LE(40));
+    const e_phentsize = buf.readUInt16LE(54);
+    const e_phnum = buf.readUInt16LE(56);
+    const e_shentsize = buf.readUInt16LE(58);
+    const e_shnum = buf.readUInt16LE(60);
+
+    // Path 1: section headers.
+    if (e_shoff > 0 && e_shnum > 0 && e_shentsize >= 64 && e_shoff + e_shnum * e_shentsize <= buf.length) {
+      let dynsym: { offset: number; size: number; link: number; entsize: number } | null = null;
+      const sections: { offset: number; size: number }[] = [];
+      for (let i = 0; i < e_shnum; i++) {
+        const o = e_shoff + i * e_shentsize;
+        const shType = buf.readUInt32LE(o + 4);
+        const shOffset = Number(buf.readBigUInt64LE(o + 24));
+        const shSize = Number(buf.readBigUInt64LE(o + 32));
+        const shLink = buf.readUInt32LE(o + 40);
+        const shEntsize = Number(buf.readBigUInt64LE(o + 56));
+        sections.push({ offset: shOffset, size: shSize });
+        if (shType === 11) dynsym = { offset: shOffset, size: shSize, link: shLink, entsize: shEntsize };
+      }
+      if (dynsym !== null) {
+        const strtab = sections[dynsym.link];
+        if (strtab === undefined) return null;
+        const entsize = dynsym.entsize === 0 ? 24 : dynsym.entsize;
+        if (entsize !== 24 || dynsym.size % 24 !== 0) return null;
+        return readDynsymEntries(buf, dynsym.offset, dynsym.size / 24, strtab.offset, strtab.size);
+      }
+    }
+
+    // Path 2: PT_DYNAMIC (section headers stripped, e.g. by mkifs).
+    if (e_phoff <= 0 || e_phentsize < 56 || e_phnum === 0) return null;
+    if (e_phoff + e_phnum * e_phentsize > buf.length) return null;
+    const loads: { vaddr: number; offset: number; filesz: number }[] = [];
+    let dynamic: { offset: number; filesz: number } | null = null;
+    for (let i = 0; i < e_phnum; i++) {
+      const o = e_phoff + i * e_phentsize;
+      const pType = buf.readUInt32LE(o);
+      const pOffset = Number(buf.readBigUInt64LE(o + 8));
+      const pVaddr = Number(buf.readBigUInt64LE(o + 16));
+      const pFilesz = Number(buf.readBigUInt64LE(o + 32));
+      if (pType === 1) loads.push({ vaddr: pVaddr, offset: pOffset, filesz: pFilesz });
+      if (pType === 2) dynamic = { offset: pOffset, filesz: pFilesz };
+    }
+    if (dynamic === null) return null;
+    const vaddrToOffset = (vaddr: number): number | null => {
+      for (const seg of loads) {
+        if (vaddr >= seg.vaddr && vaddr < seg.vaddr + seg.filesz) return seg.offset + (vaddr - seg.vaddr);
+      }
+      return null;
+    };
+    let symtab: number | null = null;
+    let strtab: number | null = null;
+    let hash: number | null = null;
+    let gnuHash: number | null = null;
+    const dynCount = Math.floor(dynamic.filesz / 16);
+    for (let i = 0; i < dynCount; i++) {
+      const o = dynamic.offset + i * 16;
+      if (o + 16 > buf.length) return null;
+      const tag = Number(buf.readBigInt64LE(o));
+      const val = Number(buf.readBigUInt64LE(o + 8));
+      if (tag === 0) break;
+      if (tag === 6) symtab = val;
+      else if (tag === 5) strtab = val;
+      else if (tag === 4) hash = val;
+      else if (tag === 0x6ffffef5) gnuHash = val;
+    }
+    if (symtab === null || strtab === null) return null;
+    const symtabOff = vaddrToOffset(symtab);
+    const strtabOff = vaddrToOffset(strtab);
+    if (symtabOff === null || strtabOff === null) return null;
+    // .dynstr size is not in PT_DYNAMIC; bound it by the end of the
+    // file (readCString enforces the limit) — names past the buffer
+    // fail the read and are skipped, never fabricated.
+    let count: number | null = null;
+    if (hash !== null) {
+      const hashOff = vaddrToOffset(hash);
+      if (hashOff === null || hashOff + 8 > buf.length) return null;
+      count = buf.readUInt32LE(hashOff + 4); // DT_HASH nchain
+    } else if (gnuHash !== null) {
+      const ghOff = vaddrToOffset(gnuHash);
+      if (ghOff === null || ghOff + 16 > buf.length) return null;
+      const nbuckets = buf.readUInt32LE(ghOff);
+      const symoffset = buf.readUInt32LE(ghOff + 4);
+      const bloomSize = buf.readUInt32LE(ghOff + 8);
+      const bucketsOff = ghOff + 16 + bloomSize * 8;
+      if (bucketsOff + nbuckets * 4 > buf.length) return null;
+      let maxSym = symoffset;
+      for (let b = 0; b < nbuckets; b++) {
+        const bucket = buf.readUInt32LE(bucketsOff + b * 4);
+        if (bucket === 0) continue;
+        // Chain entries live right after the buckets; walk until the
+        // low bit of a chain hash is set (last symbol in the chain).
+        let sym = bucket;
+        for (;;) {
+          const chainOff = bucketsOff + nbuckets * 4 + (sym - symoffset) * 4;
+          if (chainOff + 4 > buf.length) return null;
+          const h = buf.readUInt32LE(chainOff);
+          if (sym + 1 > maxSym) maxSym = sym + 1;
+          if ((h & 1) !== 0) break;
+          sym++;
+        }
+      }
+      count = maxSym;
+    }
+    if (count === null) return null;
+    return readDynsymEntries(buf, symtabOff, count, strtabOff, buf.length - strtabOff);
+  } catch {
+    return null;
+  }
 }
 
 export interface AdvisorInput {
@@ -93,6 +426,29 @@ export interface AdvisorInput {
   bootLogFatals?: BootLogFatal[];
   /** dlopen-string references from disk-ELF scans. */
   dlopenRefs?: DlopenReference[];
+  /**
+   * Exported dynamic symbols per library basename (A18), as read by
+   * `parseExportedSymbols` from the --elf-dir files. Only consulted
+   * for REMOVE entries. A library absent from this map has unknown
+   * symbols — never a fabricated zero.
+   */
+  exportedSymbols?: Record<string, ExportedSymbol[]>;
+  /** True when --elf-dir was given (drives the honest unknown label). */
+  elfDirGiven?: boolean;
+  /** Basenames present in --elf-dir (when given). */
+  elfDirFiles?: string[];
+}
+
+/**
+ * Honest label for a REMOVE library with no symbol data: say exactly
+ * which step is missing instead of reporting zero exported symbols.
+ */
+function unknownSymbolsReason(input: AdvisorInput, lib: string): string {
+  if (!input.elfDirGiven) return "symbols unknown (no --elf-dir)";
+  if (input.elfDirFiles !== undefined && !input.elfDirFiles.includes(lib)) {
+    return "symbols unknown (not in --elf-dir)";
+  }
+  return "symbols unknown (no .dynsym in ELF file)";
 }
 
 /**
@@ -213,6 +569,22 @@ export function buildAdvice(input: AdvisorInput): AdviceEntry[] {
         evidence.push("no needer, no dlopen reference, no transient/boot-log observation in the evidence given");
       }
     }
+    // A18: symbol-level dead-export grouping, REMOVE entries only.
+    // KEEP/INVESTIGATE entries keep their symbols — nothing to group.
+    let deadExports: DeadExports | undefined;
+    if (recommendation === "remove") {
+      const symbols = input.exportedSymbols?.[lib];
+      if (symbols !== undefined) {
+        const groups = groupExportedSymbols(symbols);
+        deadExports = {
+          known: true,
+          groups,
+          total: groups.reduce((s, g) => s + g.count, 0),
+        };
+      } else {
+        deadExports = { known: false, reason: unknownSymbolsReason(input, lib) };
+      }
+    }
     out.push({
       library: lib,
       path: row.path,
@@ -222,6 +594,7 @@ export function buildAdvice(input: AdvisorInput): AdviceEntry[] {
       risk,
       reasons,
       evidence,
+      ...(deadExports !== undefined ? { deadExports } : {}),
     });
   }
   return out;
@@ -283,5 +656,8 @@ export function summarizeAdvice(entry: AdviceEntry): string {
       : entry.recommendation === "remove"
         ? "REMOVE"
         : "INVESTIGATE";
-  return `${verb} ${entry.library} (${entry.sizeBytes} bytes, risk ${entry.risk}): ${entry.reasons[0]}`;
+  const base = `${verb} ${entry.library} (${entry.sizeBytes} bytes, risk ${entry.risk}): ${entry.reasons[0]}`;
+  // A18: append the dead-export grouping (or its honest unknown
+  // label) as a second sentence; the first sentence is unchanged.
+  return entry.deadExports ? `${base} ${formatDeadExports(entry.deadExports)}.` : base;
 }

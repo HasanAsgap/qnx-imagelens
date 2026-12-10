@@ -14,8 +14,16 @@
  *   - `[type=link] /tmp = /dev/shmem` symlinks, `[type=dir] /path` dirs
  *   - `.bootstrap = { ... }` and `[+script] .script = { ... }` blocks
  *     (mkqnximage also spells them `boot = {` and `startup-script = {`)
- *   - `[+dupignore]`, `[+optional]`, `[-autolink]` standalone flags
- *     (mkqnximage emits them; they apply to following entries)
+ *   - `[+dupignore]`, `[+optional]`, `[-autolink]`, `[-optional]`
+ *     standalone flags (mkqnximage emits them; they apply to following
+ *     entries). `[-optional]` marks the following file(s) as optional:
+ *     the image still builds when the file is absent from the search
+ *     path (SDP 8.0 BSP buildfiles use it, e.g. rpi4.build line 7).
+ *   - `NAME.sh = { ... }` named script blocks (SDP BSP buildfiles:
+ *     `.storage-server.sh`, `.ssh-server.sh`, `customize_startup.sh`,
+ *     `usb_start.sh` in rpi4.build) — inline shell-script files whose
+ *     contents are the block lines, executed at boot. Parsed as `script`
+ *     entries, never as file entries, and their inner lines never leak
  *   - `NAME.cfg = { ... }` / `NAME.conf = { ... }` inline config blocks
  *     (e.g. pci_server.cfg, pci_hw.cfg, qcrypto.conf in the default
  *     mkqnximage buildfile) — parsed as `config` entries, never as
@@ -24,7 +32,7 @@
  * Known attributes (others are kept verbatim and produce a warning):
  *   image, virtual, boot, data, perms, dperms, type, uid, gid, optional,
  *   search, filter, +script, +compress, +keeplinked, +need, +raw,
- *   +dupignore, +optional, -autolink
+ *   +dupignore, +optional, -autolink, -optional
  */
 
 export interface BuildAttribute {
@@ -62,6 +70,8 @@ export interface BuildFile {
   /** Files named by `include` directives, in order. */
   includes: string[];
   bootstrap?: BuildEntry;
+  /** The image startup script (`.script` / `startup-script`), if any.
+   * Named `.sh` script files are entries, not this pointer. */
   script?: BuildEntry;
   /** Non-fatal problems found while parsing. */
   warnings: string[];
@@ -93,6 +103,10 @@ const KNOWN_ATTRIBUTES = new Set([
   "+dupignore",
   "+optional",
   "-autolink",
+  // `[-optional]` (SDP 8.0 BSP buildfiles, e.g. rpi4.build line 7):
+  // the following file is optional — the image still builds when it is
+  // absent from the search path. Real mkifs attribute, not unknown.
+  "-optional",
   // Filesystem-geometry attributes (mkqnximage inputs): recorded, not
   // modeled — they size the image, they never change the file list.
   // `prefix` / `mount` are deliberately NOT here: they change target
@@ -291,6 +305,10 @@ export function parseBuildFile(
     // A `PATH = { ... }` block (name contains `/`, e.g. the SDP
     // mkqnximage inputs' `etc/pam/login = { ... }`) is an inline-data
     // FILE: its content is the file's bytes, recorded in blockLines.
+    // A `NAME.sh = { ... }` block (SDP 8.0 BSP buildfiles: the RPi 4
+    // `.storage-server.sh`, `.ssh-server.sh`, `customize_startup.sh`,
+    // `usb_start.sh`) is an inline shell-SCRIPT file: same mkifs
+    // construct, parsed as a `script` entry, no warning.
     // Any other NAME = { is consumed as a script-kind block with a
     // warning, so its inner lines never leak out as fake file entries.
     // Config blocks track brace depth, so a nested `X.cfg = {` inside
@@ -323,10 +341,22 @@ export function parseBuildFile(
       if (!closed) warnings.push(`line ${lineNo}: unterminated ${name} block`);
       let kind: EntryKind;
       let target: string;
+      // Only the canonical startup script (`.script` / `startup-script`)
+      // sets build.script. Named `.sh` blocks are script FILES in the
+      // image, not the startup script — they must not overwrite it.
+      let isStartupScript = false;
       if (name === "boot" || name === ".bootstrap") {
         kind = "bootstrap";
         target = ".bootstrap";
       } else if (name === ".script" || name === "startup-script") {
+        kind = "script";
+        target = name;
+        isStartupScript = true;
+      } else if (name.endsWith(".sh")) {
+        // Named shell-script block (SDP BSP buildfiles): an inline
+        // script file, not the image startup script. Parsed as a
+        // `script` entry with its lines in blockLines — no warning,
+        // this is documented mkifs syntax, not an unknown block.
         kind = "script";
         target = name;
       } else if (isConfig) {
@@ -352,7 +382,7 @@ export function parseBuildFile(
         blockLines,
       };
       if (kind === "bootstrap") bootstrap = entry;
-      else if (kind === "script") script = entry;
+      else if (isStartupScript) script = entry;
       entries.push(entry);
       continue;
     }

@@ -8,8 +8,3 @@ Image: docs/evidence/external-build/rpi4.build
     /dev/console: 0 bytes (closure 0)
     /var/log: 0 bytes (closure 0)
     /usr/tmp: 0 bytes (closure 0)
-WARN: line 7: unknown attribute '-optional'
-WARN: line 201: unknown block '.storage-server.sh' — treating as script
-WARN: line 319: unknown block '.ssh-server.sh' — treating as script
-WARN: line 774: unknown block 'customize_startup.sh' — treating as script
-WARN: line 788: unknown block 'usb_start.sh' — treating as script

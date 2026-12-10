@@ -1,4 +1,4 @@
-# Evidence — external QNX 8.0 buildfile validation (A17, 10 Dec 2026)
+# Evidence — external QNX 8.0 buildfile validation (A17–A18, 10 Dec 2026)
 
 First run of ImageLens against a buildfile the author did not write: the
 official QNX SDP 8.0 Raspberry Pi 4 BSP buildfile, published by BlackBerry
@@ -30,6 +30,10 @@ node dist/src/cli.js analyze docs/evidence/external-build/rpi4.build --json
 Tool HEAD at run time: uncommitted A17 working tree on top of `bab67c57`
 (2-decimal percent fix + Boot Latency IQR panel). Both commands exit 0.
 Outputs: `analyze-rpi4.log` (human) and `analyze-rpi4.json` (machine).
+A18 re-run (10 Dec 2026, same day): uncommitted A18 working tree on top
+of `7a1b040a`, after the parser fix below — both commands exit 0, outputs
+regenerated in place (`analyze-rpi4.json` byte-identical to the A17 run:
+only the 5 warning lines left the log).
 
 ## Result — the parser handles a real 30 KB BSP buildfile
 
@@ -47,15 +51,24 @@ Outputs: `analyze-rpi4.log` (human) and `analyze-rpi4.json` (machine).
   (no RPi 4 target, no public snapshot), so a static-vs-runtime diff is
   impossible. The validation is `analyze`-only.
 
-## Parser warnings (honest gaps, not failures)
+## Parser warnings — resolved in A18 (10 Dec 2026, 0 warnings)
 
-The run prints 5 warnings and still completes with all 310 files:
+The A17 run printed 5 warnings and still completed with all 310 files.
+A18 fixed the parser (`src/parser/buildFile.ts`, regression tests in
+`tests/buildFile-rpi4.test.ts`) so the re-run prints **0 warnings** with
+identical results (310 files, 98 shared-object nodes, 0 missing):
 
 - `line 7: unknown attribute '-optional'` — `[-optional]` is a real
-  mkifs attribute; the parser does not model it yet.
+  mkifs attribute (optional file: the image still builds when the file
+  is absent from the search path). Now in `KNOWN_ATTRIBUTES`; recorded
+  on the following entry, no warning.
 - `line 201 / 319 / 774 / 788: unknown block ... — treating as script`
   (`.storage-server.sh`, `.ssh-server.sh`, `customize_startup.sh`,
-  `usb_start.sh`) — named script blocks the parser treats generically.
+  `usb_start.sh`) — named `NAME.sh = { ... }` blocks are real mkifs
+  inline script files. Now parsed as `script` entries (shebang +
+  block lines recorded), no warning. They are script *files*, not the
+  image startup script: `build.script` still points at the canonical
+  `[+script] startup-script = {` block (line 15) only.
 
 Nothing in the file crashed the parser or was silently dropped: every
 file entry in the buildfile appears in the 310 nodes.

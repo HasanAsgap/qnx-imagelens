@@ -1,4 +1,4 @@
-# QNX ImageLens — Evidence & Verification Trail (A17, 10 Dec 2026)
+# QNX ImageLens — Evidence & Verification Trail (A18, 10 Dec 2026)
 
 Audit details moved out of the Devpost description so the submission reads as a
 product story. Every value below was recorded at code HEAD `a13eb9b0` (A17
@@ -19,7 +19,7 @@ tree; see § "A17 commit history").
   [`v0.2.0`](https://github.com/HasanAsgap/qnx-imagelens/releases/tag/v0.2.0).
 - Tests: **188/188 passing** at `a13eb9b0` (`npm test`, `node:test`;
   local + CI green). A17 adds 1 test (CLI 2-decimal percent,
-  `tests/cli-a16.test.ts`, test `cli-a17`) on top of A16's 187/187.
+  `tests/cli-a16.test.ts`, test `cli-a17`) on top of A16's 187 passing tests.
 - GitHub Actions, all green on `a13eb9b0` (code HEAD):
   - CI (Node 20.x + 22.x): run
     [48564536212](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48564536212).
@@ -60,21 +60,27 @@ tree; see § "A17 commit history").
 - Previous bundle `index-CkT_MFJZ.js` (378,543 B, deployed from
   `bab67c57`) is superseded.
 
-## Demo video v6 (file verification)
+## Demo video v6.1 (file verification)
 
-- YouTube (public, 2:55): `https://www.youtube.com/watch?v=imr-5OxbRnM`.
-- File: `~/workspace/goals/qnx-global-hackathon/files/qnx-imagelens-demo-v6.mp4`,
-  1280×720 h264+AAC, 7,081,235 B, 174.869 s.
+- YouTube (public, 2:55): `https://www.youtube.com/watch?v=1MCdP1LEZEo`
+  — live since 10 Dec 2026 (A17 polish of v6: scrubbed Run 4 / Gate 1
+  headers, valid CycloneDX JSON clip, real Boot Latency panel screenshot,
+  uncropped Dependency Graph).
+- File: `~/workspace/goals/qnx-global-hackathon/files/qnx-imagelens-demo-v6.1.mp4`,
+  1280×720 h264+AAC, 6,627,561 B, 175.064 s.
 - sha256:
-  `c25dbf686a1718ec7aefc229d8e3f8b9922f08d8a5977599bbc7eae5f8c6cb9f`
-  (verified: `ffprobe` + `sha256sum` + end-card frame at t=172, reading
-  "187 tests pass · HEAD bab67c57 · CI green").
-- Video v6.1 (A17 polish: scrubbed Run 4 / Gate 1 headers, valid
-  CycloneDX JSON clip, real Boot Latency panel screenshot, uncropped
-  Dependency Graph) is in production at the time this file was synced;
-  its file sha256 + YouTube URL are recorded in the A17 fix record and
-  the Devpost draft once uploaded — v6 above remains the live video
-  until then.
+  `b289f29d6068e62cfe93f7df92926fb119d930bb697ddac1d1cfc072fdfbc884`
+  (verified: `ffprobe` + `sha256sum` + end-card frame reading
+  "188 tests pass · HEAD 7a1b040a · CI green").
+- "CI green" on the end card is the commit `7a1b040a` run: CI
+  [48565290879](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48565290879)
+  + Test Action
+  [48565291645](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48565291645),
+  both green.
+- Previous video v6: `https://www.youtube.com/watch?v=imr-5OxbRnM`
+  (superseded 10 Dec 2026; file sha256
+  `c25dbf686a1718ec7aefc229d8e3f8b9922f08d8a5977599bbc7eae5f8c6cb9f`,
+  end card "187 tests pass · HEAD bab67c57 · CI green").
 
 ## Image checksums (sha256)
 

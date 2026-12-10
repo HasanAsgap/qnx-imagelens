@@ -1,0 +1,800 @@
+{
+  "schemaVersion": 1,
+  "source": "docs/evidence/complex-image/diff-complex.json + rediff-complex-final.json + workload-result-final.json + stdlib-smoke-final.json + attack-surface-complex.json + snapshot-idle.json + snapshot-loaded.json (10 Dec 2026)",
+  "image": {
+    "bytes": 40089740,
+    "sha256": "8dbbc65f3c51ec93766a303a06612255107dc3aa1abcd84b9a7eeae114dea240",
+    "fileCount": 582,
+    "totalUncompressedBytes": 34261208
+  },
+  "snapshot": {
+    "processesIdle": 21,
+    "processesLoaded": 22,
+    "mapsIdle": 1324,
+    "mapsLoaded": 1496,
+    "distinctObjects": 77,
+    "errors": 0
+  },
+  "deadRows": [
+    {
+      "path": "lib/dll/pci/pci_cap-0x01.so",
+      "name": "pci_cap-0x01.so",
+      "size": 28216,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x05.so",
+      "name": "pci_cap-0x05.so",
+      "size": 29352,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x10.so",
+      "name": "pci_cap-0x10.so",
+      "size": 39400,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "lib/dll/pci/pci_strings.so",
+      "name": "pci_strings.so",
+      "size": 26208,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "lib/libpci_hw_common.so.3.0",
+      "name": "libpci_hw_common.so.3.0",
+      "size": 94984,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "lib/dll/fs-dos.so",
+      "name": "fs-dos.so",
+      "size": 111968,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "lib/libslog2shim.so.1",
+      "name": "libslog2shim.so.1",
+      "size": 17352,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "lib/libjson.so.1",
+      "name": "libjson.so.1",
+      "size": 46912,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "lib/libslog2parse.so.1",
+      "name": "libslog2parse.so.1",
+      "size": 40928,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "kept",
+      "keptReason": "Closure guard: DT_NEEDED by cold bin/slog2info."
+    },
+    {
+      "path": "lib/libjail.so.1",
+      "name": "libjail.so.1",
+      "size": 25280,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "kept",
+      "keptReason": "Boot-log auto-protect (Rule 1d): Gate 1 qemu-opt.log:18 ldd:FATAL on the same io-sock + start_net.sh path; ifconfig loads it on every run."
+    },
+    {
+      "path": "fs-qtd.so",
+      "name": "fs-qtd.so",
+      "size": 57560,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/libcurl.so.12",
+      "name": "libcurl.so.12",
+      "size": 638544,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "kept",
+      "keptReason": "Closure guard: DT_NEEDED by cold usr/bin/curl (curl ran and exited before snapshot 2 \u2014 the snapshot-timing gap the guard exists for)."
+    },
+    {
+      "path": "usr/lib/libcares.so.8",
+      "name": "libcares.so.8",
+      "size": 102712,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "kept",
+      "keptReason": "Closure guard: DT_NEEDED by cold curl + libcurl."
+    },
+    {
+      "path": "usr/lib/libEGL.so.1",
+      "name": "libEGL.so.1",
+      "size": 192096,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/libGLESv2.so.1",
+      "name": "libGLESv2.so.1",
+      "size": 499008,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/libvulkan.so.1",
+      "name": "libvulkan.so.1",
+      "size": 542800,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/libscreen.so.1",
+      "name": "libscreen.so.1",
+      "size": 106040,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/libWFD.so.1",
+      "name": "libWFD.so.1",
+      "size": 112144,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/libswblit.so.1",
+      "name": "libswblit.so.1",
+      "size": 165208,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/libtss2-esys.so.1",
+      "name": "libtss2-esys.so.1",
+      "size": 539432,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/libtss2-mu.so.1",
+      "name": "libtss2-mu.so.1",
+      "size": 253976,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/libtss2-sys.so.1",
+      "name": "libtss2-sys.so.1",
+      "size": 153736,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/libzstd.so.1",
+      "name": "libzstd.so.1",
+      "size": 937888,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/libexpat.so.2",
+      "name": "libexpat.so.2",
+      "size": 187104,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/libxml2.so.2.10.3",
+      "name": "libxml2.so.2.10.3",
+      "size": 1555016,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/libncursesw.so.6.4",
+      "name": "libncursesw.so.6.4",
+      "size": 484040,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/libc++.so.2.0",
+      "name": "libc++.so.2.0",
+      "size": 1620672,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_asyncio.cpython-313.so",
+      "name": "_asyncio.cpython-313.so",
+      "size": 87552,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_bisect.cpython-313.so",
+      "name": "_bisect.cpython-313.so",
+      "size": 22560,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_codecs_cn.cpython-313.so",
+      "name": "_codecs_cn.cpython-313.so",
+      "size": 152848,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_codecs_hk.cpython-313.so",
+      "name": "_codecs_hk.cpython-313.so",
+      "size": 160968,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_codecs_iso2022.cpython-313.so",
+      "name": "_codecs_iso2022.cpython-313.so",
+      "size": 27720,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_codecs_jp.cpython-313.so",
+      "name": "_codecs_jp.cpython-313.so",
+      "size": 268112,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_codecs_kr.cpython-313.so",
+      "name": "_codecs_kr.cpython-313.so",
+      "size": 140728,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_codecs_tw.cpython-313.so",
+      "name": "_codecs_tw.cpython-313.so",
+      "size": 115560,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_contextvars.cpython-313.so",
+      "name": "_contextvars.cpython-313.so",
+      "size": 8008,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "kept",
+      "keptReason": "--protect: decimal -> _pydecimal -> contextvars (v2 regression)."
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_ctypes.cpython-313.so",
+      "name": "_ctypes.cpython-313.so",
+      "size": 160696,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_ctypes_test.cpython-313.so",
+      "name": "_ctypes_test.cpython-313.so",
+      "size": 29048,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_curses.cpython-313.so",
+      "name": "_curses.cpython-313.so",
+      "size": 148296,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_curses_panel.cpython-313.so",
+      "name": "_curses_panel.cpython-313.so",
+      "size": 24952,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_decimal.cpython-313.so",
+      "name": "_decimal.cpython-313.so",
+      "size": 365800,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_elementtree.cpython-313.so",
+      "name": "_elementtree.cpython-313.so",
+      "size": 90552,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_heapq.cpython-313.so",
+      "name": "_heapq.cpython-313.so",
+      "size": 21608,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_interpchannels.cpython-313.so",
+      "name": "_interpchannels.cpython-313.so",
+      "size": 52960,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_interpqueues.cpython-313.so",
+      "name": "_interpqueues.cpython-313.so",
+      "size": 33440,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_interpreters.cpython-313.so",
+      "name": "_interpreters.cpython-313.so",
+      "size": 39840,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_lsprof.cpython-313.so",
+      "name": "_lsprof.cpython-313.so",
+      "size": 28736,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "kept",
+      "keptReason": "--protect: cProfile needs it (stdlib smoke, v3 regression)."
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_md5.cpython-313.so",
+      "name": "_md5.cpython-313.so",
+      "size": 23416,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_multibytecodec.cpython-313.so",
+      "name": "_multibytecodec.cpython-313.so",
+      "size": 52184,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_multiprocessing.cpython-313.so",
+      "name": "_multiprocessing.cpython-313.so",
+      "size": 25168,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_opcode.cpython-313.so",
+      "name": "_opcode.cpython-313.so",
+      "size": 24816,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "kept",
+      "keptReason": "--protect: dataclasses needs it (stdlib smoke)."
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_pickle.cpython-313.so",
+      "name": "_pickle.cpython-313.so",
+      "size": 123008,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_posixshmem.cpython-313.so",
+      "name": "_posixshmem.cpython-313.so",
+      "size": 12800,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_posixsubprocess.cpython-313.so",
+      "name": "_posixsubprocess.cpython-313.so",
+      "size": 22872,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "kept",
+      "keptReason": "--protect: subprocess has no working fallback without it (stdlib smoke)."
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_queue.cpython-313.so",
+      "name": "_queue.cpython-313.so",
+      "size": 19592,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_random.cpython-313.so",
+      "name": "_random.cpython-313.so",
+      "size": 18792,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "kept",
+      "keptReason": "--protect: urllib.request -> tempfile -> random (v2 regression)."
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_sha1.cpython-313.so",
+      "name": "_sha1.cpython-313.so",
+      "size": 23448,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_sha2.cpython-313.so",
+      "name": "_sha2.cpython-313.so",
+      "size": 68352,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_sha3.cpython-313.so",
+      "name": "_sha3.cpython-313.so",
+      "size": 35536,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_sqlite3.cpython-313.so",
+      "name": "_sqlite3.cpython-313.so",
+      "size": 148768,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_statistics.cpython-313.so",
+      "name": "_statistics.cpython-313.so",
+      "size": 12304,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_testbuffer.cpython-313.so",
+      "name": "_testbuffer.cpython-313.so",
+      "size": 48496,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_testcapi.cpython-313.so",
+      "name": "_testcapi.cpython-313.so",
+      "size": 376456,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_testclinic.cpython-313.so",
+      "name": "_testclinic.cpython-313.so",
+      "size": 122016,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_testclinic_limited.cpython-313.so",
+      "name": "_testclinic_limited.cpython-313.so",
+      "size": 12664,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_testexternalinspection.cpython-313.so",
+      "name": "_testexternalinspection.cpython-313.so",
+      "size": 7832,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_testimportmultiple.cpython-313.so",
+      "name": "_testimportmultiple.cpython-313.so",
+      "size": 7912,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_testinternalcapi.cpython-313.so",
+      "name": "_testinternalcapi.cpython-313.so",
+      "size": 94224,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_testlimitedcapi.cpython-313.so",
+      "name": "_testlimitedcapi.cpython-313.so",
+      "size": 218672,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_testmultiphase.cpython-313.so",
+      "name": "_testmultiphase.cpython-313.so",
+      "size": 36472,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_testsinglephase.cpython-313.so",
+      "name": "_testsinglephase.cpython-313.so",
+      "size": 19616,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_uuid.cpython-313.so",
+      "name": "_uuid.cpython-313.so",
+      "size": 57800,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_xxtestfuzz.cpython-313.so",
+      "name": "_xxtestfuzz.cpython-313.so",
+      "size": 23304,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_zoneinfo.cpython-313.so",
+      "name": "_zoneinfo.cpython-313.so",
+      "size": 43288,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/cmath.cpython-313.so",
+      "name": "cmath.cpython-313.so",
+      "size": 45448,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "kept",
+      "keptReason": "--protect: C-only module, no pure-Python fallback (stdlib smoke)."
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/fcntl.cpython-313.so",
+      "name": "fcntl.cpython-313.so",
+      "size": 21680,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/grp.cpython-313.so",
+      "name": "grp.cpython-313.so",
+      "size": 18320,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/mmap.cpython-313.so",
+      "name": "mmap.cpython-313.so",
+      "size": 33496,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/pyexpat.cpython-313.so",
+      "name": "pyexpat.cpython-313.so",
+      "size": 73352,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/readline.cpython-313.so",
+      "name": "readline.cpython-313.so",
+      "size": 41160,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/resource.cpython-313.so",
+      "name": "resource.cpython-313.so",
+      "size": 18552,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/syslog.cpython-313.so",
+      "name": "syslog.cpython-313.so",
+      "size": 18048,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/termios.cpython-313.so",
+      "name": "termios.cpython-313.so",
+      "size": 29640,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/unicodedata.cpython-313.so",
+      "name": "unicodedata.cpython-313.so",
+      "size": 704152,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "kept",
+      "keptReason": "--protect: the idna codec via socket.getaddrinfo needs it (v1 regression: workload exit 1, LookupError: unknown encoding: idna)."
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/xxlimited.cpython-313.so",
+      "name": "xxlimited.cpython-313.so",
+      "size": 14296,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/xxlimited_35.cpython-313.so",
+      "name": "xxlimited_35.cpython-313.so",
+      "size": 13936,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/xxsubtype.cpython-313.so",
+      "name": "xxsubtype.cpython-313.so",
+      "size": 14192,
+      "reason": "shared object never mapped by any process in this snapshot; removable \u2014 no live dependent",
+      "disposition": "removed"
+    }
+  ],
+  "savings": {
+    "bytesUncompressed": 13314640,
+    "pctOfIfs": 33.21
+  },
+  "coldBinaries": [
+    {
+      "path": "toybox",
+      "name": "toybox",
+      "size": 395208
+    },
+    {
+      "path": "bin/on",
+      "name": "on",
+      "size": 40760
+    },
+    {
+      "path": "sbin/rtc",
+      "name": "rtc",
+      "size": 68336
+    },
+    {
+      "path": "bin/setfacl",
+      "name": "setfacl",
+      "size": 18928
+    },
+    {
+      "path": "bin/pidin",
+      "name": "pidin",
+      "size": 111928
+    },
+    {
+      "path": "bin/mount",
+      "name": "mount",
+      "size": 23944
+    },
+    {
+      "path": "bin/umount",
+      "name": "umount",
+      "size": 8256
+    },
+    {
+      "path": "usr/bin/getconf",
+      "name": "getconf",
+      "size": 34736
+    },
+    {
+      "path": "bin/slog2info",
+      "name": "slog2info",
+      "size": 34336
+    },
+    {
+      "path": "usr/bin/curl",
+      "name": "curl",
+      "size": 310904
+    },
+    {
+      "path": "usr/bin/openssl",
+      "name": "openssl",
+      "size": 1087584
+    }
+  ],
+  "missingLibraries": [
+    {
+      "neededBy": "usr/lib/libintl.so.1",
+      "library": "libiconv.so.1"
+    },
+    {
+      "neededBy": "usr/lib/libtss2-esys.so.1",
+      "library": "libtss2-tctildr.so.1"
+    },
+    {
+      "neededBy": "usr/lib/libxml2.so.2.10.3",
+      "library": "libiconv.so.1"
+    },
+    {
+      "neededBy": "usr/lib/python3.13/lib-dynload/_ctypes.cpython-313.so",
+      "library": "libffi.so.6"
+    },
+    {
+      "neededBy": "usr/lib/python3.13/lib-dynload/_curses.cpython-313.so",
+      "library": "libncursesw.so.1"
+    },
+    {
+      "neededBy": "usr/lib/python3.13/lib-dynload/_curses_panel.cpython-313.so",
+      "library": "libpanelw.so.1"
+    },
+    {
+      "neededBy": "usr/lib/python3.13/lib-dynload/_curses_panel.cpython-313.so",
+      "library": "libncursesw.so.1"
+    },
+    {
+      "neededBy": "usr/lib/python3.13/lib-dynload/_sqlite3.cpython-313.so",
+      "library": "libsqlite3.so.1"
+    },
+    {
+      "neededBy": "usr/lib/python3.13/lib-dynload/readline.cpython-313.so",
+      "library": "libedit.so.0"
+    }
+  ],
+  "optimized": {
+    "removedLibs": 76,
+    "bytesUncompressed": 11654352,
+    "pctOfIfs": 29.07,
+    "ifsBytes": 29727972,
+    "ifsSha256": "2607b9ed811db6792ccddea5de38b879b2f1cce2c321b0d78b03184e750f7a8d",
+    "deltaCompressedBytes": 10361768,
+    "pctShrinkCompressed": 25.85,
+    "symbolsRemoved": 8933,
+    "symbolsFunc": 7805,
+    "symbolsObject": 976,
+    "symbolsNotype": 152,
+    "rebootDead": 11,
+    "rebootDeadNames": [
+      "_contextvars.cpython-313.so",
+      "_lsprof.cpython-313.so",
+      "_opcode.cpython-313.so",
+      "_posixsubprocess.cpython-313.so",
+      "_random.cpython-313.so",
+      "cmath.cpython-313.so",
+      "libcares.so.8",
+      "libcurl.so.12",
+      "libjail.so.1",
+      "libslog2parse.so.1",
+      "unicodedata.cpython-313.so"
+    ],
+    "rebootFatalLines": [],
+    "rebootMissingLibraryAnomalies": [
+      {
+        "kind": "missing-library",
+        "subject": "libiconv.so.1",
+        "detail": "DT_NEEDED by usr/lib/libintl.so.1 but no file of that name is in the image"
+      }
+    ],
+    "rebootMappedNotInImageCount": 23,
+    "fixpoint": true
+  },
+  "workload": {
+    "python": "3.13.7",
+    "httpGetOk": 20,
+    "httpGetBytes": 1735,
+    "sha256Digest": "bb2657a2569ab6310adc93f33eb1a7568f30c4934a218017ecdc695225c7f1b4",
+    "iperfMbits": 629,
+    "stdlibOk": 89,
+    "stdlibFailed": 11,
+    "stdlibFailedModules": [
+      "asyncio",
+      "concurrent.futures",
+      "ctypes",
+      "curses",
+      "doctest",
+      "multiprocessing",
+      "pydoc",
+      "readline",
+      "sqlite3",
+      "xml.etree.ElementTree",
+      "zoneinfo"
+    ]
+  },
+  "derivation": "All byte counts are verbatim from the evidence files above. optimized.bytesUncompressed = 34,261,208 - 22,606,856 (original minus optimized totalSizeBytes). optimized.deltaCompressedBytes = 40,089,740 - 29,727,972 (original minus optimized IFS bytes). Percentages are DERIVED by loader.ts from these byte counts (same pattern as getAarch64Diff), never trusted from stored fields. Dead-row disposition: kept = the 11 names in rediff-complex-final.json deadWeight; the other 76 are removed. Node closureSize = own size: no DT_NEEDED closure data was captured for this image. iperf3 629 Mbits/s is the FINAL-run figure quoted in docs/evidence/complex-image/README.md (workload JSON has no iperf field; loopback range across runs 552-665 Mbits/s).",
+  "disclosure": "The image is built from SDP sysroot contents, not a third-party product image; the Python/GPU/TPM stacks were assembled for this experiment. The 7 missing libraries (libiconv, libtss2-tctildr, libffi.so.6, libncursesw, libpanelw, libsqlite3, libedit) do not exist anywhere in the SDP 8.0 target tree, so the extensions that need them can never load on target \u2014 documented, not hidden. The re-diff cannot see lazy codec loads: the workload re-run, not the re-diff, is the shipping gate (it caught 3 regressions across v1-v3). Stdlib smoke 89/100: the 11 failures are 7 excluded-by-design modules (asyncio, concurrent.futures, multiprocessing, xml.etree.ElementTree, zoneinfo, doctest, pydoc) and 4 never-loadable (ctypes, curses, readline, sqlite3). No DT_NEEDED dependency graph was captured for this image: the Inspector shows the measured file inventory and sizes, the Diff tab carries the verdicts."
+}

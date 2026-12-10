@@ -109,6 +109,13 @@ import * as path from "node:path";
 import { parseBuildFile, parseElf, parseIfs, summarizeIfs } from "./parser";
 import { analyzeImage } from "./analyzer";
 import { diffStaticVsRuntime, summarizeDiff, optimizeBuildfile, mergeRuntimeSnapshots, detectRuntimeLoads, parseBootLogFatals, scanDiskElfNeeds, parseTransientLog, buildAdvice, buildStaticAdvice, summarizeAdvice } from "./diff";
+import {
+  parseExportedSymbols,
+  formatDeadExports,
+  summarizeDeadExportTotals,
+  formatDeadExportSummary,
+} from "./diff/advisor";
+import type { ExportedSymbol } from "./diff/advisor";
 import type { RuntimeSnapshot, TransientLoad, TransientProcess, AdviceEntry } from "./diff";
 import { analysisToSarif, diffToSarif } from "./sarif";
 import { diffToCycloneDx } from "./sbom";
@@ -176,6 +183,40 @@ function hashElfDir(elfDir: string): Map<string, string> {
   return hashes;
 }
 
+/**
+ * Exported dynamic symbols for the advice rows' libraries (A18),
+ * read from --elf-dir with the pure-TS .dynsym reader. Only files
+ * whose basename is in `names` are parsed. A file that is not an ELF
+ * or has no usable .dynsym is left out of the map — the advisor then
+ * labels that library "symbols unknown", never zero. `elfDirFiles`
+ * lists every file present, so the advisor can tell "not in
+ * --elf-dir" apart from "no .dynsym in ELF file".
+ */
+function readElfDirExportedSymbols(
+  elfDir: string,
+  names: Set<string>,
+): { exportedSymbols: Record<string, ExportedSymbol[]>; elfDirFiles: string[] } {
+  const exportedSymbols: Record<string, ExportedSymbol[]> = {};
+  const elfDirFiles: string[] = [];
+  for (const name of fs.readdirSync(elfDir)) {
+    const full = path.join(elfDir, name);
+    try {
+      if (!fs.statSync(full).isFile()) continue;
+    } catch {
+      continue;
+    }
+    elfDirFiles.push(name);
+    if (!names.has(name)) continue;
+    try {
+      const symbols = parseExportedSymbols(fs.readFileSync(full));
+      if (symbols !== null) exportedSymbols[name] = symbols;
+    } catch {
+      // Unreadable — stays unknown, honestly labelled by the advisor.
+    }
+  }
+  return { exportedSymbols, elfDirFiles };
+}
+
 /** Read + parse every --transient-log file (LD_DEBUG or traceprinter text). */
 function readTransientLogs(logPaths: string[]): {
   loads: TransientLoad[];
@@ -230,6 +271,8 @@ function adviceSectionLines(advice: AdviceEntry[]): string[] {
   const lines: string[] = [];
   lines.push("Advisor (heuristic, offline — no AI/LLM, no network):");
   for (const entry of advice) lines.push(`  ${summarizeAdvice(entry)}`);
+  const deadExportTotals = summarizeDeadExportTotals(advice);
+  if (deadExportTotals !== null) lines.push(`  ${formatDeadExportSummary(deadExportTotals)}`);
   lines.push(
     "  Caveat: a REMOVE recommendation covers only the evidence given (DT_NEEDED graph, scanned disk binaries, transient traces, boot log). " +
       "A template-constructed dlopen (e.g. lib%s.so) or a loader nobody traced stays invisible — the --boot-log guard remains the safety net.",
@@ -242,9 +285,10 @@ function embedAdviceInCycloneDx(sbom: object, advice: AdviceEntry[]): object {
   const doc = sbom as { properties?: { name: string; value: string }[] };
   if (!Array.isArray(doc.properties)) doc.properties = [];
   for (const entry of advice) {
+    const dead = entry.deadExports ? ` ${formatDeadExports(entry.deadExports)}.` : "";
     doc.properties.push({
       name: `imagelens:advice:${entry.library}`,
-      value: `${entry.recommendation.toUpperCase()} (risk ${entry.risk}): ${entry.reasons[0]}`,
+      value: `${entry.recommendation.toUpperCase()} (risk ${entry.risk}): ${entry.reasons[0]}${dead}`,
     });
   }
   return doc;
@@ -446,19 +490,27 @@ function main(): void {
       : [];
   /** Advice entries for this diff (shared by the diff/optimize branches). */
   function buildDiffAdvice(): AdviceEntry[] {
+    const rows = diff.rows
+      .filter(
+        (r) => r.verdict === "dead" || (r.verdict === "loaded" && /\.so(\.|$)/.test(r.name)),
+      )
+      .map((r) => ({
+        path: r.path,
+        name: r.name,
+        size: r.size,
+        verdict: r.verdict as "dead" | "loaded",
+        removable: r.removable,
+        loadedByPids: r.loadedByPids,
+      }));
+    // A18: symbol-level dead-export grouping from --elf-dir (when
+    // given). Without --elf-dir every REMOVE entry is honestly
+    // labelled "symbols unknown (no --elf-dir)".
+    const { exportedSymbols, elfDirFiles } =
+      elfDir !== undefined
+        ? readElfDirExportedSymbols(elfDir, new Set(rows.map((r) => r.name)))
+        : { exportedSymbols: {}, elfDirFiles: [] as string[] };
     return buildAdvice({
-      rows: diff.rows
-        .filter(
-          (r) => r.verdict === "dead" || (r.verdict === "loaded" && /\.so(\.|$)/.test(r.name)),
-        )
-        .map((r) => ({
-          path: r.path,
-          name: r.name,
-          size: r.size,
-          verdict: r.verdict as "dead" | "loaded",
-          removable: r.removable,
-          loadedByPids: r.loadedByPids,
-        })),
+      rows,
       neededBy: diff.neededBy,
       verdictByPath: new Map(diff.rows.map((r) => [r.path, r.verdict])),
       ...(transientLoads.length > 0 ? { transientLoads } : {}),
@@ -473,6 +525,7 @@ function main(): void {
             })),
           }
         : {}),
+      ...(elfDir !== undefined ? { exportedSymbols, elfDirGiven: true, elfDirFiles } : {}),
     });
   }
 

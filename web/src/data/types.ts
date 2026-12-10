@@ -80,6 +80,8 @@ export interface SampleImageDataset {
   isGate1Real?: boolean;
   /** True for the aarch64 real-image dataset (measured QEMU virt boot, not a sample). */
   isAarch64Real?: boolean;
+  /** True for the complex application-heavy real-image dataset (measured QEMU boot, 10 Dec 2026). */
+  isComplexReal?: boolean;
 }
 
 export interface Gate1DeadRow {
@@ -211,6 +213,77 @@ export interface Aarch64DiffData {
     rebootDeadNames: string[];
     rebootMissingLibraryAnomalies: number;
   };
+  disclosure: string;
+}
+
+export interface ComplexDeadRow {
+  path: string;
+  name: string;
+  size: number;
+  reason: string;
+  /** "removed" = shipped out by the optimizer; "kept" = guard-kept (see keptReason). */
+  disposition: "removed" | "kept";
+  /** Why a kept row stays in the optimized image (README "The 11 kept libraries" table). */
+  keptReason?: string;
+}
+
+/** Static-vs-runtime diff for the complex application-heavy image
+ * (Python 3.13 app server, QEMU boot, 10 Dec 2026). Percentages are
+ * DERIVED by loader.ts from the byte counts, never trusted from the
+ * stored fields (same pattern as getAarch64Diff). */
+export interface ComplexDiffData {
+  schemaVersion: number;
+  source: string;
+  image: {
+    bytes: number;
+    sha256: string;
+    fileCount: number;
+    totalUncompressedBytes: number;
+  };
+  snapshot: {
+    processesIdle: number;
+    processesLoaded: number;
+    mapsIdle: number;
+    mapsLoaded: number;
+    distinctObjects: number;
+    errors: number;
+  };
+  deadRows: ComplexDeadRow[];
+  savings: { bytesUncompressed: number; pctOfIfs: number };
+  coldBinaries: { path: string; name: string; size: number }[];
+  missingLibraries: MissingLibrary[];
+  /** FINAL shipped optimized variant (76 removed; 11 guard-kept). */
+  optimized: {
+    removedLibs: number;
+    bytesUncompressed: number;
+    pctOfIfs: number;
+    ifsBytes: number;
+    ifsSha256: string;
+    deltaCompressedBytes: number;
+    pctShrinkCompressed: number;
+    symbolsRemoved: number;
+    symbolsFunc: number;
+    symbolsObject: number;
+    symbolsNotype: number;
+    rebootDead: number;
+    rebootDeadNames: string[];
+    rebootFatalLines: string[];
+    rebootMissingLibraryAnomalies: { kind: string; subject: string; detail: string }[];
+    rebootMappedNotInImageCount: number;
+    /** Re-running the Optimizer with the same guards removes 0 more. */
+    fixpoint: boolean;
+  };
+  workload: {
+    python: string;
+    httpGetOk: number;
+    httpGetBytes: number;
+    sha256Digest: string;
+    iperfMbits: number;
+    stdlibOk: number;
+    stdlibFailed: number;
+    stdlibFailedModules: string[];
+  };
+  derivation: string;
   disclosure: string;
 }
 
