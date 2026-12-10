@@ -1,0 +1,81 @@
+# Test the local composite action (action.yml) against the gate0-like
+# ground truth: diff of samples/gate0-like.build with the synthetic
+# runtime snapshot must report exactly the 12 dead libraries /
+# 1,328,544 bytes in samples/synthetic-runtime/expected-diff.json
+# (see samples/synthetic-runtime/GROUND-TRUTH.md).
+#
+# NOTE: the fixture ground truth belongs to gate0-like.build, not
+# desktop.build — desktop.build is a different image with no
+# expected-diff.json, so the assertion below uses gate0-like.build.
+name: Test action
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-action:
+    name: Node ${{ matrix.node-version }} — action on gate0-like fixture
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20.x, 22.x]
+    steps:
+      - uses: actions/checkout@v4
+      - id: imagelens
+        name: Run ImageLens diff via the local action
+        uses: ./
+        with:
+          buildfile: samples/gate0-like.build
+          command: diff
+          runtime: samples/synthetic-runtime/gate0-like.snapshot.json
+          elf-dir: samples/synthetic-elfs/gate0-like
+          image-bytes: "10852928"
+          node-version: ${{ matrix.node-version }}
+      - name: Assert diff matches expected-diff.json
+        shell: bash
+        env:
+          RESULT_JSON: ${{ steps.imagelens.outputs.result-json }}
+          DEAD_COUNT: ${{ steps.imagelens.outputs.dead-count }}
+          SAVINGS_BYTES: ${{ steps.imagelens.outputs.savings-bytes }}
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const resultPath = process.env.RESULT_JSON;
+            if (!resultPath || !fs.existsSync(resultPath)) {
+              console.error('imagelens action: result-json output missing: ' + resultPath);
+              process.exit(1);
+            }
+            const d = JSON.parse(fs.readFileSync(resultPath, 'utf8'));
+            const expected = JSON.parse(
+              fs.readFileSync('samples/synthetic-runtime/expected-diff.json', 'utf8'),
+            );
+            const expDead = expected.deadWeight.paths.length;
+            const expSavings = expected.deadWeight.totalBytes;
+            const failures = [];
+            if (Number(process.env.DEAD_COUNT) !== expDead) {
+              failures.push('dead-count output ' + process.env.DEAD_COUNT + ' != expected ' + expDead);
+            }
+            if (Number(process.env.SAVINGS_BYTES) !== expSavings) {
+              failures.push('savings-bytes output ' + process.env.SAVINGS_BYTES + ' != expected ' + expSavings);
+            }
+            if (d.deadWeight.length !== expDead) {
+              failures.push('result.json deadWeight.length ' + d.deadWeight.length + ' != expected ' + expDead);
+            }
+            if (d.savingsBytes !== expSavings) {
+              failures.push('result.json savingsBytes ' + d.savingsBytes + ' != expected ' + expSavings);
+            }
+            if (failures.length) {
+              console.error('imagelens action: MISMATCH vs expected-diff.json:');
+              for (const f of failures) console.error('  - ' + f);
+              process.exit(1);
+            }
+            console.log(
+              'imagelens action: OK — dead-count=' + expDead +
+              ' savings-bytes=' + expSavings +
+              ' (matches expected-diff.json)',
+            );
+          "

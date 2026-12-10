@@ -1,5 +1,6 @@
 export { diffStaticVsRuntime, summarizeDiff } from "./diff";
 export type { DiffOptions } from "./diff";
+export { mergeRuntimeSnapshots, MERGE_GENERATOR } from "./merge";
 export { optimizeBuildfile } from "./optimizer";
 export type { OptimizeOptions, OptimizerResult, IfsCrossCheck } from "./optimizer";
 export type {

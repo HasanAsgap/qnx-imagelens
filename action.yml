@@ -1,0 +1,121 @@
+# QNX ImageLens — GitHub Action (composite)
+#
+# Run ImageLens (`analyze` / `diff` / `optimize`) on a QNX .build file
+# and expose the result as step outputs. No SDP, no QEMU, no target
+# needed: the CLI works host-side on the buildfile + (for diff/optimize)
+# a runtime snapshot JSON.
+#
+# Example:
+#   - uses: HasanAsgap/qnx-imagelens@v0.1.0
+#     id: imagelens
+#     with:
+#       buildfile: samples/gate0-like.build
+#       command: diff
+#       runtime: samples/synthetic-runtime/gate0-like.snapshot.json
+#       elf-dir: samples/synthetic-elfs/gate0-like
+#       image-bytes: "10852928"
+#   - run: echo "dead=${{ steps.imagelens.outputs.dead-count }} savings=${{ steps.imagelens.outputs.savings-bytes }}"
+#
+# Outputs `dead-count` / `savings-bytes` are only meaningful for `diff`
+# and `optimize` (they are 0 for `analyze`, whose JSON has no dead
+# weight). `result-json` always points at the full JSON result file.
+name: QNX ImageLens
+description: Run ImageLens analyze / diff / optimize on a QNX .build file.
+author: HASAN ASGAP
+
+inputs:
+  buildfile:
+    description: Path to the QNX .build file to analyze.
+    required: true
+  command:
+    description: ImageLens command to run (analyze, diff, or optimize).
+    required: false
+    default: analyze
+  runtime:
+    description: Path to an imagelens-runtime/v1 snapshot JSON (required for diff and optimize).
+    required: false
+    default: ""
+  elf-dir:
+    description: Directory of ELF binaries named like the image files, for DT_NEEDED + sizes.
+    required: false
+    default: ""
+  image-bytes:
+    description: Real IFS size in bytes; the headline saving % uses it as the denominator.
+    required: false
+    default: ""
+  out:
+    description: Output path for the optimized buildfile (optimize only).
+    required: false
+    default: ""
+  node-version:
+    description: Node.js version to use.
+    required: false
+    default: "20"
+
+outputs:
+  result-json:
+    description: Path to the JSON result file written by the action (result.json in the caller workspace).
+    value: ${{ steps.run.outputs.result-json }}
+  dead-count:
+    description: Number of dead shared objects (diff) / removed libraries (optimize); 0 for analyze.
+    value: ${{ steps.run.outputs.dead-count }}
+  savings-bytes:
+    description: Bytes the Optimizer would save (diff) / saved (optimize); 0 for analyze.
+    value: ${{ steps.run.outputs.savings-bytes }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: npm
+        cache-dependency-path: ${{ github.action_path }}/package-lock.json
+    - name: Install dependencies
+      shell: bash
+      run: npm ci
+      working-directory: ${{ github.action_path }}
+    - name: Build CLI
+      shell: bash
+      run: npm run build
+      working-directory: ${{ github.action_path }}
+    - id: run
+      name: Run ImageLens
+      shell: bash
+      run: |
+        set -euo pipefail
+        args=("${{ inputs.command }}" "${{ inputs.buildfile }}")
+        if [ -n "${{ inputs.runtime }}" ]; then
+          args+=(--runtime "${{ inputs.runtime }}")
+        fi
+        if [ -n "${{ inputs.elf-dir }}" ]; then
+          args+=(--elf-dir "${{ inputs.elf-dir }}")
+        fi
+        if [ -n "${{ inputs.image-bytes }}" ]; then
+          args+=(--image-bytes "${{ inputs.image-bytes }}")
+        fi
+        if [ -n "${{ inputs.out }}" ]; then
+          args+=(--out "${{ inputs.out }}")
+        fi
+        node "${{ github.action_path }}/dist/src/cli.js" "${args[@]}" --json > result.json
+        # Extract dead-count / savings-bytes with node only (no jq:
+        # runners are not guaranteed to have it). diff JSON carries
+        # deadWeight[] + savingsBytes; optimize JSON carries removed[]
+        # + savingsBytes; analyze JSON carries neither, so both fall
+        # back to 0.
+        read -r dead_count savings_bytes < <(
+          node -e "
+            const d = require('./result.json');
+            const dead = Array.isArray(d.deadWeight)
+              ? d.deadWeight.length
+              : (Array.isArray(d.removed) ? d.removed.length : 0);
+            const savings = typeof d.savingsBytes === 'number' ? d.savingsBytes : 0;
+            console.log(dead + ' ' + savings);
+          "
+        )
+        {
+          echo "result-json=${PWD}/result.json"
+          echo "dead-count=${dead_count}"
+          echo "savings-bytes=${savings_bytes}"
+        } >> "$GITHUB_OUTPUT"

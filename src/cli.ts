@@ -5,9 +5,9 @@
  *
  *   imagelens parse    <file.build> [--json]
  *   imagelens analyze  <file.build> [--elf-dir <dir>] [--json | --format sarif]
- *   imagelens diff     <file.build> --runtime <snapshot.json>
+ *   imagelens diff     <file.build> --runtime <snapshot.json> [--runtime <snapshot.json> ...]
  *                      [--elf-dir <dir>] [--image-bytes N] [--json | --format sarif]
- *   imagelens optimize <file.build> --runtime <snapshot.json>
+ *   imagelens optimize <file.build> --runtime <snapshot.json> [--runtime <snapshot.json> ...]
  *                      [--elf-dir <dir>] [--ifs <file.ifs>] --out <file>
  *                      [--image-bytes N] [--protect <lib> ...] [--json | --format sarif]
  *   imagelens inspect-ifs <file.ifs> [--json]
@@ -38,7 +38,11 @@
  * one is parsed for DT_NEEDED and used to build the dependency graph.
  * --runtime: an imagelens-runtime/v1 snapshot JSON from the native target
  * collector (src/collector/) or a synthetic fixture in
- * samples/synthetic-runtime/.
+ * samples/synthetic-runtime/. Repeatable for `diff` / `optimize`: with
+ * more than one snapshot the CLI merges them first (see
+ * src/diff/merge.ts) and diffs the union, so a library counts as dead
+ * only when no process mapped it in ANY snapshot. One snapshot behaves
+ * exactly as before.
  * --image-bytes: the real IFS size in bytes; the headline saving % uses
  * it as the denominator (otherwise the sum of known file sizes).
  */
@@ -46,7 +50,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { parseBuildFile, parseElf, parseIfs, summarizeIfs } from "./parser";
 import { analyzeImage } from "./analyzer";
-import { diffStaticVsRuntime, summarizeDiff, optimizeBuildfile } from "./diff";
+import { diffStaticVsRuntime, summarizeDiff, optimizeBuildfile, mergeRuntimeSnapshots } from "./diff";
 import { analysisToSarif, diffToSarif } from "./sarif";
 import type { RuntimeSnapshot } from "./diff";
 
@@ -55,8 +59,8 @@ function usage(): never {
     "Usage:\n" +
       "  imagelens parse    <file.build> [--json]\n" +
       "  imagelens analyze  <file.build> [--elf-dir <dir>] [--json | --format sarif]\n" +
-      "  imagelens diff     <file.build> --runtime <snapshot.json> [--elf-dir <dir>] [--image-bytes N] [--json | --format sarif]\n" +
-      "  imagelens optimize <file.build> --runtime <snapshot.json> [--elf-dir <dir>] [--ifs <file.ifs>] --out <file> [--image-bytes N] [--protect <lib> ...] [--json | --format sarif]\n" +
+      "  imagelens diff     <file.build> --runtime <snapshot.json> [--runtime <snapshot.json> ...] [--elf-dir <dir>] [--image-bytes N] [--json | --format sarif]\n" +
+      "  imagelens optimize <file.build> --runtime <snapshot.json> [--runtime <snapshot.json> ...] [--elf-dir <dir>] [--ifs <file.ifs>] --out <file> [--image-bytes N] [--protect <lib> ...] [--json | --format sarif]\n" +
       "  imagelens inspect-ifs <file.ifs> [--json]",
   );
   process.exit(2);
@@ -128,7 +132,6 @@ function main(): void {
   }
 
   const elfDir = flagValue(args, "--elf-dir");
-  const runtimePath = flagValue(args, "--runtime");
   const outPath = flagValue(args, "--out");
   const imageBytesRaw = flagValue(args, "--image-bytes");
   const imageBytes = imageBytesRaw !== undefined ? Number(imageBytesRaw) : undefined;
@@ -195,17 +198,40 @@ function main(): void {
     return;
   }
 
-  // diff / optimize need a runtime snapshot.
-  if (!runtimePath) {
+  // diff / optimize need a runtime snapshot. --runtime is repeatable:
+  // one file behaves exactly as before; several are merged into their
+  // union first (src/diff/merge.ts) and the union is what gets diffed.
+  const runtimePaths = flagValues(args, "--runtime");
+  if (runtimePaths.length === 0) {
     console.error(`imagelens: '${cmd}' requires --runtime <snapshot.json>`);
     process.exit(2);
   }
+  const snapshots: RuntimeSnapshot[] = [];
+  for (const p of runtimePaths) {
+    try {
+      snapshots.push(JSON.parse(fs.readFileSync(p, "utf8")) as RuntimeSnapshot);
+    } catch (err) {
+      console.error(`imagelens: cannot read runtime snapshot '${p}': ${(err as Error).message}`);
+      process.exit(1);
+    }
+  }
   let runtime: RuntimeSnapshot;
-  try {
-    runtime = JSON.parse(fs.readFileSync(runtimePath, "utf8")) as RuntimeSnapshot;
-  } catch (err) {
-    console.error(`imagelens: cannot read runtime snapshot '${runtimePath}': ${(err as Error).message}`);
-    process.exit(1);
+  if (snapshots.length === 1) {
+    runtime = snapshots[0];
+  } else {
+    try {
+      runtime = mergeRuntimeSnapshots(snapshots);
+    } catch (err) {
+      console.error(`imagelens: cannot merge runtime snapshots: ${(err as Error).message}`);
+      process.exit(1);
+    }
+    if (!asJson && !asSarif) {
+      console.error(
+        `imagelens: merged ${snapshots.length} runtime snapshots ` +
+          `(${runtime.processes.length} processes, ` +
+          `${runtime.generatedIso})`,
+      );
+    }
   }
   const diff = diffStaticVsRuntime(analysis, file, runtime, { imageBytes });
 
