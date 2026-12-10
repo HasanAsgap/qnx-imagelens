@@ -1,53 +1,55 @@
-# QNX ImageLens — Evidence & Verification Trail (A20, 11 Des 2026)
+# QNX ImageLens — Evidence & Verification Trail (A21, 11 Des 2026)
 
 Audit details moved out of the Devpost description so the submission reads as a
-product story. Every value below was recorded at code HEAD `e4e303d` (A20
-part 1) unless a section says otherwise. This file was synced in the A20
+product story. Every value below was recorded at code HEAD `1d8bce3` (A21
+part 1) unless a section says otherwise. This file was synced in the A21
 evidence-sync commit, which changes this file only — so the code HEAD it
-audits is `e4e303d`, and the CI runs / Pages bundle cited below are that
+audits is `1d8bce3`, and the CI runs / Pages bundle cited below are that
 commit's (the sync commit itself re-runs CI green on an identical code
-tree; see § "A20 commit history").
+tree; see § "A21 commit history").
 
 ## Release & CI
 
-- Repo code HEAD: `e4e303d` (11 Des 2026), 34 commits.
+- Repo code HEAD: `1d8bce3` (11 Des 2026), 36 commits.
 - Release tag [`v0.1.0`](https://github.com/HasanAsgap/qnx-imagelens/releases/tag/v0.1.0)
   still points at `f7d5316` (verified: `git rev-list -n1 v0.1.0` =
   `f7d53165a003068161eca42e74330ad3c8abf6de`) — the tag has NOT moved.
   Tag `v0.2.0` is cut on the A17 evidence-sync commit (`7a1b040a`); tag
   `v0.3.0` is cut on the A18 evidence-sync commit (`1c865a60`); tag
   `v0.4.0` is cut on the A19 evidence-sync commit (`a6947fb`); tag
-  `v0.5.0` is cut on the A20 evidence-sync commit (this file's commit);
+  `v0.5.0` is cut on the A20 evidence-sync commit (`12456f0`) and has
+  NOT moved in A21 (verified: `git rev-list -n1 v0.5.0` =
+  `12456f0504df100e053ecca7740fcc885cd92e42`) — no new tag in A21;
   verify at
   [`v0.5.0`](https://github.com/HasanAsgap/qnx-imagelens/releases/tag/v0.5.0).
-- Tests: **209/209 passing** at `e4e303d` (`npm test`, `node:test`;
-  local + CI green). A20 adds 6 tests on top of A19's 203: 6 evidence
-  consistency tests (`tests/evidence-a20.test.ts`, validating
-  `-mgeneral-regs-only` in all 5 startup build scripts, `sync=optional`
-  + the `a20-test-storage.sh` references in both buildfiles, the A20
-  diff sets, the storage libs LIVE, the 0 DEAD-SAFE re-diff, the IFS
-  savings, and vtnet0 + ping 2/2 + the storage exit markers in both
-  boot logs).
-- GitHub Actions, all green on `e4e303d` (code HEAD):
+- Tests: **214/214 passing** at `1d8bce3` (`npm test`, `node:test`;
+  local + CI green). A21 adds 5 tests on top of A20's 209: 5 net-mmio
+  dataset tests (`tests/netMmioData.test.ts`, validating the 4th pill
+  against the real CLI analyze output, the diff headline numbers
+  (13 dead / 1,567,768 B), the dead rows with CLI node sizes, the
+  optimize step (IFS 18,256,916 → 17,583,592 B, re-diff 0 DEAD-SAFE),
+  and the network + storage + NEON-free startup proofs — vtnet0 +
+  ping 2/2, storage RW readback `imagelens-a20-syncopt`).
+- GitHub Actions, all green on `1d8bce3` (code HEAD):
   - CI (Node 20.x + 22.x): run
-    [48605666901](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48605666901).
+    [48613289348](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48613289348).
   - Test Action (7-job suite): run
-    [48605666787](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48605666787).
+    [48613289425](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48613289425).
   - Pages deploy: run
-    [48605667109](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48605667109).
-- The same code was already green one commit earlier (`a6947fb`,
-  A19 part 2): CI
-  [48594342686](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48594342686),
+    [48613289360](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48613289360).
+- The same code was already green one commit earlier (`12456f0`,
+  A20 part 2): CI
+  [48606435408](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48606435408),
   Test Action
-  [48594342443](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48594342443).
+  [48606435441](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48606435441).
   Its Pages deploy did not re-run (path filter — only docs changed);
-  the bundle live then was `index-B-ceh76p.js` from `9e27a2ae`.
-- The A19 code HEAD (`9e27a2ae`) was green: CI
-  [48593617587](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48593617587),
+  the bundle live then was `index-CgOyH1wJ.js` from `e4e303d`.
+- The A20 code HEAD (`e4e303d`) was green: CI
+  [48605666901](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48605666901),
   Test Action
-  [48593617690](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48593617690),
+  [48605666787](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48605666787),
   Pages deploy
-  [48593618042](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48593618042).
+  [48605667109](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48605667109).
 - The A17 part 1 code (`26cdb06e`) was green on CI
   [48563321120](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48563321120)
   + Test Action
@@ -67,20 +69,24 @@ tree; see § "A20 commit history").
 
 ## Live workbench (GitHub Pages)
 
-- URL: `https://hasanasgap.github.io/qnx-imagelens/` (deployed from `e4e303d`).
-- Bundle: `index-CgOyH1wJ.js` (620,246 B).
+- URL: `https://hasanasgap.github.io/qnx-imagelens/` (deployed from `1d8bce3`).
+- Bundle: `index-C_DLa1kT.js` (665,762 B).
 - Verified live via curl (11 Des 2026): HTTP 200, `index.html` references
-  `index-CgOyH1wJ.js`; bundle contains `"v0.5.0"` 1× (version pill),
-  `70.56` 1× (data `pctOfIfs:70.56`), `75.05` 0×, `IQR` 3× plus the IQR
+  `index-C_DLa1kT.js`; bundle contains `"v0.5.0"` 1× (version pill),
+  `70.56` 1× (data `pctOfIfs:70.56`), `75.05` 0×, `IQR` 1× plus the IQR
   data values `26084` / `27918` (ms, rendered by the panel as 26.08 s /
-  27.92 s), `complex-real` 1×, `11654352` 1×, `11,654,352` 1×,
-  `13314640` 1×, `Diff — 87 dead` 1×, `Python 3.13` 3×. The workbench
-  carries the gate1 / aarch64 / complex-image dataset switcher (3 pills,
-  default gate1), the aarch64 Diff tab, the Boot Latency panel (explicit
-  IQR row), and the Live Monitor bridge tab.
-- Previous bundle `index-B-ceh76p.js` (620,246 B, deployed from
-  `9e27a2ae`) is superseded (same size — only the version pill text
-  `v0.4.0` → `v0.5.0` changed).
+  27.92 s), `complex-real` 1×, `net-mmio-real` 1×, `vtnet0` 2×,
+  `NetMmio` 2×, `11654352` 1×, `11,654,352` 1×,
+  `13314640` 1×, `Diff — 87 dead` 1×, `Python 3.13` 1×. The workbench
+  carries the gate1 / aarch64 / complex-image / aarch64 net-mmio dataset
+  switcher (4 pills, default gate1), the aarch64 Diff tab, the Boot
+  Latency panel (explicit IQR row), the Live Monitor bridge tab, and the
+  new NetMmioDiffPanel (4th pill: 19 live / 13 dead `.so`, 8 DEAD-SAFE,
+  5 LATENT kept, vtnet0 + ping 2/2, storage RW via `sync=optional`,
+  re-diff 0 DEAD-SAFE).
+- Previous bundle `index-CgOyH1wJ.js` (620,246 B, deployed from
+  `e4e303d`) is superseded (bundle grew +45,516 B — the net-mmio dataset
+  JSON + the NetMmioDiffPanel).
 
 ## Demo video v6.1 (file verification)
 
@@ -99,17 +105,20 @@ tree; see § "A20 commit history").
   + Test Action
   [48565291645](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48565291645),
   both green.
-- Note (A20): the video's end card reads "188 tests pass · HEAD 7a1b040a"
-  — true when the video was rendered at A17, now three rounds behind the
-  current code (209/209 at `e4e303d`). The video is NOT re-rendered in
-  A20; whether a v6.2 re-render is needed is a parent decision (the
+- Note (A21): the video's end card reads "188 tests pass · HEAD 7a1b040a"
+  — true when the video was rendered at A17, now four rounds behind the
+  current code (214/214 at `1d8bce3`). The video is NOT re-rendered in
+  A21; whether a v6.2 re-render is needed is a parent decision (the
   workbench now shows the complex-image dataset, which the video's
   complex segment already describes; the aarch64 network segment
   predates the MMIO fix — the video shows the diskless/no-network
-  aarch64 state, and the new net-mmio evidence is in
-  `docs/evidence/aarch64-net-mmio/`; the storage segment predates the
-  A20 `sync=optional` fix — the video shows storage RW failing EROFS,
-  and the fix evidence is in the same directory).
+  aarch64 state, and the net-mmio dataset is now the 4th workbench pill
+  (A21), evidence in `docs/evidence/aarch64-net-mmio/`; the video does
+  NOT show storage at all — RW failing EROFS was the A19 state, FIXED
+  in A20 via `sync=optional`, and the fix evidence is in the same
+  directory). CORRECTION (A21): an earlier draft of this note wrongly
+  said "the video shows storage RW failing EROFS" — that sentence was
+  false and is replaced by the corrected sentence above.
 - Previous video v6: `https://www.youtube.com/watch?v=imr-5OxbRnM`
   (superseded 10 Dec 2026; file sha256
   `c25dbf686a1718ec7aefc229d8e3f8b9922f08d8a5977599bbc7eae5f8c6cb9f`,
@@ -459,6 +468,38 @@ tree; see § "A20 commit history").
 - Proof: `docs/evidence/benchmark-complex/` (README, `numbers.json`,
   `runs.jsonl` — 20 rows, 20 raw serial logs, batch transcript, boot
   script, raw `.ifs.gz` files, SHA256SUMS verified 27/27 OK).
+
+## A21 commit history (11 Des 2026)
+
+- Part 1 — `1d8bce3` (7 files): aarch64 net-mmio dataset as the 4th
+  workbench pill (`web/src/data/net-mmio-analysis.json` +
+  `net-mmio-diff.json`, generated from the committed evidence with the
+  committed CLI — the CLI re-run reproduces the diff byte-for-byte;
+  `web/src/components/NetMmioDiffPanel.tsx`, wiring in
+  `web/src/App.tsx` + `web/src/data/loader.ts` + `web/src/data/types.ts`,
+  5 dataset tests in `tests/netMmioData.test.ts`). Headline numbers:
+  19 live / 13 dead `.so` (1,567,768 B, 8.59%), 8 DEAD-SAFE, 5 LATENT
+  kept, vtnet0 + ping 2/2 (0% loss), storage RW via `sync=optional`
+  (mount/write/remount/readback exit 0, readback
+  `imagelens-a20-syncopt`), optimized IFS 18,256,916 → 17,583,592 B,
+  re-diff 0 DEAD-SAFE. Version stays 0.5.0 (no bump), tag `v0.5.0`
+  stays at `12456f0` (no new tag).
+  CI 48613289348 + Test action 48613289425 + Pages 48613289360 green;
+  live bundle `index-C_DLa1kT.js` (665,762 B). Tests 214/214.
+- Part 2 — evidence-sync commit (this file only): corrects the A20
+  video-note slip (video v6.1 shows no storage at all; RW failing
+  EROFS was the A19 state, FIXED in A20 — see video note above) and
+  fills this file with the part 1 HEAD + CI runs + Pages bundle
+  verified live. The code tree is identical to `1d8bce3` except this
+  file; tag `v0.5.0` is NOT moved (still `12456f0`).
+- Hygiene v5.2: every new/changed file in parts 1–2 scanned with
+  `jin_flag_ledger.py scan-file` — 0 findings (see coordinator report).
+  No security notice execution-risk during A21 core work.
+- Not in A21: pci-server (still dead — no `pci_hw-*.so` aarch64 module
+  in SDP 8.0; the net-mmio dataset description confirms it), npm
+  publish (blocked on NPM_TOKEN, carried from A20), video v6.2
+  re-render (parent decision — see video note above), PR #105
+  follow-up (unposted).
 
 ## A20 commit history (11 Des 2026)
 
