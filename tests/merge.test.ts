@@ -85,6 +85,46 @@ test("merge: a lib loaded in both snapshots stays loaded exactly once", () => {
   assert.ok(!deadNames(diff).includes("libz.so.2"));
 });
 
+test("merge: identical snapshots keep the dead set (A13 correction regression)", () => {
+  const { analysis, runtime } = loadGate0();
+  // Merging a snapshot with an identical copy must not change the dead
+  // set: both map the same objects, so the union is the same set.
+  // (A12 wrongly reported 16 for the 9-lib + second-image merge; the
+  // A13 CLI re-run gives 11 — the same 11 as each snapshot alone.)
+  const merged = mergeRuntimeSnapshots([runtime, JSON.parse(JSON.stringify(runtime)) as RuntimeSnapshot]);
+  const diff = diffStaticVsRuntime(analysis, "gate0-like.build", merged, { imageBytes: IMAGE_BYTES });
+  assert.deepEqual(deadNames(diff), DEAD_WEIGHT);
+  assert.equal(diff.deadWeight.length, 12);
+});
+
+test("merge: idle boot vs boot + slog2info saves libslog2parse.so.1 (A13 two-workload proof)", () => {
+  const { analysis, runtime } = loadGate0();
+  // Model the A13 live pair at the fixture level. In the gate0 fixture
+  // pid 16387 (slogger2) maps libslog2parse.so.1, so strip that one map
+  // to model workload A — the idle boot, where the cold slog2info
+  // utility never ran and libslog2parse.so.1 is dead. Workload B is the
+  // unmodified runtime (the lib is mapped). The merged union must
+  // rescue exactly that one library.
+  const stripLib = (snap: RuntimeSnapshot, lib: string): RuntimeSnapshot => {
+    const copy = JSON.parse(JSON.stringify(snap)) as RuntimeSnapshot;
+    for (const p of copy.processes) p.maps = p.maps.filter((m) => !m.object.endsWith(`/${lib}`));
+    return copy;
+  };
+  const idle = stripLib(runtime, "libslog2parse.so.1");
+  const idleDiff = diffStaticVsRuntime(analysis, "gate0-like.build", idle, { imageBytes: IMAGE_BYTES });
+  assert.ok(deadNames(idleDiff).includes("libslog2parse.so.1"));
+  assert.equal(idleDiff.deadWeight.length, DEAD_WEIGHT.length + 1);
+
+  const merged = mergeRuntimeSnapshots([idle, runtime]);
+  const diff = diffStaticVsRuntime(analysis, "gate0-like.build", merged, { imageBytes: IMAGE_BYTES });
+  const dead = deadNames(diff);
+  assert.deepEqual(dead, DEAD_WEIGHT);
+  assert.ok(!dead.includes("libslog2parse.so.1"));
+  const row = diff.rows.find((r) => r.name === "libslog2parse.so.1")!;
+  assert.equal(row.verdict, "loaded");
+  assert.deepEqual(row.loadedByPids, [16387]);
+});
+
 test("merge: schemaVersion other than 1 throws", () => {
   const { runtime } = loadGate0();
   const bad = JSON.parse(JSON.stringify(runtime)) as RuntimeSnapshot;

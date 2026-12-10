@@ -1,0 +1,35 @@
+imagelens-collector: serving snapshots at /dev/imagelens
+imagelens-collector: /dev/imagelens attached at /dev/imagelens
+imagelens-collector: refresh rc=0 g_len=104359
+imagelens-collector: serve 1024 bytes, new offset=1024, nparts=1
+imagelens-collector: serve 1024 bytes, new offset=2048, nparts=1
+imagelens-collector: serve 1024 bytes, new offset=3072, nparts=1
+imagelens-collector: serve 1024 bytes, new offset=4096, nparts=1
+imagelens-collector: refresh rc=0 g_len=105216
+imagelens-collector: serve 4096 bytes, new offset=4096, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=8192, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=12288, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=16384, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=20480, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=24576, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=28672, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=32768, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=36864, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=40960, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=45056, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=49152, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=53248, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=57344, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=61440, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=65536, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=69632, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=73728, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=77824, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=81920, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=86016, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=90112, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=94208, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=98304, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=102400, nparts=1
+imagelens-collector: serve 2816 bytes, new offset=105216, nparts=1
+imagelens-collector: serve 0 bytes, new offset=105216, nparts=0

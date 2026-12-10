@@ -79,3 +79,123 @@ jobs:
               ' (matches expected-diff.json)',
             );
           "
+
+  # SARIF output: same fixture, format sarif — the sarif-file output
+  # must exist, parse as SARIF 2.1.0, and carry the same 12 dead
+  # libraries / 1,328,544 bytes as the JSON run.
+  test-action-sarif:
+    name: Node ${{ matrix.node-version }} — action format sarif
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20.x, 22.x]
+    steps:
+      - uses: actions/checkout@v4
+      - id: imagelens
+        name: Run ImageLens diff via the local action (sarif)
+        uses: ./
+        with:
+          buildfile: samples/gate0-like.build
+          command: diff
+          runtime: samples/synthetic-runtime/gate0-like.snapshot.json
+          elf-dir: samples/synthetic-elfs/gate0-like
+          image-bytes: "10852928"
+          format: sarif
+          node-version: ${{ matrix.node-version }}
+      - name: Assert SARIF matches the JSON ground truth
+        shell: bash
+        env:
+          SARIF_FILE: ${{ steps.imagelens.outputs.sarif-file }}
+          DEAD_COUNT: ${{ steps.imagelens.outputs.dead-count }}
+          SAVINGS_BYTES: ${{ steps.imagelens.outputs.savings-bytes }}
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const sarifPath = process.env.SARIF_FILE;
+            if (!sarifPath || !fs.existsSync(sarifPath)) {
+              console.error('imagelens action: sarif-file output missing: ' + sarifPath);
+              process.exit(1);
+            }
+            const d = JSON.parse(fs.readFileSync(sarifPath, 'utf8'));
+            const failures = [];
+            if (d.version !== '2.1.0') failures.push('SARIF version ' + d.version + ' != 2.1.0');
+            const run = (d.runs || [])[0] || {};
+            const results = run.results || [];
+            const dead101 = results.filter((r) => r.ruleId === 'IMAGELENS101').length;
+            const deadBytes = run.properties && run.properties.deadWeightBytes;
+            if (dead101 !== 12) failures.push('IMAGELENS101 results ' + dead101 + ' != 12');
+            if (deadBytes !== 1328544) failures.push('deadWeightBytes ' + deadBytes + ' != 1328544');
+            if (Number(process.env.DEAD_COUNT) !== 12) failures.push('dead-count output ' + process.env.DEAD_COUNT + ' != 12');
+            if (Number(process.env.SAVINGS_BYTES) !== 1328544) failures.push('savings-bytes output ' + process.env.SAVINGS_BYTES + ' != 1328544');
+            if (failures.length) {
+              console.error('imagelens action (sarif): MISMATCH:');
+              for (const f of failures) console.error('  - ' + f);
+              process.exit(1);
+            }
+            console.log('imagelens action (sarif): OK — 12 IMAGELENS101 results, deadWeightBytes 1328544');
+          "
+
+  # Multi-runtime merge: the gate0-like synthetic snapshot + the real
+  # 9-lib runtime snapshot must shrink dead 12 -> 4 (savings 241,720),
+  # proving the action merges snapshots before the diff.
+  test-action-multi-runtime:
+    name: Node ${{ matrix.node-version }} — action multi-runtime merge
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20.x, 22.x]
+    steps:
+      - uses: actions/checkout@v4
+      - id: imagelens
+        name: Run ImageLens diff via the local action (two runtimes)
+        uses: ./
+        with:
+          buildfile: samples/gate0-like.build
+          command: diff
+          runtime: |
+            samples/synthetic-runtime/gate0-like.snapshot.json
+            docs/evidence/imagelens-runtime-9lib.json
+          elf-dir: samples/synthetic-elfs/gate0-like
+          image-bytes: "10852928"
+          node-version: ${{ matrix.node-version }}
+      - name: Assert merged dead set is 4 / 241,720 bytes
+        shell: bash
+        env:
+          DEAD_COUNT: ${{ steps.imagelens.outputs.dead-count }}
+          SAVINGS_BYTES: ${{ steps.imagelens.outputs.savings-bytes }}
+        run: |
+          test "${DEAD_COUNT}" = "4" || { echo "dead-count ${DEAD_COUNT} != 4 (merge did not save the union)"; exit 1; }
+          test "${SAVINGS_BYTES}" = "241720" || { echo "savings-bytes ${SAVINGS_BYTES} != 241720"; exit 1; }
+          echo "imagelens action (multi-runtime): OK — dead-count=4 savings-bytes=241720"
+
+  # fail-on-dead gate: the fixture has 12 dead libraries, so a run
+  # with fail-on-dead true MUST fail the step (while still exposing
+  # dead-count 12 in its outputs).
+  test-action-fail-on-dead:
+    name: Node 20.x — action fail-on-dead gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        name: Run ImageLens diff with fail-on-dead (expected to fail)
+        continue-on-error: true
+        uses: ./
+        with:
+          buildfile: samples/gate0-like.build
+          command: diff
+          runtime: samples/synthetic-runtime/gate0-like.snapshot.json
+          elf-dir: samples/synthetic-elfs/gate0-like
+          image-bytes: "10852928"
+          fail-on-dead: "true"
+          node-version: 20.x
+      - name: Assert the gate step failed with dead-count 12
+        shell: bash
+        env:
+          GATE_OUTCOME: ${{ steps.gate.outcome }}
+          DEAD_COUNT: ${{ steps.gate.outputs.dead-count }}
+        run: |
+          test "${GATE_OUTCOME}" = "failure" || { echo "gate step outcome '${GATE_OUTCOME}' != failure (fail-on-dead did not fail)"; exit 1; }
+          test "${DEAD_COUNT}" = "12" || { echo "dead-count '${DEAD_COUNT}' != 12"; exit 1; }
+          echo "imagelens action (fail-on-dead): OK — step failed as designed, dead-count=12"

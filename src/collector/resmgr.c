@@ -15,6 +15,7 @@
 #include "collector.h"
 #include "resmgr.h"
 
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -83,25 +84,49 @@ static int refresh_snapshot(void) {
 static int il_io_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb) {
     /* RESMGR_OCB_T is void: the real OCB is an iofunc_ocb_t. */
     iofunc_ocb_t *o = (iofunc_ocb_t *)ocb;
+    int status = iofunc_read_verify(ctp, msg, o, NULL);
+    if (status != EOK)
+        return status;
+    /* Only plain sequential reads; pread() (_IO_XTYPE_OFFSET) is not
+     * supported by this device (same as the QNX sample handler). */
+    if ((msg->i.xtype & _IO_XTYPE_MASK) != _IO_XTYPE_NONE)
+        return ENOSYS;
     /* A read starting at offset 0 means a new reader: refresh. */
     if (o->offset == 0) {
-        if (refresh_snapshot() != 0) {
+        int rrc = refresh_snapshot();
+#ifdef IL_RESMGR_DEBUG
+        fprintf(stderr, "imagelens-collector: refresh rc=%d g_len=%zu\n", rrc, g_len);
+#endif
+        if (rrc != 0) {
             /* Serve the previous snapshot if we have one; otherwise
              * fail the read so the client knows the data is stale. */
             if (g_len == 0) return EIO;
         }
     }
     size_t off = (size_t)o->offset;
-    if (off >= g_len) {
-        /* EOF: empty reply. */
-        MsgReply(ctp->rcvid, EOK, NULL, 0);
-        return _RESMGR_NOREPLY;
+    size_t n = 0;
+    int nparts = 0;
+    if (off < g_len) {
+        size_t avail = g_len - off;
+        n = (size_t)_IO_READ_GET_NBYTES(msg);
+        if (n > avail) n = avail;
+        /* Advance the OCB offset: without this the next read restarts
+         * at offset 0 and the client never sees EOF (A13 fix). */
+        o->offset += (off_t)n;
+        SETIOV(ctp->iov + 0, g_buf + off, n);
+        nparts = 1;
     }
-    size_t avail = g_len - off;
-    size_t n = (size_t)msg->i.nbytes;
-    if (n > avail) n = avail;
-    MsgReply(ctp->rcvid, EOK, g_buf + off, (int)n);
-    return _RESMGR_NOREPLY;
+    /* THE byte count the client's read() returns is the value passed
+     * to _IO_SET_READ_NBYTES — not the number of bytes in the reply.
+     * Without this call the client reads 0 bytes (EOF) even though
+     * the data was in the reply (A13 root cause, QNX docs: the
+     * MsgSend() return is the _IO_SET_READ_NBYTES value). */
+    _IO_SET_READ_NBYTES(ctp, n);
+#ifdef IL_RESMGR_DEBUG
+    fprintf(stderr, "imagelens-collector: serve %zu bytes, new offset=%lld, nparts=%d\n",
+            n, (long long)o->offset, nparts);
+#endif
+    return _RESMGR_NPARTS(nparts);
 }
 
 int il_serve(const char *mountpoint) {
@@ -124,6 +149,7 @@ int il_serve(const char *mountpoint) {
     iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &connect_funcs,
                      _RESMGR_IO_NFUNCS, &io_funcs);
     io_funcs.read = il_io_read;
+    io_funcs.read64 = il_io_read;
 
     iofunc_attr_init(&attr, S_IFCHR | 0666, 0, 0);
 

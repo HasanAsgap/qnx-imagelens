@@ -5,7 +5,7 @@
 # needed: the CLI works host-side on the buildfile + (for diff/optimize)
 # a runtime snapshot JSON.
 #
-# Example:
+# Example (CI gate on dead weight):
 #   - uses: HasanAsgap/qnx-imagelens@v0.1.0
 #     id: imagelens
 #     with:
@@ -14,11 +14,22 @@
 #       runtime: samples/synthetic-runtime/gate0-like.snapshot.json
 #       elf-dir: samples/synthetic-elfs/gate0-like
 #       image-bytes: "10852928"
+#       format: sarif
+#       fail-on-dead: "true"
 #   - run: echo "dead=${{ steps.imagelens.outputs.dead-count }} savings=${{ steps.imagelens.outputs.savings-bytes }}"
+#   - uses: github/codeql-action/upload-sarif@v3
+#     with:
+#       sarif_file: ${{ steps.imagelens.outputs.sarif-file }}
 #
 # Outputs `dead-count` / `savings-bytes` are only meaningful for `diff`
 # and `optimize` (they are 0 for `analyze`, whose JSON has no dead
-# weight). `result-json` always points at the full JSON result file.
+# weight). `result-json` always points at the full result file
+# (`result.json` for format json, `imagelens.sarif` for format sarif).
+# `sarif-file` is set only when format is sarif, else empty.
+#
+# SECURITY NOTE: all `${{ inputs.* }}` values reach the bash steps only
+# through `env:` (never interpolated raw inside `run:`), so a crafted
+# input value cannot break out of the command line into shell code.
 name: QNX ImageLens
 description: Run ImageLens analyze / diff / optimize on a QNX .build file.
 author: HASAN ASGAP
@@ -32,7 +43,7 @@ inputs:
     required: false
     default: analyze
   runtime:
-    description: Path to an imagelens-runtime/v1 snapshot JSON (required for diff and optimize).
+    description: Path(s) to imagelens-runtime/v1 snapshot JSON (required for diff and optimize). One path per line for multi-snapshot merge.
     required: false
     default: ""
   elf-dir:
@@ -47,6 +58,14 @@ inputs:
     description: Output path for the optimized buildfile (optimize only).
     required: false
     default: ""
+  format:
+    description: Output format — json (default) or sarif (SARIF 2.1.0 for GitHub code scanning).
+    required: false
+    default: json
+  fail-on-dead:
+    description: Fail the step when dead-count is greater than 0 (diff/optimize). Set to "true" to use the action as a CI gate.
+    required: false
+    default: "false"
   node-version:
     description: Node.js version to use.
     required: false
@@ -54,7 +73,7 @@ inputs:
 
 outputs:
   result-json:
-    description: Path to the JSON result file written by the action (result.json in the caller workspace).
+    description: Path to the result file written by the action (result.json for format json, imagelens.sarif for format sarif) in the caller workspace.
     value: ${{ steps.run.outputs.result-json }}
   dead-count:
     description: Number of dead shared objects (diff) / removed libraries (optimize); 0 for analyze.
@@ -62,6 +81,9 @@ outputs:
   savings-bytes:
     description: Bytes the Optimizer would save (diff) / saved (optimize); 0 for analyze.
     value: ${{ steps.run.outputs.savings-bytes }}
+  sarif-file:
+    description: Path to the SARIF file written by the action (only when format is sarif; empty otherwise).
+    value: ${{ steps.run.outputs.sarif-file }}
 
 runs:
   using: composite
@@ -85,39 +107,87 @@ runs:
     - id: run
       name: Run ImageLens
       shell: bash
+      # All inputs arrive via env: — never interpolate ${{ inputs.* }}
+      # raw inside run: (see the SECURITY NOTE at the top of this file).
+      env:
+        IMAGELENS_COMMAND: ${{ inputs.command }}
+        IMAGELENS_BUILDFILE: ${{ inputs.buildfile }}
+        IMAGELENS_RUNTIME: ${{ inputs.runtime }}
+        IMAGELENS_ELF_DIR: ${{ inputs.elf-dir }}
+        IMAGELENS_IMAGE_BYTES: ${{ inputs.image-bytes }}
+        IMAGELENS_OUT: ${{ inputs.out }}
+        IMAGELENS_FORMAT: ${{ inputs.format }}
+        IMAGELENS_FAIL_ON_DEAD: ${{ inputs.fail-on-dead }}
+        IMAGELENS_ACTION_PATH: ${{ github.action_path }}
       run: |
         set -euo pipefail
-        args=("${{ inputs.command }}" "${{ inputs.buildfile }}")
-        if [ -n "${{ inputs.runtime }}" ]; then
-          args+=(--runtime "${{ inputs.runtime }}")
+        if [ "$IMAGELENS_FORMAT" != "json" ] && [ "$IMAGELENS_FORMAT" != "sarif" ]; then
+          echo "::error::ImageLens: format must be 'json' or 'sarif' (got '$IMAGELENS_FORMAT')."
+          exit 1
         fi
-        if [ -n "${{ inputs.elf-dir }}" ]; then
-          args+=(--elf-dir "${{ inputs.elf-dir }}")
+        args=("$IMAGELENS_COMMAND" "$IMAGELENS_BUILDFILE")
+        # runtime: one path per line — repeatable --runtime merges the
+        # snapshots (union of loaded maps) before the diff.
+        while IFS= read -r line; do
+          if [ -n "$line" ]; then args+=(--runtime "$line"); fi
+        done <<< "$IMAGELENS_RUNTIME"
+        if [ -n "$IMAGELENS_ELF_DIR" ]; then
+          args+=(--elf-dir "$IMAGELENS_ELF_DIR")
         fi
-        if [ -n "${{ inputs.image-bytes }}" ]; then
-          args+=(--image-bytes "${{ inputs.image-bytes }}")
+        if [ -n "$IMAGELENS_IMAGE_BYTES" ]; then
+          args+=(--image-bytes "$IMAGELENS_IMAGE_BYTES")
         fi
-        if [ -n "${{ inputs.out }}" ]; then
-          args+=(--out "${{ inputs.out }}")
+        if [ -n "$IMAGELENS_OUT" ]; then
+          args+=(--out "$IMAGELENS_OUT")
         fi
-        node "${{ github.action_path }}/dist/src/cli.js" "${args[@]}" --json > result.json
+        if [ "$IMAGELENS_FORMAT" = "sarif" ]; then
+          args+=(--format sarif)
+          result_file="imagelens.sarif"
+        else
+          args+=(--json)
+          result_file="result.json"
+        fi
+        node "$IMAGELENS_ACTION_PATH/dist/src/cli.js" "${args[@]}" > "$result_file"
         # Extract dead-count / savings-bytes with node only (no jq:
         # runners are not guaranteed to have it). diff JSON carries
         # deadWeight[] + savingsBytes; optimize JSON carries removed[]
         # + savingsBytes; analyze JSON carries neither, so both fall
-        # back to 0.
+        # back to 0. SARIF carries the same numbers as the count of
+        # IMAGELENS101 results + run.properties.deadWeightBytes.
         read -r dead_count savings_bytes < <(
-          node -e "
-            const d = require('./result.json');
-            const dead = Array.isArray(d.deadWeight)
-              ? d.deadWeight.length
-              : (Array.isArray(d.removed) ? d.removed.length : 0);
-            const savings = typeof d.savingsBytes === 'number' ? d.savingsBytes : 0;
+          RESULT_FILE="$result_file" node -e "
+            const fs = require('node:fs');
+            const d = JSON.parse(fs.readFileSync(process.env.RESULT_FILE, 'utf8'));
+            let dead = 0, savings = 0;
+            if (d.version === '2.1.0' && Array.isArray(d.runs)) {
+              const run = d.runs[0] || {};
+              dead = (run.results || []).filter(
+                (r) => r.ruleId === 'IMAGELENS101',
+              ).length;
+              savings = (run.properties
+                && typeof run.properties.deadWeightBytes === 'number')
+                ? run.properties.deadWeightBytes : 0;
+            } else {
+              dead = Array.isArray(d.deadWeight)
+                ? d.deadWeight.length
+                : (Array.isArray(d.removed) ? d.removed.length : 0);
+              savings = typeof d.savingsBytes === 'number' ? d.savingsBytes : 0;
+            }
             console.log(dead + ' ' + savings);
           "
         )
         {
-          echo "result-json=${PWD}/result.json"
+          echo "result-json=${PWD}/${result_file}"
           echo "dead-count=${dead_count}"
           echo "savings-bytes=${savings_bytes}"
+          if [ "$IMAGELENS_FORMAT" = "sarif" ]; then
+            echo "sarif-file=${PWD}/imagelens.sarif"
+          else
+            echo "sarif-file="
+          fi
         } >> "$GITHUB_OUTPUT"
+        # CI gate: fail only when the caller explicitly opted in.
+        if [ "$IMAGELENS_FAIL_ON_DEAD" = "true" ] && [ "$dead_count" -gt 0 ]; then
+          echo "::error::ImageLens: fail-on-dead is set and ${dead_count} dead shared object(s) found (${savings_bytes} bytes)."
+          exit 1
+        fi

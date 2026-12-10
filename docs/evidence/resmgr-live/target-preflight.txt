@@ -1,0 +1,4 @@
+120
+ls: /dev/imagelens: No such file or directory
+/proc/boot/slog2info
+ls: /tmp/imagelens-collector: No such file or directory

@@ -1,0 +1,5 @@
+mini: attached at /tmp/imagelens-mini
+mini: read offset=0 nbytes=1024 verify=0 nonblock=0
+mini: serve 31 bytes via MsgReply rc=0, new offset=31
+mini: read offset=0 nbytes=4096 verify=0 nonblock=0
+mini: serve 31 bytes via MsgReply rc=0, new offset=31

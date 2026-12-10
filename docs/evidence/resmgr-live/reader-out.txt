@@ -1,0 +1,1 @@
+read #0 -> 0 errno=0 (No error)

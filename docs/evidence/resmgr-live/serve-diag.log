@@ -1,0 +1,63 @@
+[07:52:41] collector: 23176 bytes
+[07:52:41] QEMU pid 58438
+[07:52:49] boot marker seen; waiting for SSH...
+[07:52:57] SSH up
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[07:52:59] starting --serve...
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+crw-rw-rw-  1 root root 0,   1 2026-12-10 07:53 /dev/imagelens
+imagelens-collector: serving snapshots at /dev/imagelens
+imagelens-collector: /dev/imagelens attached at /dev/imagelens
+[07:53:02] dd read (bs=1024 count=4)...
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+dd-exit: 0
+-rw-r--r--  1 root root 4096 2026-12-10 07:53 /tmp/read-dd.bin
+4+0 records in
+4+0 records out
+4096 bytes (4.0 K) copied, 0.263 s, 15 K/s
+[07:53:04] cat read...
+[07:53:05] cat exit: 0 bytes: 105216
+[07:53:05] server log after reads:
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+imagelens-collector: serving snapshots at /dev/imagelens
+imagelens-collector: /dev/imagelens attached at /dev/imagelens
+imagelens-collector: refresh rc=0 g_len=104359
+imagelens-collector: serve 1024 bytes, new offset=1024, nparts=1
+imagelens-collector: serve 1024 bytes, new offset=2048, nparts=1
+imagelens-collector: serve 1024 bytes, new offset=3072, nparts=1
+imagelens-collector: serve 1024 bytes, new offset=4096, nparts=1
+imagelens-collector: refresh rc=0 g_len=105216
+imagelens-collector: serve 4096 bytes, new offset=4096, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=8192, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=12288, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=16384, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=20480, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=24576, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=28672, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=32768, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=36864, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=40960, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=45056, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=49152, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=53248, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=57344, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=61440, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=65536, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=69632, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=73728, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=77824, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=81920, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=86016, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=90112, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=94208, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=98304, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=102400, nparts=1
+imagelens-collector: serve 2816 bytes, new offset=105216, nparts=1
+imagelens-collector: serve 0 bytes, new offset=105216, nparts=0
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+serve-stopped
+cat JSON procs: 20
+[07:53:07] DIAG PASS: cat read returned valid snapshot JSON
+[07:53:07] killing QEMU 58438
+qemu-system-x86_64: terminating on signal 15 from pid 58430 (bash)

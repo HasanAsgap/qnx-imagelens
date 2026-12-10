@@ -1,0 +1,123 @@
+[07:53:12] stock IFS sha256: 4a72434d0a78597d274c2ba079e1e6ff18b61672b4a7aa961429b83d2c91d265
+[07:53:12] collector: 23176 bytes
+[07:53:12] booting QEMU (stock IFS + regen disk, -snapshot)...
+[07:53:12] QEMU pid 58556
+[07:53:19] boot marker seen; waiting for SSH...
+[07:53:33] SSH up: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+120
+ls: /dev/imagelens: No such file or directory
+/proc/boot/slog2info
+ls: /tmp/imagelens-collector: No such file or directory
+[07:53:35] copying collector to target...
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Usage:
+  imagelens-collector --once [--out FILE]
+  imagelens-collector --serve [--mount /dev/imagelens]
+[07:53:37] snapshot A (idle boot)...
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+imagelens-collector: 19 processes, 0 skipped, snapshot written
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[07:53:39] snapshot B (slog2info -W wait mode — long-lived)...
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+wait-started
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+  856083   1 proc/boot/slog2info           10r NANOSLEEP                                  
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+imagelens-collector: 20 processes, 0 skipped, snapshot written
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+slog2info procs: 1 | libslog2parse mapped: True
+[07:53:46] snapshot B captured slog2info + libslog2parse (attempt 1)
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+wait-killed
+[07:53:47] starting collector --serve...
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+crw-rw-rw-  1 root root 0,   1 2026-12-10 07:53 /dev/imagelens
+serve-pid: 1019924
+imagelens-collector: serving snapshots at /dev/imagelens
+imagelens-collector: /dev/imagelens attached at /dev/imagelens
+[07:53:51] dd diagnostic read (1024-byte chunks)...
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+dd-exit: 0
+-rw-r--r--  1 root root 4096 2026-12-10 07:53 /tmp/read-dd.bin
+4+0 records in
+4+0 records out
+4096 bytes (4.0 K) copied, 0.253 s, 16 K/s
+[07:53:53] reading /dev/imagelens (read 1)...
+[07:53:55] read 1 exit: 0 bytes: 103997
+[07:53:57] reading /dev/imagelens (read 2 — freshness check)...
+[07:53:58] read 2 exit: 0 bytes: 104379
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+imagelens-collector: serving snapshots at /dev/imagelens
+imagelens-collector: /dev/imagelens attached at /dev/imagelens
+imagelens-collector: refresh rc=0 g_len=103216
+imagelens-collector: serve 1024 bytes, new offset=1024, nparts=1
+imagelens-collector: serve 1024 bytes, new offset=2048, nparts=1
+imagelens-collector: serve 1024 bytes, new offset=3072, nparts=1
+imagelens-collector: serve 1024 bytes, new offset=4096, nparts=1
+imagelens-collector: refresh rc=0 g_len=103997
+imagelens-collector: serve 4096 bytes, new offset=4096, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=8192, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=12288, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=16384, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=20480, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=24576, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=28672, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=32768, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=36864, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=40960, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=45056, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=49152, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=53248, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=57344, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=61440, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=65536, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=69632, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=73728, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=77824, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=81920, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=86016, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=90112, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=94208, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=98304, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=102400, nparts=1
+imagelens-collector: serve 1597 bytes, new offset=103997, nparts=1
+imagelens-collector: serve 0 bytes, new offset=103997, nparts=0
+imagelens-collector: refresh rc=0 g_len=104379
+imagelens-collector: serve 4096 bytes, new offset=4096, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=8192, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=12288, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=16384, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=20480, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=24576, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=28672, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=32768, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=36864, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=40960, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=45056, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=49152, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=53248, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=57344, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=61440, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=65536, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=69632, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=73728, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=77824, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=81920, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=86016, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=90112, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=94208, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=98304, nparts=1
+imagelens-collector: serve 4096 bytes, new offset=102400, nparts=1
+imagelens-collector: serve 1979 bytes, new offset=104379, nparts=1
+imagelens-collector: serve 0 bytes, new offset=104379, nparts=0
+serve-stopped
+[07:54:00] session done — verifying evidence on host...
+dev-imagelens-read1.json -> procs: 20 target: qnx8.0-x86_64-qemu synthetic: False
+dev-imagelens-read2.json -> procs: 20 target: qnx8.0-x86_64-qemu synthetic: False
+snapshot-a13-idle.json -> procs: 19 maps: 1044
+snapshot-a13-slog2info.json -> procs: 20 maps: 1094
+[07:54:00] ALL DONE
+[07:54:00] killing QEMU 58556
+qemu-system-x86_64: terminating on signal 15 from pid 58543 (bash)

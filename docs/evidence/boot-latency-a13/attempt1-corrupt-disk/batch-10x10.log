@@ -1,0 +1,33 @@
+stock sha256: 4a72434d0a78597d274c2ba079e1e6ff18b61672b4a7aa961429b83d2c91d265 size 10852928
+opt   sha256: 8106c7c2a4a81626db1e91ba13e5c8debd42cc2e85318638e621cd368e6b343b size 10453972
+disk: /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate1-20261205-003940/mkqnximage-out/output/disk-qemu.vmdk size 512
+qemu: QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20) @ /usr/bin/qemu-system-x86_64
+qemu-system-x86_64: terminating on signal 15 from pid 30965 (bash)
+stock-1: status=ok ms=2159 marker=Startup complete rss_hwm_kb=226264 rss_kb=226264
+qemu-system-x86_64: terminating on signal 15 from pid 30965 (bash)
+optimized-1: status=ok ms=2284 marker=Startup complete rss_hwm_kb=229188 rss_kb=229188
+qemu-system-x86_64: terminating on signal 15 from pid 30965 (bash)
+stock-2: status=ok ms=2335 marker=Startup complete rss_hwm_kb=232004 rss_kb=232004
+qemu-system-x86_64: terminating on signal 15 from pid 30965 (bash)
+optimized-2: status=ok ms=2745 marker=Startup complete rss_hwm_kb=229316 rss_kb=229316
+qemu-system-x86_64: terminating on signal 15 from pid 30965 (bash)
+stock-3: status=ok ms=2205 marker=Startup complete rss_hwm_kb=234116 rss_kb=234116
+qemu-system-x86_64: terminating on signal 15 from pid 30965 (bash)
+optimized-3: status=ok ms=2400 marker=Startup complete rss_hwm_kb=236180 rss_kb=236180
+qemu-system-x86_64: terminating on signal 15 from pid 30965 (bash)
+stock-4: status=ok ms=2361 marker=Startup complete rss_hwm_kb=233772 rss_kb=233772
+qemu-system-x86_64: terminating on signal 15 from pid 30965 (bash)
+optimized-4: status=ok ms=2144 marker=Startup complete rss_hwm_kb=233384 rss_kb=233384
+qemu-system-x86_64: terminating on signal 15 from pid 30965 (bash)
+stock-5: status=ok ms=2383 marker=Startup complete rss_hwm_kb=235952 rss_kb=235952
+qemu-system-x86_64: terminating on signal 15 from pid 30965 (bash)
+optimized-5: status=ok ms=2082 marker=Startup complete rss_hwm_kb=233192 rss_kb=233192
+qemu-system-x86_64: terminating on signal 15 from pid 30965 (bash)
+stock-6: status=ok ms=3717 marker=Startup complete rss_hwm_kb=237796 rss_kb=237796
+qemu-system-x86_64: terminating on signal 15 from pid 30965 (bash)
+optimized-6: status=ok ms=2703 marker=Startup complete rss_hwm_kb=238056 rss_kb=238056
+qemu-system-x86_64: terminating on signal 15 from pid 30965 (bash)
+stock-7: status=ok ms=2582 marker=Startup complete rss_hwm_kb=236380 rss_kb=236380
+qemu-system-x86_64: terminating on signal 15 from pid 30965 (bash)
+optimized-7: status=ok ms=2216 marker=Startup complete rss_hwm_kb=233416 rss_kb=233416
+qemu-system-x86_64: terminating on signal 15 from pid 775 (/opt/hatch/bin/hatch-execd)

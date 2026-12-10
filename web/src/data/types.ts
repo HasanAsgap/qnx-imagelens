@@ -78,6 +78,8 @@ export interface SampleImageDataset {
   isUserImported?: boolean;
   /** True for the Gate 1 real-image dataset (measured QEMU boot, not a sample). */
   isGate1Real?: boolean;
+  /** True for the aarch64 real-image dataset (measured QEMU virt boot, not a sample). */
+  isAarch64Real?: boolean;
 }
 
 export interface Gate1DeadRow {
@@ -242,4 +244,4 @@ export interface SampleBundle {
 export type AnalysisMode = "withElfs" | "buildOnly";
 
 export type WorkspaceTab = "inspector" | "launcher" | "monitor";
-export type InspectorSubView = "overview" | "files" | "sizes" | "graph" | "diff";
+export type InspectorSubView = "overview" | "files" | "sizes" | "graph" | "diff" | "latency";

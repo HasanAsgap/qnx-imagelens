@@ -1,0 +1,1462 @@
+{
+  "schemaVersion": 1,
+  "generator": "imagelens-diff 0.1.0",
+  "image": {
+    "buildFile": "samples/mkqnximage-default.build",
+    "fileCount": 83,
+    "totalSizeBytes": 11895048,
+    "imageBytes": 10852928
+  },
+  "runtime": {
+    "snapshotTime": "2026-12-10T07:53:44Z",
+    "synthetic": false,
+    "processes": 20,
+    "distinctLoadedObjects": 55
+  },
+  "rows": [
+    {
+      "path": "startup.sh",
+      "name": "startup.sh",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "mount_fs.sh",
+      "name": "mount_fs.sh",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "toybox",
+      "name": "toybox",
+      "size": 395208,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "cat",
+      "name": "cat",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of cat — not a file of its own"
+    },
+    {
+      "path": "chmod",
+      "name": "chmod",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of chmod — not a file of its own"
+    },
+    {
+      "path": "dd",
+      "name": "dd",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of dd — not a file of its own"
+    },
+    {
+      "path": "echo",
+      "name": "echo",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of echo — not a file of its own"
+    },
+    {
+      "path": "ln",
+      "name": "ln",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of ln — not a file of its own"
+    },
+    {
+      "path": "ls",
+      "name": "ls",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of ls — not a file of its own"
+    },
+    {
+      "path": "rm",
+      "name": "rm",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of rm — not a file of its own"
+    },
+    {
+      "path": "grep",
+      "name": "grep",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of grep — not a file of its own"
+    },
+    {
+      "path": "sleep",
+      "name": "sleep",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of sleep — not a file of its own"
+    },
+    {
+      "path": "bin/on",
+      "name": "on",
+      "size": 40760,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "waitfor",
+      "name": "waitfor",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of waitfor — not a file of its own"
+    },
+    {
+      "path": "ability",
+      "name": "ability",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of ability — not a file of its own"
+    },
+    {
+      "path": "sbin/rtc",
+      "name": "rtc",
+      "size": 68336,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/setfacl",
+      "name": "setfacl",
+      "size": 18928,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/ksh",
+      "name": "ksh",
+      "size": 299984,
+      "verdict": "loaded",
+      "loadedByPids": [
+        57351,
+        925698
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 57351, 925698"
+    },
+    {
+      "path": "bin/pidin",
+      "name": "pidin",
+      "size": 111928,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "sh",
+      "name": "sh",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [
+        925698
+      ],
+      "removable": false,
+      "reason": "alias of sh — not a file of its own"
+    },
+    {
+      "path": "bin/mount",
+      "name": "mount",
+      "size": 23944,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/umount",
+      "name": "umount",
+      "size": 8256,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "usr/bin/getconf",
+      "name": "getconf",
+      "size": 34736,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "setconf",
+      "name": "setconf",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of setconf — not a file of its own"
+    },
+    {
+      "path": "sbin/devc-ser8250",
+      "name": "devc-ser8250",
+      "size": 88344,
+      "verdict": "loaded",
+      "loadedByPids": [
+        49157
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 49157"
+    },
+    {
+      "path": "bin/slog2info",
+      "name": "slog2info",
+      "size": 34336,
+      "verdict": "loaded",
+      "loadedByPids": [
+        856083
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 856083"
+    },
+    {
+      "path": "sbin/devb-eide",
+      "name": "devb-eide",
+      "size": 159208,
+      "verdict": "loaded",
+      "loadedByPids": [
+        65544
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 65544"
+    },
+    {
+      "path": "bin/slogger2",
+      "name": "slogger2",
+      "size": 91528,
+      "verdict": "loaded",
+      "loadedByPids": [
+        16387
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 16387"
+    },
+    {
+      "path": "sbin/fsevmgr",
+      "name": "fsevmgr",
+      "size": 35216,
+      "verdict": "loaded",
+      "loadedByPids": [
+        61446
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 61446"
+    },
+    {
+      "path": "lib/dll/pci/pci_hw-Intel_x86.so",
+      "name": "pci_hw-Intel_x86.so",
+      "size": 133032,
+      "verdict": "loaded",
+      "loadedByPids": [
+        28676,
+        65544,
+        167948
+      ],
+      "removable": false,
+      "reason": "mapped by 3 process(es): 28676, 65544, 167948"
+    },
+    {
+      "path": "lib/dll/pci/pci_slog2.so",
+      "name": "pci_slog2.so",
+      "size": 13376,
+      "verdict": "loaded",
+      "loadedByPids": [
+        28676,
+        65544,
+        167948,
+        286738
+      ],
+      "removable": false,
+      "reason": "mapped by 4 process(es): 28676, 65544, 167948, 286738"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x01.so",
+      "name": "pci_cap-0x01.so",
+      "size": 28216,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x05.so",
+      "name": "pci_cap-0x05.so",
+      "size": 29352,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x10.so",
+      "name": "pci_cap-0x10.so",
+      "size": 39400,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x11.so",
+      "name": "pci_cap-0x11.so",
+      "size": 39304,
+      "verdict": "loaded",
+      "loadedByPids": [
+        28676,
+        167948
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 28676, 167948"
+    },
+    {
+      "path": "lib/dll/pci/pci_strings.so",
+      "name": "pci_strings.so",
+      "size": 26208,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_bkwd_compat.so",
+      "name": "pci_bkwd_compat.so",
+      "size": 28088,
+      "verdict": "loaded",
+      "loadedByPids": [
+        65544
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 65544"
+    },
+    {
+      "path": "lib/dll/pci/pci_debug2.so",
+      "name": "pci_debug2.so",
+      "size": 13168,
+      "verdict": "loaded",
+      "loadedByPids": [
+        28676
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 28676"
+    },
+    {
+      "path": "lib/libpci_hw_common.so.3.0",
+      "name": "libpci_hw_common.so.3.0",
+      "size": 94984,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "sbin/pci-server",
+      "name": "pci-server",
+      "size": 209800,
+      "verdict": "loaded",
+      "loadedByPids": [
+        28676
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 28676"
+    },
+    {
+      "path": "build/options",
+      "name": "options",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "build/options.inc",
+      "name": "options.inc",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "build/ifs.build",
+      "name": "ifs.build",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "build/system.build",
+      "name": "system.build",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "build/data.build",
+      "name": "data.build",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "build.date",
+      "name": "build.date",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "lib/libc.so.6",
+      "name": "libc.so.6",
+      "size": 1044256,
+      "verdict": "loaded",
+      "loadedByPids": [
+        16387,
+        28676,
+        49157,
+        57351,
+        61446,
+        65544,
+        131081,
+        143370,
+        155659,
+        167948,
+        229392,
+        253966,
+        258061,
+        262159,
+        286738,
+        856083,
+        913425,
+        925698,
+        929812
+      ],
+      "removable": false,
+      "reason": "mapped by 19 process(es): 16387, 28676, 49157, 57351, 61446, 65544, 131081, 143370, 155659, 167948, 229392, 253966, 258061, 262159, 286738, 856083, 913425, 925698, 929812"
+    },
+    {
+      "path": "usr/lib/ldqnx-64.so.2",
+      "name": "ldqnx-64.so.2",
+      "size": 306784,
+      "verdict": "loaded",
+      "loadedByPids": [
+        16387,
+        28676,
+        49157,
+        57351,
+        61446,
+        65544,
+        131081,
+        143370,
+        155659,
+        167948,
+        229392,
+        253966,
+        258061,
+        262159,
+        286738,
+        856083,
+        913425,
+        925698,
+        929812
+      ],
+      "removable": false,
+      "reason": "mapped by 19 process(es): 16387, 28676, 49157, 57351, 61446, 65544, 131081, 143370, 155659, 167948, 229392, 253966, 258061, 262159, 286738, 856083, 913425, 925698, 929812"
+    },
+    {
+      "path": "lib/libgcc_s.so.1",
+      "name": "libgcc_s.so.1",
+      "size": 564832,
+      "verdict": "loaded",
+      "loadedByPids": [
+        16387,
+        28676,
+        49157,
+        57351,
+        61446,
+        65544,
+        131081,
+        143370,
+        155659,
+        167948,
+        229392,
+        253966,
+        258061,
+        262159,
+        286738,
+        856083,
+        913425,
+        925698,
+        929812
+      ],
+      "removable": false,
+      "reason": "mapped by 19 process(es): 16387, 28676, 49157, 57351, 61446, 65544, 131081, 143370, 155659, 167948, 229392, 253966, 258061, 262159, 286738, 856083, 913425, 925698, 929812"
+    },
+    {
+      "path": "lib/libm.so.3",
+      "name": "libm.so.3",
+      "size": 243472,
+      "verdict": "loaded",
+      "loadedByPids": [
+        286738
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 286738"
+    },
+    {
+      "path": "lib/libcam.so.2",
+      "name": "libcam.so.2",
+      "size": 118992,
+      "verdict": "loaded",
+      "loadedByPids": [
+        65544
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 65544"
+    },
+    {
+      "path": "lib/dll/io-blk.so",
+      "name": "io-blk.so",
+      "size": 347176,
+      "verdict": "loaded",
+      "loadedByPids": [
+        65544
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 65544"
+    },
+    {
+      "path": "lib/dll/cam-disk.so",
+      "name": "cam-disk.so",
+      "size": 19536,
+      "verdict": "loaded",
+      "loadedByPids": [
+        65544
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 65544"
+    },
+    {
+      "path": "lib/dll/fs-qnx6.so",
+      "name": "fs-qnx6.so",
+      "size": 247024,
+      "verdict": "loaded",
+      "loadedByPids": [
+        65544
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 65544"
+    },
+    {
+      "path": "lib/dll/fs-dos.so",
+      "name": "fs-dos.so",
+      "size": 111968,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libslog2.so.1",
+      "name": "libslog2.so.1",
+      "size": 26440,
+      "verdict": "loaded",
+      "loadedByPids": [
+        16387,
+        28676,
+        61446,
+        65544,
+        131081,
+        167948,
+        286738
+      ],
+      "removable": false,
+      "reason": "mapped by 7 process(es): 16387, 28676, 61446, 65544, 131081, 167948, 286738"
+    },
+    {
+      "path": "libslog2.so",
+      "name": "libslog2.so",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of libslog2.so — not a file of its own"
+    },
+    {
+      "path": "usr/lib/libcrypto.so.3",
+      "name": "libcrypto.so.3",
+      "size": 5256752,
+      "verdict": "loaded",
+      "loadedByPids": [
+        131081,
+        253966,
+        913425
+      ],
+      "removable": false,
+      "reason": "mapped by 3 process(es): 131081, 253966, 913425"
+    },
+    {
+      "path": "lib/libsocket.so.4",
+      "name": "libsocket.so.4",
+      "size": 332680,
+      "verdict": "loaded",
+      "loadedByPids": [
+        131081,
+        167948,
+        229392,
+        253966,
+        258061,
+        913425
+      ],
+      "removable": false,
+      "reason": "mapped by 6 process(es): 131081, 167948, 229392, 253966, 258061, 913425"
+    },
+    {
+      "path": "libsocket.so",
+      "name": "libsocket.so",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of libsocket.so — not a file of its own"
+    },
+    {
+      "path": "usr/lib/libz.so.2",
+      "name": "libz.so.2",
+      "size": 116320,
+      "verdict": "loaded",
+      "loadedByPids": [
+        167948,
+        253966,
+        913425
+      ],
+      "removable": false,
+      "reason": "mapped by 3 process(es): 167948, 253966, 913425"
+    },
+    {
+      "path": "lib/libslog2shim.so.1",
+      "name": "libslog2shim.so.1",
+      "size": 17352,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libsecpol.so.1",
+      "name": "libsecpol.so.1",
+      "size": 26952,
+      "verdict": "loaded",
+      "loadedByPids": [
+        16387,
+        28676,
+        49157,
+        61446,
+        65544,
+        131081,
+        143370,
+        155659,
+        167948,
+        253966,
+        262159,
+        286738,
+        913425
+      ],
+      "removable": false,
+      "reason": "mapped by 13 process(es): 16387, 28676, 49157, 61446, 65544, 131081, 143370, 155659, 167948, 253966, 262159, 286738, 913425"
+    },
+    {
+      "path": "lib/libpci.so.3.0",
+      "name": "libpci.so.3.0",
+      "size": 199488,
+      "verdict": "loaded",
+      "loadedByPids": [
+        28676,
+        65544,
+        167948,
+        286738
+      ],
+      "removable": false,
+      "reason": "mapped by 4 process(es): 28676, 65544, 167948, 286738"
+    },
+    {
+      "path": "lib/libjson.so.1",
+      "name": "libjson.so.1",
+      "size": 46912,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libslog2parse.so.1",
+      "name": "libslog2parse.so.1",
+      "size": 40928,
+      "verdict": "loaded",
+      "loadedByPids": [
+        856083
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 856083"
+    },
+    {
+      "path": "lib/libjail.so.1",
+      "name": "libjail.so.1",
+      "size": 25280,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libfsnotify.so.1",
+      "name": "libfsnotify.so.1",
+      "size": 55184,
+      "verdict": "loaded",
+      "loadedByPids": [
+        61446,
+        65544
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 61446, 65544"
+    },
+    {
+      "path": "usr/lib/libqcrypto.so.1.0",
+      "name": "libqcrypto.so.1.0",
+      "size": 47696,
+      "verdict": "loaded",
+      "loadedByPids": [
+        131081,
+        167948
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 131081, 167948"
+    },
+    {
+      "path": "lib/dll/qcrypto-openssl-3.so",
+      "name": "qcrypto-openssl-3.so",
+      "size": 101792,
+      "verdict": "loaded",
+      "loadedByPids": [
+        131081
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 131081"
+    },
+    {
+      "path": "lib/libqh.so.1",
+      "name": "libqh.so.1",
+      "size": 96432,
+      "verdict": "loaded",
+      "loadedByPids": [
+        61446,
+        131081
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 61446, 131081"
+    },
+    {
+      "path": "lib/libregex.so.1",
+      "name": "libregex.so.1",
+      "size": 77616,
+      "verdict": "loaded",
+      "loadedByPids": [
+        253966,
+        913425
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 253966, 913425"
+    },
+    {
+      "path": "/bin/ksh",
+      "name": "ksh",
+      "size": 299984,
+      "verdict": "alias",
+      "loadedByPids": [
+        57351,
+        925698
+      ],
+      "removable": false,
+      "reason": "alias of /bin/ksh — not a file of its own"
+    },
+    {
+      "path": "/bin/sh",
+      "name": "sh",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [
+        925698
+      ],
+      "removable": false,
+      "reason": "alias of /bin/sh — not a file of its own"
+    },
+    {
+      "path": "/bin/cp",
+      "name": "cp",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of /bin/cp — not a file of its own"
+    },
+    {
+      "path": "/bin/rm",
+      "name": "rm",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of /bin/rm — not a file of its own"
+    },
+    {
+      "path": "/usr/bin/ssh",
+      "name": "ssh",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of /usr/bin/ssh — not a file of its own"
+    },
+    {
+      "path": "/tmp",
+      "name": "tmp",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of /tmp — not a file of its own"
+    },
+    {
+      "path": "/usr/share/terminfo",
+      "name": "terminfo",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of /usr/share/terminfo — not a file of its own"
+    },
+    {
+      "path": "/etc",
+      "name": "etc",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of /etc — not a file of its own"
+    },
+    {
+      "path": "/var",
+      "name": "var",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of /var — not a file of its own"
+    },
+    {
+      "path": "qtd_public_key.pem",
+      "name": "qtd_public_key.pem",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "fs-qtd.so",
+      "name": "fs-qtd.so",
+      "size": 57560,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    }
+  ],
+  "deadWeight": [
+    {
+      "path": "lib/dll/pci/pci_cap-0x01.so",
+      "name": "pci_cap-0x01.so",
+      "size": 28216,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x05.so",
+      "name": "pci_cap-0x05.so",
+      "size": 29352,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x10.so",
+      "name": "pci_cap-0x10.so",
+      "size": 39400,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_strings.so",
+      "name": "pci_strings.so",
+      "size": 26208,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libpci_hw_common.so.3.0",
+      "name": "libpci_hw_common.so.3.0",
+      "size": 94984,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/fs-dos.so",
+      "name": "fs-dos.so",
+      "size": 111968,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libslog2shim.so.1",
+      "name": "libslog2shim.so.1",
+      "size": 17352,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libjson.so.1",
+      "name": "libjson.so.1",
+      "size": 46912,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libjail.so.1",
+      "name": "libjail.so.1",
+      "size": 25280,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "fs-qtd.so",
+      "name": "fs-qtd.so",
+      "size": 57560,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    }
+  ],
+  "coldBinaries": [
+    {
+      "path": "toybox",
+      "name": "toybox",
+      "size": 395208,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/on",
+      "name": "on",
+      "size": 40760,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "sbin/rtc",
+      "name": "rtc",
+      "size": 68336,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/setfacl",
+      "name": "setfacl",
+      "size": 18928,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/pidin",
+      "name": "pidin",
+      "size": 111928,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/mount",
+      "name": "mount",
+      "size": 23944,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/umount",
+      "name": "umount",
+      "size": 8256,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "usr/bin/getconf",
+      "name": "getconf",
+      "size": 34736,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    }
+  ],
+  "removable": [
+    {
+      "path": "lib/dll/pci/pci_cap-0x01.so",
+      "name": "pci_cap-0x01.so",
+      "size": 28216,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x05.so",
+      "name": "pci_cap-0x05.so",
+      "size": 29352,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x10.so",
+      "name": "pci_cap-0x10.so",
+      "size": 39400,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_strings.so",
+      "name": "pci_strings.so",
+      "size": 26208,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libpci_hw_common.so.3.0",
+      "name": "libpci_hw_common.so.3.0",
+      "size": 94984,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/fs-dos.so",
+      "name": "fs-dos.so",
+      "size": 111968,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libslog2shim.so.1",
+      "name": "libslog2shim.so.1",
+      "size": 17352,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libjson.so.1",
+      "name": "libjson.so.1",
+      "size": 46912,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libjail.so.1",
+      "name": "libjail.so.1",
+      "size": 25280,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "fs-qtd.so",
+      "name": "fs-qtd.so",
+      "size": 57560,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    }
+  ],
+  "neededBy": {
+    "libc.so.6": [
+      "/bin/ksh",
+      "bin/ksh",
+      "bin/mount",
+      "bin/on",
+      "bin/pidin",
+      "bin/setfacl",
+      "bin/slog2info",
+      "bin/slogger2",
+      "bin/umount",
+      "fs-qtd.so",
+      "lib/dll/cam-disk.so",
+      "lib/dll/fs-dos.so",
+      "lib/dll/fs-qnx6.so",
+      "lib/dll/io-blk.so",
+      "lib/dll/pci/pci_bkwd_compat.so",
+      "lib/dll/pci/pci_cap-0x01.so",
+      "lib/dll/pci/pci_cap-0x05.so",
+      "lib/dll/pci/pci_cap-0x10.so",
+      "lib/dll/pci/pci_cap-0x11.so",
+      "lib/dll/pci/pci_debug2.so",
+      "lib/dll/pci/pci_hw-Intel_x86.so",
+      "lib/dll/pci/pci_slog2.so",
+      "lib/dll/pci/pci_strings.so",
+      "lib/dll/qcrypto-openssl-3.so",
+      "lib/libcam.so.2",
+      "lib/libfsnotify.so.1",
+      "lib/libgcc_s.so.1",
+      "lib/libjail.so.1",
+      "lib/libjson.so.1",
+      "lib/libm.so.3",
+      "lib/libpci.so.3.0",
+      "lib/libpci_hw_common.so.3.0",
+      "lib/libqh.so.1",
+      "lib/libregex.so.1",
+      "lib/libsecpol.so.1",
+      "lib/libslog2.so.1",
+      "lib/libslog2parse.so.1",
+      "lib/libslog2shim.so.1",
+      "lib/libsocket.so.4",
+      "sbin/devb-eide",
+      "sbin/devc-ser8250",
+      "sbin/fsevmgr",
+      "sbin/pci-server",
+      "sbin/rtc",
+      "toybox",
+      "usr/bin/getconf",
+      "usr/lib/libcrypto.so.3",
+      "usr/lib/libqcrypto.so.1.0",
+      "usr/lib/libz.so.2"
+    ],
+    "libcam.so.2": [
+      "lib/dll/cam-disk.so",
+      "sbin/devb-eide"
+    ],
+    "libcrypto.so.3": [
+      "lib/dll/qcrypto-openssl-3.so"
+    ],
+    "libfsnotify.so.1": [
+      "fs-qtd.so",
+      "lib/dll/io-blk.so",
+      "sbin/fsevmgr",
+      "toybox"
+    ],
+    "libgcc_s.so.1": [
+      "/bin/ksh",
+      "bin/ksh",
+      "bin/mount",
+      "bin/on",
+      "bin/pidin",
+      "bin/setfacl",
+      "bin/slog2info",
+      "bin/slogger2",
+      "bin/umount",
+      "fs-qtd.so",
+      "lib/dll/cam-disk.so",
+      "lib/dll/fs-dos.so",
+      "lib/dll/fs-qnx6.so",
+      "lib/dll/io-blk.so",
+      "lib/dll/pci/pci_bkwd_compat.so",
+      "lib/dll/pci/pci_cap-0x01.so",
+      "lib/dll/pci/pci_cap-0x05.so",
+      "lib/dll/pci/pci_cap-0x10.so",
+      "lib/dll/pci/pci_cap-0x11.so",
+      "lib/dll/pci/pci_debug2.so",
+      "lib/dll/pci/pci_hw-Intel_x86.so",
+      "lib/dll/pci/pci_slog2.so",
+      "lib/dll/pci/pci_strings.so",
+      "lib/dll/qcrypto-openssl-3.so",
+      "lib/libc.so.6",
+      "lib/libcam.so.2",
+      "lib/libfsnotify.so.1",
+      "lib/libjail.so.1",
+      "lib/libjson.so.1",
+      "lib/libm.so.3",
+      "lib/libpci.so.3.0",
+      "lib/libpci_hw_common.so.3.0",
+      "lib/libqh.so.1",
+      "lib/libregex.so.1",
+      "lib/libsecpol.so.1",
+      "lib/libslog2.so.1",
+      "lib/libslog2parse.so.1",
+      "lib/libslog2shim.so.1",
+      "lib/libsocket.so.4",
+      "sbin/devb-eide",
+      "sbin/devc-ser8250",
+      "sbin/fsevmgr",
+      "sbin/pci-server",
+      "sbin/rtc",
+      "usr/bin/getconf",
+      "usr/lib/libqcrypto.so.1.0",
+      "usr/lib/libz.so.2"
+    ],
+    "libm.so.3": [
+      "toybox"
+    ],
+    "libpci.so.3.0": [
+      "lib/dll/pci/pci_bkwd_compat.so",
+      "sbin/pci-server"
+    ],
+    "libqcrypto.so.1.0": [
+      "fs-qtd.so",
+      "lib/dll/qcrypto-openssl-3.so"
+    ],
+    "libqh.so.1": [
+      "sbin/fsevmgr"
+    ],
+    "libsecpol.so.1": [
+      "bin/slogger2",
+      "lib/libcam.so.2",
+      "sbin/devb-eide",
+      "sbin/devc-ser8250",
+      "sbin/fsevmgr",
+      "sbin/pci-server",
+      "toybox"
+    ],
+    "libslog2.so.1": [
+      "bin/slogger2",
+      "fs-qtd.so",
+      "lib/dll/pci/pci_debug2.so",
+      "lib/dll/pci/pci_slog2.so",
+      "lib/libcam.so.2",
+      "lib/libqh.so.1",
+      "sbin/devb-eide",
+      "sbin/fsevmgr",
+      "usr/lib/libqcrypto.so.1.0"
+    ],
+    "libslog2parse.so.1": [
+      "bin/slog2info"
+    ],
+    "libsocket.so.4": [
+      "usr/lib/libcrypto.so.3"
+    ],
+    "libz.so.2": [
+      "toybox"
+    ]
+  },
+  "anomalies": [
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "devc-pty",
+      "detail": "mapped by pid(s) 155659 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "devs-vtnet_pci.so",
+      "detail": "mapped by pid(s) 167948 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "devu-hcd-ehci.so",
+      "detail": "mapped by pid(s) 286738 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "devu-hcd-uhci.so",
+      "detail": "mapped by pid(s) 286738 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "devu-hcd-xhci.so",
+      "detail": "mapped by pid(s) 286738 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "dhcpcd",
+      "detail": "mapped by pid(s) 229392 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "imagelens-collector",
+      "detail": "mapped by pid(s) 929812 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "io-sock",
+      "detail": "mapped by pid(s) 167948 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "io-usb-otg",
+      "detail": "mapped by pid(s) 286738 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "libpam.so.2",
+      "detail": "mapped by pid(s) 253966, 913425 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "libtracelog.so.1",
+      "detail": "mapped by pid(s) 258061 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "libusbdci.so.2",
+      "detail": "mapped by pid(s) 167948 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "mods-pci.so",
+      "detail": "mapped by pid(s) 167948 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "mods-phy.so",
+      "detail": "mapped by pid(s) 167948 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "mods-usb.so",
+      "detail": "mapped by pid(s) 167948 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "mqueue",
+      "detail": "mapped by pid(s) 262159 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "pam_qnx.so",
+      "detail": "mapped by pid(s) 913425 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "pipe",
+      "detail": "mapped by pid(s) 143370 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "procnto-smp-instr",
+      "detail": "mapped by pid(s) 1 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "qconn",
+      "detail": "mapped by pid(s) 258061 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "random",
+      "detail": "mapped by pid(s) 131081 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "sshd",
+      "detail": "mapped by pid(s) 253966, 913425 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    }
+  ],
+  "savingsBytes": 477232,
+  "savingsPct": 4.397264959281035,
+  "warnings": []
+}

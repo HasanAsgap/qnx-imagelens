@@ -1,5 +1,6 @@
 import rawSampleData from "./sample-analysis.json";
 import rawGate1Data from "./gate1-analysis.json";
+import rawAarch64Data from "./aarch64-analysis.json";
 import rawGate1Diff from "./gate1-diff.json";
 import rawGate1Snapshots from "./gate1-snapshots.json";
 import rawGate1BootLog from "./gate1-bootlog.json";
@@ -15,6 +16,7 @@ import type {
 
 const bundle = rawSampleData as unknown as SampleBundle;
 const gate1Dataset = rawGate1Data as unknown as SampleImageDataset;
+const aarch64Dataset = rawAarch64Data as unknown as SampleImageDataset;
 const gate1Diff = rawGate1Diff as unknown as Gate1DiffData;
 const gate1Snapshots = rawGate1Snapshots as unknown as Gate1SnapshotsData;
 const gate1BootLog = rawGate1BootLog as unknown as Gate1BootLogData;
@@ -26,14 +28,19 @@ export function getSampleBundle(): SampleBundle {
 /**
  * The Gate 1 real-image dataset is FIRST (and therefore the default):
  * the workbench now opens on measured QEMU-boot data, not on synthetic
- * fixtures. Sample datasets follow, still clearly labelled as samples.
+ * fixtures. The aarch64 real-image dataset is SECOND. Sample datasets
+ * follow, still clearly labelled as samples.
  */
 export function getSampleImages(): SampleImageDataset[] {
-  return [gate1Dataset, ...bundle.images];
+  return [gate1Dataset, aarch64Dataset, ...bundle.images];
 }
 
 export function getGate1Dataset(): SampleImageDataset {
   return gate1Dataset;
+}
+
+export function getAarch64Dataset(): SampleImageDataset {
+  return aarch64Dataset;
 }
 
 export function getGate1Diff(): Gate1DiffData {

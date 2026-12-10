@@ -1,0 +1,2 @@
+crw-rw-rw-  1 root root 0,   1 2026-12-10 07:48 /dev/imagelens-mini
+mini: attached at /dev/imagelens-mini

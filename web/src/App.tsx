@@ -17,6 +17,7 @@ import { DependencyGraphPanel } from "./components/DependencyGraphPanel";
 import { QemuLauncherPanel } from "./components/QemuLauncherPanel";
 import { LiveMonitorPanel } from "./components/LiveMonitorPanel";
 import { Gate1DiffPanel } from "./components/Gate1DiffPanel";
+import { BootLatencyPanel } from "./components/BootLatencyPanel";
 
 export default function App() {
   const sampleBundle = useMemo(() => getSampleBundle(), []);
@@ -175,7 +176,9 @@ export default function App() {
               >
                 {activeDataset.isGate1Real
                   ? "Real ELF64 (--elf-dir, sysroot)"
-                  : "Synthetic ELF64 (--elf-dir)"}
+                  : activeDataset.isAarch64Real
+                    ? "Real ELF64 (--elf-dir, aarch64 sysroot)"
+                    : "Synthetic ELF64 (--elf-dir)"}
               </button>
               <button
                 type="button"
@@ -222,15 +225,17 @@ export default function App() {
         <div className="provenance-strip">
           <div className="provenance-left">
             <span
-              className={`badge ${activeDataset.isGate1Real ? "badge-real" : "badge-sample"}`}
+              className={`badge ${activeDataset.isGate1Real || activeDataset.isAarch64Real ? "badge-real" : "badge-sample"}`}
             >
               {activeDataset.isUserImported
                 ? "USER-LOADED CLI JSON"
                 : activeDataset.isGate1Real
                   ? "GATE 1 — REAL QNX 8.0 IMAGE · QEMU BOOT 5 DEC 2026"
-                  : analysisMode === "withElfs"
-                    ? "SAMPLE .build + SYNTHETIC ELF64 FIXTURES"
-                    : "SAMPLE .build — VERBATIM CLI OUTPUT"}
+                  : activeDataset.isAarch64Real
+                    ? "AARCH64 — REAL QNX 8.0 IMAGE · QEMU VIRT BOOT 10 DEC 2026"
+                    : analysisMode === "withElfs"
+                      ? "SAMPLE .build + SYNTHETIC ELF64 FIXTURES"
+                      : "SAMPLE .build — VERBATIM CLI OUTPUT"}
             </span>
             <span className="provenance-desc">{activeDataset.description}</span>
           </div>
@@ -262,7 +267,9 @@ export default function App() {
                   ? "Sum of ELF sizes in JSON"
                   : activeDataset.isGate1Real
                     ? "Sum of real ELF sizes (uncompressed); IFS image 10,852,928 B compressed"
-                    : "Synthetic ELF64 test sizes"}
+                    : activeDataset.isAarch64Real
+                      ? "Sum of real ELF sizes (uncompressed); IFS image 9,588,804 B"
+                      : "Synthetic ELF64 test sizes"}
             </span>
           </div>
 
@@ -308,6 +315,7 @@ export default function App() {
                   ["graph", `Dependency Graph (${activeAnalysis.edges.length} edges${missingCount ? `, ${missingCount} missing` : ""})`],
                   ["sizes", "Size Breakdown & Closure"],
                   ["files", `File Inventory (${activeAnalysis.fileCount})`],
+                  ["latency", "Boot Latency — 10×10 QEMU boots"],
                   ...(activeDataset.isGate1Real
                     ? ([["diff", "Gate 1 Diff — 11 dead · 518,160 B"]] as [InspectorSubView, string][])
                     : []),
@@ -327,6 +335,8 @@ export default function App() {
             </div>
 
             {subView === "diff" && activeDataset.isGate1Real && <Gate1DiffPanel />}
+
+            {subView === "latency" && <BootLatencyPanel />}
 
             <div className="panels-stack">
               {(subView === "overview" || subView === "graph") && (

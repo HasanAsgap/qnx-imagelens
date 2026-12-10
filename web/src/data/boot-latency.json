@@ -1,0 +1,86 @@
+{
+  "honestNote": "QEMU TCG timings are noisy and host-dependent: do not quote any median delta as a causal effect without the sample sizes and the spread. A12 reported -23% (n=7 vs 6 full boots); the A13 re-run (n=10 vs 10, 0 degraded) found +27% with overlapping distributions (IQR ~26-28 s) \u2014 i.e. no measurable effect. The A13 win is methodological: 20/20 full boots, 0 degraded.",
+  "method": "QEMU 8.2.2 TCG, -m 512 -smp 2 --cpu max, wall-clock launch to the \"Startup complete\" serial marker, kill 2 s after the marker, timeout 120 s (0 timeouts). Variants interleaved to control for host-load drift. Peak RSS is the QEMU process VmHWM.",
+  "rounds": [
+    {
+      "allRuns": {
+        "deltaMs": -486.5,
+        "optimizedMedianMs": 6239.5,
+        "stockMedianMs": 6726
+      },
+      "date": "2026-12-10",
+      "degradedRuns": 7,
+      "fullBoot": {
+        "deltaMs": -1949.5,
+        "deltaPct": -23,
+        "optimized": {
+          "maxMs": 8092,
+          "medianMs": 6486.5,
+          "minMs": 6070,
+          "n": 6
+        },
+        "stock": {
+          "maxMs": 18859,
+          "medianMs": 8436,
+          "minMs": 6383,
+          "n": 7
+        }
+      },
+      "note": "7 of 20 runs took a degraded boot path (mount /boot, /system, /data failed after the shared disk image was mutated by repeated SIGTERM kills) and are excluded from the like-for-like median. The like-for-like delta (-23%) is a TCG measurement on 7 vs 6 full boots, not a claim about hardware boot time.",
+      "optimizedIfsBytes": 10453972,
+      "round": "A12",
+      "rssPeakKb": {
+        "deltaKb": -6188,
+        "fullBootDeltaKb": -2422,
+        "fullBootOptimizedMedian": 365074,
+        "fullBootStockMedian": 367496,
+        "optimizedMedian": 359098,
+        "stockMedian": 365286
+      },
+      "snapshotFlag": false,
+      "stockIfsBytes": 10852928,
+      "totalRuns": 20
+    },
+    {
+      "round": "A13",
+      "date": "2026-12-10",
+      "snapshotFlag": true,
+      "stockIfsBytes": 10852928,
+      "optimizedIfsBytes": 10453972,
+      "fullBoot": {
+        "stock": {
+          "n": 10,
+          "medianMs": 17567,
+          "minMs": 7640,
+          "maxMs": 38207
+        },
+        "optimized": {
+          "n": 10,
+          "medianMs": 22317,
+          "minMs": 7744,
+          "maxMs": 38300
+        },
+        "deltaMs": 4750,
+        "deltaPct": 27
+      },
+      "allRuns": {
+        "stockMedianMs": 17567,
+        "optimizedMedianMs": 22317,
+        "deltaMs": 4750
+      },
+      "rssPeakKb": {
+        "stockMedian": 381782,
+        "optimizedMedian": 380968,
+        "deltaKb": -814,
+        "fullBootStockMedian": 381782,
+        "fullBootOptimizedMedian": 380968,
+        "fullBootDeltaKb": -814
+      },
+      "degradedRuns": 0,
+      "totalRuns": 20,
+      "note": "0 degraded (vs 7/20 in A12): QEMU -snapshot + regenerated pristine disk fixed the mount-failure degradation. NO measurable effect: medians 17,567 vs 22,317 ms (+27%) with IQR ~26-28 s on both sides \u2014 the distributions overlap almost completely, so the median difference is noise. The A12 -23% delta does not replicate; do not quote it as a causal effect."
+    }
+  ],
+  "schemaVersion": 1,
+  "source": "docs/evidence/boot-latency/ (A12) + docs/evidence/boot-latency-a13/ (A13) \u2014 raw serial logs + results.json + SHA-256 in the repo"
+}

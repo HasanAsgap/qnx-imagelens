@@ -1,0 +1,3 @@
+Usage:
+  imagelens-collector --once [--out FILE]
+  imagelens-collector --serve [--mount /dev/imagelens]

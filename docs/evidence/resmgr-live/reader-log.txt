@@ -1,0 +1,3 @@
+mini: attached at /dev/imagelens-mini
+mini: read offset=0 nbytes=512 verify=0 nonblock=0
+mini: serve 31 bytes, new offset=31

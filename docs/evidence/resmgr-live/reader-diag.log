@@ -1,0 +1,22 @@
+[07:48:05] QEMU pid 57794
+[07:48:13] boot marker seen; waiting for SSH...
+[07:48:21] SSH up
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[07:48:24] starting mini-resmgr...
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+crw-rw-rw-  1 root root 0,   1 2026-12-10 07:48 /dev/imagelens-mini
+mini: attached at /dev/imagelens-mini
+[07:48:27] C reader on /dev/imagelens-mini...
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+read #0 -> 0 errno=0 (No error)
+[07:48:29] server log after reads:
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+mini: attached at /dev/imagelens-mini
+mini: read offset=0 nbytes=512 verify=0 nonblock=0
+mini: serve 31 bytes, new offset=31
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+mini-stopped
+[07:48:31] READER FAIL: C reader got nothing
+[07:48:31] killing QEMU 57794
+qemu-system-x86_64: terminating on signal 15 from pid 57790 (bash)

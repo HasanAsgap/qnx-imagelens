@@ -1,0 +1,29 @@
+[07:51:21] mini: 13848 bytes
+[07:51:21] QEMU pid 58252
+[07:51:28] boot marker seen; waiting for SSH...
+[07:51:35] SSH up
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[07:51:37] starting mini-resmgr...
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+crw-rw-rw-  1 root root 0,   1 2026-12-10 07:51 /tmp/imagelens-mini
+mini: attached at /tmp/imagelens-mini
+[07:51:40] dd read...
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+dd-exit: 0
+0+0 records in
+0+0 records out
+0 bytes (0 B) copied, 0.016 s, 0 B/s
+[07:51:41] cat read...
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[07:51:42] server log after reads:
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+mini: attached at /tmp/imagelens-mini
+mini: read offset=0 nbytes=1024 verify=0 nonblock=0
+mini: serve 31 bytes via MsgReply rc=0, new offset=31
+mini: read offset=0 nbytes=4096 verify=0 nonblock=0
+mini: serve 31 bytes via MsgReply rc=0, new offset=31
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+mini-stopped
+[07:51:44] MINI FAIL: static string NOT read back
+[07:51:44] killing QEMU 58252
+qemu-system-x86_64: terminating on signal 15 from pid 58244 (bash)
