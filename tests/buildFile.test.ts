@@ -172,6 +172,7 @@ test("parser: .conf block with no space before brace parses as config", () => {
   assert.equal(build.entries[0].kind, "config");
   assert.equal(build.entries[0].target, "qcrypto.conf");
   assert.ok(build.entries[0].blockLines!.some((l) => l.includes("openssl-3 tags=*")));
+});
 
 // --- External validation (10 Dec 2026): SDP mkqnximage inputs --------
 
@@ -220,7 +221,6 @@ test("parser: mkqnximage filesystem-geometry attributes are known, not warned", 
     "t.build",
   );
   assert.equal(build.warnings.length, 0, build.warnings.join("; "));
-});
 });
 
 test("parser: nested .cfg block is consumed, inner lines never leak", () => {
