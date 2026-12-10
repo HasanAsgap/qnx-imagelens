@@ -368,7 +368,7 @@ export function summarizeDiff(d: DiffResult): string {
   lines.push(
     `Dead weight: ${d.deadWeight.length} shared object(s), ` +
       `${d.removable.length} removable, saving ${d.savingsBytes} bytes ` +
-      `(${d.savingsPct.toFixed(1)}% of image)`,
+      `(${d.savingsPct.toFixed(2)}% of image)`,
   );
   for (const r of d.removable) {
     lines.push(`  - ${r.path} (${r.size} bytes)`);

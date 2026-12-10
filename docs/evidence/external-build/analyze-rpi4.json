@@ -1,0 +1,2178 @@
+{
+  "nodes": [
+    {
+      "path": "/bin/sh",
+      "name": "sh",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/tmp",
+      "name": "tmp",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/dev/console",
+      "name": "console",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/var/log",
+      "name": "log",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/tmp",
+      "name": "tmp",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/bin/wdtkick",
+      "name": "wdtkick",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/devc-serminiuart",
+      "name": "devc-serminiuart",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/devc-serpl011",
+      "name": "devc-serpl011",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/devf-ram",
+      "name": "devf-ram",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/flashctl",
+      "name": "flashctl",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/devb-sdmmc-bcm2711",
+      "name": "devb-sdmmc-bcm2711",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libcam.so",
+      "name": "libcam.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/io-blk.so",
+      "name": "io-blk.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/cam-disk.so",
+      "name": "cam-disk.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/cam-cdrom.so",
+      "name": "cam-cdrom.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/fs-qnx6.so",
+      "name": "fs-qnx6.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/fs-dos.so",
+      "name": "fs-dos.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/devs-genet.so",
+      "name": "devs-genet.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/devs-em.so",
+      "name": "devs-em.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/devs-ix.so",
+      "name": "devs-ix.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/devs-re.so",
+      "name": "devs-re.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/devs-igc.so",
+      "name": "devs-igc.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/devs-axe.so",
+      "name": "devs-axe.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/devs-axge.so",
+      "name": "devs-axge.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/devs-cdce.so",
+      "name": "devs-cdce.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/devs-smsc.so",
+      "name": "devs-smsc.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libedit.so",
+      "name": "libedit.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libexpat.so",
+      "name": "libexpat.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libfdt.so",
+      "name": "libfdt.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/librpc.so.2",
+      "name": "librpc.so.2",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libxo.so.0",
+      "name": "libxo.so.0",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libsocket.so",
+      "name": "libsocket.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libjail.so",
+      "name": "libjail.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/mods-phy.so",
+      "name": "mods-phy.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/mods-pci.so",
+      "name": "mods-pci.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/mods-usb.so",
+      "name": "mods-usb.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/mods-fdt.so",
+      "name": "mods-fdt.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/mods-phy_fdt.so",
+      "name": "mods-phy_fdt.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/dhcpcd",
+      "name": "dhcpcd",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/dhcpcd-run-hooks",
+      "name": "dhcpcd-run-hooks",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/dhcpcd-hooks/20-resolv.conf",
+      "name": "20-resolv.conf",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/ifconfig",
+      "name": "ifconfig",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/io-sock",
+      "name": "io-sock",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/pfctl",
+      "name": "pfctl",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/ping",
+      "name": "ping",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/route",
+      "name": "route",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/sysctl",
+      "name": "sysctl",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/netstat",
+      "name": "netstat",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/sockstat",
+      "name": "sockstat",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/vmstat",
+      "name": "vmstat",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/arp",
+      "name": "arp",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/devctl",
+      "name": "devctl",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/devinfo",
+      "name": "devinfo",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/fs-nfs3",
+      "name": "fs-nfs3",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/if_up",
+      "name": "if_up",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/ifmcstat",
+      "name": "ifmcstat",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/ifwatchd",
+      "name": "ifwatchd",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/ip6addrctl",
+      "name": "ip6addrctl",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/ndp",
+      "name": "ndp",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/tcpdump",
+      "name": "tcpdump",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/traceroute",
+      "name": "traceroute",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/traceroute6",
+      "name": "traceroute6",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/dhcpcd.conf",
+      "name": "dhcpcd.conf",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/hosts",
+      "name": "hosts",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/netconfig",
+      "name": "netconfig",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/protocols",
+      "name": "protocols",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/services",
+      "name": "services",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/pf.os",
+      "name": "pf.os",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/devc-pty",
+      "name": "devc-pty",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/pdebug",
+      "name": "pdebug",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/qconn",
+      "name": "qconn",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/sshd",
+      "name": "sshd",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/libexec/sshd-session",
+      "name": "sshd-session",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/libexec/ssh-pkcs11-helper",
+      "name": "ssh-pkcs11-helper",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/libexec/ssh-sk-helper",
+      "name": "ssh-sk-helper",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/libexec/sftp-server",
+      "name": "sftp-server",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/scp",
+      "name": "scp",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/ssh",
+      "name": "ssh",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/ssh-keygen",
+      "name": "ssh-keygen",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/ssh",
+      "name": "ssh",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/dev/shmem/sshd_config",
+      "name": "sshd_config",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/esh",
+      "name": "esh",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/devu-hcd-bcm2711-xhci.so",
+      "name": "devu-hcd-bcm2711-xhci.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libhiddi.so",
+      "name": "libhiddi.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libusbdi.so",
+      "name": "libusbdi.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/io-usb-otg",
+      "name": "io-usb-otg",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/usb",
+      "name": "usb",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/devb-umass",
+      "name": "devb-umass",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libusbdci.so",
+      "name": "libusbdci.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/i2c-bcm2711",
+      "name": "i2c-bcm2711",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/isendrecv",
+      "name": "isendrecv",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/isend",
+      "name": "isend",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_hw-bcm2711-rpi4.so",
+      "name": "pci_hw-bcm2711-rpi4.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libpci.so",
+      "name": "libpci.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_bkwd_compat.so",
+      "name": "pci_bkwd_compat.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_cap-0x01.so",
+      "name": "pci_cap-0x01.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_cap-0x04.so",
+      "name": "pci_cap-0x04.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_cap-0x05.so",
+      "name": "pci_cap-0x05.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_cap-0x07.so",
+      "name": "pci_cap-0x07.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_cap-0x09-ffffffff.so",
+      "name": "pci_cap-0x09-ffffffff.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_cap-0x0d.so",
+      "name": "pci_cap-0x0d.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_cap-0x10-16c3abcd.so",
+      "name": "pci_cap-0x10-16c3abcd.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_cap-0x10-19570400.so",
+      "name": "pci_cap-0x10-19570400.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_cap-0x10.so",
+      "name": "pci_cap-0x10.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_cap-0x11-ffffffff.so",
+      "name": "pci_cap-0x11-ffffffff.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_cap-0x11.so",
+      "name": "pci_cap-0x11.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_cap-0x12.so",
+      "name": "pci_cap-0x12.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_cap-0x13.so",
+      "name": "pci_cap-0x13.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_debug.so",
+      "name": "pci_debug.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_debug2.so",
+      "name": "pci_debug2.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_server-buscfg-generic.so",
+      "name": "pci_server-buscfg-generic.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_server-buscfg-hotplug.so",
+      "name": "pci_server-buscfg-hotplug.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_server-buscfg2-generic.so",
+      "name": "pci_server-buscfg2-generic.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_server-buscfg2-hotplug.so",
+      "name": "pci_server-buscfg2-hotplug.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_server-enable_features.so",
+      "name": "pci_server-enable_features.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_server-event_handler.so",
+      "name": "pci_server-event_handler.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_server-namespace.so",
+      "name": "pci_server-namespace.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_slog.so",
+      "name": "pci_slog.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_slog2.so",
+      "name": "pci_slog2.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pci_strings.so",
+      "name": "pci_strings.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pcie_xcap-0x0001.so",
+      "name": "pcie_xcap-0x0001.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pcie_xcap-0x0003.so",
+      "name": "pcie_xcap-0x0003.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pcie_xcap-0x000b-ffffffff.so",
+      "name": "pcie_xcap-0x000b-ffffffff.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/pci/pcie_xcap-0x0015.so",
+      "name": "pcie_xcap-0x0015.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/pci-server",
+      "name": "pci-server",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/pci-tool",
+      "name": "pci-tool",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/rsrcdb_query",
+      "name": "rsrcdb_query",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/system/config/pci/pcidatabase.com-tab_delimited.txt",
+      "name": "pcidatabase.com-tab_delimited.txt",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/spi-bcm2711",
+      "name": "spi-bcm2711",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libqh.so",
+      "name": "libqh.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libregex.so",
+      "name": "libregex.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libsecpol.so",
+      "name": "libsecpol.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libslog2parse.so",
+      "name": "libslog2parse.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libslog2shim.so",
+      "name": "libslog2shim.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libslog2.so",
+      "name": "libslog2.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libtracelog.so",
+      "name": "libtracelog.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/dll/qcrypto-openssl-3.so",
+      "name": "qcrypto-openssl-3.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libcrypto.so",
+      "name": "libcrypto.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libncursesw.so",
+      "name": "libncursesw.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libqcrypto.so",
+      "name": "libqcrypto.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libssl.so",
+      "name": "libssl.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/login",
+      "name": "login",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/su",
+      "name": "su",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/passwd",
+      "name": "passwd",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/passwd",
+      "name": "passwd",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/shadow",
+      "name": "shadow",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/group",
+      "name": "group",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/",
+      "name": "",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc",
+      "name": "etc",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/pam.d",
+      "name": "pam.d",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/home",
+      "name": "home",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/home/qnxuser",
+      "name": "qnxuser",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib",
+      "name": "lib",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/root",
+      "name": "root",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr",
+      "name": "usr",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib",
+      "name": "lib",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/var",
+      "name": "var",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/var/chroot",
+      "name": "chroot",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/var/chroot/sshd",
+      "name": "sshd",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/pam.d/login",
+      "name": "login",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/pam.d/passwd",
+      "name": "passwd",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/etc/pam.d/su",
+      "name": "su",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libpam.so",
+      "name": "libpam.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/pam_deny.so",
+      "name": "pam_deny.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/pam_echo.so",
+      "name": "pam_echo.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/pam_exec.so",
+      "name": "pam_exec.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/pam_group.so",
+      "name": "pam_group.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/pam_permit.so",
+      "name": "pam_permit.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/pam_qnx.so",
+      "name": "pam_qnx.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/pam_rootok.so",
+      "name": "pam_rootok.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/pam_secpol.so",
+      "name": "pam_secpol.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/pam_self.so",
+      "name": "pam_self.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "ldqnx-64.so.2",
+      "name": "ldqnx-64.so.2",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libc.so",
+      "name": "libc.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libcatalog.so",
+      "name": "libcatalog.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libdevice-publisher.so",
+      "name": "libdevice-publisher.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libgcc_s.so",
+      "name": "libgcc_s.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libm.so",
+      "name": "libm.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/lib/libfsnotify.so",
+      "name": "libfsnotify.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libbacktrace.so",
+      "name": "libbacktrace.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libc++.so",
+      "name": "libc++.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libiconv.so",
+      "name": "libiconv.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libintl.so",
+      "name": "libintl.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libpanelw.so",
+      "name": "libpanelw.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/lib/libz.so",
+      "name": "libz.so",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/confstr",
+      "name": "confstr",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/df",
+      "name": "df",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/hostname",
+      "name": "hostname",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/kill",
+      "name": "kill",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/ksh",
+      "name": "ksh",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/mount",
+      "name": "mount",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/on",
+      "name": "on",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/pidin",
+      "name": "pidin",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/slay",
+      "name": "slay",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/slog2info",
+      "name": "slog2info",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/slogger2",
+      "name": "slogger2",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/sync",
+      "name": "sync",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/umount",
+      "name": "umount",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/waitfor",
+      "name": "waitfor",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/mqueue",
+      "name": "mqueue",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/pipe",
+      "name": "pipe",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/sbin/shutdown",
+      "name": "shutdown",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/getconf",
+      "name": "getconf",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/hd",
+      "name": "hd",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/ldd",
+      "name": "ldd",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/setconf",
+      "name": "setconf",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/top",
+      "name": "top",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/use",
+      "name": "use",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/dumper",
+      "name": "dumper",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/random",
+      "name": "random",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/sbin/tracelogger",
+      "name": "tracelogger",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/toybox",
+      "name": "toybox",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/cat",
+      "name": "cat",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/bin/chmod",
+      "name": "chmod",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/bin/cp",
+      "name": "cp",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/bin/dd",
+      "name": "dd",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/bin/echo",
+      "name": "echo",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/bin/ln",
+      "name": "ln",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/bin/ls",
+      "name": "ls",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/bin/mkdir",
+      "name": "mkdir",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/bin/mv",
+      "name": "mv",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/bin/pwd",
+      "name": "pwd",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/bin/rm",
+      "name": "rm",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/bin/sed",
+      "name": "sed",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/bin/uname",
+      "name": "uname",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/ascii",
+      "name": "ascii",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/base64",
+      "name": "base64",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/basename",
+      "name": "basename",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/bc",
+      "name": "bc",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/bunzip2",
+      "name": "bunzip2",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/bzcat",
+      "name": "bzcat",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/cal",
+      "name": "cal",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/chgrp",
+      "name": "chgrp",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/chown",
+      "name": "chown",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/cksum",
+      "name": "cksum",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/clear",
+      "name": "clear",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/cmp",
+      "name": "cmp",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/comm",
+      "name": "comm",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/cpio",
+      "name": "cpio",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/crc32",
+      "name": "crc32",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/cut",
+      "name": "cut",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/date",
+      "name": "date",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/diff",
+      "name": "diff",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/dirname",
+      "name": "dirname",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/dos2unix",
+      "name": "dos2unix",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/du",
+      "name": "du",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/egrep",
+      "name": "egrep",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/env",
+      "name": "env",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/expand",
+      "name": "expand",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/expr",
+      "name": "expr",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/false",
+      "name": "false",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/fgrep",
+      "name": "fgrep",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/file",
+      "name": "file",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/find",
+      "name": "find",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/grep",
+      "name": "grep",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/groups",
+      "name": "groups",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/gunzip",
+      "name": "gunzip",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/gzip",
+      "name": "gzip",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/head",
+      "name": "head",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/id",
+      "name": "id",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/install",
+      "name": "install",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/link",
+      "name": "link",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/logname",
+      "name": "logname",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/md5sum",
+      "name": "md5sum",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/mkfifo",
+      "name": "mkfifo",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/mktemp",
+      "name": "mktemp",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/more",
+      "name": "more",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/nl",
+      "name": "nl",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/nohup",
+      "name": "nohup",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/od",
+      "name": "od",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/paste",
+      "name": "paste",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/patch",
+      "name": "patch",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/printenv",
+      "name": "printenv",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/printf",
+      "name": "printf",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/readlink",
+      "name": "readlink",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/realpath",
+      "name": "realpath",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/rmdir",
+      "name": "rmdir",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/seq",
+      "name": "seq",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/sha1sum",
+      "name": "sha1sum",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/sleep",
+      "name": "sleep",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/sort",
+      "name": "sort",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/split",
+      "name": "split",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/stat",
+      "name": "stat",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/strings",
+      "name": "strings",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/tail",
+      "name": "tail",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/tar",
+      "name": "tar",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/tee",
+      "name": "tee",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/test",
+      "name": "test",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/time",
+      "name": "time",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/timeout",
+      "name": "timeout",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/touch",
+      "name": "touch",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/true",
+      "name": "true",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/truncate",
+      "name": "truncate",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/tty",
+      "name": "tty",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/uniq",
+      "name": "uniq",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/unix2dos",
+      "name": "unix2dos",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/unlink",
+      "name": "unlink",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/uudecode",
+      "name": "uudecode",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/uuencode",
+      "name": "uuencode",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/uuidgen",
+      "name": "uuidgen",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/wc",
+      "name": "wc",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/which",
+      "name": "which",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/whoami",
+      "name": "whoami",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/xargs",
+      "name": "xargs",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/xxd",
+      "name": "xxd",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/yes",
+      "name": "yes",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/usr/bin/zcat",
+      "name": "zcat",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "link"
+    },
+    {
+      "path": "/etc/profile",
+      "name": "profile",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/gpio-bcm2711",
+      "name": "gpio-bcm2711",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/bin/mbox-bcm2711",
+      "name": "mbox-bcm2711",
+      "size": 0,
+      "closureSize": 0,
+      "kind": "file"
+    }
+  ],
+  "edges": [],
+  "missingLibraries": [],
+  "totalSize": 0,
+  "fileCount": 310
+}

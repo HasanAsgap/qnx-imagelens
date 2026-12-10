@@ -1,0 +1,162 @@
+###############################################################################
+# ImageLens — FULL aarch64 QEMU virt boot image (stock library set)
+#
+# Same proven boot path as minimal.build (hand-written startup-qemu-virt,
+# kernel + serial console + ksh + collector), but with the FULL stock
+# aarch64 library set from mkqnximage (aarch64.build [-autolink] section)
+# so the collector can measure which stock libraries are actually loaded
+# at runtime on aarch64 (diff/optimize, mirroring the x86_64 validation).
+#
+# A16-NET9 (reproduced for evidence; see hidden_files): io-sock +
+# vtnet_pci (pci-server) + ifconfig/ping + random (/dev/random) + pipe +
+# devb-ram + mkqnx6fs storage workload, driven by ksh a16-test9.sh.
+# devb-virtio is STILL absent from the SDP sysroot; storage here is a
+# RAM disk (devb-ram), not a virtio-blk disk.
+###############################################################################
+
+[search=startup:/home/hatch/qnx800/target/qnx/aarch64le:/home/hatch/qnx800/target/qnx/aarch64le/boot/sys:/home/hatch/qnx800/target/qnx:.]
+
+[image=0x40200000]
+[virtual=aarch64le,raw] boot = {
+    startup-qemu-virt
+    PATH=/proc/boot:/system/bin
+    LD_LIBRARY_PATH=/proc/boot:/system/lib:/system/lib/dll
+    [+keeplinked] LDQNX=/proc/boot/ldqnx-64.so.2 procnto-smp-instr -mr
+}
+
+[+script] startup-script = {
+    TERM=qansi
+    display_msg "=== ImageLens aarch64: kernel up ==="
+    devc-serpl011 -F 0x9000000,33 &
+    waitfor /dev/ser1 10
+    reopen /dev/ser1
+    display_msg "=== serial console up, starting ksh ==="
+    slogger2 &
+    fsevmgr &
+    display_msg "=== A16 net9: pci-tool probe + rw-mount probes ==="
+    mount -uo noexec /dev/shmem
+    pipe &
+    waitfor /dev/pipe 5
+    random &
+    waitfor /dev/random 5
+    pci-server &
+    sleep 2
+    io-sock -m pci -m phy -d vtnet_pci &
+    sleep 3
+    ksh /proc/boot/a16-test9.sh
+    ls /proc/boot
+    pidin
+    imagelens-collector --once
+    # Timer self-test (10 Dec 2026 fix): sleep + mount used to hang
+    # forever here (timer IRQ 27 never delivered — GICC was never
+    # enabled). If this line prints, the generic timer ticks.
+    display_msg "=== timer test: sleep 2 (expect TIMER-TEST-AFTER) ==="
+    sleep 2
+    display_msg "=== TIMER-TEST-AFTER (sleep returned) ==="
+    mount -uo noexec /dev/shmem
+    display_msg "=== TIMER-TEST-MOUNT-DONE ==="
+    ksh
+}
+
+[type=link] /bin/sh=bin/ksh
+
+#############################################
+### Toybox
+#############################################
+toybox=usr/bin/toybox
+[type=link] cat=toybox
+[type=link] chmod=toybox
+[type=link] dd=toybox
+[type=link] echo=toybox
+[type=link] ln=toybox
+[type=link] ls=toybox
+[type=link] rm=toybox
+[type=link] grep=toybox
+[type=link] sleep=toybox
+[type=link] mkdir=toybox
+
+#############################################
+### Utilities
+#############################################
+bin/pidin
+bin/mount
+bin/umount
+usr/bin/getconf
+[type=link] setconf=getconf
+sbin/rtc
+bin/setfacl
+bin/ksh
+sbin/devc-serpl011
+bin/slog2info
+bin/slogger2
+sbin/fsevmgr
+sbin/pipe
+imagelens-collector
+[perms=755] a16-test9.sh=/home/hatch/workspace/qnx-imagelens/aarch64/a16-test9.sh
+
+#############################################
+### A16 network + storage workload
+#############################################
+sbin/pci-server
+pci-tool=usr/sbin/pci-tool
+sbin/io-sock
+sbin/ifconfig
+sbin/ping
+sbin/devb-ram
+sbin/mkqnx6fs
+sbin/chkqnx6fs
+bin/df
+random=usr/sbin/random
+lib/dll/mods-pci.so
+lib/dll/mods-phy.so
+lib/dll/mods-fdt.so
+lib/dll/devs-vtnet_pci.so
+lib/dll/devs-vtnet_mmio.so
+usr/lib/libfdt.so.1
+usr/lib/libexpat.so.2
+
+#############################################
+### A16: qcrypto config for `random`
+### (verbatim from mkqnximage complex.build: openssl-3 tags=*)
+#############################################
+[type=dir] etc
+[perms=444] etc/qcrypto.conf={
+openssl-3 tags=*
+}
+[type=link] /etc=/proc/boot/etc
+
+#############################################
+### A16: pre-created mountpoint (IFS dir)
+#############################################
+[type=dir dperms=755] mnt
+
+#############################################
+### Full stock library set (aarch64.build [-autolink])
+#############################################
+lib/libc.so.6
+usr/lib/ldqnx-64.so.2
+lib/libgcc_s.so.1
+lib/libm.so.3
+lib/libcam.so.2
+lib/dll/io-blk.so
+lib/dll/cam-disk.so
+lib/dll/fs-qnx6.so
+lib/dll/fs-dos.so
+lib/libslog2.so.1
+[type=link] libslog2.so=libslog2.so.1
+usr/lib/libcrypto.so.3
+lib/libsocket.so.4
+[type=link] libsocket.so=libsocket.so.4
+usr/lib/libz.so.2
+lib/libslog2shim.so.1
+lib/libsecpol.so.1
+lib/libpci.so.3.0
+lib/libjson.so.1
+lib/libslog2parse.so.1
+lib/libjail.so.1
+lib/libfsnotify.so.1
+usr/lib/libqcrypto.so.1.0
+lib/dll/qcrypto-openssl-3.so
+lib/libqh.so.1
+lib/libregex.so.1
+lib/dll/fs-qtd.so

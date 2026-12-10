@@ -605,7 +605,7 @@ function main(): void {
     console.log(`Optimized ${file} -> ${outPath}`);
     console.log(
       `  removed ${result.removed.length} dead shared object(s), ` +
-        `saving ${result.savingsBytes} bytes (${result.savingsPct.toFixed(1)}% of image)`,
+        `saving ${result.savingsBytes} bytes (${result.savingsPct.toFixed(2)}% of image)`,
     );
     for (const r of result.removed) console.log(`  - ${r.path} (${r.size} bytes)`);
     if (result.kept.length) {

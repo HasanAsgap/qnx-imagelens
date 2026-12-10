@@ -5,6 +5,9 @@ interface LatencySide {
   medianMs: number;
   minMs: number;
   maxMs: number;
+  q1Ms?: number;
+  q3Ms?: number;
+  iqrMs?: number;
 }
 
 interface LatencyRound {
@@ -85,6 +88,24 @@ export function BootLatencyPanel() {
                 <td className="mono">
                   {fmtMs(round.fullBoot.deltaMs)} ({round.fullBoot.deltaPct}%)
                 </td>
+              </tr>
+              <tr>
+                <td>IQR — interquartile range (Q1–Q3)</td>
+                <td className="mono">
+                  {round.fullBoot.stock.iqrMs !== undefined &&
+                  round.fullBoot.stock.q1Ms !== undefined &&
+                  round.fullBoot.stock.q3Ms !== undefined
+                    ? `${fmtMs(round.fullBoot.stock.iqrMs)} (Q1 ${fmtMs(round.fullBoot.stock.q1Ms)} – Q3 ${fmtMs(round.fullBoot.stock.q3Ms)})`
+                    : "—"}
+                </td>
+                <td className="mono">
+                  {round.fullBoot.optimized.iqrMs !== undefined &&
+                  round.fullBoot.optimized.q1Ms !== undefined &&
+                  round.fullBoot.optimized.q3Ms !== undefined
+                    ? `${fmtMs(round.fullBoot.optimized.iqrMs)} (Q1 ${fmtMs(round.fullBoot.optimized.q1Ms)} – Q3 ${fmtMs(round.fullBoot.optimized.q3Ms)})`
+                    : "—"}
+                </td>
+                <td className="muted">spread, not an effect</td>
               </tr>
               <tr>
                 <td>Range</td>

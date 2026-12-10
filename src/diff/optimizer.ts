@@ -429,7 +429,7 @@ export function optimizeBuildfile(
     `# Optimized by ImageLens (rule-guided Optimizer) — ${diff.image.buildFile}`,
     `#   Removed ${removed.length} dead shared object(s), ` +
       `saving ${savingsBytes} bytes (${(savingsBytes / MB).toFixed(2)} MB, ` +
-      `${savingsPct.toFixed(1)}% of image).`,
+      `${savingsPct.toFixed(2)}% of image).`,
     `#   Source: Static-vs-Runtime Diff against live snapshot ${diff.runtime.snapshotTime} ` +
       `(${diff.runtime.processes} processes, ${diff.runtime.distinctLoadedObjects} objects loaded).`,
     ...(ifsCheck

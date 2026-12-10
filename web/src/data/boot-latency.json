@@ -1,5 +1,5 @@
 {
-  "honestNote": "QEMU TCG timings are noisy and host-dependent: do not quote any median delta as a causal effect without the sample sizes and the spread. The first measurement reported -23% (n=7 vs 6 full boots); the re-run (n=10 vs 10, 0 degraded) found +27% with overlapping distributions (IQR ~26-28 s) — i.e. no measurable effect. The re-run win is methodological: 20/20 full boots, 0 degraded.",
+  "honestNote": "QEMU TCG timings are noisy and host-dependent: do not quote any median delta as a causal effect without the sample sizes and the spread. The first measurement reported -23% (n=7 vs 6 full boots); the re-run (n=10 vs 10, 0 degraded) found +27% with overlapping distributions (IQR ~26-28 s) \u2014 i.e. no measurable effect. The re-run win is methodological: 20/20 full boots, 0 degraded.",
   "method": "QEMU 8.2.2 TCG, -m 512 -smp 2 --cpu max, wall-clock launch to the \"Startup complete\" serial marker, kill 2 s after the marker, timeout 120 s (0 timeouts). Variants interleaved to control for host-load drift. Peak RSS is the QEMU process VmHWM.",
   "rounds": [
     {
@@ -17,13 +17,19 @@
           "maxMs": 8092,
           "medianMs": 6486.5,
           "minMs": 6070,
-          "n": 6
+          "n": 6,
+          "q1Ms": 6409,
+          "q3Ms": 6935,
+          "iqrMs": 526
         },
         "stock": {
           "maxMs": 18859,
           "medianMs": 8436,
           "minMs": 6383,
-          "n": 7
+          "n": 7,
+          "q1Ms": 6451,
+          "q3Ms": 12171,
+          "iqrMs": 5720
         }
       },
       "note": "7 of 20 runs took a degraded boot path (mount /boot, /system, /data failed after the shared disk image was mutated by repeated SIGTERM kills) and are excluded from the like-for-like median. The like-for-like delta (-23%) is a TCG measurement on 7 vs 6 full boots, not a claim about hardware boot time.",
@@ -52,13 +58,19 @@
           "n": 10,
           "medianMs": 17567,
           "minMs": 7640,
-          "maxMs": 38207
+          "maxMs": 38207,
+          "q1Ms": 10596,
+          "q3Ms": 36680,
+          "iqrMs": 26084
         },
         "optimized": {
           "n": 10,
           "medianMs": 22317,
           "minMs": 7744,
-          "maxMs": 38300
+          "maxMs": 38300,
+          "q1Ms": 9156,
+          "q3Ms": 37074,
+          "iqrMs": 27918
         },
         "deltaMs": 4750,
         "deltaPct": 27
@@ -78,9 +90,10 @@
       },
       "degradedRuns": 0,
       "totalRuns": 20,
-      "note": "0 degraded (vs 7/20 in the first measurement): QEMU -snapshot + regenerated pristine disk fixed the mount-failure degradation. NO measurable effect: medians 17,567 vs 22,317 ms (+27%) with IQR ~26-28 s on both sides — the distributions overlap almost completely, so the median difference is noise. The first measurement's -23% delta does not replicate; do not quote it as a causal effect."
+      "note": "0 degraded (vs 7/20 in the first measurement): QEMU -snapshot + regenerated pristine disk fixed the mount-failure degradation. NO measurable effect: medians 17,567 vs 22,317 ms (+27%) with IQR ~26-28 s on both sides \u2014 the distributions overlap almost completely, so the median difference is noise. The first measurement's -23% delta does not replicate; do not quote it as a causal effect."
     }
   ],
   "schemaVersion": 1,
-  "source": "docs/evidence/boot-latency/ (first measurement) + docs/evidence/boot-latency-a13/ (re-run) — raw serial logs + results.json + SHA-256 in the repo"
+  "source": "docs/evidence/boot-latency/ (first measurement) + docs/evidence/boot-latency-a13/ (re-run) \u2014 raw serial logs + results.json + SHA-256 in the repo",
+  "iqrMethod": "Round 2 quartiles as recorded in docs/evidence/boot-latency-a13/results.json full_boot (Tukey hinges). Round 1 quartiles computed the same way (Tukey hinges: median of each half) from the recorded full-boot values_ms in docs/evidence/boot-latency/results.json summary (stock_full n=7, optimized_full n=6)."
 }

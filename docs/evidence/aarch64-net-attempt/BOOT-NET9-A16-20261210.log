@@ -1,0 +1,849 @@
+imagelens-startup: syspage build at 0x0000000041369a58
+imagelens-startup: system_private section set
+imagelens-startup: DTB at 0x0000000040000000
+imagelens-startup: RAM 0x0000000040000000 + 0x0000000010000000
+imagelens-startup: GICD 0x0000000008000000 GICC 0x0000000008010000
+imagelens-startup: debug callout set (pl011 0x9000000)
+imagelens-startup: qtime init done (timer 27/28)
+imagelens-startup: procnto entry phys 0x000000004025d4d0 va 0xffffff806005d4d0
+imagelens-startup: cpu/cache/mmu/hwinfo done
+imagelens-startup: RAM mapped
+imagelens-startup: GICC enabled, CTLR=0x0000000000000001 PMR=0x00000000000000f0
+imagelens-startup: GICv2 init done, gicd_vaddr 0xffffff8040201000 gicc_vaddr 0xffffff8040202000
+imagelens-startup: next program set (VA)
+imagelens-startup: kernel segments mapped 0x0000000000000002
+imagelens-startup: imagefs at 0x00000000402150e8
+imagelens-startup: handing off to procnto
+imagelens-startup: image protected
+imagelens-startup: imagefs asinfo at 0x00000000402150e8 size 0x000000000115396c
+imagelens-startup: sysram added
+imagelens-startup: system_private pagesize set, section0 0x0000000040000358
+imagelens-startup: syspage allocated, _syspage_ptr 0x0000000040096000 (&_syspage_ptr 0x00000000402147b8)
+imagelens-startup: lsp+0x118 (calloc result) 0x0000000040096000
+imagelens-startup: lsp (build addr) 0x0000000040000000 section0 0x0000000040000358
+imagelens-startup: kern_syspageptr 0xffffff8040204000
+=== ImageLens aarch64: kernel up ===
+=== serial console up, starting ksh ===
+=== A16 net9: pci-tool probe + rw-mount probes ===
+=== A16-TEST9-START ===
+--- pci-server alive? ---
+ls: /dev/pci: No such file or directory
+    8198   1 proc/boot/random              10r SIGWAITINFO                                
+    8198   2 proc/boot/random              10r NANOSLEEP                                  
+    8198   3 proc/boot/random              10r RECEIVE        1                           
+    8198   4 proc/boot/random              10r RECEIVE        2                           
+   16391   1 proc/boot/io-sock             10r SIGWAITINFO                                
+   16391   2 proc/boot/io-sock             10r SIGWAITINFO                                
+   16391   3 proc/boot/io-sock             21r SEM            30289b8bd8                  
+   16391   4 proc/boot/io-sock             21r SEM            30289b8a58                  
+   16391   5 proc/boot/io-sock             21r SEM            30289b88d8                  
+   16391   6 proc/boot/io-sock             21r SEM            30289b8758                  
+   16391   7 proc/boot/io-sock             21r SEM            30289b85d8                  
+   16391   8 proc/boot/io-sock             21r SEM            30289b8458                  
+   16391   9 proc/boot/io-sock             21r RECEIVE        2                           
+   16391  10 proc/boot/io-sock             21r RECEIVE        3                           
+   16391  11 proc/boot/io-sock             21r RECEIVE        4                           
+   16391  12 proc/boot/io-sock             21r RECEIVE        5                           
+   16391  13 proc/boot/io-sock             21r SEM            30289b7d58                  
+   16391  14 proc/boot/io-sock             10r CONDVAR        (0x30289838cc)              
+   16391  15 proc/boot/io-sock             10r CONDVAR        (0x302898394c)              
+   16391  16 proc/boot/io-sock             21r SEM            30289b7bd8                  
+   16391  17 proc/boot/io-sock             10r CONDVAR        (0x3028983a4c)              
+   16391  18 proc/boot/io-sock             10r CONDVAR        (0x30289832cc)              
+   16391  19 proc/boot/io-sock             21r RECEIVE        6                           
+   16391  20 proc/boot/io-sock             21r RECEIVE        7                           
+   16391  21 proc/boot/io-sock             10r RECEIVE        8                           
+   16391  22 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  23 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  24 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  25 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  26 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  27 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  28 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  29 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  30 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  31 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  32 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  33 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  34 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  35 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  36 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  37 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  39 proc/boot/io-sock             21r SEM            30289b6758                  
+   16391  40 proc/boot/io-sock             21r SEM            30289b65d8                  
+--- pci-tool: enumerate bus ---
+
+
+PCI-TOOL-EXIT:255
+--- slog2info ---
+Jan 01 00:00:00.406                    random.8198              qcrypto*     0  qcrypto: default tag: 'random'
+Jan 01 00:00:00.410                    random.8198              qcrypto      0  qcrypto: loading configuration file '/etc/qcrypto.conf'
+Jan 01 00:00:00.451                    random.8198              qcrypto      0  qcrypto: 'openssl-3' plugin loaded
+Jan 01 00:00:02.691                  io_sock.16391          main_buffer*     1  io-sock -m pci -m phy -d vtnet_pci 
+Jan 01 00:00:02.694                  io_sock.16391          main_buffer      1  io-sock fullpath: /proc/boot/io-sock
+Jan 01 00:00:02.694                  io_sock.16391          main_buffer      1  io-sock BuildID 48f166588c90c2774d15041cad455663
+Jan 01 00:00:02.731                  io_sock.16391          main_buffer      1  Copyright (c) 1992-2021 The FreeBSD Project.
+Jan 01 00:00:02.731                  io_sock.16391          main_buffer      1  Copyright (c) 1979, 1980, 1983, 1986, 1988, 1989, 1991, 1992, 1993, 1994
+Jan 01 00:00:02.731                  io_sock.16391          main_buffer      1  	The Regents of the University of California. All rights reserved.
+Jan 01 00:00:02.731                  io_sock.16391          main_buffer      1  FreeBSD is a registered trademark of The FreeBSD Foundation.
+Jan 01 00:00:02.732                  io_sock.16391          main_buffer      1  FreeBSD 13.2-RELEASE-p3 #0 n345-79bfaaa9: Sun Nov 19 10:10:59 EST 2023
+Jan 01 00:00:02.732                  io_sock.16391          main_buffer      1      root@docker-n1.bts.rim.net:/builds/workspace/QNXOS_800/build_aarch64/lib/io-sock/sys/target/aarch64-o.le
+Jan 01 00:00:02.732                  io_sock.16391          main_buffer      1  ntoaarch64-gcc (QNX8.0.0-r1743-21) 12.2.0
+Jan 01 00:00:02.842                  io_sock.16391          main_buffer      1  wlan: mac acl policy registered
+Jan 01 00:00:02.857                  io_sock.16391          main_buffer      1  Event timer "QNX" frequency 1000 Hz quality 600
+Jan 01 00:00:02.860                  io_sock.16391          main_buffer      1  Timecounters tick every 1.000 msec
+Jan 01 00:00:02.860                  io_sock.16391          main_buffer      1  Timecounter "QNX" frequency 62500000 Hz quality 600
+Jan 01 00:00:03.158                  io_sock.16391          main_buffer     10  lo0: link state changed to UP
+Jan 01 00:00:03.203                  io_sock.16391          main_buffer     38  mods-pci.so: loading module with ""
+Jan 01 00:00:03.205                  io_sock.16391          main_buffer      1  io-sock startup complete
+Jan 01 00:00:03.214                  io_sock.16391          main_buffer     38  Library fullpath: /proc/boot/mods-pci.so
+Jan 01 00:00:03.214                  io_sock.16391          main_buffer     38  Library BuildID 031942bc97e496b3c23d962c89a67880
+Jan 01 00:00:03.221                  io_sock.16391          main_buffer     38  pci0: <pci-server> on QNX
+Jan 01 00:00:03.223                  io_sock.16391          main_buffer     38  mods-pci.so: loaded
+Jan 01 00:00:03.224                  io_sock.16391          main_buffer     38  mods-phy.so: loading module with ""
+Jan 01 00:00:03.225                  io_sock.16391          main_buffer     38  Library fullpath: /proc/boot/mods-phy.so
+Jan 01 00:00:03.225                  io_sock.16391          main_buffer     38  Library BuildID 3dc3a55ce36c7a75b132c88bf5d2d7c9
+Jan 01 00:00:03.230                  io_sock.16391          main_buffer     38  mods-phy.so: loaded
+Jan 01 00:00:03.230                  io_sock.16391          main_buffer     38  devs-vtnet_pci.so: loading module with ""
+Jan 01 00:00:03.231                  io_sock.16391          main_buffer     38  Library fullpath: /proc/boot/devs-vtnet_pci.so
+Jan 01 00:00:03.231                  io_sock.16391          main_buffer     38  Library BuildID f907c6aae0cdd87948775ec87d0331d7
+Jan 01 00:00:03.233                  io_sock.16391          main_buffer     38  devs-vtnet_pci.so: loaded
+--- ifconfig ---
+enc0: flags=0<> metric 0 mtu 1536
+	groups: enc
+	nd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>
+lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> metric 0 mtu 16384
+	options=680003<RXCSUM,TXCSUM,LINKSTATE,RXCSUM_IPV6,TXCSUM_IPV6>
+	inet 127.0.0.1 netmask 0xff000000
+	inet6 ::1 prefixlen 128
+	inet6 fe80::1%lo0 prefixlen 64 scopeid 0x2
+	groups: lo
+	nd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>
+pflog0: flags=0<> metric 0 mtu 33144
+	groups: pflog
+pfsync0: flags=0<> metric 0 mtu 1500
+	syncpeer: 0.0.0.0 maxupd: 128 defer: off
+	syncok: 1
+	groups: pfsync
+ifconfig: interface vtnet0 does not exist
+IFCONFIG-PCI-EXIT:1
+PING 10.0.2.2 (10.0.2.2): 56 data bytes
+ping: sendto: No route to host
+ping: sendto: No route to host
+
+--- 10.0.2.2 ping statistics ---
+2 packets transmitted, 0 packets received, 100.0% packet loss
+PING-PCI-EXIT:2
+--- storage: fsck first, then rw mount ---
+Path=0 - 
+ target=0 lun=0     Direct-Access(0) - ram  Rev: 
+DISK-NODE:/dev/hd0
+MKQNX6FS-EXIT:0
+CHKQNX6FS-PRE-EXIT:0
+mount: Can't mount /dev/shmem/mnt (type qnx6) 
+mount: Possible reason: Read-only file system 
+MOUNT-RW-EXIT:1
+MOUNT-RO-EXIT:0
+mount: Can't remount /dev/shmem/mnt (type default) 
+mount: Possible reason: Read-only file system 
+REMOUNT-RW-EXIT:1
+/proc/boot/a16-test9.sh[37]: cannot create /dev/shmem/mnt/hello.txt: Read-only file system
+WRITE-EXIT:1
+total 0
+cat: /dev/shmem/mnt/hello.txt: No such file or directory
+/dev/hd0                   32736      1272     31464       4%  /dev/shmem/mnt/ 
+=== A16-TEST9-END ===
+a16-test9.sh         libcrypto.so.3      libsocket.so
+cam-disk.so          libexpat.so         libsocket.so.4
+cat                  libexpat.so.2       libz.so
+chkqnx6fs            libfdt.so           libz.so.2
+chmod                libfdt.so.1         ln
+dd                   libfsnotify.so      ls
+devb-ram             libfsnotify.so.1    mkdir
+devc-serpl011        libgcc_s.so         mkqnx6fs
+devs-vtnet_mmio.so   libgcc_s.so.1       mnt
+devs-vtnet_pci.so    libjail.so          mods-fdt.so
+df                   libjail.so.1        mods-pci.so
+echo                 libjson.so          mods-phy.so
+etc                  libjson.so.1        mount
+fs-dos.so            libm.so             pci-server
+fs-qnx6.so           libm.so.3           pci-tool
+fs-qtd.so            libpci.so           pidin
+fsevmgr              libpci.so.3.0       ping
+getconf              libqcrypto.so       pipe
+grep                 libqcrypto.so.1.0   procnto-smp-instr
+ifconfig             libqh.so            qcrypto-openssl-3.so
+imagelens-collector  libqh.so.1          random
+io-blk.so            libregex.so         rm
+io-sock              libregex.so.1       rtc
+ksh                  libsecpol.so        setconf
+ldqnx-64.so          libsecpol.so.1      setfacl
+ldqnx-64.so.2        libslog2.so         sleep
+libc.so              libslog2.so.1       slog2info
+libc.so.6            libslog2parse.so    slogger2
+libcam.so            libslog2parse.so.1  startup-script
+libcam.so.2          libslog2shim.so     toybox
+libcrypto.so         libslog2shim.so.1   umount
+     pid tid name                         prio STATE          Blocked                     
+       1   1 /proc/boot/procnto-smp-instr   0f READY                                      
+       1   2 /proc/boot/procnto-smp-instr 255i INTR                                       
+       1   3 /proc/boot/procnto-smp-instr 254i INTR                                       
+       1   4 /proc/boot/procnto-smp-instr   1f NANOSLEEP                                  
+       1   5 /proc/boot/procnto-smp-instr  10r ???                                        
+       1   6 /proc/boot/procnto-smp-instr  10r REPLY          1                           
+       1   7 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1   8 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1   9 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  10 /proc/boot/procnto-smp-instr  10r RUNNING                                    
+       2   1 proc/boot/devc-serpl011       10r RECEIVE        1                           
+       2   2 proc/boot/devc-serpl011      254i INTR                                       
+       3   1 proc/boot/slogger2            10r RECEIVE        1                           
+       4   1 proc/boot/fsevmgr             10r SIGWAITINFO                                
+       4   2 proc/boot/fsevmgr             10r RECEIVE        1                           
+       4   3 proc/boot/fsevmgr             10r RECEIVE        2                           
+       4   4 proc/boot/fsevmgr             10r RECEIVE        1                           
+    8197   1 proc/boot/pipe                10r SIGWAITINFO                                
+    8197   2 proc/boot/pipe                10r RECEIVE        1                           
+    8197   3 proc/boot/pipe                10r RECEIVE        1                           
+    8197   4 proc/boot/pipe                10r RECEIVE        1                           
+    8198   1 proc/boot/random              10r SIGWAITINFO                                
+    8198   2 proc/boot/random              10r NANOSLEEP                                  
+    8198   3 proc/boot/random              10r RECEIVE        1                           
+    8198   4 proc/boot/random              10r RECEIVE        2                           
+   16391   1 proc/boot/io-sock             10r SIGWAITINFO                                
+   16391   2 proc/boot/io-sock             10r SIGWAITINFO                                
+   16391   3 proc/boot/io-sock             21r SEM            30289b8bd8                  
+   16391   4 proc/boot/io-sock             21r SEM            30289b8a58                  
+   16391   5 proc/boot/io-sock             21r SEM            30289b88d8                  
+   16391   6 proc/boot/io-sock             21r SEM            30289b8758                  
+   16391   7 proc/boot/io-sock             21r SEM            30289b85d8                  
+   16391   8 proc/boot/io-sock             21r SEM            30289b8458                  
+   16391   9 proc/boot/io-sock             21r RECEIVE        2                           
+   16391  10 proc/boot/io-sock             21r RECEIVE        3                           
+   16391  11 proc/boot/io-sock             21r RECEIVE        4                           
+   16391  12 proc/boot/io-sock             21r RECEIVE        5                           
+   16391  13 proc/boot/io-sock             21r SEM            30289b7d58                  
+   16391  14 proc/boot/io-sock             10r CONDVAR        (0x30289838cc)              
+   16391  15 proc/boot/io-sock             10r CONDVAR        (0x302898394c)              
+   16391  16 proc/boot/io-sock             21r SEM            30289b7bd8                  
+   16391  17 proc/boot/io-sock             10r CONDVAR        (0x3028983a4c)              
+   16391  18 proc/boot/io-sock             10r CONDVAR        (0x30289832cc)              
+   16391  19 proc/boot/io-sock             21r RECEIVE        6                           
+   16391  20 proc/boot/io-sock             21r RECEIVE        7                           
+   16391  21 proc/boot/io-sock             10r RECEIVE        8                           
+   16391  22 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  23 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  24 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  25 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  26 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  27 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  28 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  29 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  30 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  31 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  32 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  33 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  34 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  35 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  36 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  37 proc/boot/io-sock             10r RECEIVE        1                           
+   16391  39 proc/boot/io-sock             21r SEM            30289b6758                  
+   16391  40 proc/boot/io-sock             21r SEM            30289b65d8                  
+   86025   1 proc/boot/devb-ram            10r SIGWAITINFO                                
+   86025   2 proc/boot/devb-ram            21r RECEIVE        1                           
+   86025   3 proc/boot/devb-ram            21r RECEIVE        3                           
+   86025   4 proc/boot/devb-ram            10r RECEIVE        4                           
+   86025   5 proc/boot/devb-ram            10r RECEIVE        5                           
+   86025   6 proc/boot/devb-ram            10r RECEIVE        2                           
+   86025   7 proc/boot/devb-ram            10r RECEIVE        2                           
+   86025   8 proc/boot/devb-ram            10r RECEIVE        2                           
+   86025   9 proc/boot/devb-ram            10r RECEIVE        2                           
+   86025  10 proc/boot/devb-ram            10r RECEIVE        2                           
+   86025  11 proc/boot/devb-ram            10r RECEIVE        2                           
+   86025  12 proc/boot/devb-ram            10r RECEIVE        2                           
+   86025  13 proc/boot/devb-ram            10r RECEIVE        2                           
+  184328   1 proc/boot/pidin               10r REPLY          1                           
+{
+  "schemaVersion": 1,
+  "generator": "imagelens-collector 0.1.0",
+  "target": "qnx8.0-aarch64le-qemu",
+  "generatedUnix": 21,
+  "generatedIso": "1970-01-01T00:00:21Z",
+  "synthetic": false,
+  "errors": 0,
+  "processes": [
+    {
+      "pid": 1,
+      "parent": 1,
+      "exe": "/proc/boot/procnto-smp-instr",
+      "threads": 10,
+      "privateMemBytes": 0,
+      "startTimeNs": 0,
+      "maps": [
+        {"vaddr": 18446743525564448768, "size": 669208, "flags": 6292785, "object": "/proc/boot/procnto-smp-instr"},
+        {"vaddr": 18446743525565136896, "size": 230072, "flags": 7340849, "object": "/proc/boot/procnto-smp-instr"}
+      ]
+    },
+    {
+      "pid": 2,
+      "parent": 1,
+      "exe": "proc/boot/devc-serpl011",
+      "threads": 2,
+      "privateMemBytes": 700416,
+      "startTimeNs": 52908336,
+      "maps": [
+        {"vaddr": 85310201856, "size": 4096, "flags": 6359809, "object": ""},
+        {"vaddr": 185838223360, "size": 65536, "flags": 6358321, "object": "/proc/boot/devc-serpl011"},
+        {"vaddr": 185838288896, "size": 4096, "flags": 6357298, "object": "/proc/boot/devc-serpl011"},
+        {"vaddr": 185838292992, "size": 4096, "flags": 6357810, "object": "/proc/boot/devc-serpl011"},
+        {"vaddr": 221471113216, "size": 233472, "flags": 6358321, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 221471346688, "size": 8192, "flags": 6357298, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 221471354880, "size": 4096, "flags": 6357810, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 221471358976, "size": 4096, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 221471363072, "size": 20480, "flags": 6358321, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 221471383552, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 221471387648, "size": 4096, "flags": 6357810, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 221471391744, "size": 684032, "flags": 6358321, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 221472075776, "size": 16384, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 221472092160, "size": 8192, "flags": 6357810, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 221472100352, "size": 24576, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 221472124928, "size": 77824, "flags": 6358321, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 221472202752, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 221472206848, "size": 4096, "flags": 6357810, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 281395109888, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 281395113984, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 281395122176, "size": 73728, "flags": 23593730, "object": ""},
+        {"vaddr": 356515528704, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 356515532800, "size": 524288, "flags": 23597826, "object": ""}
+      ]
+    },
+    {
+      "pid": 3,
+      "parent": 1,
+      "exe": "proc/boot/slogger2",
+      "threads": 1,
+      "privateMemBytes": 774144,
+      "startTimeNs": 136451248,
+      "maps": [
+        {"vaddr": 126934011904, "size": 69632, "flags": 6358321, "object": "/proc/boot/slogger2"},
+        {"vaddr": 126934081536, "size": 4096, "flags": 6357298, "object": "/proc/boot/slogger2"},
+        {"vaddr": 126934085632, "size": 4096, "flags": 6357810, "object": "/proc/boot/slogger2"},
+        {"vaddr": 126934089728, "size": 65536, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 173709316096, "size": 20480, "flags": 23200513, "object": ""},
+        {"vaddr": 173709336576, "size": 69632, "flags": 23069441, "object": ""},
+        {"vaddr": 254825476096, "size": 233472, "flags": 6358321, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 254825709568, "size": 8192, "flags": 6357298, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 254825717760, "size": 4096, "flags": 6357810, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 254825721856, "size": 4096, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 254825725952, "size": 20480, "flags": 6358321, "object": "/proc/boot/libslog2.so.1"},
+        {"vaddr": 254825746432, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 254825750528, "size": 4096, "flags": 6357810, "object": "/proc/boot/libslog2.so.1"},
+        {"vaddr": 254825754624, "size": 20480, "flags": 6358321, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 254825775104, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 254825779200, "size": 4096, "flags": 6357810, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 254825783296, "size": 684032, "flags": 6358321, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 254826467328, "size": 16384, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 254826483712, "size": 8192, "flags": 6357810, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 254826491904, "size": 24576, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 254826516480, "size": 77824, "flags": 6358321, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 254826594304, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 254826598400, "size": 4096, "flags": 6357810, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 301502275584, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 301502279680, "size": 524288, "flags": 23597826, "object": ""},
+        {"vaddr": 356863746048, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 356863750144, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 356863758336, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 356863766528, "size": 65536, "flags": 23593730, "object": ""}
+      ]
+    },
+    {
+      "pid": 4,
+      "parent": 1,
+      "exe": "proc/boot/fsevmgr",
+      "threads": 4,
+      "privateMemBytes": 819200,
+      "startTimeNs": 143774480,
+      "maps": [
+        {"vaddr": 74469847040, "size": 8192, "flags": 23200513, "object": ""},
+        {"vaddr": 74469855232, "size": 4096, "flags": 23200513, "object": ""},
+        {"vaddr": 189866983424, "size": 233472, "flags": 6358321, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 189867216896, "size": 8192, "flags": 6357298, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 189867225088, "size": 4096, "flags": 6357810, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 189867229184, "size": 4096, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 189867233280, "size": 36864, "flags": 6358321, "object": "/proc/boot/libfsnotify.so.1"},
+        {"vaddr": 189867270144, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 189867274240, "size": 12288, "flags": 6357810, "object": "/proc/boot/libfsnotify.so.1"},
+        {"vaddr": 189867286528, "size": 73728, "flags": 6358321, "object": "/proc/boot/libqh.so.1"},
+        {"vaddr": 189867360256, "size": 8192, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 189867368448, "size": 4096, "flags": 6357810, "object": "/proc/boot/libqh.so.1"},
+        {"vaddr": 189867372544, "size": 20480, "flags": 6358321, "object": "/proc/boot/libslog2.so.1"},
+        {"vaddr": 189867393024, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 189867397120, "size": 4096, "flags": 6357810, "object": "/proc/boot/libslog2.so.1"},
+        {"vaddr": 189867401216, "size": 20480, "flags": 6358321, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 189867421696, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 189867425792, "size": 4096, "flags": 6357810, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 189867429888, "size": 684032, "flags": 6358321, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 189868113920, "size": 16384, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 189868130304, "size": 8192, "flags": 6357810, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 189868138496, "size": 24576, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 189868163072, "size": 77824, "flags": 6358321, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 189868240896, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 189868244992, "size": 4096, "flags": 6357810, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 233657151488, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 233657155584, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 233657163776, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 233657171968, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 233657180160, "size": 65536, "flags": 23593730, "object": ""},
+        {"vaddr": 290660446208, "size": 24576, "flags": 6358321, "object": "/proc/boot/fsevmgr"},
+        {"vaddr": 290660470784, "size": 4096, "flags": 6357298, "object": "/proc/boot/fsevmgr"},
+        {"vaddr": 290660474880, "size": 4096, "flags": 6357810, "object": "/proc/boot/fsevmgr"},
+        {"vaddr": 406951006208, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 406951010304, "size": 524288, "flags": 23597826, "object": ""},
+        {"vaddr": 406951538688, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 406951542784, "size": 24576, "flags": 23597826, "object": ""},
+        {"vaddr": 406951571456, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 406951575552, "size": 24576, "flags": 23597826, "object": ""},
+        {"vaddr": 406951604224, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 406951608320, "size": 24576, "flags": 23597826, "object": ""}
+      ]
+    },
+    {
+      "pid": 8197,
+      "parent": 1,
+      "exe": "proc/boot/pipe",
+      "threads": 4,
+      "privateMemBytes": 868352,
+      "startTimeNs": 315320480,
+      "maps": [
+        {"vaddr": 84519325696, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 84519329792, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 84519337984, "size": 73728, "flags": 23593730, "object": ""},
+        {"vaddr": 84519411712, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 84519415808, "size": 126976, "flags": 23593730, "object": ""},
+        {"vaddr": 160472801280, "size": 24576, "flags": 6358321, "object": "/proc/boot/pipe"},
+        {"vaddr": 160472825856, "size": 4096, "flags": 6357298, "object": "/proc/boot/pipe"},
+        {"vaddr": 160472829952, "size": 4096, "flags": 6357810, "object": "/proc/boot/pipe"},
+        {"vaddr": 206469115904, "size": 233472, "flags": 6358321, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 206469349376, "size": 8192, "flags": 6357298, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 206469357568, "size": 4096, "flags": 6357810, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 206469361664, "size": 4096, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 206469365760, "size": 20480, "flags": 6358321, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 206469386240, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 206469390336, "size": 4096, "flags": 6357810, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 206469394432, "size": 684032, "flags": 6358321, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 206470078464, "size": 16384, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 206470094848, "size": 8192, "flags": 6357810, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 206470103040, "size": 24576, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 206470127616, "size": 77824, "flags": 6358321, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 206470205440, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 206470209536, "size": 4096, "flags": 6357810, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 410008846336, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 410008850432, "size": 417792, "flags": 23597826, "object": ""},
+        {"vaddr": 410009268224, "size": 49152, "flags": 23597826, "object": ""},
+        {"vaddr": 410009317376, "size": 4096, "flags": 23597826, "object": ""},
+        {"vaddr": 410009321472, "size": 12288, "flags": 23597826, "object": ""},
+        {"vaddr": 410009333760, "size": 40960, "flags": 23597826, "object": ""},
+        {"vaddr": 410009378816, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 410009382912, "size": 12288, "flags": 23597826, "object": ""},
+        {"vaddr": 410009399296, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 410009403392, "size": 12288, "flags": 23597826, "object": ""},
+        {"vaddr": 410009419776, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 410009423872, "size": 12288, "flags": 23597826, "object": ""}
+      ]
+    },
+    {
+      "pid": 8198,
+      "parent": 1,
+      "exe": "proc/boot/random",
+      "threads": 4,
+      "privateMemBytes": 2228224,
+      "startTimeNs": 374595456,
+      "maps": [
+        {"vaddr": 72991191040, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 72991195136, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 72991203328, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 72991211520, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 72991219712, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 72991227904, "size": 327680, "flags": 23593730, "object": ""},
+        {"vaddr": 183417257984, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 183417262080, "size": 524288, "flags": 23597826, "object": ""},
+        {"vaddr": 183417790464, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 183417794560, "size": 262144, "flags": 23597826, "object": ""},
+        {"vaddr": 183418060800, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 183418064896, "size": 262144, "flags": 23597826, "object": ""},
+        {"vaddr": 183418331136, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 183418335232, "size": 262144, "flags": 23597826, "object": ""},
+        {"vaddr": 274833317888, "size": 233472, "flags": 6358321, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 274833551360, "size": 8192, "flags": 6357298, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 274833559552, "size": 4096, "flags": 6357810, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 274833563648, "size": 4096, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 274833567744, "size": 36864, "flags": 6358321, "object": "/proc/boot/libqcrypto.so.1.0"},
+        {"vaddr": 274833604608, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 274833608704, "size": 4096, "flags": 6357810, "object": "/proc/boot/libqcrypto.so.1.0"},
+        {"vaddr": 274833612800, "size": 20480, "flags": 6358321, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 274833633280, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 274833637376, "size": 4096, "flags": 6357810, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 274833641472, "size": 73728, "flags": 6358321, "object": "/proc/boot/libqh.so.1"},
+        {"vaddr": 274833715200, "size": 8192, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 274833723392, "size": 4096, "flags": 6357810, "object": "/proc/boot/libqh.so.1"},
+        {"vaddr": 274833727488, "size": 684032, "flags": 6358321, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 274834411520, "size": 16384, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 274834427904, "size": 8192, "flags": 6357810, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 274834436096, "size": 24576, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 274834460672, "size": 77824, "flags": 6358321, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 274834538496, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 274834542592, "size": 4096, "flags": 6357810, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 274834546688, "size": 20480, "flags": 6358321, "object": "/proc/boot/libslog2.so.1"},
+        {"vaddr": 274834567168, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 274834571264, "size": 4096, "flags": 6357810, "object": "/proc/boot/libslog2.so.1"},
+        {"vaddr": 274834575360, "size": 65536, "flags": 6358321, "object": "/proc/boot/qcrypto-openssl-3.so"},
+        {"vaddr": 274834640896, "size": 16384, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 274834657280, "size": 4096, "flags": 6357810, "object": "/proc/boot/qcrypto-openssl-3.so"},
+        {"vaddr": 274834661376, "size": 3923968, "flags": 6358321, "object": "/proc/boot/libcrypto.so.3"},
+        {"vaddr": 274838585344, "size": 352256, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 274838937600, "size": 12288, "flags": 6357810, "object": "/proc/boot/libcrypto.so.3"},
+        {"vaddr": 274838949888, "size": 8192, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 274838958080, "size": 270336, "flags": 6358321, "object": "/proc/boot/libsocket.so.4"},
+        {"vaddr": 274839228416, "size": 8192, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 274839236608, "size": 4096, "flags": 6357810, "object": "/proc/boot/libsocket.so.4"},
+        {"vaddr": 274839240704, "size": 24576, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 298028044288, "size": 36864, "flags": 23200513, "object": ""},
+        {"vaddr": 379782885376, "size": 36864, "flags": 6358321, "object": "/proc/boot/random"},
+        {"vaddr": 379782922240, "size": 4096, "flags": 6357298, "object": "/proc/boot/random"},
+        {"vaddr": 379782926336, "size": 4096, "flags": 6357810, "object": "/proc/boot/random"},
+        {"vaddr": 379782930432, "size": 4096, "flags": 6357810, "object": "/proc/boot/random"}
+      ]
+    },
+    {
+      "pid": 16391,
+      "parent": 1,
+      "exe": "proc/boot/io-sock",
+      "threads": 39,
+      "privateMemBytes": 18894848,
+      "startTimeNs": 2609625040,
+      "maps": [
+        {"vaddr": 106832965632, "size": 36864, "flags": 23200513, "object": ""},
+        {"vaddr": 106833002496, "size": 4096, "flags": 23659265, "object": ""},
+        {"vaddr": 106833006592, "size": 8192, "flags": 23659265, "object": ""},
+        {"vaddr": 106833014784, "size": 4096, "flags": 23659265, "object": ""},
+        {"vaddr": 106833018880, "size": 4096, "flags": 23659265, "object": ""},
+        {"vaddr": 106833022976, "size": 4096, "flags": 23659265, "object": ""},
+        {"vaddr": 106833027072, "size": 16384, "flags": 23659265, "object": ""},
+        {"vaddr": 106833043456, "size": 16384, "flags": 23659265, "object": ""},
+        {"vaddr": 106833059840, "size": 16384, "flags": 23659265, "object": ""},
+        {"vaddr": 106833076224, "size": 16384, "flags": 23659265, "object": ""},
+        {"vaddr": 106833092608, "size": 16384, "flags": 23659265, "object": ""},
+        {"vaddr": 179335626752, "size": 233472, "flags": 6358321, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 179335860224, "size": 8192, "flags": 6357298, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 179335868416, "size": 4096, "flags": 6357810, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 179335872512, "size": 4096, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 179335876608, "size": 270336, "flags": 6358321, "object": "/proc/boot/libsocket.so.4"},
+        {"vaddr": 179336146944, "size": 8192, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 179336155136, "size": 4096, "flags": 6357810, "object": "/proc/boot/libsocket.so.4"},
+        {"vaddr": 179336159232, "size": 24576, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 179336183808, "size": 20480, "flags": 6358321, "object": "/proc/boot/libslog2.so.1"},
+        {"vaddr": 179336204288, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 179336208384, "size": 4096, "flags": 6357810, "object": "/proc/boot/libslog2.so.1"},
+        {"vaddr": 179336212480, "size": 20480, "flags": 6358321, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 179336232960, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 179336237056, "size": 4096, "flags": 6357810, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 179336241152, "size": 36864, "flags": 6358321, "object": "/proc/boot/libqcrypto.so.1.0"},
+        {"vaddr": 179336278016, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 179336282112, "size": 4096, "flags": 6357810, "object": "/proc/boot/libqcrypto.so.1.0"},
+        {"vaddr": 179336286208, "size": 102400, "flags": 6358321, "object": "/proc/boot/libz.so.2"},
+        {"vaddr": 179336388608, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 179336392704, "size": 4096, "flags": 6357810, "object": "/proc/boot/libz.so.2"},
+        {"vaddr": 179336396800, "size": 684032, "flags": 6358321, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 179337080832, "size": 16384, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 179337097216, "size": 8192, "flags": 6357810, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 179337105408, "size": 24576, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 179337129984, "size": 77824, "flags": 6358321, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 179337207808, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 179337211904, "size": 4096, "flags": 6357810, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 179337216000, "size": 143360, "flags": 6358321, "object": "/proc/boot/mods-pci.so"},
+        {"vaddr": 179337359360, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 179337363456, "size": 4096, "flags": 6357810, "object": "/proc/boot/mods-pci.so"},
+        {"vaddr": 179337367552, "size": 139264, "flags": 6358321, "object": "/proc/boot/libpci.so.3.0"},
+        {"vaddr": 179337506816, "size": 8192, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 179337515008, "size": 16384, "flags": 6357810, "object": "/proc/boot/libpci.so.3.0"},
+        {"vaddr": 179337531392, "size": 114688, "flags": 6358321, "object": "/proc/boot/mods-phy.so"},
+        {"vaddr": 179337646080, "size": 8192, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 179337654272, "size": 8192, "flags": 6357810, "object": "/proc/boot/mods-phy.so"},
+        {"vaddr": 179337662464, "size": 102400, "flags": 6358321, "object": "/proc/boot/devs-vtnet_pci.so"},
+        {"vaddr": 179337764864, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 179337768960, "size": 8192, "flags": 6357810, "object": "/proc/boot/devs-vtnet_pci.so"},
+        {"vaddr": 206839283712, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 206839287808, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 206839296000, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 206839304192, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 206839312384, "size": 1187840, "flags": 23593730, "object": ""},
+        {"vaddr": 206840500224, "size": 53248, "flags": 23593730, "object": ""},
+        {"vaddr": 206840553472, "size": 12288, "flags": 23593730, "object": ""},
+        {"vaddr": 206840565760, "size": 20480, "flags": 23593730, "object": ""},
+        {"vaddr": 206840586240, "size": 122880, "flags": 23593730, "object": ""},
+        {"vaddr": 206840709120, "size": 28672, "flags": 23593730, "object": ""},
+        {"vaddr": 206840737792, "size": 548864, "flags": 23593730, "object": ""},
+        {"vaddr": 206841286656, "size": 32768, "flags": 23593730, "object": ""},
+        {"vaddr": 206841319424, "size": 1896448, "flags": 23593730, "object": ""},
+        {"vaddr": 206843215872, "size": 262144, "flags": 23593730, "object": ""},
+        {"vaddr": 206843478016, "size": 1556480, "flags": 23593730, "object": ""},
+        {"vaddr": 206845034496, "size": 53248, "flags": 23593730, "object": ""},
+        {"vaddr": 206845087744, "size": 8126464, "flags": 23593730, "object": ""},
+        {"vaddr": 206853214208, "size": 61440, "flags": 23593730, "object": ""},
+        {"vaddr": 206853275648, "size": 49152, "flags": 23593730, "object": ""},
+        {"vaddr": 206853324800, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 206853328896, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 206853332992, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 206853337088, "size": 65536, "flags": 23593730, "object": ""},
+        {"vaddr": 206853402624, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 206853406720, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 206853410816, "size": 81920, "flags": 23593730, "object": ""},
+        {"vaddr": 206853492736, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 206853500928, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 206853509120, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 206853517312, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 206853525504, "size": 151552, "flags": 23593730, "object": ""},
+        {"vaddr": 206853677056, "size": 16384, "flags": 23593730, "object": ""},
+        {"vaddr": 206853693440, "size": 544768, "flags": 23593730, "object": ""},
+        {"vaddr": 206854238208, "size": 94208, "flags": 23593730, "object": ""},
+        {"vaddr": 206854332416, "size": 131072, "flags": 23593730, "object": ""},
+        {"vaddr": 321644945408, "size": 4313088, "flags": 6358321, "object": "/proc/boot/io-sock"},
+        {"vaddr": 321649258496, "size": 20480, "flags": 6357298, "object": "/proc/boot/io-sock"},
+        {"vaddr": 321649278976, "size": 425984, "flags": 6357810, "object": "/proc/boot/io-sock"},
+        {"vaddr": 321649704960, "size": 1294336, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 364773928960, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364773933056, "size": 524288, "flags": 23597826, "object": ""},
+        {"vaddr": 364774461440, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364774465536, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364774502400, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364774506496, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364774543360, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364774547456, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364774584320, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364774588416, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364774625280, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364774629376, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364774666240, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364774670336, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364774707200, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364774711296, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364774748160, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364774752256, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364774789120, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364774793216, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364774830080, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364774834176, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364774871040, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364774875136, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364774912000, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364774916096, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364774952960, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364774957056, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364774993920, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364774998016, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775034880, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775038976, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775075840, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775079936, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775116800, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775120896, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775157760, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775161856, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775198720, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775202816, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775239680, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775243776, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775280640, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775284736, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775321600, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775325696, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775362560, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775366656, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775403520, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775407616, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775444480, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775448576, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775485440, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775489536, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775526400, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775530496, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775567360, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775571456, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775608320, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775612416, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775649280, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775653376, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775690240, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775694336, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775731200, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775735296, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775772160, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775776256, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775813120, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775817216, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775854080, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775858176, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775895040, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775899136, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364775976960, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364775981056, "size": 32768, "flags": 23597826, "object": ""},
+        {"vaddr": 364776017920, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 364776022016, "size": 32768, "flags": 23597826, "object": ""}
+      ]
+    },
+    {
+      "pid": 188424,
+      "parent": 1,
+      "exe": "proc/boot/imagelens-collector",
+      "threads": 1,
+      "privateMemBytes": 1478656,
+      "startTimeNs": 21320561296,
+      "maps": [
+        {"vaddr": 171549716480, "size": 12288, "flags": 6358321, "object": "/proc/boot/imagelens-collector"},
+        {"vaddr": 171549728768, "size": 4096, "flags": 6357298, "object": "/proc/boot/imagelens-collector"},
+        {"vaddr": 171549732864, "size": 4096, "flags": 6357810, "object": "/proc/boot/imagelens-collector"},
+        {"vaddr": 230333964288, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 230333968384, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 230333972480, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 230333976576, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 230333980672, "size": 73728, "flags": 23593730, "object": ""},
+        {"vaddr": 230334054400, "size": 360448, "flags": 23593730, "object": ""},
+        {"vaddr": 230334414848, "size": 69632, "flags": 23593730, "object": ""},
+        {"vaddr": 230334484480, "size": 12288, "flags": 23593730, "object": ""},
+        {"vaddr": 230334496768, "size": 20480, "flags": 23593730, "object": ""},
+        {"vaddr": 230334517248, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 230334521344, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 230334525440, "size": 16384, "flags": 23593730, "object": ""},
+        {"vaddr": 230334541824, "size": 16384, "flags": 23593730, "object": ""},
+        {"vaddr": 230334558208, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 230334566400, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 230334570496, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 230334578688, "size": 28672, "flags": 23593730, "object": ""},
+        {"vaddr": 230334607360, "size": 24576, "flags": 23593730, "object": ""},
+        {"vaddr": 230334631936, "size": 16384, "flags": 23593730, "object": ""},
+        {"vaddr": 230334648320, "size": 188416, "flags": 23593730, "object": ""},
+        {"vaddr": 332513120256, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 332513124352, "size": 503808, "flags": 23597826, "object": ""},
+        {"vaddr": 332513628160, "size": 20480, "flags": 23597826, "object": ""},
+        {"vaddr": 373400014848, "size": 233472, "flags": 6358321, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 373400248320, "size": 8192, "flags": 6357298, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 373400256512, "size": 4096, "flags": 6357810, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 373400260608, "size": 4096, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 373400264704, "size": 684032, "flags": 6358321, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 373400948736, "size": 12288, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 373400961024, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 373400965120, "size": 4096, "flags": 6357810, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 373400969216, "size": 4096, "flags": 6357810, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 373400973312, "size": 20480, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 373400993792, "size": 4096, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 373400997888, "size": 77824, "flags": 6358321, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 373401075712, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 373401079808, "size": 4096, "flags": 6357810, "object": "/proc/boot/libgcc_s.so.1"}
+      ]
+    },
+    {
+      "pid": 86025,
+      "parent": 1,
+      "exe": "proc/boot/devb-ram",
+      "threads": 13,
+      "privateMemBytes": 17870848,
+      "startTimeNs": 18504446336,
+      "maps": [
+        {"vaddr": 116579471360, "size": 233472, "flags": 6358321, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 116579704832, "size": 8192, "flags": 6357298, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 116579713024, "size": 4096, "flags": 6357810, "object": "/proc/boot/ldqnx-64.so.2"},
+        {"vaddr": 116579717120, "size": 4096, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 116579721216, "size": 20480, "flags": 6358321, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 116579741696, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 116579745792, "size": 4096, "flags": 6357810, "object": "/proc/boot/libsecpol.so.1"},
+        {"vaddr": 116579749888, "size": 20480, "flags": 6358321, "object": "/proc/boot/libslog2.so.1"},
+        {"vaddr": 116579770368, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 116579774464, "size": 4096, "flags": 6357810, "object": "/proc/boot/libslog2.so.1"},
+        {"vaddr": 116579778560, "size": 98304, "flags": 6358321, "object": "/proc/boot/libcam.so.2"},
+        {"vaddr": 116579876864, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 116579880960, "size": 4096, "flags": 6357810, "object": "/proc/boot/libcam.so.2"},
+        {"vaddr": 116579885056, "size": 684032, "flags": 6358321, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 116580569088, "size": 16384, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 116580585472, "size": 8192, "flags": 6357810, "object": "/proc/boot/libc.so.6"},
+        {"vaddr": 116580593664, "size": 24576, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 116580618240, "size": 77824, "flags": 6358321, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 116580696064, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 116580700160, "size": 4096, "flags": 6357810, "object": "/proc/boot/libgcc_s.so.1"},
+        {"vaddr": 116580704256, "size": 282624, "flags": 6358321, "object": "/proc/boot/io-blk.so"},
+        {"vaddr": 116580986880, "size": 8192, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 116580995072, "size": 8192, "flags": 6357810, "object": "/proc/boot/io-blk.so"},
+        {"vaddr": 116581003264, "size": 4096, "flags": 23593778, "object": "/dev/zero"},
+        {"vaddr": 116581007360, "size": 36864, "flags": 6358321, "object": "/proc/boot/libfsnotify.so.1"},
+        {"vaddr": 116581044224, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 116581048320, "size": 12288, "flags": 6357810, "object": "/proc/boot/libfsnotify.so.1"},
+        {"vaddr": 116581060608, "size": 12288, "flags": 6358321, "object": "/proc/boot/cam-disk.so"},
+        {"vaddr": 116581072896, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 116581076992, "size": 4096, "flags": 6357810, "object": "/proc/boot/cam-disk.so"},
+        {"vaddr": 116581298176, "size": 212992, "flags": 6358321, "object": "/proc/boot/fs-qnx6.so"},
+        {"vaddr": 116581511168, "size": 4096, "flags": 23593266, "object": "/dev/zero"},
+        {"vaddr": 116581515264, "size": 4096, "flags": 6357810, "object": "/proc/boot/fs-qnx6.so"},
+        {"vaddr": 150966665216, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 150966669312, "size": 65536, "flags": 23597826, "object": ""},
+        {"vaddr": 150966738944, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 150966743040, "size": 8192, "flags": 23597826, "object": ""},
+        {"vaddr": 150966755328, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 150966759424, "size": 20480, "flags": 23597826, "object": ""},
+        {"vaddr": 150966784000, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 150966788096, "size": 24576, "flags": 23597826, "object": ""},
+        {"vaddr": 150966816768, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 150966820864, "size": 24576, "flags": 23597826, "object": ""},
+        {"vaddr": 150966849536, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 150966853632, "size": 20480, "flags": 23597826, "object": ""},
+        {"vaddr": 150966878208, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 150966882304, "size": 20480, "flags": 23597826, "object": ""},
+        {"vaddr": 150966906880, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 150966910976, "size": 20480, "flags": 23597826, "object": ""},
+        {"vaddr": 150966935552, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 150966939648, "size": 20480, "flags": 23597826, "object": ""},
+        {"vaddr": 150966964224, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 150966968320, "size": 20480, "flags": 23597826, "object": ""},
+        {"vaddr": 150966992896, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 150966996992, "size": 20480, "flags": 23597826, "object": ""},
+        {"vaddr": 150967021568, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 150967025664, "size": 20480, "flags": 23597826, "object": ""},
+        {"vaddr": 150967050240, "size": 4096, "flags": 17305602, "object": ""},
+        {"vaddr": 150967054336, "size": 20480, "flags": 23597826, "object": ""},
+        {"vaddr": 245111324672, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 245111328768, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 245111336960, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 245111345152, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 245111353344, "size": 405504, "flags": 23593730, "object": ""},
+        {"vaddr": 245111758848, "size": 32768, "flags": 23593730, "object": ""},
+        {"vaddr": 245111791616, "size": 1224704, "flags": 23593730, "object": ""},
+        {"vaddr": 245113016320, "size": 417792, "flags": 23593730, "object": ""},
+        {"vaddr": 245113434112, "size": 151552, "flags": 23593730, "object": ""},
+        {"vaddr": 245113585664, "size": 32768, "flags": 23593730, "object": ""},
+        {"vaddr": 245113618432, "size": 14516224, "flags": 23593730, "object": ""},
+        {"vaddr": 245128134656, "size": 8192, "flags": 23593730, "object": ""},
+        {"vaddr": 245128142848, "size": 335872, "flags": 23593730, "object": ""},
+        {"vaddr": 245128478720, "size": 65536, "flags": 23593730, "object": ""},
+        {"vaddr": 245128544256, "size": 65536, "flags": 23593730, "object": ""},
+        {"vaddr": 245128609792, "size": 20480, "flags": 23593730, "object": ""},
+        {"vaddr": 245128630272, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 245128634368, "size": 16384, "flags": 23593730, "object": ""},
+        {"vaddr": 245128650752, "size": 69632, "flags": 23593730, "object": ""},
+        {"vaddr": 245128720384, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 245128724480, "size": 4096, "flags": 23593730, "object": ""},
+        {"vaddr": 289728438272, "size": 69632, "flags": 23200513, "object": ""},
+        {"vaddr": 289728507904, "size": 4096, "flags": 23137025, "object": ""},
+        {"vaddr": 289728512000, "size": 7528448, "flags": 23659265, "object": ""},
+        {"vaddr": 289736040448, "size": 4096, "flags": 23137025, "object": ""},
+        {"vaddr": 350436331520, "size": 16384, "flags": 6358321, "object": "/proc/boot/devb-ram"},
+        {"vaddr": 350436347904, "size": 4096, "flags": 6357298, "object": "/proc/boot/devb-ram"},
+        {"vaddr": 350436352000, "size": 4096, "flags": 6357810, "object": "/proc/boot/devb-ram"}
+      ]
+    }
+  ]
+}
+imagelens-collector: 9 processes, 0 skipped, snapshot written
+=== timer test: sleep 2 (expect TIMER-TEST-AFTER) ===
+=== TIMER-TEST-AFTER (sleep returned) ===
+=== TIMER-TEST-MOUNT-DONE ===
+ksh: No controlling tty (open /dev/tty: No such device or address)
+ksh: warning: won't have full job control
+# qemu-system-aarch64: terminating on signal 15 from pid 6857 (timeout)
