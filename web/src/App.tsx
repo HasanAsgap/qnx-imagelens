@@ -19,6 +19,7 @@ import { LiveMonitorPanel } from "./components/LiveMonitorPanel";
 import { Gate1DiffPanel } from "./components/Gate1DiffPanel";
 import { Aarch64DiffPanel } from "./components/Aarch64DiffPanel";
 import { ComplexDiffPanel } from "./components/ComplexDiffPanel";
+import { NetMmioDiffPanel } from "./components/NetMmioDiffPanel";
 import { BootLatencyPanel } from "./components/BootLatencyPanel";
 
 export default function App() {
@@ -182,7 +183,9 @@ export default function App() {
                     ? "Real ELF64 (--elf-dir, aarch64 sysroot)"
                     : activeDataset.isComplexReal
                       ? "Measured diff sizes (no --elf-dir graph)"
-                      : "Synthetic ELF64 (--elf-dir)"}
+                      : activeDataset.isNetMmioReal
+                        ? "Real ELF64 (--elf-dir, aarch64 net-mmio sysroot)"
+                        : "Synthetic ELF64 (--elf-dir)"}
               </button>
               <button
                 type="button"
@@ -229,7 +232,7 @@ export default function App() {
         <div className="provenance-strip">
           <div className="provenance-left">
             <span
-              className={`badge ${activeDataset.isGate1Real || activeDataset.isAarch64Real || activeDataset.isComplexReal ? "badge-real" : "badge-sample"}`}
+              className={`badge ${activeDataset.isGate1Real || activeDataset.isAarch64Real || activeDataset.isComplexReal || activeDataset.isNetMmioReal ? "badge-real" : "badge-sample"}`}
             >
               {activeDataset.isUserImported
                 ? "USER-LOADED CLI JSON"
@@ -239,9 +242,11 @@ export default function App() {
                     ? "AARCH64 — REAL QNX 8.0 IMAGE · QEMU VIRT BOOT 10 DEC 2026"
                     : activeDataset.isComplexReal
                       ? "COMPLEX — REAL QNX 8.0 IMAGE · PYTHON 3.13 APP SERVER · QEMU BOOT 10 DEC 2026"
-                      : analysisMode === "withElfs"
-                        ? "SAMPLE .build + SYNTHETIC ELF64 FIXTURES"
-                        : "SAMPLE .build — VERBATIM CLI OUTPUT"}
+                      : activeDataset.isNetMmioReal
+                        ? "AARCH64 NET-MMIO — REAL QNX 8.0 IMAGE · NETWORKED + STORAGE · QEMU VIRT BOOT 10–11 DEC 2026"
+                        : analysisMode === "withElfs"
+                          ? "SAMPLE .build + SYNTHETIC ELF64 FIXTURES"
+                          : "SAMPLE .build — VERBATIM CLI OUTPUT"}
             </span>
             <span className="provenance-desc">{activeDataset.description}</span>
           </div>
@@ -277,7 +282,9 @@ export default function App() {
                       ? "Sum of real ELF sizes (uncompressed); IFS image 9,588,804 B"
                       : activeDataset.isComplexReal
                         ? "Sum of measured file sizes (uncompressed); IFS image 40,089,740 B"
-                        : "Synthetic ELF64 test sizes"}
+                        : activeDataset.isNetMmioReal
+                          ? "Sum of real ELF sizes (uncompressed); IFS image 18,256,916 B"
+                          : "Synthetic ELF64 test sizes"}
             </span>
           </div>
 
@@ -333,6 +340,9 @@ export default function App() {
                   ...(activeDataset.isComplexReal
                     ? ([["diff", "Diff — 87 dead · 13,314,640 B"]] as [InspectorSubView, string][])
                     : []),
+                  ...(activeDataset.isNetMmioReal
+                    ? ([["diff", "Diff — 13 dead · 1,567,768 B"]] as [InspectorSubView, string][])
+                    : []),
                 ] as [InspectorSubView, string][]
               ).map(([key, label]) => (
                 <button
@@ -354,6 +364,8 @@ export default function App() {
 
             {subView === "diff" && activeDataset.isComplexReal && <ComplexDiffPanel />}
 
+            {subView === "diff" && activeDataset.isNetMmioReal && <NetMmioDiffPanel />}
+
             {subView === "latency" && <BootLatencyPanel />}
 
             <div className="panels-stack">
@@ -371,7 +383,7 @@ export default function App() {
                 <SizeBreakdownPanel
                   analysis={activeAnalysis}
                   mode={analysisMode}
-                  isRealDataset={activeDataset.isGate1Real === true || activeDataset.isAarch64Real === true || activeDataset.isComplexReal === true}
+                  isRealDataset={activeDataset.isGate1Real === true || activeDataset.isAarch64Real === true || activeDataset.isComplexReal === true || activeDataset.isNetMmioReal === true}
                   selectedPath={selectedPath}
                   onSelectPath={setSelectedPath}
                   onSwitchToElfMode={() => setAnalysisMode("withElfs")}

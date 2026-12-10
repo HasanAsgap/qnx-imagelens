@@ -1,0 +1,163 @@
+{
+ "schemaVersion": 1,
+ "source": "docs/evidence/aarch64-net-mmio/diff-full-a20.json + diff-opt-a20.json + snapshot-full-a20.json + snapshot-opt-a20.json + boot-net9-mmio-a20.log (A20, 11 Dec 2026) and diff-net-mmio.json (A19, 10 Dec 2026); per-library sizes are the net-mmio-analysis.json node sizes from the real CLI analyze (the 13 dead rows sum to 1,567,768 B, exactly the deadBytes in diff-full-a20.json; the CLI diff re-run reproduces it)",
+ "image": {
+  "bytes": 18256916,
+  "fileCount": 74,
+  "totalUncompressedBytes": 22934776
+ },
+ "snapshot": {
+  "processes": 9,
+  "maps": 519,
+  "distinctObjects": 30,
+  "errors": 0
+ },
+ "deadRows": [
+  {
+   "name": "devs-vtnet_pci.so",
+   "path": "lib/dll/devs-vtnet_pci.so",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 137936,
+   "verdict": "safe"
+  },
+  {
+   "name": "fs-dos.so",
+   "path": "lib/dll/fs-dos.so",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 109576,
+   "verdict": "safe"
+  },
+  {
+   "name": "fs-qtd.so",
+   "path": "lib/dll/fs-qtd.so",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 59328,
+   "verdict": "safe"
+  },
+  {
+   "name": "libexpat.so.2",
+   "path": "usr/lib/libexpat.so.2",
+   "reason": "Latent — kept: DT_NEEDED by ifconfig, which ran during the snapshot.",
+   "size": 194024,
+   "verdict": "latent"
+  },
+  {
+   "name": "libjail.so.1",
+   "path": "lib/libjail.so.1",
+   "reason": "Latent — kept: DT_NEEDED by ifconfig, which ran during the snapshot.",
+   "size": 26256,
+   "verdict": "latent"
+  },
+  {
+   "name": "libjson.so.1",
+   "path": "lib/libjson.so.1",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 52024,
+   "verdict": "safe"
+  },
+  {
+   "name": "libm.so.3",
+   "path": "lib/libm.so.3",
+   "reason": "Latent — kept: DT_NEEDED by ifconfig, libexpat, ping and toybox on demand.",
+   "size": 293008,
+   "verdict": "latent"
+  },
+  {
+   "name": "libpci.so.3.0",
+   "path": "lib/libpci.so.3.0",
+   "reason": "Latent — kept: DT_NEEDED by pci-server / pci-tool (pci-server itself is still dead — no pci_hw-*.so in SDP 8.0).",
+   "size": 208704,
+   "verdict": "latent"
+  },
+  {
+   "name": "libregex.so.1",
+   "path": "lib/libregex.so.1",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 71024,
+   "verdict": "safe"
+  },
+  {
+   "name": "libslog2parse.so.1",
+   "path": "lib/libslog2parse.so.1",
+   "reason": "Latent — kept: DT_NEEDED by cold slog2info, which never ran during the snapshot.",
+   "size": 42368,
+   "verdict": "latent"
+  },
+  {
+   "name": "libslog2shim.so.1",
+   "path": "lib/libslog2shim.so.1",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 18296,
+   "verdict": "safe"
+  },
+  {
+   "name": "mods-pci.so",
+   "path": "lib/dll/mods-pci.so",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 186840,
+   "verdict": "safe"
+  },
+  {
+   "name": "mods-phy.so",
+   "path": "lib/dll/mods-phy.so",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 168384,
+   "verdict": "safe"
+  }
+ ],
+ "savings": {
+  "bytesUncompressed": 1567768,
+  "pctOfIfs": 8.59
+ },
+ "safe": {
+  "count": 8,
+  "bytesUncompressed": 803408,
+  "pctOfIfs": 4.4
+ },
+ "latent": {
+  "count": 5,
+  "bytesUncompressed": 764360
+ },
+ "optimized": {
+  "ifsBytes": 17583592,
+  "deltaCompressedBytes": 673324,
+  "pctSavedCompressed": 3.69,
+  "rebootDead": 5,
+  "rebootDeadNames": [
+   "libexpat.so.2",
+   "libjail.so.1",
+   "libm.so.3",
+   "libpci.so.3.0",
+   "libslog2parse.so.1"
+  ],
+  "rebootErrors": 0,
+  "rebootMaps": 522,
+  "rebootMissingLibraryAnomalies": 0,
+  "rebootProcesses": 9
+ },
+ "network": {
+  "interface": "vtnet0",
+  "driver": "devs-vtnet_mmio.so (io-sock -m fdt -d vtnet_mmio)",
+  "ether": "52:54:00:12:34:56",
+  "address": "10.0.2.15",
+  "pingTarget": "10.0.2.2",
+  "pingTransmitted": 2,
+  "pingReceived": 2,
+  "pingLossPct": 0
+ },
+ "storage": {
+  "method": "mount -t qnx6 -o sync=optional (devb-ram; default sync=mandatory fails EROFS)",
+  "controlDefaultMountExit": 1,
+  "mountRwSyncOptExit": 0,
+  "writeSyncOptExit": 0,
+  "remountExit": 0,
+  "readbackExit": 0,
+  "readbackContent": "imagelens-a20-syncopt"
+ },
+ "startup": {
+  "neonFree": true,
+  "neonUsesInBoardO": 0,
+  "flag": "-mgeneral-regs-only"
+ },
+ "disclosure": "Networked + storage image, not a diskless one: vtnet0 works (ping 2/2) and storage RW works via sync=optional, so the 8.59% dead / 3.69% saved are honest measurements of this networked configuration — the storage stack (fs-qnx6.so, io-blk.so, cam-disk.so, libcam.so.2) is LIVE and never removed. The optimized image is MMIO-only: the 8 removed libs include mods-pci.so, mods-phy.so and devs-vtnet_pci.so (the PCI network path); the full image stays available as the fallback that still carries the PCI modules. pci-server is still dead in both boots (no /dev/pci, pci-tool exit 255) because no pci_hw-*.so aarch64 module exists in SDP 8.0 — a separate round, not attempted here. The optimized image re-booted clean (9 processes, 0 errors) and its re-diff flags only the 5 latent libraries: 0 DEAD-SAFE, 0 missing libraries."
+}

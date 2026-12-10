@@ -1,0 +1,2886 @@
+{
+ "id": "net-mmio-real",
+ "label": "aarch64 net-mmio — networked + storage (A19/A20)",
+ "title": "aarch64 net-mmio — Networked + Storage (QEMU virt boot, 10–11 Dec 2026)",
+ "buildFilePath": "aarch64/net/net9-mmio.build",
+ "description": "Real aarch64 QEMU virt image with network + storage (IFS 18,256,916 B, 32 .so), booted live 10–11 Dec 2026 (A19 network, A20 storage): io-sock -m fdt -d vtnet_mmio, vtnet0 ether 52:54:00:12:34:56, ping 2/2 to 10.0.2.2, storage RW via mount -o sync=optional (mount/write/remount/readback exit 0, content imagelens-a20-syncopt), NEON-free board startup (0 NEON in board.o). 9 processes, 0 errors. Diff vs the live snapshot: 13 dead / 1,567,768 B (8.59%); safety check 8 SAFE to remove, 5 LATENT kept (libexpat, libjail, libm, libpci, libslog2parse). Optimized image IFS 17,583,592 B (saving 673,324 B, 3.69%), re-boot clean, re-diff 0 DEAD-SAFE. Honest scope: the optimized image is MMIO-only (the 8 removed libs include the PCI network path); pci-server still dead in both boots (no pci_hw-*.so in SDP 8.0).",
+ "syntheticElfNotice": "REAL data — no synthetic fixtures. ELF sizes and DT_NEEDED edges parsed from the real QNX SDP 8.0 aarch64 sysroot binaries (55 ELFs staged, 152 edges, 0 unresolved).",
+ "cliCommands": {
+  "parse": "node dist/src/cli.js parse aarch64/net/net9-mmio.build --json",
+  "analyzeBuildOnly": "node dist/src/cli.js analyze aarch64/net/net9-mmio.build --json",
+  "analyzeWithElfs": "node dist/src/cli.js analyze aarch64/net/net9-mmio.build --elf-dir <elf-flat-netmmio> --json"
+ },
+ "parsed": {
+  "sourceName": "aarch64/net/net9-mmio.build",
+  "entries": [
+   {
+    "kind": "bootstrap",
+    "target": ".bootstrap",
+    "attributes": [
+     {
+      "name": "image",
+      "value": "0x40200000",
+      "raw": "image=0x40200000"
+     },
+     {
+      "name": "virtual",
+      "value": "aarch64le,raw",
+      "raw": "virtual=aarch64le,raw"
+     }
+    ],
+    "line": 26,
+    "blockLines": [
+     "    startup-qemu-virt",
+     "    PATH=/proc/boot:/system/bin",
+     "    LD_LIBRARY_PATH=/proc/boot:/system/lib:/system/lib/dll",
+     "    [+keeplinked] LDQNX=/proc/boot/ldqnx-64.so.2 procnto-smp-instr -mr"
+    ]
+   },
+   {
+    "kind": "script",
+    "target": "startup-script",
+    "attributes": [
+     {
+      "name": "+script",
+      "value": true,
+      "raw": "+script"
+     }
+    ],
+    "line": 33,
+    "blockLines": [
+     "    TERM=qansi",
+     "    display_msg \"=== ImageLens aarch64: kernel up ===\"",
+     "    devc-serpl011 -F 0x9000000,33 &",
+     "    waitfor /dev/ser1 10",
+     "    reopen /dev/ser1",
+     "    display_msg \"=== serial console up, starting ksh ===\"",
+     "    slogger2 &",
+     "    fsevmgr &",
+     "    display_msg \"=== A16 net9-mmio: mods-fdt + vtnet_mmio probe + rw-mount probes ===\"",
+     "    mount -uo noexec /dev/shmem",
+     "    pipe &",
+     "    waitfor /dev/pipe 5",
+     "    random &",
+     "    waitfor /dev/random 5",
+     "    pci-server &",
+     "    sleep 2",
+     "    io-sock -m fdt -d vtnet_mmio &",
+     "    sleep 3",
+     "    ksh /proc/boot/a16-test9.sh",
+     "    ksh /proc/boot/a20-test-storage.sh",
+     "    ls /proc/boot",
+     "    pidin",
+     "    imagelens-collector --once",
+     "    # Timer self-test (10 Dec 2026 fix): sleep + mount used to hang",
+     "    # forever here (timer IRQ 27 never delivered — GICC was never",
+     "    # enabled). If this line prints, the generic timer ticks.",
+     "    display_msg \"=== timer test: sleep 2 (expect TIMER-TEST-AFTER) ===\"",
+     "    sleep 2",
+     "    display_msg \"=== TIMER-TEST-AFTER (sleep returned) ===\"",
+     "    mount -uo noexec /dev/shmem",
+     "    display_msg \"=== TIMER-TEST-MOUNT-DONE ===\"",
+     "    ksh"
+    ]
+   },
+   {
+    "kind": "link",
+    "target": "/bin/sh",
+    "source": "bin/ksh",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 68
+   },
+   {
+    "kind": "file",
+    "target": "toybox",
+    "source": "usr/bin/toybox",
+    "attributes": [],
+    "line": 73
+   },
+   {
+    "kind": "link",
+    "target": "cat",
+    "source": "toybox",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 74
+   },
+   {
+    "kind": "link",
+    "target": "chmod",
+    "source": "toybox",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 75
+   },
+   {
+    "kind": "link",
+    "target": "dd",
+    "source": "toybox",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 76
+   },
+   {
+    "kind": "link",
+    "target": "echo",
+    "source": "toybox",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 77
+   },
+   {
+    "kind": "link",
+    "target": "ln",
+    "source": "toybox",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 78
+   },
+   {
+    "kind": "link",
+    "target": "ls",
+    "source": "toybox",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 79
+   },
+   {
+    "kind": "link",
+    "target": "rm",
+    "source": "toybox",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 80
+   },
+   {
+    "kind": "link",
+    "target": "grep",
+    "source": "toybox",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 81
+   },
+   {
+    "kind": "link",
+    "target": "sleep",
+    "source": "toybox",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 82
+   },
+   {
+    "kind": "link",
+    "target": "mkdir",
+    "source": "toybox",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 83
+   },
+   {
+    "kind": "file",
+    "target": "bin/pidin",
+    "attributes": [],
+    "line": 88
+   },
+   {
+    "kind": "file",
+    "target": "bin/mount",
+    "attributes": [],
+    "line": 89
+   },
+   {
+    "kind": "file",
+    "target": "bin/umount",
+    "attributes": [],
+    "line": 90
+   },
+   {
+    "kind": "file",
+    "target": "usr/bin/getconf",
+    "attributes": [],
+    "line": 91
+   },
+   {
+    "kind": "link",
+    "target": "setconf",
+    "source": "getconf",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 92
+   },
+   {
+    "kind": "file",
+    "target": "sbin/rtc",
+    "attributes": [],
+    "line": 93
+   },
+   {
+    "kind": "file",
+    "target": "bin/setfacl",
+    "attributes": [],
+    "line": 94
+   },
+   {
+    "kind": "file",
+    "target": "bin/ksh",
+    "attributes": [],
+    "line": 95
+   },
+   {
+    "kind": "file",
+    "target": "sbin/devc-serpl011",
+    "attributes": [],
+    "line": 96
+   },
+   {
+    "kind": "file",
+    "target": "bin/slog2info",
+    "attributes": [],
+    "line": 97
+   },
+   {
+    "kind": "file",
+    "target": "bin/slogger2",
+    "attributes": [],
+    "line": 98
+   },
+   {
+    "kind": "file",
+    "target": "sbin/fsevmgr",
+    "attributes": [],
+    "line": 99
+   },
+   {
+    "kind": "file",
+    "target": "sbin/pipe",
+    "attributes": [],
+    "line": 100
+   },
+   {
+    "kind": "file",
+    "target": "imagelens-collector",
+    "attributes": [],
+    "line": 101
+   },
+   {
+    "kind": "file",
+    "target": "a16-test9.sh",
+    "source": "a16-test9.sh",
+    "attributes": [
+     {
+      "name": "perms",
+      "value": "755",
+      "raw": "perms=755"
+     }
+    ],
+    "line": 105
+   },
+   {
+    "kind": "file",
+    "target": "a20-test-storage.sh",
+    "source": "a20-test-storage.sh",
+    "attributes": [
+     {
+      "name": "perms",
+      "value": "755",
+      "raw": "perms=755"
+     }
+    ],
+    "line": 106
+   },
+   {
+    "kind": "file",
+    "target": "sbin/pci-server",
+    "attributes": [],
+    "line": 111
+   },
+   {
+    "kind": "file",
+    "target": "pci-tool",
+    "source": "usr/sbin/pci-tool",
+    "attributes": [],
+    "line": 112
+   },
+   {
+    "kind": "file",
+    "target": "sbin/io-sock",
+    "attributes": [],
+    "line": 113
+   },
+   {
+    "kind": "file",
+    "target": "sbin/ifconfig",
+    "attributes": [],
+    "line": 114
+   },
+   {
+    "kind": "file",
+    "target": "sbin/ping",
+    "attributes": [],
+    "line": 115
+   },
+   {
+    "kind": "file",
+    "target": "sbin/devb-ram",
+    "attributes": [],
+    "line": 116
+   },
+   {
+    "kind": "file",
+    "target": "sbin/mkqnx6fs",
+    "attributes": [],
+    "line": 117
+   },
+   {
+    "kind": "file",
+    "target": "sbin/chkqnx6fs",
+    "attributes": [],
+    "line": 118
+   },
+   {
+    "kind": "file",
+    "target": "bin/df",
+    "attributes": [],
+    "line": 119
+   },
+   {
+    "kind": "file",
+    "target": "random",
+    "source": "usr/sbin/random",
+    "attributes": [],
+    "line": 120
+   },
+   {
+    "kind": "file",
+    "target": "lib/dll/mods-pci.so",
+    "attributes": [],
+    "line": 121
+   },
+   {
+    "kind": "file",
+    "target": "lib/dll/mods-phy.so",
+    "attributes": [],
+    "line": 122
+   },
+   {
+    "kind": "file",
+    "target": "lib/dll/mods-fdt.so",
+    "attributes": [],
+    "line": 123
+   },
+   {
+    "kind": "file",
+    "target": "lib/dll/devs-vtnet_pci.so",
+    "attributes": [],
+    "line": 124
+   },
+   {
+    "kind": "file",
+    "target": "lib/dll/devs-vtnet_mmio.so",
+    "attributes": [],
+    "line": 125
+   },
+   {
+    "kind": "file",
+    "target": "usr/lib/libfdt.so.1",
+    "attributes": [],
+    "line": 126
+   },
+   {
+    "kind": "file",
+    "target": "usr/lib/libexpat.so.2",
+    "attributes": [],
+    "line": 127
+   },
+   {
+    "kind": "dir",
+    "target": "etc",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "dir",
+      "raw": "type=dir"
+     }
+    ],
+    "line": 133
+   },
+   {
+    "kind": "config",
+    "target": "etc/qcrypto.conf",
+    "attributes": [
+     {
+      "name": "perms",
+      "value": "444",
+      "raw": "perms=444"
+     }
+    ],
+    "line": 134,
+    "blockLines": [
+     "openssl-3 tags=*"
+    ]
+   },
+   {
+    "kind": "link",
+    "target": "/etc",
+    "source": "/proc/boot/etc",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 137
+   },
+   {
+    "kind": "file",
+    "target": "mnt",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "dir dperms=755",
+      "raw": "type=dir dperms=755"
+     }
+    ],
+    "line": 142
+   },
+   {
+    "kind": "file",
+    "target": "lib/libc.so.6",
+    "attributes": [],
+    "line": 147
+   },
+   {
+    "kind": "file",
+    "target": "usr/lib/ldqnx-64.so.2",
+    "attributes": [],
+    "line": 148
+   },
+   {
+    "kind": "file",
+    "target": "lib/libgcc_s.so.1",
+    "attributes": [],
+    "line": 149
+   },
+   {
+    "kind": "file",
+    "target": "lib/libm.so.3",
+    "attributes": [],
+    "line": 150
+   },
+   {
+    "kind": "file",
+    "target": "lib/libcam.so.2",
+    "attributes": [],
+    "line": 151
+   },
+   {
+    "kind": "file",
+    "target": "lib/dll/io-blk.so",
+    "attributes": [],
+    "line": 152
+   },
+   {
+    "kind": "file",
+    "target": "lib/dll/cam-disk.so",
+    "attributes": [],
+    "line": 153
+   },
+   {
+    "kind": "file",
+    "target": "lib/dll/fs-qnx6.so",
+    "attributes": [],
+    "line": 154
+   },
+   {
+    "kind": "file",
+    "target": "lib/dll/fs-dos.so",
+    "attributes": [],
+    "line": 155
+   },
+   {
+    "kind": "file",
+    "target": "lib/libslog2.so.1",
+    "attributes": [],
+    "line": 156
+   },
+   {
+    "kind": "link",
+    "target": "libslog2.so",
+    "source": "libslog2.so.1",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 157
+   },
+   {
+    "kind": "file",
+    "target": "usr/lib/libcrypto.so.3",
+    "attributes": [],
+    "line": 158
+   },
+   {
+    "kind": "file",
+    "target": "lib/libsocket.so.4",
+    "attributes": [],
+    "line": 159
+   },
+   {
+    "kind": "link",
+    "target": "libsocket.so",
+    "source": "libsocket.so.4",
+    "attributes": [
+     {
+      "name": "type",
+      "value": "link",
+      "raw": "type=link"
+     }
+    ],
+    "line": 160
+   },
+   {
+    "kind": "file",
+    "target": "usr/lib/libz.so.2",
+    "attributes": [],
+    "line": 161
+   },
+   {
+    "kind": "file",
+    "target": "lib/libslog2shim.so.1",
+    "attributes": [],
+    "line": 162
+   },
+   {
+    "kind": "file",
+    "target": "lib/libsecpol.so.1",
+    "attributes": [],
+    "line": 163
+   },
+   {
+    "kind": "file",
+    "target": "lib/libpci.so.3.0",
+    "attributes": [],
+    "line": 164
+   },
+   {
+    "kind": "file",
+    "target": "lib/libjson.so.1",
+    "attributes": [],
+    "line": 165
+   },
+   {
+    "kind": "file",
+    "target": "lib/libslog2parse.so.1",
+    "attributes": [],
+    "line": 166
+   },
+   {
+    "kind": "file",
+    "target": "lib/libjail.so.1",
+    "attributes": [],
+    "line": 167
+   },
+   {
+    "kind": "file",
+    "target": "lib/libfsnotify.so.1",
+    "attributes": [],
+    "line": 168
+   },
+   {
+    "kind": "file",
+    "target": "usr/lib/libqcrypto.so.1.0",
+    "attributes": [],
+    "line": 169
+   },
+   {
+    "kind": "file",
+    "target": "lib/dll/qcrypto-openssl-3.so",
+    "attributes": [],
+    "line": 170
+   },
+   {
+    "kind": "file",
+    "target": "lib/libqh.so.1",
+    "attributes": [],
+    "line": 171
+   },
+   {
+    "kind": "file",
+    "target": "lib/libregex.so.1",
+    "attributes": [],
+    "line": 172
+   },
+   {
+    "kind": "file",
+    "target": "lib/dll/fs-qtd.so",
+    "attributes": [],
+    "line": 173
+   }
+  ],
+  "searchPaths": [
+   "startup",
+   "../startup",
+   "..",
+   "/home/hatch/qnx800/target/qnx/aarch64le",
+   "/home/hatch/qnx800/target/qnx/aarch64le/boot/sys",
+   "/home/hatch/qnx800/target/qnx",
+   "."
+  ],
+  "includes": [],
+  "bootstrap": {
+   "kind": "bootstrap",
+   "target": ".bootstrap",
+   "attributes": [
+    {
+     "name": "image",
+     "value": "0x40200000",
+     "raw": "image=0x40200000"
+    },
+    {
+     "name": "virtual",
+     "value": "aarch64le,raw",
+     "raw": "virtual=aarch64le,raw"
+    }
+   ],
+   "line": 26,
+   "blockLines": [
+    "    startup-qemu-virt",
+    "    PATH=/proc/boot:/system/bin",
+    "    LD_LIBRARY_PATH=/proc/boot:/system/lib:/system/lib/dll",
+    "    [+keeplinked] LDQNX=/proc/boot/ldqnx-64.so.2 procnto-smp-instr -mr"
+   ]
+  },
+  "script": {
+   "kind": "script",
+   "target": "startup-script",
+   "attributes": [
+    {
+     "name": "+script",
+     "value": true,
+     "raw": "+script"
+    }
+   ],
+   "line": 33,
+   "blockLines": [
+    "    TERM=qansi",
+    "    display_msg \"=== ImageLens aarch64: kernel up ===\"",
+    "    devc-serpl011 -F 0x9000000,33 &",
+    "    waitfor /dev/ser1 10",
+    "    reopen /dev/ser1",
+    "    display_msg \"=== serial console up, starting ksh ===\"",
+    "    slogger2 &",
+    "    fsevmgr &",
+    "    display_msg \"=== A16 net9-mmio: mods-fdt + vtnet_mmio probe + rw-mount probes ===\"",
+    "    mount -uo noexec /dev/shmem",
+    "    pipe &",
+    "    waitfor /dev/pipe 5",
+    "    random &",
+    "    waitfor /dev/random 5",
+    "    pci-server &",
+    "    sleep 2",
+    "    io-sock -m fdt -d vtnet_mmio &",
+    "    sleep 3",
+    "    ksh /proc/boot/a16-test9.sh",
+    "    ksh /proc/boot/a20-test-storage.sh",
+    "    ls /proc/boot",
+    "    pidin",
+    "    imagelens-collector --once",
+    "    # Timer self-test (10 Dec 2026 fix): sleep + mount used to hang",
+    "    # forever here (timer IRQ 27 never delivered — GICC was never",
+    "    # enabled). If this line prints, the generic timer ticks.",
+    "    display_msg \"=== timer test: sleep 2 (expect TIMER-TEST-AFTER) ===\"",
+    "    sleep 2",
+    "    display_msg \"=== TIMER-TEST-AFTER (sleep returned) ===\"",
+    "    mount -uo noexec /dev/shmem",
+    "    display_msg \"=== TIMER-TEST-MOUNT-DONE ===\"",
+    "    ksh"
+   ]
+  },
+  "warnings": []
+ },
+ "analysisBuildOnly": {
+  "nodes": [
+   {
+    "path": "/bin/sh",
+    "name": "sh",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "toybox",
+    "name": "toybox",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "cat",
+    "name": "cat",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "chmod",
+    "name": "chmod",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "dd",
+    "name": "dd",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "echo",
+    "name": "echo",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "ln",
+    "name": "ln",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "ls",
+    "name": "ls",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "rm",
+    "name": "rm",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "grep",
+    "name": "grep",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "sleep",
+    "name": "sleep",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "mkdir",
+    "name": "mkdir",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "bin/pidin",
+    "name": "pidin",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "bin/mount",
+    "name": "mount",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "bin/umount",
+    "name": "umount",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "usr/bin/getconf",
+    "name": "getconf",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "setconf",
+    "name": "setconf",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "sbin/rtc",
+    "name": "rtc",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "bin/setfacl",
+    "name": "setfacl",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "bin/ksh",
+    "name": "ksh",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "sbin/devc-serpl011",
+    "name": "devc-serpl011",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "bin/slog2info",
+    "name": "slog2info",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "bin/slogger2",
+    "name": "slogger2",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "sbin/fsevmgr",
+    "name": "fsevmgr",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "sbin/pipe",
+    "name": "pipe",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "imagelens-collector",
+    "name": "imagelens-collector",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "a16-test9.sh",
+    "name": "a16-test9.sh",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "a20-test-storage.sh",
+    "name": "a20-test-storage.sh",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "sbin/pci-server",
+    "name": "pci-server",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "pci-tool",
+    "name": "pci-tool",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "sbin/io-sock",
+    "name": "io-sock",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "sbin/ifconfig",
+    "name": "ifconfig",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "sbin/ping",
+    "name": "ping",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "sbin/devb-ram",
+    "name": "devb-ram",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "sbin/mkqnx6fs",
+    "name": "mkqnx6fs",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "sbin/chkqnx6fs",
+    "name": "chkqnx6fs",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "bin/df",
+    "name": "df",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "random",
+    "name": "random",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/dll/mods-pci.so",
+    "name": "mods-pci.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/dll/mods-phy.so",
+    "name": "mods-phy.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/dll/mods-fdt.so",
+    "name": "mods-fdt.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/dll/devs-vtnet_pci.so",
+    "name": "devs-vtnet_pci.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/dll/devs-vtnet_mmio.so",
+    "name": "devs-vtnet_mmio.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "usr/lib/libfdt.so.1",
+    "name": "libfdt.so.1",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "usr/lib/libexpat.so.2",
+    "name": "libexpat.so.2",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "/etc",
+    "name": "etc",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "mnt",
+    "name": "mnt",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libc.so.6",
+    "name": "libc.so.6",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "usr/lib/ldqnx-64.so.2",
+    "name": "ldqnx-64.so.2",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libgcc_s.so.1",
+    "name": "libgcc_s.so.1",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libm.so.3",
+    "name": "libm.so.3",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libcam.so.2",
+    "name": "libcam.so.2",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/dll/io-blk.so",
+    "name": "io-blk.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/dll/cam-disk.so",
+    "name": "cam-disk.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/dll/fs-qnx6.so",
+    "name": "fs-qnx6.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/dll/fs-dos.so",
+    "name": "fs-dos.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libslog2.so.1",
+    "name": "libslog2.so.1",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "libslog2.so",
+    "name": "libslog2.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "usr/lib/libcrypto.so.3",
+    "name": "libcrypto.so.3",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libsocket.so.4",
+    "name": "libsocket.so.4",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "libsocket.so",
+    "name": "libsocket.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "usr/lib/libz.so.2",
+    "name": "libz.so.2",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libslog2shim.so.1",
+    "name": "libslog2shim.so.1",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libsecpol.so.1",
+    "name": "libsecpol.so.1",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libpci.so.3.0",
+    "name": "libpci.so.3.0",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libjson.so.1",
+    "name": "libjson.so.1",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libslog2parse.so.1",
+    "name": "libslog2parse.so.1",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libjail.so.1",
+    "name": "libjail.so.1",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libfsnotify.so.1",
+    "name": "libfsnotify.so.1",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "usr/lib/libqcrypto.so.1.0",
+    "name": "libqcrypto.so.1.0",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/dll/qcrypto-openssl-3.so",
+    "name": "qcrypto-openssl-3.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libqh.so.1",
+    "name": "libqh.so.1",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libregex.so.1",
+    "name": "libregex.so.1",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/dll/fs-qtd.so",
+    "name": "fs-qtd.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   }
+  ],
+  "edges": [],
+  "missingLibraries": [],
+  "totalSize": 0,
+  "fileCount": 74
+ },
+ "analysisWithElfs": {
+  "nodes": [
+   {
+    "path": "/bin/sh",
+    "name": "sh",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "toybox",
+    "name": "toybox",
+    "size": 444312,
+    "closureSize": 2350952,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libfsnotify.so.1",
+      "libsecpol.so.1",
+      "libm.so.3",
+      "libz.so.2",
+      "libc.so.6"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "cat",
+    "name": "cat",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "chmod",
+    "name": "chmod",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "dd",
+    "name": "dd",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "echo",
+    "name": "echo",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "ln",
+    "name": "ln",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "ls",
+    "name": "ls",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "rm",
+    "name": "rm",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "grep",
+    "name": "grep",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "sleep",
+    "name": "sleep",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "mkdir",
+    "name": "mkdir",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "bin/pidin",
+    "name": "pidin",
+    "size": 117552,
+    "closureSize": 1528800,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "bin/mount",
+    "name": "mount",
+    "size": 25200,
+    "closureSize": 1436448,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "bin/umount",
+    "name": "umount",
+    "size": 9240,
+    "closureSize": 1420488,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "usr/bin/getconf",
+    "name": "getconf",
+    "size": 39888,
+    "closureSize": 1451136,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "setconf",
+    "name": "setconf",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "sbin/rtc",
+    "name": "rtc",
+    "size": 81696,
+    "closureSize": 1492944,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "bin/setfacl",
+    "name": "setfacl",
+    "size": 20392,
+    "closureSize": 1431640,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "bin/ksh",
+    "name": "ksh",
+    "size": 292072,
+    "closureSize": 1703320,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "sbin/devc-serpl011",
+    "name": "devc-serpl011",
+    "size": 86840,
+    "closureSize": 1525696,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libsecpol.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "bin/slog2info",
+    "name": "slog2info",
+    "size": 35584,
+    "closureSize": 1489200,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libslog2parse.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "bin/slogger2",
+    "name": "slogger2",
+    "size": 93776,
+    "closureSize": 1560848,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libslog2.so.1",
+      "libsecpol.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "sbin/fsevmgr",
+    "name": "fsevmgr",
+    "size": 36664,
+    "closureSize": 1662008,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libfsnotify.so.1",
+      "libqh.so.1",
+      "libslog2.so.1",
+      "libsecpol.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "sbin/pipe",
+    "name": "pipe",
+    "size": 34984,
+    "closureSize": 1473840,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libsecpol.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "imagelens-collector",
+    "name": "imagelens-collector",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "a16-test9.sh",
+    "name": "a16-test9.sh",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "a20-test-storage.sh",
+    "name": "a20-test-storage.sh",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "sbin/pci-server",
+    "name": "pci-server",
+    "size": 210840,
+    "closureSize": 1858400,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libpci.so.3.0",
+      "libsecpol.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "pci-tool",
+    "name": "pci-tool",
+    "size": 5016976,
+    "closureSize": 6636928,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libpci.so.3.0",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "sbin/io-sock",
+    "name": "io-sock",
+    "size": 5483760,
+    "closureSize": 7447760,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libsocket.so.4",
+      "libslog2.so.1",
+      "libsecpol.so.1",
+      "libqcrypto.so.1.0",
+      "libz.so.2",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "sbin/ifconfig",
+    "name": "ifconfig",
+    "size": 445360,
+    "closureSize": 2699064,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libsocket.so.4",
+      "libexpat.so.2",
+      "libm.so.3",
+      "libjail.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "sbin/ping",
+    "name": "ping",
+    "size": 114344,
+    "closureSize": 2229368,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libsocket.so.4",
+      "libm.so.3",
+      "libqcrypto.so.1.0",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "sbin/devb-ram",
+    "name": "devb-ram",
+    "size": 27592,
+    "closureSize": 1614912,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libsecpol.so.1",
+      "libslog2.so.1",
+      "libcam.so.2",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "sbin/mkqnx6fs",
+    "name": "mkqnx6fs",
+    "size": 83384,
+    "closureSize": 1494632,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "sbin/chkqnx6fs",
+    "name": "chkqnx6fs",
+    "size": 50032,
+    "closureSize": 1461280,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "bin/df",
+    "name": "df",
+    "size": 18744,
+    "closureSize": 1429992,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "random",
+    "name": "random",
+    "size": 54872,
+    "closureSize": 1673200,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libqcrypto.so.1.0",
+      "libsecpol.so.1",
+      "libqh.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/dll/mods-pci.so",
+    "name": "mods-pci.so",
+    "size": 186840,
+    "closureSize": 1806792,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libpci.so.3.0",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "mods-pci.so",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/dll/mods-phy.so",
+    "name": "mods-phy.so",
+    "size": 168384,
+    "closureSize": 1579632,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "mods-phy.so",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/dll/mods-fdt.so",
+    "name": "mods-fdt.so",
+    "size": 117528,
+    "closureSize": 1561536,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libfdt.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "mods-fdt.so",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/dll/devs-vtnet_pci.so",
+    "name": "devs-vtnet_pci.so",
+    "size": 137936,
+    "closureSize": 1549184,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "devs-vtnet_pci.so",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/dll/devs-vtnet_mmio.so",
+    "name": "devs-vtnet_mmio.so",
+    "size": 120984,
+    "closureSize": 1532232,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "devs-vtnet_mmio.so",
+     "type": 3
+    }
+   },
+   {
+    "path": "usr/lib/libfdt.so.1",
+    "name": "libfdt.so.1",
+    "size": 32760,
+    "closureSize": 1444008,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libfdt.so.1",
+     "type": 3
+    }
+   },
+   {
+    "path": "usr/lib/libexpat.so.2",
+    "name": "libexpat.so.2",
+    "size": 194024,
+    "closureSize": 1898280,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libm.so.3",
+      "libc.so.6"
+     ],
+     "soname": "libexpat.so.2",
+     "type": 3
+    }
+   },
+   {
+    "path": "/etc",
+    "name": "etc",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "mnt",
+    "name": "mnt",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "file"
+   },
+   {
+    "path": "lib/libc.so.6",
+    "name": "libc.so.6",
+    "size": 970728,
+    "closureSize": 1411248,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libgcc_s.so.1"
+     ],
+     "soname": "libc.so.6",
+     "type": 3
+    }
+   },
+   {
+    "path": "usr/lib/ldqnx-64.so.2",
+    "name": "ldqnx-64.so.2",
+    "size": 311104,
+    "closureSize": 311104,
+    "kind": "file",
+    "elf": {
+     "needed": [],
+     "soname": "ldqnx-64.so.2",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/libgcc_s.so.1",
+    "name": "libgcc_s.so.1",
+    "size": 440520,
+    "closureSize": 1411248,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6"
+     ],
+     "soname": "libgcc_s.so.1",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/libm.so.3",
+    "name": "libm.so.3",
+    "size": 293008,
+    "closureSize": 1704256,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libm.so.3",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/libcam.so.2",
+    "name": "libcam.so.2",
+    "size": 120248,
+    "closureSize": 1587320,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libsecpol.so.1",
+      "libslog2.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libcam.so.2",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/dll/io-blk.so",
+    "name": "io-blk.so",
+    "size": 339136,
+    "closureSize": 1810784,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libfsnotify.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "io-blk.so",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/dll/cam-disk.so",
+    "name": "cam-disk.so",
+    "size": 23992,
+    "closureSize": 1611312,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libcam.so.2",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "cam-disk.so",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/dll/fs-qnx6.so",
+    "name": "fs-qnx6.so",
+    "size": 250456,
+    "closureSize": 1661704,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "fs-qnx6.so",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/dll/fs-dos.so",
+    "name": "fs-dos.so",
+    "size": 109576,
+    "closureSize": 1520824,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "fs-dos.so",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/libslog2.so.1",
+    "name": "libslog2.so.1",
+    "size": 28216,
+    "closureSize": 1439464,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libslog2.so.1",
+     "type": 3
+    }
+   },
+   {
+    "path": "libslog2.so",
+    "name": "libslog2.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "usr/lib/libcrypto.so.3",
+    "name": "libcrypto.so.3",
+    "size": 5000216,
+    "closureSize": 6740632,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libsocket.so.4",
+      "libc.so.6"
+     ],
+     "soname": "libcrypto.so.3",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/libsocket.so.4",
+    "name": "libsocket.so.4",
+    "size": 329168,
+    "closureSize": 1740416,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libsocket.so.4",
+     "type": 3
+    }
+   },
+   {
+    "path": "libsocket.so",
+    "name": "libsocket.so",
+    "size": 0,
+    "closureSize": 0,
+    "kind": "link"
+   },
+   {
+    "path": "usr/lib/libz.so.2",
+    "name": "libz.so.2",
+    "size": 114376,
+    "closureSize": 1525624,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libz.so.2",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/libslog2shim.so.1",
+    "name": "libslog2shim.so.1",
+    "size": 18296,
+    "closureSize": 1429544,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libslog2shim.so.1",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/libsecpol.so.1",
+    "name": "libsecpol.so.1",
+    "size": 27608,
+    "closureSize": 1438856,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libsecpol.so.1",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/libpci.so.3.0",
+    "name": "libpci.so.3.0",
+    "size": 208704,
+    "closureSize": 1619952,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libpci.so.3.0",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/libjson.so.1",
+    "name": "libjson.so.1",
+    "size": 52024,
+    "closureSize": 1463272,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libjson.so.1",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/libslog2parse.so.1",
+    "name": "libslog2parse.so.1",
+    "size": 42368,
+    "closureSize": 1453616,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libslog2parse.so.1",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/libjail.so.1",
+    "name": "libjail.so.1",
+    "size": 26256,
+    "closureSize": 1437504,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libjail.so.1",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/libfsnotify.so.1",
+    "name": "libfsnotify.so.1",
+    "size": 60400,
+    "closureSize": 1471648,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libfsnotify.so.1",
+     "type": 3
+    }
+   },
+   {
+    "path": "usr/lib/libqcrypto.so.1.0",
+    "name": "libqcrypto.so.1.0",
+    "size": 53384,
+    "closureSize": 1492848,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libslog2.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libqcrypto.so.1.0",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/dll/qcrypto-openssl-3.so",
+    "name": "qcrypto-openssl-3.so",
+    "size": 104208,
+    "closureSize": 6926440,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libcrypto.so.3",
+      "libqcrypto.so.1.0",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "qcrypto-openssl-3.so",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/libqh.so.1",
+    "name": "libqh.so.1",
+    "size": 97872,
+    "closureSize": 1537336,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libslog2.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libqh.so.1",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/libregex.so.1",
+    "name": "libregex.so.1",
+    "size": 71024,
+    "closureSize": 1482272,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "libregex.so.1",
+     "type": 3
+    }
+   },
+   {
+    "path": "lib/dll/fs-qtd.so",
+    "name": "fs-qtd.so",
+    "size": 59328,
+    "closureSize": 1612576,
+    "kind": "file",
+    "elf": {
+     "needed": [
+      "libqcrypto.so.1.0",
+      "libslog2.so.1",
+      "libfsnotify.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1"
+     ],
+     "soname": "fs-qtd.so",
+     "type": 3
+    }
+   }
+  ],
+  "edges": [
+   {
+    "from": "toybox",
+    "to": "lib/libfsnotify.so.1"
+   },
+   {
+    "from": "toybox",
+    "to": "lib/libsecpol.so.1"
+   },
+   {
+    "from": "toybox",
+    "to": "lib/libm.so.3"
+   },
+   {
+    "from": "toybox",
+    "to": "usr/lib/libz.so.2"
+   },
+   {
+    "from": "toybox",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "bin/pidin",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "bin/pidin",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "bin/mount",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "bin/mount",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "bin/umount",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "bin/umount",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "usr/bin/getconf",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "usr/bin/getconf",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "sbin/rtc",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "sbin/rtc",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "bin/setfacl",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "bin/setfacl",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "bin/ksh",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "bin/ksh",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "sbin/devc-serpl011",
+    "to": "lib/libsecpol.so.1"
+   },
+   {
+    "from": "sbin/devc-serpl011",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "sbin/devc-serpl011",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "bin/slog2info",
+    "to": "lib/libslog2parse.so.1"
+   },
+   {
+    "from": "bin/slog2info",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "bin/slog2info",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "bin/slogger2",
+    "to": "lib/libslog2.so.1"
+   },
+   {
+    "from": "bin/slogger2",
+    "to": "lib/libsecpol.so.1"
+   },
+   {
+    "from": "bin/slogger2",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "bin/slogger2",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "sbin/fsevmgr",
+    "to": "lib/libfsnotify.so.1"
+   },
+   {
+    "from": "sbin/fsevmgr",
+    "to": "lib/libqh.so.1"
+   },
+   {
+    "from": "sbin/fsevmgr",
+    "to": "lib/libslog2.so.1"
+   },
+   {
+    "from": "sbin/fsevmgr",
+    "to": "lib/libsecpol.so.1"
+   },
+   {
+    "from": "sbin/fsevmgr",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "sbin/fsevmgr",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "sbin/pipe",
+    "to": "lib/libsecpol.so.1"
+   },
+   {
+    "from": "sbin/pipe",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "sbin/pipe",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "sbin/pci-server",
+    "to": "lib/libpci.so.3.0"
+   },
+   {
+    "from": "sbin/pci-server",
+    "to": "lib/libsecpol.so.1"
+   },
+   {
+    "from": "sbin/pci-server",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "sbin/pci-server",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "pci-tool",
+    "to": "lib/libpci.so.3.0"
+   },
+   {
+    "from": "pci-tool",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "pci-tool",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "sbin/io-sock",
+    "to": "lib/libsocket.so.4"
+   },
+   {
+    "from": "sbin/io-sock",
+    "to": "lib/libslog2.so.1"
+   },
+   {
+    "from": "sbin/io-sock",
+    "to": "lib/libsecpol.so.1"
+   },
+   {
+    "from": "sbin/io-sock",
+    "to": "usr/lib/libqcrypto.so.1.0"
+   },
+   {
+    "from": "sbin/io-sock",
+    "to": "usr/lib/libz.so.2"
+   },
+   {
+    "from": "sbin/io-sock",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "sbin/io-sock",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "sbin/ifconfig",
+    "to": "lib/libsocket.so.4"
+   },
+   {
+    "from": "sbin/ifconfig",
+    "to": "usr/lib/libexpat.so.2"
+   },
+   {
+    "from": "sbin/ifconfig",
+    "to": "lib/libm.so.3"
+   },
+   {
+    "from": "sbin/ifconfig",
+    "to": "lib/libjail.so.1"
+   },
+   {
+    "from": "sbin/ifconfig",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "sbin/ifconfig",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "sbin/ping",
+    "to": "lib/libsocket.so.4"
+   },
+   {
+    "from": "sbin/ping",
+    "to": "lib/libm.so.3"
+   },
+   {
+    "from": "sbin/ping",
+    "to": "usr/lib/libqcrypto.so.1.0"
+   },
+   {
+    "from": "sbin/ping",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "sbin/ping",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "sbin/devb-ram",
+    "to": "lib/libsecpol.so.1"
+   },
+   {
+    "from": "sbin/devb-ram",
+    "to": "lib/libslog2.so.1"
+   },
+   {
+    "from": "sbin/devb-ram",
+    "to": "lib/libcam.so.2"
+   },
+   {
+    "from": "sbin/devb-ram",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "sbin/devb-ram",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "sbin/mkqnx6fs",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "sbin/mkqnx6fs",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "sbin/chkqnx6fs",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "sbin/chkqnx6fs",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "bin/df",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "bin/df",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "random",
+    "to": "usr/lib/libqcrypto.so.1.0"
+   },
+   {
+    "from": "random",
+    "to": "lib/libsecpol.so.1"
+   },
+   {
+    "from": "random",
+    "to": "lib/libqh.so.1"
+   },
+   {
+    "from": "random",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "random",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/dll/mods-pci.so",
+    "to": "lib/libpci.so.3.0"
+   },
+   {
+    "from": "lib/dll/mods-pci.so",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/dll/mods-pci.so",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/dll/mods-phy.so",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/dll/mods-phy.so",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/dll/mods-fdt.so",
+    "to": "usr/lib/libfdt.so.1"
+   },
+   {
+    "from": "lib/dll/mods-fdt.so",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/dll/mods-fdt.so",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/dll/devs-vtnet_pci.so",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/dll/devs-vtnet_pci.so",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/dll/devs-vtnet_mmio.so",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/dll/devs-vtnet_mmio.so",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "usr/lib/libfdt.so.1",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "usr/lib/libfdt.so.1",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "usr/lib/libexpat.so.2",
+    "to": "lib/libm.so.3"
+   },
+   {
+    "from": "usr/lib/libexpat.so.2",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libc.so.6",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/libgcc_s.so.1",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libm.so.3",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libm.so.3",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/libcam.so.2",
+    "to": "lib/libsecpol.so.1"
+   },
+   {
+    "from": "lib/libcam.so.2",
+    "to": "lib/libslog2.so.1"
+   },
+   {
+    "from": "lib/libcam.so.2",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libcam.so.2",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/dll/io-blk.so",
+    "to": "lib/libfsnotify.so.1"
+   },
+   {
+    "from": "lib/dll/io-blk.so",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/dll/io-blk.so",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/dll/cam-disk.so",
+    "to": "lib/libcam.so.2"
+   },
+   {
+    "from": "lib/dll/cam-disk.so",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/dll/cam-disk.so",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/dll/fs-qnx6.so",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/dll/fs-qnx6.so",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/dll/fs-dos.so",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/dll/fs-dos.so",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/libslog2.so.1",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libslog2.so.1",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "usr/lib/libcrypto.so.3",
+    "to": "lib/libsocket.so.4"
+   },
+   {
+    "from": "usr/lib/libcrypto.so.3",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libsocket.so.4",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libsocket.so.4",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "usr/lib/libz.so.2",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "usr/lib/libz.so.2",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/libslog2shim.so.1",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libslog2shim.so.1",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/libsecpol.so.1",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libsecpol.so.1",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/libpci.so.3.0",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libpci.so.3.0",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/libjson.so.1",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libjson.so.1",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/libslog2parse.so.1",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libslog2parse.so.1",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/libjail.so.1",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libjail.so.1",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/libfsnotify.so.1",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libfsnotify.so.1",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "usr/lib/libqcrypto.so.1.0",
+    "to": "lib/libslog2.so.1"
+   },
+   {
+    "from": "usr/lib/libqcrypto.so.1.0",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "usr/lib/libqcrypto.so.1.0",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/dll/qcrypto-openssl-3.so",
+    "to": "usr/lib/libcrypto.so.3"
+   },
+   {
+    "from": "lib/dll/qcrypto-openssl-3.so",
+    "to": "usr/lib/libqcrypto.so.1.0"
+   },
+   {
+    "from": "lib/dll/qcrypto-openssl-3.so",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/dll/qcrypto-openssl-3.so",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/libqh.so.1",
+    "to": "lib/libslog2.so.1"
+   },
+   {
+    "from": "lib/libqh.so.1",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libqh.so.1",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/libregex.so.1",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/libregex.so.1",
+    "to": "lib/libgcc_s.so.1"
+   },
+   {
+    "from": "lib/dll/fs-qtd.so",
+    "to": "usr/lib/libqcrypto.so.1.0"
+   },
+   {
+    "from": "lib/dll/fs-qtd.so",
+    "to": "lib/libslog2.so.1"
+   },
+   {
+    "from": "lib/dll/fs-qtd.so",
+    "to": "lib/libfsnotify.so.1"
+   },
+   {
+    "from": "lib/dll/fs-qtd.so",
+    "to": "lib/libc.so.6"
+   },
+   {
+    "from": "lib/dll/fs-qtd.so",
+    "to": "lib/libgcc_s.so.1"
+   }
+  ],
+  "missingLibraries": [],
+  "totalSize": 22934776,
+  "fileCount": 74
+ },
+ "isNetMmioReal": true
+}

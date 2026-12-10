@@ -82,6 +82,8 @@ export interface SampleImageDataset {
   isAarch64Real?: boolean;
   /** True for the complex application-heavy real-image dataset (measured QEMU boot, 10 Dec 2026). */
   isComplexReal?: boolean;
+  /** True for the aarch64 net-mmio real-image dataset (networked + storage, A19/A20, measured QEMU virt boots 10–11 Dec 2026). */
+  isNetMmioReal?: boolean;
 }
 
 export interface Gate1DeadRow {
@@ -285,6 +287,38 @@ export interface ComplexDiffData {
   };
   derivation: string;
   disclosure: string;
+}
+
+/** Static-vs-runtime diff for the aarch64 net-mmio image (networked + storage,
+ * A19/A20, QEMU virt boots 10–11 Dec 2026). Same shape as Aarch64DiffData plus
+ * the A19 network proof, the A20 storage proof and the NEON-free startup proof.
+ * Percentages are DERIVED by loader.ts from the byte counts, never trusted
+ * from the stored fields (same pattern as getAarch64Diff). */
+export interface NetMmioDiffData extends Aarch64DiffData {
+  network: {
+    interface: string;
+    driver: string;
+    ether: string;
+    address: string;
+    pingTarget: string;
+    pingTransmitted: number;
+    pingReceived: number;
+    pingLossPct: number;
+  };
+  storage: {
+    method: string;
+    controlDefaultMountExit: number;
+    mountRwSyncOptExit: number;
+    writeSyncOptExit: number;
+    remountExit: number;
+    readbackExit: number;
+    readbackContent: string;
+  };
+  startup: {
+    neonFree: boolean;
+    neonUsesInBoardO: number;
+    flag: string;
+  };
 }
 
 export interface Gate1SnapshotObject {
