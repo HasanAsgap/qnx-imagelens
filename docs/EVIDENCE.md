@@ -88,37 +88,51 @@ tree; see § "A21 commit history").
   `e4e303d`) is superseded (bundle grew +45,516 B — the net-mmio dataset
   JSON + the NetMmioDiffPanel).
 
-## Demo video v6.1 (file verification)
+## Demo video v6.2 (file verification)
 
-- YouTube (public, 2:55): `https://www.youtube.com/watch?v=1MCdP1LEZEo`
-  — live since 10 Dec 2026 (A17 polish of v6: scrubbed Run 4 / Gate 1
-  headers, valid CycloneDX JSON clip, real Boot Latency panel screenshot,
-  uncropped Dependency Graph).
-- File: `~/workspace/goals/qnx-global-hackathon/files/qnx-imagelens-demo-v6.1.mp4`,
-  1280×720 h264+AAC, 6,627,561 B, 175.064 s.
+- YouTube (public, 2:53): `https://www.youtube.com/watch?v=XTIHQa0Tv6Q`
+  — "QNX ImageLens — live demo v6.2 for QNX Global Hackathon", live since
+  11 Dec 2026 (A21 re-render: CLI optimize/diff/transient re-captured
+  from HEAD `1d8bce3`, 4-pill workbench incl. net-mmio, net-mmio stills
+  labelled as stills, end card current).
+- File: `~/workspace/goals/qnx-global-hackathon/files/qnx-imagelens-demo-v6.2.mp4`,
+  1280×720 h264+AAC, 3,877,226 B, 173.093 s.
 - sha256:
-  `b289f29d6068e62cfe93f7df92926fb119d930bb697ddac1d1cfc072fdfbc884`
+  `4cc294dfebbb723460532db1f960c89399b32fb6d3c51bb183aa6e1494a4b54b`
   (verified: `ffprobe` + `sha256sum` + end-card frame reading
-  "188 tests pass · HEAD 7a1b040a · CI green").
-- "CI green" on the end card is the commit `7a1b040a` run: CI
-  [48565290879](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48565290879)
+  "214 tests pass · HEAD 1d8bce3 · CI green").
+- "CI green" on the end card is the commit `1d8bce3` run: CI
+  [48613289348](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48613289348)
   + Test Action
-  [48565291645](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48565291645),
+  [48613289425](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48613289425),
   both green.
-- Note (A21): the video's end card reads "188 tests pass · HEAD 7a1b040a"
-  — true when the video was rendered at A17, now four rounds behind the
-  current code (214/214 at `1d8bce3`). The video is NOT re-rendered in
-  A21; whether a v6.2 re-render is needed is a parent decision (the
-  workbench now shows the complex-image dataset, which the video's
-  complex segment already describes; the aarch64 network segment
-  predates the MMIO fix — the video shows the diskless/no-network
-  aarch64 state, and the net-mmio dataset is now the 4th workbench pill
-  (A21), evidence in `docs/evidence/aarch64-net-mmio/`; the video does
-  NOT show storage at all — RW failing EROFS was the A19 state, FIXED
-  in A20 via `sync=optional`, and the fix evidence is in the same
-  directory). CORRECTION (A21): an earlier draft of this note wrongly
-  said "the video shows storage RW failing EROFS" — that sentence was
-  false and is replaced by the corrected sentence above.
+- Frame verification (read directly from the rendered file): t=60
+  optimize 4.16% HEAD `1d8bce3`; t=124 diff complex 33.21%; t=130
+  33.21% + 29.07% together; t=150/158 transient 4.16% + CycloneDX 1.6
+  valid; t=112/117 net-mmio stills labelled "stills, not live footage"
+  (`vtnet0`, ping 2/2, 0.0% loss, `MOUNT/WRITE/READBACK-EXIT:0`,
+  `imagelens-a20-syncopt`); t=41 pill 4 net-mmio LIVE; t=170 end card
+  "214 tests pass · HEAD 1d8bce3 · CI green". No frame shows 4.2% /
+  33.2% / 29.1% / 188 tests / `bab67c57` / `7a1b040a` / 209/209 /
+  "diskless with no network stack" — the A20 contradictions are fixed.
+  Honest deviations: the 33.21% line appears at ~t=122.4 (not t=120);
+  narration s8 trimmed 95→81 words; "thirty-three point two one" is
+  by construction from verbatim TTS text (no independent ASR in the
+  VM); the net-mmio panel shows both 803,408 B (dead-safe sum) and
+  673,324 B (IFS delta) with different roles.
+- Note (A22): this section replaces the v6.1 section. The A21 note
+  that "the video is NOT re-rendered in A21" was written before the
+  v6.2 render finished; v6.2 WAS rendered and uploaded in A21
+  (11 Dec 2026, 02:13–02:15 WIB) and the live Devpost video URL was
+  updated to it the same morning. CORRECTION (A21, kept): an earlier
+  draft of the v6.1 note wrongly said "the video shows storage RW
+  failing EROFS" — that sentence was false; the video shows no storage
+  at all — RW failing EROFS was the A19 state, FIXED in A20 via
+  `sync=optional`, evidence in `docs/evidence/aarch64-net-mmio/`.
+- Previous video v6.1: `https://www.youtube.com/watch?v=1MCdP1LEZEo`
+  (superseded 11 Dec 2026; file sha256
+  `b289f29d6068e62cfe93f7df92926fb119d930bb697ddac1d1cfc072fdfbc884`,
+  end card "188 tests pass · HEAD 7a1b040a · CI green").
 - Previous video v6: `https://www.youtube.com/watch?v=imr-5OxbRnM`
   (superseded 10 Dec 2026; file sha256
   `c25dbf686a1718ec7aefc229d8e3f8b9922f08d8a5977599bbc7eae5f8c6cb9f`,
@@ -497,9 +511,10 @@ tree; see § "A21 commit history").
   No security notice execution-risk during A21 core work.
 - Not in A21: pci-server (still dead — no `pci_hw-*.so` aarch64 module
   in SDP 8.0; the net-mmio dataset description confirms it), npm
-  publish (blocked on NPM_TOKEN, carried from A20), video v6.2
-  re-render (parent decision — see video note above), PR #105
-  follow-up (unposted).
+  publish (blocked on NPM_TOKEN, carried from A20), PR #105
+  follow-up (unposted). CORRECTION (A22): the first draft of this
+  history listed "video v6.2 re-render" as not in A21 — wrong; v6.2
+  WAS rendered + uploaded in A21 (see video note above).
 
 ## A20 commit history (11 Des 2026)
 
