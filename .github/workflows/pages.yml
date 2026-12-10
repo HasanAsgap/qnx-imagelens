@@ -50,6 +50,17 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
+      # A17 (10 Dec 2026): deploy-pages@v4 queries the artifact list
+      # ~0.3 s after the upload finalizes, but the listing API lags
+      # behind the upload (3 consecutive runs failed with "Found 0
+      # artifact(s)" although the upload succeeded — artifact ID
+      # 16414840431, 91,057 B — and the artifact IS visible via the API
+      # minutes later). Wait for the metadata to propagate before
+      # deploying. A re-run of failed jobs is NOT a fix: it uploads a
+      # second artifact and deploy-pages then fails with "Multiple
+      # artifacts ... count is 2".
+      - name: Wait for artifact metadata propagation
+        run: sleep 60
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
