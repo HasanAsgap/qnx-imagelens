@@ -33,7 +33,8 @@ export const Aarch64DiffPanel: React.FC = () => {
             <code>{diff.snapshot.errors} errors</code>). Optimized variant removes{" "}
             <code>{diff.safe.count} libraries</code> —{" "}
             <code>{formatBytes(diff.safe.bytesUncompressed)}</code> ({diff.safe.pctOfIfs}% of the
-            IFS).
+            IFS — {diff.safe.bytesUncompressed.toLocaleString()} /{" "}
+            {diff.image.bytes.toLocaleString()} B).
           </p>
         </div>
       </div>
@@ -43,7 +44,7 @@ export const Aarch64DiffPanel: React.FC = () => {
           <span className="kpi-label">Shipped: Libraries Removed</span>
           <strong className="kpi-value mono">{diff.safe.count}</strong>
           <span className="kpi-sub">
-            {formatBytes(diff.safe.bytesUncompressed)} ({diff.safe.pctOfIfs}%) — the headline result
+            {formatBytes(diff.safe.bytesUncompressed)} ({diff.safe.pctOfIfs}% of IFS) — the headline result
           </span>
         </div>
         <div className="kpi-card kpi-danger">

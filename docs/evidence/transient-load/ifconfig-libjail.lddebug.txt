@@ -1,0 +1,18 @@
+=== ifconfig libjail strings:
+jail_errmsg
+jail_getid
+libjail.so.1
+     vnet jail
+             Move the interface to the jail(8), specified by name or JID.  If
+             the jail has a virtual network stack, the interface will disap-
+             pear from the current environment and become visible to the jail.
+     -vnet jail
+=== LD_DEBUG=libs ifconfig (no args, read-only):
+libs: load_object: attempt load of libjail.so.1
+libs: find_file:2180: name=libjail.so.1 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libjail.so.1 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libjail.so.1
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libjail.so.1: file opened
+libs: searchpath:2139:/proc/boot/libjail.so.1: success
+=== sockstat libjail strings:
+libjail.so.1

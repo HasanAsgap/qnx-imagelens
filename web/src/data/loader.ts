@@ -93,7 +93,22 @@ export function getGate1Diff(): Gate1DiffData {
 }
 
 export function getAarch64Diff(): Aarch64DiffData {
-  return aarch64Diff;
+  // Percentages are DERIVED here from the byte counts and the full-IFS
+  // denominator — never trusted from the hand-typed JSON fields. A stale or
+  // mistyped pctOfIfs in aarch64-diff.json (as shown for the optimized
+  // variant in video v5, where the correct value is 70.56%) can no longer
+  // reach the UI: the stored value is recomputed on load.
+  const ifsBytes = aarch64Diff.image.bytes;
+  const pct = (bytes: number): number => Math.round((10000 * bytes) / ifsBytes) / 100;
+  return {
+    ...aarch64Diff,
+    savings: { ...aarch64Diff.savings, pctOfIfs: pct(aarch64Diff.savings.bytesUncompressed) },
+    safe: { ...aarch64Diff.safe, pctOfIfs: pct(aarch64Diff.safe.bytesUncompressed) },
+    optimized: {
+      ...aarch64Diff.optimized,
+      pctSavedCompressed: pct(aarch64Diff.optimized.deltaCompressedBytes),
+    },
+  };
 }
 
 export function getGate1Snapshots(): Gate1SnapshotsData {

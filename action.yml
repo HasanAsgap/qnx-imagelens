@@ -24,8 +24,10 @@
 # Outputs `dead-count` / `savings-bytes` are only meaningful for `diff`
 # and `optimize` (they are 0 for `analyze`, whose JSON has no dead
 # weight). `result-json` always points at the full result file
-# (`result.json` for format json, `imagelens.sarif` for format sarif).
-# `sarif-file` is set only when format is sarif, else empty.
+# (`result.json` for format json, `imagelens.sarif` for format sarif,
+# `imagelens.cyclonedx.json` for format cyclonedx).
+# `sarif-file` is set only when format is sarif, `sbom-file` only when
+# format is cyclonedx, else empty.
 #
 # SECURITY NOTE: all `${{ inputs.* }}` values reach the bash steps only
 # through `env:` (never interpolated raw inside `run:`), so a crafted
@@ -59,9 +61,17 @@ inputs:
     required: false
     default: ""
   format:
-    description: Output format — json (default) or sarif (SARIF 2.1.0 for GitHub code scanning).
+    description: Output format — json (default), sarif (SARIF 2.1.0 for GitHub code scanning), or cyclonedx (CycloneDX 1.6 SBOM; diff/optimize only).
     required: false
     default: json
+  transient-log:
+    description: Path(s) to LD_DEBUG=libs traces (or traceprinter-decoded kernel traces) for proactive transient-load protection (diff/optimize only). One path per line; a traced library is auto-protected before any boot fails (A16 Rank 5).
+    required: false
+    default: ""
+  advise:
+    description: Append the opt-in heuristic advisor (KEEP/REMOVE/INVESTIGATE per library, citing observed evidence only; offline, no AI/LLM). Set to "true" to enable.
+    required: false
+    default: "false"
   fail-on-dead:
     description: Fail the step when dead-count is greater than 0 (diff/optimize). Set to "true" to use the action as a CI gate.
     required: false
@@ -84,6 +94,9 @@ outputs:
   sarif-file:
     description: Path to the SARIF file written by the action (only when format is sarif; empty otherwise).
     value: ${{ steps.run.outputs.sarif-file }}
+  sbom-file:
+    description: Path to the CycloneDX SBOM file written by the action (only when format is cyclonedx; empty otherwise).
+    value: ${{ steps.run.outputs.sbom-file }}
 
 runs:
   using: composite
@@ -117,12 +130,14 @@ runs:
         IMAGELENS_IMAGE_BYTES: ${{ inputs.image-bytes }}
         IMAGELENS_OUT: ${{ inputs.out }}
         IMAGELENS_FORMAT: ${{ inputs.format }}
+        IMAGELENS_TRANSIENT_LOG: ${{ inputs.transient-log }}
+        IMAGELENS_ADVISE: ${{ inputs.advise }}
         IMAGELENS_FAIL_ON_DEAD: ${{ inputs.fail-on-dead }}
         IMAGELENS_ACTION_PATH: ${{ github.action_path }}
       run: |
         set -euo pipefail
-        if [ "$IMAGELENS_FORMAT" != "json" ] && [ "$IMAGELENS_FORMAT" != "sarif" ]; then
-          echo "::error::ImageLens: format must be 'json' or 'sarif' (got '$IMAGELENS_FORMAT')."
+        if [ "$IMAGELENS_FORMAT" != "json" ] && [ "$IMAGELENS_FORMAT" != "sarif" ] && [ "$IMAGELENS_FORMAT" != "cyclonedx" ]; then
+          echo "::error::ImageLens: format must be 'json', 'sarif' or 'cyclonedx' (got '$IMAGELENS_FORMAT')."
           exit 1
         fi
         args=("$IMAGELENS_COMMAND" "$IMAGELENS_BUILDFILE")
@@ -140,9 +155,22 @@ runs:
         if [ -n "$IMAGELENS_OUT" ]; then
           args+=(--out "$IMAGELENS_OUT")
         fi
+        # transient-log: one path per line — repeatable --transient-log
+        # (diff/optimize only; ignored for analyze).
+        if [ "$IMAGELENS_COMMAND" != "analyze" ]; then
+          while IFS= read -r line; do
+            if [ -n "$line" ]; then args+=(--transient-log "$line"); fi
+          done <<< "$IMAGELENS_TRANSIENT_LOG"
+        fi
+        if [ "$IMAGELENS_ADVISE" = "true" ]; then
+          args+=(--advise)
+        fi
         if [ "$IMAGELENS_FORMAT" = "sarif" ]; then
           args+=(--format sarif)
           result_file="imagelens.sarif"
+        elif [ "$IMAGELENS_FORMAT" = "cyclonedx" ]; then
+          args+=(--format cyclonedx)
+          result_file="imagelens.cyclonedx.json"
         else
           args+=(--json)
           result_file="result.json"
@@ -154,6 +182,8 @@ runs:
         # + savingsBytes; analyze JSON carries neither, so both fall
         # back to 0. SARIF carries the same numbers as the count of
         # IMAGELENS101 results + run.properties.deadWeightBytes.
+        # CycloneDX carries them as the count of scope-"excluded"
+        # components + the sum of their imagelens:size-bytes.
         read -r dead_count savings_bytes < <(
           RESULT_FILE="$result_file" node -e "
             const fs = require('node:fs');
@@ -167,6 +197,13 @@ runs:
               savings = (run.properties
                 && typeof run.properties.deadWeightBytes === 'number')
                 ? run.properties.deadWeightBytes : 0;
+            } else if (d.bomFormat === 'CycloneDX' && Array.isArray(d.components)) {
+              const removed = d.components.filter((c) => c.scope === 'excluded');
+              dead = removed.length;
+              savings = removed.reduce((s, c) => {
+                const p = (c.properties || []).find((x) => x.name === 'imagelens:size-bytes');
+                return s + (p ? Number(p.value) || 0 : 0);
+              }, 0);
             } else {
               dead = Array.isArray(d.deadWeight)
                 ? d.deadWeight.length
@@ -184,6 +221,11 @@ runs:
             echo "sarif-file=${PWD}/imagelens.sarif"
           else
             echo "sarif-file="
+          fi
+          if [ "$IMAGELENS_FORMAT" = "cyclonedx" ]; then
+            echo "sbom-file=${PWD}/imagelens.cyclonedx.json"
+          else
+            echo "sbom-file="
           fi
         } >> "$GITHUB_OUTPUT"
         # CI gate: fail only when the caller explicitly opted in.

@@ -14,6 +14,26 @@ export type {
   BootLogFatal,
   DetectRuntimeLoadsOptions,
 } from "./runtimeGuard";
+export {
+  parseLdDebugTrace,
+  parseTraceprinterText,
+  parseTransientLog,
+} from "./transient";
+export type {
+  TransientLoad,
+  TransientProcess,
+  LdDebugParseResult,
+  TraceprinterParseResult,
+  TransientLogParseResult,
+} from "./transient";
+export { buildAdvice, buildStaticAdvice, summarizeAdvice } from "./advisor";
+export type {
+  AdviceEntry,
+  AdviceRecommendation,
+  AdviceRisk,
+  AdvisorInput,
+  DlopenReference,
+} from "./advisor";
 export type {
   RuntimeMap,
   RuntimeProcess,

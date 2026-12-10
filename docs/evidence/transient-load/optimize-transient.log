@@ -1,0 +1,25 @@
+Optimized /home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/ifs.build -> docs/evidence/transient-load/optimized-transient.build
+  removed 9 dead shared object(s), saving 451952 bytes (4.2% of image)
+  - lib/dll/pci/pci_cap-0x01.so (28216 bytes)
+  - lib/dll/pci/pci_cap-0x05.so (29352 bytes)
+  - lib/dll/pci/pci_cap-0x10.so (39400 bytes)
+  - lib/dll/pci/pci_strings.so (26208 bytes)
+  - lib/libpci_hw_common.so.3.0 (94984 bytes)
+  - lib/dll/fs-dos.so (111968 bytes)
+  - lib/libslog2shim.so.1 (17352 bytes)
+  - lib/libjson.so.1 (46912 bytes)
+  - fs-qtd.so (57560 bytes)
+  kept (dead but not removable): 2
+  ! lib/libjail.so.1: auto-detected runtime load: transient LD_DEBUG docs/evidence/live-bridge/libjail-loader-test3.txt:11: ifconfig loads libjail.so.1 (load (DT_NEEDED/dlopen), loaded): libs: load_object: attempt load of libjail.so.1 — removing it reproduces the boot-time load failure
+  ! lib/libslog2parse.so.1: Diff says removable, but DT_NEEDED by surviving bin/slog2info (cold) — keeping it: a cold binary may run later and break without it
+  auto-protected by runtime guard (Rule 1d, no --protect needed): 1
+  + lib/libjail.so.1: transient LD_DEBUG docs/evidence/live-bridge/libjail-loader-test3.txt:11: ifconfig loads libjail.so.1 (load (DT_NEEDED/dlopen), loaded): libs: load_object: attempt load of libjail.so.1
+  Transient loads observed (LD_DEBUG, proactive — not in the /proc snapshot): 1
+    * ifconfig loads libjail.so.1 (needed, loaded, docs/evidence/live-bridge/libjail-loader-test3.txt:11) — would auto-protect this dead library
+  rebuild: mkifs docs/evidence/transient-load/optimized-transient.build <image>.ifs
+  verification checklist (run before shipping this image):
+    [ ] Rebuild the image: mkifs <optimized.build> <image>.ifs
+    [ ] Re-boot in QEMU; confirm the same process set comes up (pidin).
+    [ ] Re-run the collector (--once) and 'imagelens diff'; confirm zero regression.
+    [ ] Confirm no new missing-library anomaly appears in the re-run Diff.
+    [ ] Only then replace the original .build with the optimized file.

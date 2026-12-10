@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "generator": "imagelens-optimizer 0.1.0",
+  "originalBuildFile": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/gate0-build-20261202-195936/output/build/ifs.build",
+  "removed": [
+    {
+      "path": "lib/dll/pci/pci_cap-0x01.so",
+      "size": 28216,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x05.so",
+      "size": 29352,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x10.so",
+      "size": 39400,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/pci/pci_strings.so",
+      "size": 26208,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libpci_hw_common.so.3.0",
+      "size": 94984,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/dll/fs-dos.so",
+      "size": 111968,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libslog2shim.so.1",
+      "size": 17352,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libjson.so.1",
+      "size": 46912,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "fs-qtd.so",
+      "size": 57560,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    }
+  ],
+  "kept": [
+    {
+      "path": "lib/libjail.so.1",
+      "reason": "auto-detected runtime load: transient LD_DEBUG docs/evidence/live-bridge/libjail-loader-test3.txt:11: ifconfig loads libjail.so.1 (load (DT_NEEDED/dlopen), loaded): libs: load_object: attempt load of libjail.so.1 — removing it reproduces the boot-time load failure"
+    },
+    {
+      "path": "lib/libslog2parse.so.1",
+      "reason": "Diff says removable, but DT_NEEDED by surviving bin/slog2info (cold) — keeping it: a cold binary may run later and break without it"
+    }
+  ],
+  "autoProtected": [
+    {
+      "path": "lib/libjail.so.1",
+      "evidence": "transient LD_DEBUG docs/evidence/live-bridge/libjail-loader-test3.txt:11: ifconfig loads libjail.so.1 (load (DT_NEEDED/dlopen), loaded): libs: load_object: attempt load of libjail.so.1"
+    }
+  ],
+  "savingsBytes": 451952,
+  "savingsPct": 4.164332427156984,
+  "verificationChecklist": [
+    "Rebuild the image: mkifs <optimized.build> <image>.ifs",
+    "Re-boot in QEMU; confirm the same process set comes up (pidin).",
+    "Re-run the collector (--once) and 'imagelens diff'; confirm zero regression.",
+    "Confirm no new missing-library anomaly appears in the re-run Diff.",
+    "Only then replace the original .build with the optimized file."
+  ],
+  "warnings": [
+    "lib/libjail.so.1: kept — auto-detected runtime load (transient LD_DEBUG docs/evidence/live-bridge/libjail-loader-test3.txt:11: ifconfig loads libjail.so.1 (load (DT_NEEDED/dlopen), loaded): libs: load_object: attempt load of libjail.so.1)",
+    "lib/libslog2parse.so.1: kept — DT_NEEDED by surviving bin/slog2info (cold)"
+  ],
+  "rebuildCommand": "mkifs /tmp/a16-opt-transient.build <image>.ifs",
+  "out": "/tmp/a16-opt-transient.build",
+  "transientLoads": [
+    {
+      "library": "libjail.so.1",
+      "loader": "ifconfig",
+      "kind": "needed",
+      "loaded": true,
+      "line": 11,
+      "text": "libs: load_object: attempt load of libjail.so.1",
+      "source": "docs/evidence/live-bridge/libjail-loader-test3.txt"
+    }
+  ],
+  "transientProcesses": []
+}

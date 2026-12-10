@@ -4,17 +4,52 @@
  * once the SDP is installed — see BUILD-PLAN.md).
  *
  *   imagelens parse    <file.build> [--json]
- *   imagelens analyze  <file.build> [--elf-dir <dir>] [--json | --format sarif]
+ *   imagelens analyze  <file.build> [--elf-dir <dir>] [--json | --format sarif] [--advise]
  *   imagelens diff     <file.build> --runtime <snapshot.json> [--runtime <snapshot.json> ...]
- *                      [--elf-dir <dir>] [--image-bytes N] [--json | --format sarif]
+ *                      [--elf-dir <dir>] [--image-bytes N] [--json | --format sarif | --format cyclonedx]
+ *                      [--transient-log <file> ...] [--disk-elf-dir <dir>] [--boot-log <file>] [--advise]
  *   imagelens optimize <file.build> --runtime <snapshot.json> [--runtime <snapshot.json> ...]
  *                      [--elf-dir <dir>] [--ifs <file.ifs>] --out <file>
  *                      [--image-bytes N] [--protect <lib> ...]
- *                      [--boot-log <file>] [--disk-elf-dir <dir>]
- *                      [--json | --format sarif]
+ *                      [--boot-log <file>] [--disk-elf-dir <dir>] [--transient-log <file> ...]
+ *                      [--json | --format sarif | --format cyclonedx] [--advise]
  *   imagelens inspect-ifs <file.ifs> [--json]
  *   imagelens serve --ssh <user@host> [--ssh-port N] [--key <file>]
  *                      [--interval <seconds>] [--port <local>] [--once] [--json]
+ *
+ * --transient-log <file> (repeatable, diff/optimize, A16 Rank 5):
+ * proactively protect libraries loaded only by short-lived boot
+ * binaries. Each file is an LD_DEBUG=libs trace (stderr of ldqnx)
+ * or traceprinter-decoded kernel-trace text (auto-detected by
+ * content). LD_DEBUG lines (`libs: dlopen("...",N)` and
+ * `libs: load_object: attempt load of ...`) name the loaded library;
+ * the loader binary is recorded only when the trace itself names it
+ * (`# loader: <binary>`, an `=== LD_DEBUG=libs <binary>:` header,
+ * or an `=== TEST <n>: <binary>:` header) — otherwise the load is
+ * still protected, with the trace file + line cited and the loader
+ * reported as unknown. Traceprinter text names transient PROCESSES
+ * (PROCCREATE_NAME) but no libraries, so it is reported as
+ * processes only, never as library evidence. The guard needs no
+ * --boot-log and no failed boot: on the real Gate 1 data the A15
+ * `ifconfig` trace alone keeps libjail.so.1 and reproduces the
+ * shipped 9-library variant (451,952 bytes). See
+ * src/diff/transient.ts and docs/evidence/transient-load/.
+ *
+ * --format cyclonedx (diff/optimize, A16 Rank 6a): emit a CycloneDX
+ * 1.6 SBOM (see src/sbom.ts) — one component per library, scope
+ * "excluded" for removed libraries and "required" for kept ones,
+ * SHA-256 hashes only when --elf-dir was given (no hash is ever
+ * guessed), versions omitted (the image carries none). No CVE data
+ * is included or claimed.
+ *
+ * --advise (analyze/diff/optimize, A16 Rank 6b): append the opt-in
+ * heuristic advisor (see src/diff/advisor.ts) — one KEEP / REMOVE /
+ * INVESTIGATE recommendation per library, each citing the evidence
+ * it rests on (DT_NEEDED needer, dlopen string, boot-log FATAL,
+ * transient trace, live mapping). Deterministic rules, offline, no
+ * AI/LLM, no network. A REMOVE recommendation is scoped to the
+ * evidence given; template-constructed dlopen names and untraced
+ * loaders stay invisible, and --boot-log remains the safety net.
  *
  * --protect <lib> (repeatable, optimize only): a library basename that
  * must never be removed, even when the Diff says it is removable.
@@ -68,22 +103,24 @@
  * --image-bytes: the real IFS size in bytes; the headline saving % uses
  * it as the denominator (otherwise the sum of known file sizes).
  */
+import * as crypto from "node:crypto";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { parseBuildFile, parseElf, parseIfs, summarizeIfs } from "./parser";
 import { analyzeImage } from "./analyzer";
-import { diffStaticVsRuntime, summarizeDiff, optimizeBuildfile, mergeRuntimeSnapshots, detectRuntimeLoads } from "./diff";
+import { diffStaticVsRuntime, summarizeDiff, optimizeBuildfile, mergeRuntimeSnapshots, detectRuntimeLoads, parseBootLogFatals, scanDiskElfNeeds, parseTransientLog, buildAdvice, buildStaticAdvice, summarizeAdvice } from "./diff";
+import type { RuntimeSnapshot, TransientLoad, TransientProcess, AdviceEntry } from "./diff";
 import { analysisToSarif, diffToSarif } from "./sarif";
+import { diffToCycloneDx } from "./sbom";
 import { runServe } from "./serve";
-import type { RuntimeSnapshot } from "./diff";
 
 function usage(): never {
   console.error(
     "Usage:\n" +
       "  imagelens parse    <file.build> [--json]\n" +
-      "  imagelens analyze  <file.build> [--elf-dir <dir>] [--json | --format sarif]\n" +
-      "  imagelens diff     <file.build> --runtime <snapshot.json> [--runtime <snapshot.json> ...] [--elf-dir <dir>] [--image-bytes N] [--json | --format sarif]\n" +
-      "  imagelens optimize <file.build> --runtime <snapshot.json> [--runtime <snapshot.json> ...] [--elf-dir <dir>] [--ifs <file.ifs>] --out <file> [--image-bytes N] [--protect <lib> ...] [--boot-log <file>] [--disk-elf-dir <dir>] [--json | --format sarif]\n" +
+      "  imagelens analyze  <file.build> [--elf-dir <dir>] [--json | --format sarif] [--advise]\n" +
+      "  imagelens diff     <file.build> --runtime <snapshot.json> [--runtime <snapshot.json> ...] [--elf-dir <dir>] [--image-bytes N] [--json | --format sarif | --format cyclonedx] [--transient-log <file> ...] [--disk-elf-dir <dir>] [--boot-log <file>] [--advise]\n" +
+      "  imagelens optimize <file.build> --runtime <snapshot.json> [--runtime <snapshot.json> ...] [--elf-dir <dir>] [--ifs <file.ifs>] --out <file> [--image-bytes N] [--protect <lib> ...] [--boot-log <file>] [--disk-elf-dir <dir>] [--transient-log <file> ...] [--json | --format sarif | --format cyclonedx] [--advise]\n" +
       "  imagelens inspect-ifs <file.ifs> [--json]\n" +
       "  imagelens serve --ssh <user@host> [--ssh-port N] [--key <file>] [--interval <seconds>] [--port <local>] [--once] [--json]",
   );
@@ -124,6 +161,95 @@ function readElfDir(elfDir: string): {
   return { elfByPath, sizes };
 }
 
+/** SHA-256 hex digests of the raw files in an ELF directory, by basename. */
+function hashElfDir(elfDir: string): Map<string, string> {
+  const hashes = new Map<string, string>();
+  for (const name of fs.readdirSync(elfDir)) {
+    const full = path.join(elfDir, name);
+    try {
+      if (!fs.statSync(full).isFile()) continue;
+      hashes.set(name, crypto.createHash("sha256").update(fs.readFileSync(full)).digest("hex"));
+    } catch {
+      // Unreadable — skip silently; the SBOM simply omits that hash.
+    }
+  }
+  return hashes;
+}
+
+/** Read + parse every --transient-log file (LD_DEBUG or traceprinter text). */
+function readTransientLogs(logPaths: string[]): {
+  loads: TransientLoad[];
+  processes: TransientProcess[];
+} {
+  const loads: TransientLoad[] = [];
+  const processes: TransientProcess[] = [];
+  for (const p of logPaths) {
+    let text: string;
+    try {
+      text = fs.readFileSync(p, "utf8");
+    } catch (err) {
+      console.error(`imagelens: cannot read transient log '${p}': ${(err as Error).message}`);
+      process.exit(1);
+    }
+    const parsed = parseTransientLog(text, p);
+    loads.push(...parsed.loads);
+    processes.push(...parsed.processes);
+    for (const w of parsed.warnings) console.error(`WARN: transient log '${p}': ${w}`);
+  }
+  return { loads, processes };
+}
+
+/** Human-readable transient-load summary lines (diff/optimize output). */
+function transientSummaryLines(
+  loads: TransientLoad[],
+  processes: TransientProcess[],
+  deadNames: Set<string>,
+): string[] {
+  const lines: string[] = [];
+  if (loads.length > 0) {
+    lines.push(`Transient loads observed (LD_DEBUG, proactive — not in the /proc snapshot): ${loads.length}`);
+    for (const load of loads) {
+      const loader = load.loader !== null ? `${load.loader} loads ` : "";
+      const wouldProtect = deadNames.has(load.library) ? " — would auto-protect this dead library" : "";
+      lines.push(`  * ${loader}${load.library} (${load.kind}${load.loaded ? ", loaded" : ", load attempted"}, ${load.source}:${load.line})${wouldProtect}`);
+    }
+  }
+  if (processes.length > 0) {
+    const names = [...new Set(processes.map((p) => p.name))].sort();
+    const events = processes.reduce((s, p) => s + p.occurrences, 0);
+    lines.push(
+      `Transient processes seen in tracelogger decode (${events} creation event(s), ${names.length} unique): ${names.join(", ")}`,
+    );
+    lines.push("  (kernel trace names processes only — no library evidence; use LD_DEBUG=libs traces for library loads)");
+  }
+  return lines;
+}
+
+/** Human-readable advisor section (printed when --advise is given). */
+function adviceSectionLines(advice: AdviceEntry[]): string[] {
+  const lines: string[] = [];
+  lines.push("Advisor (heuristic, offline — no AI/LLM, no network):");
+  for (const entry of advice) lines.push(`  ${summarizeAdvice(entry)}`);
+  lines.push(
+    "  Caveat: a REMOVE recommendation covers only the evidence given (DT_NEEDED graph, scanned disk binaries, transient traces, boot log). " +
+      "A template-constructed dlopen (e.g. lib%s.so) or a loader nobody traced stays invisible — the --boot-log guard remains the safety net.",
+  );
+  return lines;
+}
+
+/** Embed advisor entries into a CycloneDX document's properties array. */
+function embedAdviceInCycloneDx(sbom: object, advice: AdviceEntry[]): object {
+  const doc = sbom as { properties?: { name: string; value: string }[] };
+  if (!Array.isArray(doc.properties)) doc.properties = [];
+  for (const entry of advice) {
+    doc.properties.push({
+      name: `imagelens:advice:${entry.library}`,
+      value: `${entry.recommendation.toUpperCase()} (risk ${entry.risk}): ${entry.reasons[0]}`,
+    });
+  }
+  return doc;
+}
+
 function main(): void {
   const args = process.argv.slice(2);
   const cmd = args[0];
@@ -137,11 +263,21 @@ function main(): void {
   if (!file) usage();
   const asJson = args.includes("--json");
   const format = flagValue(args, "--format");
-  if (format !== undefined && format !== "sarif") {
-    console.error(`imagelens: --format must be 'sarif' (got '${format}')`);
+  if (format !== undefined && format !== "sarif" && format !== "cyclonedx") {
+    console.error(`imagelens: --format must be 'sarif' or 'cyclonedx' (got '${format}')`);
+    process.exit(2);
+  }
+  if (format === "cyclonedx" && cmd !== "diff" && cmd !== "optimize") {
+    console.error("imagelens: --format cyclonedx is only supported for 'diff' and 'optimize'");
     process.exit(2);
   }
   const asSarif = format === "sarif";
+  const asCycloneDx = format === "cyclonedx";
+  const wantAdvice = args.includes("--advise");
+  if (wantAdvice && cmd !== "analyze" && cmd !== "diff" && cmd !== "optimize") {
+    console.error("imagelens: --advise is only supported for 'analyze', 'diff' and 'optimize'");
+    process.exit(2);
+  }
 
   // inspect-ifs takes a binary IFS image, not a .build file.
   if (cmd === "inspect-ifs") {
@@ -200,10 +336,20 @@ function main(): void {
   const analysis = analyzeImage({ build, elfByPath, sizes });
 
   if (cmd === "analyze") {
+    const advice = wantAdvice ? buildStaticAdvice(analysis) : undefined;
     if (asSarif) {
       console.log(JSON.stringify(analysisToSarif(analysis, build, file), null, 2));
+      if (advice) {
+        for (const line of adviceSectionLines(advice)) console.error(line);
+      }
     } else if (asJson) {
-      console.log(JSON.stringify(analysis, null, 2));
+      console.log(
+        JSON.stringify(
+          advice ? { ...analysis, advice } : analysis,
+          null,
+          2,
+        ),
+      );
     } else {
       console.log(`Image: ${file}`);
       console.log(`  files: ${analysis.fileCount}, total size: ${analysis.totalSize} bytes`);
@@ -220,6 +366,9 @@ function main(): void {
       const top = [...analysis.nodes].sort((a, b) => b.closureSize - a.closureSize).slice(0, 5);
       console.log("  largest by closure size:");
       for (const n of top) console.log(`    ${n.path}: ${n.size} bytes (closure ${n.closureSize})`);
+      if (advice) {
+        for (const line of adviceSectionLines(advice)) console.log(line);
+      }
     }
     if (build.warnings.length) {
       for (const w of build.warnings) console.error(`WARN: ${w}`);
@@ -264,13 +413,105 @@ function main(): void {
   }
   const diff = diffStaticVsRuntime(analysis, file, runtime, { imageBytes });
 
+  // Rank 5 (A16): proactive transient-load capture. --transient-log
+  // is repeatable; each file is an LD_DEBUG=libs trace or
+  // traceprinter-decoded kernel trace (auto-detected by content).
+  // The parsed loads feed the optimize guard below (no --boot-log
+  // and no failed boot needed) and the diff advisor.
+  const transientLogPaths = flagValues(args, "--transient-log");
+  const { loads: transientLoads, processes: transientProcesses } =
+    readTransientLogs(transientLogPaths);
+  // --boot-log / --disk-elf-dir evidence, shared by the diff advisor
+  // and the optimize guard (Rule 1d). The boot log is read once here;
+  // on diff it feeds the advisor only (a diff removes nothing).
+  const bootLogPath = flagValue(args, "--boot-log");
+  const diskElfDir = flagValue(args, "--disk-elf-dir");
+  let bootLogText: string | undefined;
+  if (bootLogPath !== undefined) {
+    try {
+      bootLogText = fs.readFileSync(bootLogPath, "utf8");
+    } catch (err) {
+      console.error(`imagelens: cannot read boot log '${bootLogPath}': ${(err as Error).message}`);
+      process.exit(1);
+    }
+  }
+  const diskSubjects = diff.anomalies
+    .filter((a) => a.kind === "mapped-but-not-in-image")
+    .map((a) => a.subject.split("/").pop()!)
+    .filter((s, i, arr) => s && arr.indexOf(s) === i);
+  const deadCandidates = diff.deadWeight.map((r) => r.path.split("/").pop()!);
+  const diskElfRefs =
+    diskElfDir !== undefined
+      ? scanDiskElfNeeds(diskElfDir, diskSubjects, deadCandidates)
+      : [];
+  /** Advice entries for this diff (shared by the diff/optimize branches). */
+  function buildDiffAdvice(): AdviceEntry[] {
+    return buildAdvice({
+      rows: diff.rows
+        .filter(
+          (r) => r.verdict === "dead" || (r.verdict === "loaded" && /\.so(\.|$)/.test(r.name)),
+        )
+        .map((r) => ({
+          path: r.path,
+          name: r.name,
+          size: r.size,
+          verdict: r.verdict as "dead" | "loaded",
+          removable: r.removable,
+          loadedByPids: r.loadedByPids,
+        })),
+      neededBy: diff.neededBy,
+      verdictByPath: new Map(diff.rows.map((r) => [r.path, r.verdict])),
+      ...(transientLoads.length > 0 ? { transientLoads } : {}),
+      ...(bootLogText !== undefined
+        ? { bootLogFatals: parseBootLogFatals(bootLogText) }
+        : {}),
+      ...(diskElfRefs.length > 0
+        ? {
+            dlopenRefs: diskElfRefs.map((e) => ({
+              library: e.library,
+              evidence: e.evidence,
+            })),
+          }
+        : {}),
+    });
+  }
+
   if (cmd === "diff") {
+    const deadNames = new Set(diff.deadWeight.map((r) => r.name));
+    const transientLines = transientSummaryLines(transientLoads, transientProcesses, deadNames);
+    const advice = wantAdvice ? buildDiffAdvice() : undefined;
     if (asSarif) {
       console.log(JSON.stringify(diffToSarif(diff, build, file), null, 2));
+      for (const line of transientLines) console.error(line);
+      if (advice) {
+        for (const line of adviceSectionLines(advice)) console.error(line);
+      }
+    } else if (asCycloneDx) {
+      let sbom = diffToCycloneDx(diff, file, {
+        ...(elfDir ? { hashes: hashElfDir(elfDir) } : {}),
+        ...(transientLoads.length > 0 ? { transientLoads } : {}),
+        command: "diff",
+      });
+      if (advice) sbom = embedAdviceInCycloneDx(sbom, advice);
+      console.log(JSON.stringify(sbom, null, 2));
     } else if (asJson) {
-      console.log(JSON.stringify(diff, null, 2));
+      console.log(
+        JSON.stringify(
+          {
+            ...diff,
+            ...(transientLogPaths.length > 0 ? { transientLoads, transientProcesses } : {}),
+            ...(advice ? { advice } : {}),
+          },
+          null,
+          2,
+        ),
+      );
     } else {
       console.log(summarizeDiff(diff));
+      for (const line of transientLines) console.log(line);
+      if (advice) {
+        for (const line of adviceSectionLines(advice)) console.log(line);
+      }
     }
     if (build.warnings.length) {
       for (const w of build.warnings) console.error(`WARN: ${w}`);
@@ -296,34 +537,26 @@ function main(): void {
   // Rule 1d (automatic runtime-load guard): derive protection from
   // machine evidence instead of a hand-typed --protect list. Boot-log
   // ldd:FATAL lines name libraries the re-boot actually failed to
-  // load; disk-loaded binaries' ELFs name libraries they need at
-  // runtime. Disk subjects come from the Diff's mapped-but-not-in-image
-  // anomalies; candidates are the dead libraries. With neither flag,
+  // load; transient LD_DEBUG traces name libraries a short-lived
+  // boot binary loads (proactive — no failed boot needed);
+  // disk-loaded binaries' ELFs name libraries they need at runtime.
+  // --boot-log / --disk-elf-dir / --transient-log are read once
+  // above (shared with the diff advisor); with none of them given,
   // autoProtected is [] and behavior is exactly as before.
-  const bootLogPath = flagValue(args, "--boot-log");
-  const diskElfDir = flagValue(args, "--disk-elf-dir");
   let autoProtected: { library: string; evidence: string }[] = [];
-  if (bootLogPath !== undefined || diskElfDir !== undefined) {
-    let bootLogText: string | undefined;
-    if (bootLogPath !== undefined) {
-      try {
-        bootLogText = fs.readFileSync(bootLogPath, "utf8");
-      } catch (err) {
-        console.error(`imagelens: cannot read boot log '${bootLogPath}': ${(err as Error).message}`);
-        process.exit(1);
-      }
-    }
-    const diskSubjects = diff.anomalies
-      .filter((a) => a.kind === "mapped-but-not-in-image")
-      .map((a) => a.subject.split("/").pop()!)
-      .filter((s, i, arr) => s && arr.indexOf(s) === i);
+  if (
+    bootLogPath !== undefined ||
+    diskElfDir !== undefined ||
+    transientLoads.length > 0
+  ) {
     autoProtected = detectRuntimeLoads({
       ...(bootLogText !== undefined
         ? { bootLogText, bootLogLabel: bootLogPath }
         : {}),
+      ...(transientLoads.length > 0 ? { transientLoads } : {}),
       ...(diskElfDir !== undefined ? { diskElfDir } : {}),
       diskSubjects,
-      candidates: diff.deadWeight.map((r) => r.path.split("/").pop()!),
+      candidates: deadCandidates,
     });
   }
   const result = optimizeBuildfile(build, text, diff, {
@@ -336,10 +569,38 @@ function main(): void {
     outFile: outPath,
   });
   fs.writeFileSync(outPath, result.optimizedText, "utf8");
+  const deadNames = new Set(diff.deadWeight.map((r) => r.name));
+  const transientLines = transientSummaryLines(transientLoads, transientProcesses, deadNames);
+  const advice = wantAdvice ? buildDiffAdvice() : undefined;
   if (asSarif) {
     console.log(JSON.stringify(diffToSarif(diff, build, file), null, 2));
+    for (const line of transientLines) console.error(line);
+    if (advice) {
+      for (const line of adviceSectionLines(advice)) console.error(line);
+    }
+  } else if (asCycloneDx) {
+    let sbom = diffToCycloneDx(diff, file, {
+      ...(elfDir ? { hashes: hashElfDir(elfDir) } : {}),
+      ...(transientLoads.length > 0 ? { transientLoads } : {}),
+      removedPaths: new Set(result.removed.map((r) => r.path)),
+      command: "optimize",
+    });
+    if (advice) sbom = embedAdviceInCycloneDx(sbom, advice);
+    console.log(JSON.stringify(sbom, null, 2));
   } else if (asJson) {
-    console.log(JSON.stringify({ ...result, optimizedText: undefined, out: outPath }, null, 2));
+    console.log(
+      JSON.stringify(
+        {
+          ...result,
+          optimizedText: undefined,
+          out: outPath,
+          ...(transientLogPaths.length > 0 ? { transientLoads, transientProcesses } : {}),
+          ...(advice ? { advice } : {}),
+        },
+        null,
+        2,
+      ),
+    );
   } else {
     console.log(`Optimized ${file} -> ${outPath}`);
     console.log(
@@ -354,6 +615,10 @@ function main(): void {
     if (result.autoProtected.length) {
       console.log(`  auto-protected by runtime guard (Rule 1d, no --protect needed): ${result.autoProtected.length}`);
       for (const a of result.autoProtected) console.log(`  + ${a.path}: ${a.evidence}`);
+    }
+    for (const line of transientLines) console.log(`  ${line}`);
+    if (advice) {
+      for (const line of adviceSectionLines(advice)) console.log(`  ${line}`);
     }
     if (result.ifsCheck) {
       const soname = result.ifsCheck.matched.filter((m) => m.match === "soname").length;

@@ -31,6 +31,16 @@
  *    is the correct result (the guard must never contradict the
  *    Diff). A disk binary that needed a dead library would keep it.
  *
+ * 3. TRANSIENT LD_DEBUG TRACES (A16, Rank 5). An `LD_DEBUG=libs`
+ *    trace of a short-lived boot binary (e.g. `ifconfig`, which the
+ *    /proc snapshot never catches because it exits) proves the load
+ *    PROACTIVELY — before any optimized image is built or booted.
+ *    See src/diff/transient.ts for the parser; `detectRuntimeLoads`
+ *    accepts the parsed loads via `opts.transientLoads`. Verified
+ *    on Gate 1: the real A15 `ifconfig` trace alone keeps
+ *    `libjail.so.1`, reproducing the shipped 9-library variant
+ *    (451,952 bytes) with no `--boot-log` and no failed boot.
+ *
  * HONESTY NOTE (10 Dec 2026): earlier text claimed libjail.so.1 is
  * "dlopen'd by disk-loaded io-sock". That mechanism is UNPROVEN: no
  * binary in the SDP sysroot references `libjail.so.1` — not io-sock,
@@ -44,6 +54,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { parseElf } from "../parser/elf";
+import type { TransientLoad } from "./transient";
 
 /** One library the guard auto-keeps, with machine-derived evidence. */
 export interface RuntimeLoadEvidence {
@@ -52,7 +63,7 @@ export interface RuntimeLoadEvidence {
   /** Citable evidence, e.g. `boot log qemu-opt.log:18: ldd:FATAL: ...`. */
   evidence: string;
   /** Which source produced this evidence. */
-  source: "boot-log" | "disk-elf";
+  source: "boot-log" | "disk-elf" | "transient-log";
 }
 
 /** One `ldd:FATAL` line in a boot log. */
@@ -176,6 +187,13 @@ export interface DetectRuntimeLoadsOptions {
   bootLogText?: string;
   /** Label for the boot log in evidence strings (file path, when known). */
   bootLogLabel?: string;
+  /**
+   * Proactive transient loads (LD_DEBUG=libs traces, parsed by
+   * src/diff/transient.ts), when available. A transient load proves
+   * the library is needed BEFORE any boot fails — it is the
+   * proactive counterpart of the reactive boot-log FATAL.
+   */
+  transientLoads?: TransientLoad[];
   /** Directory of disk binaries' ELFs, when available. */
   diskElfDir?: string;
   /** Basenames of disk-loaded binaries (Diff anomalies). */
@@ -185,11 +203,13 @@ export interface DetectRuntimeLoadsOptions {
 }
 
 /**
- * Combine both evidence sources into the auto-protected list for
+ * Combine all evidence sources into the auto-protected list for
  * the Optimizer. Boot-log evidence wins on a conflict (it is the
- * strongest proof — a load actually failed at boot); both evidences
- * are joined when a library appears in both sources. Returns [] when
- * neither source is given or nothing matches.
+ * strongest proof — a load actually failed at boot); transient
+ * LD_DEBUG evidence is next (a load actually observed, before any
+ * boot failed); disk-ELF evidence follows; all evidences for one
+ * library are joined when it appears in several sources. Returns []
+ * when no source is given or nothing matches.
  */
 export function detectRuntimeLoads(
   opts: DetectRuntimeLoadsOptions,
@@ -211,6 +231,23 @@ export function detectRuntimeLoads(
         f.library,
         `boot log ${label}:${f.line}: ${f.text}`,
         "boot-log",
+      );
+    }
+  }
+  if (opts.transientLoads !== undefined) {
+    for (const load of opts.transientLoads) {
+      if (!opts.candidates.includes(load.library)) continue;
+      const loaderPart =
+        load.loader !== null
+          ? `${load.loader} loads ${load.library} `
+          : "";
+      const kindPart =
+        load.kind === "dlopen" ? "dlopen" : "load (DT_NEEDED/dlopen)";
+      add(
+        load.library,
+        `transient LD_DEBUG ${load.source}:${load.line}: ${loaderPart}` +
+          `(${kindPart}${load.loaded ? ", loaded" : ", load attempted"}): ${load.text}`,
+        "transient-log",
       );
     }
   }

@@ -1,0 +1,1271 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:7880c3e0-1b62-4314-ac03-fa882f9e9a2d",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-10T12:30:39.461Z",
+    "tools": [
+      {
+        "vendor": "HASAN ASGAP",
+        "name": "ImageLens",
+        "version": "0.1.0",
+        "externalReferences": [
+          {
+            "type": "website",
+            "url": "https://github.com/HasanAsgap/qnx-imagelens"
+          }
+        ]
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "samples/gate0-like.build",
+      "name": "gate0-like.build"
+    },
+    "properties": [
+      {
+        "name": "imagelens:command",
+        "value": "diff"
+      },
+      {
+        "name": "imagelens:build-file",
+        "value": "samples/gate0-like.build"
+      },
+      {
+        "name": "imagelens:image-file-count",
+        "value": "85"
+      },
+      {
+        "name": "imagelens:image-total-size-bytes",
+        "value": "11581768"
+      },
+      {
+        "name": "imagelens:image-bytes",
+        "value": "10852928"
+      },
+      {
+        "name": "imagelens:dead-weight-bytes",
+        "value": "1328544"
+      },
+      {
+        "name": "imagelens:savings-pct",
+        "value": "12.241341691385035"
+      },
+      {
+        "name": "imagelens:snapshot-time",
+        "value": "2026-12-02T12:59:36Z"
+      },
+      {
+        "name": "imagelens:snapshot-processes",
+        "value": "19"
+      },
+      {
+        "name": "imagelens:removed-libraries",
+        "value": "12"
+      },
+      {
+        "name": "imagelens:kept-libraries",
+        "value": "23"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/pci_hw-Intel_x86.so",
+      "name": "pci_hw-Intel_x86.so",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "4096"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 1 process(es): 28676"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/pci_hw-Intel_x86.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2bc5e34536558a5404ce89178f64c66b44add6424ca588a9a7cf8a5ccc46d503"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/pci_slog2.so",
+      "name": "pci_slog2.so",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "4096"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 1 process(es): 28676"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/pci_slog2.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "75f62a32fd8f89274c0be7af093b3741f0ec32b5ec9d91669b5f6a1ddfd99df6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/pci_cap-0x01.so",
+      "name": "pci_cap-0x01.so",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "4096"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 1 process(es): 28676"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/pci_cap-0x01.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c1ec0b30194965bb953ad42f87bba0ae5a5fd2d908cd22631bc16d3d1eed9673"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/pci_cap-0x05.so",
+      "name": "pci_cap-0x05.so",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "4096"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 1 process(es): 28676"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/pci_cap-0x05.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "115a2669cbeb528ec60b22162e3309471d616fe9f44bea5d833a68c4e4fc2de9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/pci_cap-0x10.so",
+      "name": "pci_cap-0x10.so",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "4096"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 1 process(es): 28676"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/pci_cap-0x10.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c9e246bbe18ca54d2ebf7af59ecf2783b9103280cb57a66ba98f1c7a4b85d37"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/pci_cap-0x11.so",
+      "name": "pci_cap-0x11.so",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "4096"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 1 process(es): 28676"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/pci_cap-0x11.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2285a9ef2c3cef87ed9c9ff2a8245ae3fee0f1097f0a7d9514f9e371cf80deed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/pci_strings.so",
+      "name": "pci_strings.so",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "4096"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 1 process(es): 28676"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/pci_strings.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "38dc1071e59189b20fcf43a9971c4ce93fc9f90d24ce1a1858caad83913e74fd"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/pci_bkwd_compat.so",
+      "name": "pci_bkwd_compat.so",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "4096"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 1 process(es): 28676"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/pci_bkwd_compat.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "84db486a3cff07f4394efebd70528285b844e601c833907980b005a372e4155c"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/pci_debug2.so",
+      "name": "pci_debug2.so",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "4096"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 1 process(es): 28676"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/pci_debug2.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "818baf962c285734898584bcb521022d5040823fda9725438980393c1645b21a"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libpci_hw_common.so.3.0",
+      "name": "libpci_hw_common.so.3.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "94984"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 1 process(es): 28676"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libpci_hw_common.so.3.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c314d9c616c8fa22b2866b2d53632d416648e7ba83d9f9427db8eb0d92793209"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libc.so.6",
+      "name": "libc.so.6",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "1044256"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 18 process(es): 16387, 28676, 49157, 57351, 61446, 65544, 131081, 143370, 155659, 167948, 229392, 253965, 258062, 262159, 286738, 651281, 663554, 667667"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libc.so.6"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d43538d3b290951959f5396574f99a68ee73774c04523360f63477466f1e637f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/ldqnx-64.so.2",
+      "name": "ldqnx-64.so.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "306784"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 18 process(es): 16387, 28676, 49157, 57351, 61446, 65544, 131081, 143370, 155659, 167948, 229392, 253965, 258062, 262159, 286738, 651281, 663554, 667667"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/ldqnx-64.so.2"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ca3f673a6d3cededf275d3adbd2289904aca00e97f0fe13b63b837e99e0648c8"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libgcc_s.so.1",
+      "name": "libgcc_s.so.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "dead"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "removed"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "564832"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libgcc_s.so.1"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d0dd3586ec6e65b3e77063768552cb6f3fda82e3666ab06594c15d93abf5dac5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libm.so.3",
+      "name": "libm.so.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "243472"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 2 process(es): 57351, 663554"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libm.so.3"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd3d812c6b38d627f932713ce13e7dea70c959547155e811d3fb70b3f685908f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libcam.so.2",
+      "name": "libcam.so.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "118992"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 3 process(es): 28676, 61446, 65544"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libcam.so.2"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5a00f1db3805b3ac6c8c82f35e50ae49311abf572781086e8c99217ba858e1f8"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/io-blk.so",
+      "name": "io-blk.so",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "347176"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 2 process(es): 61446, 65544"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/io-blk.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e0f5e635126baeadb01fef83d6915caced83d5c74f5feb3058f7986c6f1dbd8f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/cam-disk.so",
+      "name": "cam-disk.so",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "19536"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 2 process(es): 61446, 65544"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/cam-disk.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2d7f6491dd6bbb76f9788e83c336f9c8586019ff17aa1995d27f9989d6262c31"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/fs-qnx6.so",
+      "name": "fs-qnx6.so",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "247024"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 2 process(es): 61446, 65544"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/fs-qnx6.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "53f9301b3bcc984a425cde48a1724915b7066b405003be0f6c6076eaec1051cc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/fs-dos.so",
+      "name": "fs-dos.so",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "dead"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "removed"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "111968"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/fs-dos.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6134354f2ee00e36a347a6bcb7fb6a115c3a1c7d617b56cf2736c35cb790d02e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libslog2.so.1",
+      "name": "libslog2.so.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "26440"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 1 process(es): 16387"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libslog2.so.1"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "485e9909e3548133a7cbeaa8ac2c27c33d0dada07ed47188a2e499d41fa8e0f3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libcrypto.so.3",
+      "name": "libcrypto.so.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "5256752"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 2 process(es): 253965, 651281"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libcrypto.so.3"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "70ddbc501d01747cc87d846cbce05f3151e848dbae07f6cf1e10fd64f50ae585"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libsocket.so.4",
+      "name": "libsocket.so.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "332680"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 5 process(es): 167948, 229392, 253965, 258062, 651281"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libsocket.so.4"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b169c77eb1356a253eb078587c198a30a92f2aa130f99ab2f9f530b7ef7f1d71"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libz.so.2",
+      "name": "libz.so.2",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "dead"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "removed"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "116320"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libz.so.2"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4567f355ac0b7ecd2a42cfb41ee34dca4bbc7c6c5202b597af7bf2e09c3e419b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libslog2shim.so.1",
+      "name": "libslog2shim.so.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "17352"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 1 process(es): 16387"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libslog2shim.so.1"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "febe68798b666c7d4e6059d3f70b8adfaebe102f88d2e5f404d00c67250f2d62"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libsecpol.so.1",
+      "name": "libsecpol.so.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "dead"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "removed"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "26952"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libsecpol.so.1"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d91234f44f7c18a25818a03e601c1df42bc1a75392494f9fbd48a9a5427df635"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libpci.so.3.0",
+      "name": "libpci.so.3.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "199488"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 1 process(es): 28676"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libpci.so.3.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1b376844d3639e6cd216754459375cf7e6a2138db63de1b04e310fc9d5bf30ba"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libjson.so.1",
+      "name": "libjson.so.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "dead"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "removed"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "46912"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libjson.so.1"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2b37af969da8a39633110d5e8fd1e092bb3f56d4f3c845153ce9c48c279010d8"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libslog2parse.so.1",
+      "name": "libslog2parse.so.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "loaded"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "kept"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "40928"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "mapped by 1 process(es): 16387"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libslog2parse.so.1"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0d08b81716dc851a7ed9413f3b2603843c58594bd02d7acbf4fb9df59545d1b1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libjail.so.1",
+      "name": "libjail.so.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "dead"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "removed"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "25280"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libjail.so.1"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9459784aa97d7d2eab9bb415d45d4cb7e7a2c6938d11dcf52ea1da07dac9e038"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libfsnotify.so.1",
+      "name": "libfsnotify.so.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "dead"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "removed"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "55184"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libfsnotify.so.1"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c9c147be1b8262868b6f7f4470143b13228d190f299e95eb5d0d7650091e3f23"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libqcrypto.so.1.0",
+      "name": "libqcrypto.so.1.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "dead"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "removed"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "47696"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libqcrypto.so.1.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5f7e7f825f797ab5e8079cb6d60493e5312106f1f6556b334ee23a63219e6d14"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/qcrypto-openssl-3.so",
+      "name": "qcrypto-openssl-3.so",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "dead"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "removed"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "101792"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/qcrypto-openssl-3.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6b03d17983d6d8002a1d879aca1514c3b981e3800eadaef254f37467dff71872"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libqh.so.1",
+      "name": "libqh.so.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "dead"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "removed"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "96432"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libqh.so.1"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "25275f44169b352ba7f081ad7c94f292d5918069bb9a32362795dfa9492369e2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/libregex.so.1",
+      "name": "libregex.so.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "dead"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "removed"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "77616"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/libregex.so.1"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ec4c77cfc513327ca5df739d2fe284c32b15a6bdc1c4eecdee17f092add45fdc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/proc/boot/fs-qtd.so",
+      "name": "fs-qtd.so",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "imagelens:verdict",
+          "value": "dead"
+        },
+        {
+          "name": "imagelens:status",
+          "value": "removed"
+        },
+        {
+          "name": "imagelens:size-bytes",
+          "value": "57560"
+        },
+        {
+          "name": "imagelens:reason",
+          "value": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+        },
+        {
+          "name": "imagelens:image-path",
+          "value": "/proc/boot/fs-qtd.so"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3dfb50ec6a77ccd5edf97315b6516662a50fc62852cd739a0d80203fa950673c"
+        }
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "name": "imagelens:note",
+      "value": "CycloneDX diff SBOM for samples/gate0-like.build: 12 librar(ies) removed, 23 kept. Hashes are SHA-256 of the staged ELF bytes when --elf-dir was given; versions are omitted (the image carries no version metadata)."
+    }
+  ]
+}

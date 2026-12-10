@@ -10,3 +10,5 @@ export { diffStaticVsRuntime, summarizeDiff, optimizeBuildfile, mergeRuntimeSnap
 export type { RuntimeSnapshot, DiffResult, OptimizerResult } from "./diff";
 export { analysisToSarif, diffToSarif } from "./sarif";
 export { SARIF_VERSION, TOOL_NAME, TOOL_VERSION } from "./sarif";
+export { diffToCycloneDx, CYCLONEDX_SPEC_VERSION, CYCLONEDX_BOM_FORMAT } from "./sbom";
+export type { CycloneDxOptions } from "./sbom";

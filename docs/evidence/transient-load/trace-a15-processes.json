@@ -1,0 +1,156 @@
+{
+  "source": "docs/evidence/live-bridge/trace-a15.txt",
+  "note": "traceprinter-decoded tracelogger capture, 3 s, 2,505 events; processes only, no library information",
+  "events": 2505,
+  "uniqueProcesses": 21,
+  "totalCreations": 23,
+  "processes": [
+    {
+      "name": "procnto-smp-instr",
+      "path": "/proc/boot/procnto-smp-instr",
+      "pid": 1,
+      "line": 35,
+      "occurrences": 1
+    },
+    {
+      "name": "sshd",
+      "path": "system/bin/sshd",
+      "pid": 3575810,
+      "line": 135,
+      "occurrences": 2
+    },
+    {
+      "name": "slogger2",
+      "path": "proc/boot/slogger2",
+      "pid": 16387,
+      "line": 141,
+      "occurrences": 1
+    },
+    {
+      "name": "pci-server",
+      "path": "proc/boot/pci-server",
+      "pid": 28676,
+      "line": 147,
+      "occurrences": 1
+    },
+    {
+      "name": "devc-ser8250",
+      "path": "proc/boot/devc-ser8250",
+      "pid": 49157,
+      "line": 157,
+      "occurrences": 1
+    },
+    {
+      "name": "fsevmgr",
+      "path": "proc/boot/fsevmgr",
+      "pid": 61446,
+      "line": 169,
+      "occurrences": 1
+    },
+    {
+      "name": "ksh",
+      "path": "proc/boot/ksh",
+      "pid": 57351,
+      "line": 193,
+      "occurrences": 1
+    },
+    {
+      "name": "devb-eide",
+      "path": "proc/boot/devb-eide",
+      "pid": 65544,
+      "line": 199,
+      "occurrences": 1
+    },
+    {
+      "name": "random",
+      "path": "system/bin/random",
+      "pid": 131081,
+      "line": 293,
+      "occurrences": 1
+    },
+    {
+      "name": "pipe",
+      "path": "system/bin/pipe",
+      "pid": 143370,
+      "line": 321,
+      "occurrences": 1
+    },
+    {
+      "name": "devc-pty",
+      "path": "system/bin/devc-pty",
+      "pid": 155659,
+      "line": 335,
+      "occurrences": 1
+    },
+    {
+      "name": "io-sock",
+      "path": "system/bin/io-sock",
+      "pid": 167948,
+      "line": 341,
+      "occurrences": 1
+    },
+    {
+      "name": "qconn",
+      "path": "system/bin/qconn",
+      "pid": 258061,
+      "line": 642,
+      "occurrences": 1
+    },
+    {
+      "name": "mqueue",
+      "path": "system/bin/mqueue",
+      "pid": 262159,
+      "line": 656,
+      "occurrences": 1
+    },
+    {
+      "name": "dhcpcd",
+      "path": "system/bin/dhcpcd",
+      "pid": 229392,
+      "line": 662,
+      "occurrences": 1
+    },
+    {
+      "name": "python3.13",
+      "path": "proc/boot/python3.13",
+      "pid": 311313,
+      "line": 668,
+      "occurrences": 2
+    },
+    {
+      "name": "io-usb-otg",
+      "path": "system/bin/io-usb-otg",
+      "pid": 286738,
+      "line": 674,
+      "occurrences": 1
+    },
+    {
+      "name": "sh",
+      "path": "bin/sh",
+      "pid": 3584019,
+      "line": 720,
+      "occurrences": 1
+    },
+    {
+      "name": "iperf3",
+      "path": "proc/boot/iperf3",
+      "pid": 331796,
+      "line": 726,
+      "occurrences": 1
+    },
+    {
+      "name": "tracelogger",
+      "path": "system/bin/tracelogger",
+      "pid": 3604502,
+      "line": 738,
+      "occurrences": 1
+    },
+    {
+      "name": "nohup",
+      "path": "system/bin/nohup",
+      "pid": 2973722,
+      "line": 749,
+      "occurrences": 1
+    }
+  ]
+}

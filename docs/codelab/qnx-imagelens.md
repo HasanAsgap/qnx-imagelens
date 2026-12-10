@@ -10,7 +10,7 @@ status: published
 authors: Hasan Asgap
 feedback_link: https://github.com/qnx/codelabs/issues
 
-> **Mirror note (repo copy, 10 Dec 2026).** This is a clean mirror of the codelab submitted as [PR #105](https://github.com/qnx/codelabs/pull/105) to `qnx/codelabs` (open, unmerged at mirror time; PR head `476ee8ce`). All numbers are unchanged and match repo HEAD `a283cddf`. Two clean-ups vs the PR text: internal validation-run labels ("Gate 0" / "Gate 1") are neutralized to plain dates, and the `libjail.so.1` loader wording is corrected to the honest finding — the exact loader is unidentified (no image ELF declares it as a `DT_NEEDED`; the failure appears during Networking startup). The `Hello from ImageLens Gate 1 (QNX 8.0 x86_64)` string is kept verbatim because it is the literal stdout of the Hello World program run on the target. As of HEAD `a283cddf`, `optimize --boot-log <log>` guards `libjail.so.1` automatically, so `--protect libjail.so.1` in Step 6 is optional.
+> **Mirror note (repo copy, 10 Dec 2026; loader wording updated to the A15 finding, HEAD `f7d5316`).** This is a clean mirror of the codelab submitted as [PR #105](https://github.com/qnx/codelabs/pull/105) to `qnx/codelabs` (open, unmerged at mirror time; PR head `476ee8ce`). All numbers are unchanged and match repo HEAD `a283cddf`. Two clean-ups vs the PR text: internal validation-run labels ("Gate 0" / "Gate 1") are neutralized to plain dates, and the `libjail.so.1` loader wording is corrected to the identified loader — `/system/bin/ifconfig` loads it on every invocation (for the `-vnet jail` option; `start_net.sh` runs `ifconfig vtnet0 up` during Networking startup, exactly where the `ldd:FATAL` appears), proven by `LD_DEBUG=libs` (10 Dec 2026, HEAD `f7d5316`; a second, conditional loader, `/proc/boot/on -j`, was also proven). The `Hello from ImageLens Gate 1 (QNX 8.0 x86_64)` string is kept verbatim because it is the literal stdout of the Hello World program run on the target. As of HEAD `a283cddf`, `optimize --boot-log <log>` guards `libjail.so.1` automatically, so `--protect libjail.so.1` in Step 6 is optional.
 
 # QNX ImageLens — Find the Dead Weight in Your QNX Image
 
@@ -70,14 +70,14 @@ exact image that passed that gate.
 > removes 9** (451,952 bytes, 4.16%, 441 symbols) and keeps two on
 > purpose: `libslog2parse.so.1` (40,928 bytes), needed only by the cold
 > utility `slog2info`, which never ran during the snapshot; and
-> `libjail.so.1` (25,280 bytes), whose loader is unidentified — no image ELF declares it as a `DT_NEEDED`, and the failure appears during Networking startup (see Step 6). The
+> `libjail.so.1` (25,280 bytes), whose loader is now identified: `/system/bin/ifconfig` loads it on every invocation (for the `-vnet jail` option); `start_net.sh` runs `ifconfig vtnet0 up` during Networking startup — exactly where the `ldd:FATAL` appears (proven by `LD_DEBUG=libs`; see Step 6). The
 > 10-library variant (keeps only `libslog2parse.so.1`) saves 477,232
 > bytes (4.40%) and 458 symbols (3.60%). Nothing else in the dead set
 > has any needer at all. See Step 6.
 >
 > The second finding, from the 11-library comparison re-boot log: that
 > image prints `ldd:FATAL: Could not load library libjail.so.1` once
-> during startup — the failure appears while `io-sock` (the network stack) starts, but no binary in the SDP sysroot references `libjail.so.1`, so the exact loader is unidentified. Networking
+> during Networking startup — the loader is `/system/bin/ifconfig`, which loads `libjail.so.1` on every invocation (proven by `LD_DEBUG=libs`; `start_net.sh` runs `ifconfig vtnet0 up` at that point in startup). Networking
 > still comes up and all 19 processes are present in the `pidin`
 > snapshot, so the failure is non-fatal here — but jail enforcement
 > inside `io-sock` may be silently off, and that impact is unmeasured.
@@ -466,8 +466,7 @@ and services that run but are never used.
 >
 > **And the second caveat:** the 11-library comparison re-boot log
 > contains one boot-time error the original log does not —
-> `ldd:FATAL: Could not load library libjail.so.1`, printed while
-> `io-sock` starts. No image ELF declares `DT_NEEDED libjail.so.1`, and no binary in the SDP sysroot references it — the exact loader is unidentified. Networking still comes up, SSH works,
+> `ldd:FATAL: Could not load library libjail.so.1`, printed during Networking startup (when `start_net.sh` runs `ifconfig vtnet0 up`). No image ELF declares `DT_NEEDED libjail.so.1` — the loader is `/system/bin/ifconfig`, proven by `LD_DEBUG=libs` (ifconfig loads `libjail.so.1` on every invocation for the `-vnet jail` option; `/proc/boot/on -j` dlopens it conditionally). Networking still comes up, SSH works,
 > and the `pidin` snapshot shows the same 19 processes — but the error
 > is real, and whether jail enforcement inside `io-sock` is silently
 > disabled is unmeasured. Keeping `libjail.so.1` as well — the shipped
