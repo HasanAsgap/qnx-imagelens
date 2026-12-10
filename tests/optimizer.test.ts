@@ -388,8 +388,9 @@ test("optimizer: dead lib DT_NEEDED by a COLD binary is KEPT (closure guard)", (
 
 test("optimizer: protected library is KEPT even with no static needer", () => {
   // liborphan.so.1 has no DT_NEEDED edge at all — the closure guard
-  // alone would let it go. The protected list (runtime/dlopen loads,
-  // e.g. Gate 1 libjail.so.1 dlopen'd by disk-loaded io-sock) keeps it.
+  // alone would let it go. The protected list (runtime loads with no
+  // static needer — e.g. Gate 1 libjail.so.1, whose 11-lib re-boot log
+  // prints ldd:FATAL during Networking startup) keeps it.
   const { text, build, diff } = loadClosureFixture();
   const result = optimizeBuildfile(build, text, diff, {
     imageBytes: IMAGE_BYTES,
@@ -409,6 +410,55 @@ test("optimizer: protected match works by basename, not full path", () => {
   const result = optimizeBuildfile(build, text, diff, {
     imageBytes: IMAGE_BYTES,
     protectedLibraries: ["/proc/boot/liborphan.so.1"],
+  });
+  assert.deepEqual(result.removed, []);
+  assert.ok(result.kept.some((k) => k.path === "/proc/boot/liborphan.so.1"));
+});
+
+// --- Rule 1d automatic runtime-load guard (10 Dec 2026): the same
+// keep as --protect, but derived from machine evidence (boot-log
+// ldd:FATAL / disk-ELF reference) instead of typed by hand. ---------
+
+test("optimizer: auto-detected runtime load is KEPT without --protect", () => {
+  // liborphan.so.1 has no static needer: without the guard it is
+  // removed (see the closure-guard test above). With autoProtected
+  // evidence it is kept, and the kept reason cites the evidence.
+  const { text, build, diff } = loadClosureFixture();
+  const result = optimizeBuildfile(build, text, diff, {
+    imageBytes: IMAGE_BYTES,
+    autoProtected: [
+      {
+        library: "liborphan.so.1",
+        evidence: "boot log qemu-opt.log:18: ldd:FATAL: Could not load library liborphan.so.1",
+      },
+    ],
+  });
+  assert.deepEqual(result.removed, [], "nothing is removed: victim by closure, orphan by guard");
+  const kept = result.kept.find((k) => k.path === "/proc/boot/liborphan.so.1");
+  assert.ok(kept, "liborphan must be kept by the guard");
+  assert.ok(kept!.reason.includes("auto-detected runtime load"), kept!.reason);
+  assert.ok(kept!.reason.includes("qemu-opt.log:18"), kept!.reason);
+  assert.deepEqual(result.autoProtected, [
+    {
+      path: "/proc/boot/liborphan.so.1",
+      evidence: "boot log qemu-opt.log:18: ldd:FATAL: Could not load library liborphan.so.1",
+    },
+  ]);
+  assert.ok(
+    !result.optimizedText.includes("IMAGELENS-REMOVE: /proc/boot/liborphan.so.1"),
+    "orphan line must not be commented out",
+  );
+  // The closure-kept victim is still kept, by the closure reason —
+  // the guard does not disturb Rule 1b.
+  const victim = result.kept.find((k) => k.path === "/proc/boot/libvictim.so.1");
+  assert.ok(victim && victim.reason.includes("DT_NEEDED"), victim?.reason);
+});
+
+test("optimizer: autoProtected match works by basename, not full path", () => {
+  const { text, build, diff } = loadClosureFixture();
+  const result = optimizeBuildfile(build, text, diff, {
+    imageBytes: IMAGE_BYTES,
+    autoProtected: [{ library: "/proc/boot/liborphan.so.1", evidence: "boot log test.log:1: ldd:FATAL: Could not load library liborphan.so.1" }],
   });
   assert.deepEqual(result.removed, []);
   assert.ok(result.kept.some((k) => k.path === "/proc/boot/liborphan.so.1"));

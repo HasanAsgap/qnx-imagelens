@@ -20,13 +20,22 @@
  *    needer" policy is superseded.
  * 1c. PROTECTED LIST (A8 fix, 10 Dec 2026): never remove a library
  *    named in `opts.protectedLibraries` (basename match). This covers
- *    runtime (dlopen) loads that NO static analysis can see: a
- *    library loaded by a disk service or lazily at runtime has no
- *    DT_NEEDED edge anywhere in the image (Gate 1: libjail.so.1 is
- *    dlopen'd by disk-loaded io-sock — the 11-library image printed
- *    ldd:FATAL on re-boot). Protected entries must cite their runtime
- *    evidence (boot log, snapshot) in the kept reason; the list is
- *    explicit per invocation (CLI --protect), never silent.
+ *    runtime loads that NO static analysis can see: a library loaded
+ *    by a disk service or lazily at runtime has no DT_NEEDED edge
+ *    anywhere in the image (Gate 1: libjail.so.1 — the 11-library
+ *    image printed `ldd:FATAL: Could not load library libjail.so.1`
+ *    during Networking startup on re-boot). Protected entries must
+ *    cite their runtime evidence (boot log, snapshot) in the kept
+ *    reason; the list is explicit per invocation (CLI --protect),
+ *    never silent.
+ * 1d. AUTOMATIC RUNTIME-LOAD GUARD (10 Dec 2026, see
+ *    src/diff/runtimeGuard.ts): never remove a library named in
+ *    `opts.autoProtected` (basename match). Same effect as 1c, but
+ *    the list is DERIVED from machine evidence instead of typed by
+ *    hand — `ldd:FATAL` lines in a re-boot log (`--boot-log`) and
+ *    DT_NEEDED / dlopen-string references in disk-loaded binaries'
+ *    ELFs (`--disk-elf-dir`). The kept reason cites the evidence
+ *    verbatim, so the guard is auditable, not silent.
  * 2. PRESERVE the original file byte-for-byte except for the removed
  *    lines: removed entries are commented out in place with a
  *    `# IMAGELENS-REMOVE:` marker (revert = uncomment). A header block
@@ -64,13 +73,25 @@ export interface OptimizeOptions {
    * path — matched by basename). Covers runtime (dlopen) loads that
    * static analysis cannot see: a library loaded by a disk service or
    * lazily at runtime has no DT_NEEDED edge anywhere in the image
-   * (Gate 1: libjail.so.1, dlopen'd by disk-loaded io-sock — the
-   * 11-library image printed ldd:FATAL on re-boot). Each entry must
-   * cite its runtime evidence; the list is explicit per invocation
-   * (CLI --protect), never silent. Matched entries are kept with a
-   * "protected" reason naming the evidence.
+   * (Gate 1: libjail.so.1 — the 11-library image printed
+   * `ldd:FATAL: Could not load library libjail.so.1` during
+   * Networking startup on re-boot). Each entry must cite its runtime
+   * evidence; the list is explicit per invocation (CLI --protect),
+   * never silent. Matched entries are kept with a "protected" reason
+   * naming the evidence.
    */
   protectedLibraries?: string[];
+  /**
+   * Libraries the automatic runtime-load guard detected (Rule 1d,
+   * see src/diff/runtimeGuard.ts): same effect as `protectedLibraries`,
+   * but derived from machine evidence — `ldd:FATAL` lines in a re-boot
+   * log and DT_NEEDED / dlopen-string references in disk-loaded
+   * binaries' ELFs — instead of typed by hand. Each entry carries its
+   * evidence string, cited verbatim in the kept reason. The CLI builds
+   * this list from `--boot-log` / `--disk-elf-dir`; callers that pass
+   * it directly must cite real evidence, never guesses.
+   */
+  autoProtected?: { library: string; evidence: string }[];
 }
 
 export interface IfsCrossCheck {
@@ -99,6 +120,8 @@ export interface OptimizerResult {
   originalBuildFile: string;
   removed: { path: string; size: number; reason: string }[];
   kept: { path: string; reason: string }[];
+  /** Libraries the automatic runtime-load guard kept (Rule 1d), with evidence. */
+  autoProtected: { path: string; evidence: string }[];
   savingsBytes: number;
   savingsPct: number;
   optimizedText: string;
@@ -136,6 +159,13 @@ export function optimizeBuildfile(
   const protectedSet = new Set(
     (opts.protectedLibraries ?? []).map((p) => baseName(p)),
   );
+  // Rule 1d: automatic runtime-load guard — same effect as 1c, but the
+  // list is derived from machine evidence (boot-log ldd:FATAL lines,
+  // disk-ELF DT_NEEDED / dlopen-string references), not typed by hand.
+  const autoProtectedByName = new Map(
+    (opts.autoProtected ?? []).map((e) => [baseName(e.library), e.evidence]),
+  );
+  const autoProtected: OptimizerResult["autoProtected"] = [];
   // Rule 1b: verdicts of every image file, so the closure guard can
   // name each needer and say whether it is live or cold.
   const verdictByPath = new Map(diff.rows.map((r) => [r.path, r.verdict]));
@@ -181,9 +211,24 @@ export function optimizeBuildfile(
         reason:
           "protected: runtime-observed load (no DT_NEEDED edge exists — " +
           "dlopen/lazy load by a disk service or at runtime); removing it " +
-          "breaks the boot (Gate 1: libjail.so.1, io-sock, ldd:FATAL on re-boot)",
+          "breaks the boot (Gate 1: libjail.so.1, ldd:FATAL on re-boot)",
       });
       warnings.push(`${entry.target}: kept — on the protected list (runtime load)`);
+      continue;
+    }
+    // Rule 1d: never remove an auto-detected runtime load. Same effect
+    // as 1c, but the evidence is machine-derived (boot-log ldd:FATAL /
+    // disk-ELF reference) and cited verbatim in the kept reason.
+    const autoEvidence = autoProtectedByName.get(baseName(entry.target));
+    if (autoEvidence !== undefined) {
+      kept.push({
+        path: entry.target,
+        reason:
+          `auto-detected runtime load: ${autoEvidence} — removing it ` +
+          `reproduces the boot-time load failure`,
+      });
+      autoProtected.push({ path: entry.target, evidence: autoEvidence });
+      warnings.push(`${entry.target}: kept — auto-detected runtime load (${autoEvidence})`);
       continue;
     }
     // Rule 1: never remove a [+keeplinked] entry.
@@ -425,6 +470,7 @@ export function optimizeBuildfile(
     originalBuildFile: diff.image.buildFile,
     removed,
     kept,
+    autoProtected,
     savingsBytes,
     savingsPct,
     optimizedText: [...header, ...outLines].join("\n"),

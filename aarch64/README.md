@@ -1,8 +1,6 @@
 # aarch64 validation (QNX ImageLens)
 
-End-to-end validation of ImageLens on a second architecture: QNX 8.0
-aarch64le on QEMU `virt`. Completed 10 Dec 2026 (boot + snapshot + diff
-+ optimize + re-boot + re-diff 0).
+End-to-end validation of ImageLens on a second architecture: QNX 8.0 aarch64le on QEMU `virt`. Completed 10 Dec 2026 (boot, snapshot, diff, optimize, re-boot, re-diff 0).
 
 ## Why
 
@@ -61,10 +59,14 @@ booting kernel with a ksh prompt.
   *in this configuration*. 75.25% dead / 60.79% saved are honest
   measurements of this diskless configuration — NOT a claim that a
   full production image saves 75%.
-- **Generic timer (PPI 27/28) appears not to tick.** `sleep` and
-  `mount /dev/shmem` hang the boot script, so time-based commands are
-  not used in this validation. Scheduler and processes still run (5 processes
-  + collector + ksh).
+- **Generic timer: FIXED (10 Dec 2026).** `sleep` and
+  `mount /dev/shmem` used to hang the boot script. Root cause was
+  twofold: the GIC CPU interface was never enabled (startup now
+  writes GICC_PMR=0xf0, GICC_CTLR=EnableGrp0 after gic_v2_init),
+  and the tick IRQ is 27 — the virtual timer (proved by gdb:
+  CNTV armed+asserting, only IRQ 27 pending in the distributor).
+  The startup script now self-tests it: `sleep 2` returns and the
+  `mount -uo noexec /dev/shmem` completes on every boot.
 - **Static analysis alone is not a dead set.** The static candidate
   list (12 files / 1,574,104 B) wrongly includes the runtime linker
   ldqnx-64.so.2 and dlopen-loaded filesystem drivers. Only the live
@@ -83,7 +85,7 @@ source ~/qnx800/qnxsdp-env.sh
 cd aarch64
 
 # 1. Cross-compile the collector for aarch64le into this directory
-#    (0 warnings; ELF 64-bit LSB ARM aarch64, 23,624 B in this run)
+#    (0 warnings; ELF 64-bit LSB ARM aarch64, 23,632 B in this run)
 qcc -Vgcc_ntoaarch64le -O2 -Wall -Wextra -o imagelens-collector \
   ../src/collector/collector.c ../src/collector/main.c \
   ../src/collector/resmgr.c

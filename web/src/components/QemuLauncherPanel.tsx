@@ -58,7 +58,7 @@ export const QemuLauncherPanel: React.FC<Props> = ({ buildFilePath }) => {
         </div>
         <div>
           <div className="recorded-banner-title">
-            Recorded evidence — Gate 1 boot, 5 Dec 2026 (not a live session)
+            Recorded evidence — boot, 5 Dec 2026 (not a live session)
           </div>
           <p className="sdp-gate-body">
             SDP 8.0 is installed on the build host (<code>~/qnx800/qnxsdp-env.sh</code>) and this
@@ -146,7 +146,7 @@ export const QemuLauncherPanel: React.FC<Props> = ({ buildFilePath }) => {
               type="button"
               className="btn-disabled"
               disabled
-              title="Live launch needs a host backend — this static build shows the recorded Gate 1 boot instead."
+              title="Live launch needs a host backend — this static build shows the recorded boot instead."
             >
               Build with mkqnximage (live — needs backend)
             </button>
@@ -154,7 +154,7 @@ export const QemuLauncherPanel: React.FC<Props> = ({ buildFilePath }) => {
               type="button"
               className="btn-disabled"
               disabled
-              title="Live launch needs a host backend — this static build shows the recorded Gate 1 boot instead."
+              title="Live launch needs a host backend — this static build shows the recorded boot instead."
             >
               Boot QNX 8.0 in QEMU (live — needs backend)
             </button>
@@ -168,7 +168,7 @@ export const QemuLauncherPanel: React.FC<Props> = ({ buildFilePath }) => {
         <div className="console-card">
           <div className="console-header">
             <span className="card-section-title">Serial Boot Console — Recorded</span>
-            <span className="status-dot status-recorded">Recorded · Gate 1, 5 Dec 2026</span>
+            <span className="status-dot status-recorded">Recorded · 5 Dec 2026</span>
           </div>
 
           <div className="filter-bar">
@@ -204,7 +204,7 @@ export const QemuLauncherPanel: React.FC<Props> = ({ buildFilePath }) => {
               <strong>No boot-time errors in this log:</strong> 0 <code>ldd:FATAL</code>,{" "}
               <code>Startup complete</code>, same 19 processes in the pidin snapshot. This is the
               shipped variant — the two guard-kept libraries (<code>libjail.so.1</code>,{" "}
-              <code>libslog2parse.so.1</code>) are what make the re-boot clean. See the Gate 1 Diff
+              <code>libslog2parse.so.1</code>) are what make the re-boot clean. See the Diff
               panel.
             </div>
           )}
@@ -215,7 +215,7 @@ export const QemuLauncherPanel: React.FC<Props> = ({ buildFilePath }) => {
               {activeLog.fatalLines.join("; ")} — io-sock dlopens libjail.so.1 at startup; the
               library was removed as dead. Networking still comes up and all 19 processes are
               present in the pidin snapshot, but jail enforcement inside io-sock may be silently
-              off. See the Gate 1 Diff disclosure.
+              off. See the Diff disclosure.
             </div>
           )}
 

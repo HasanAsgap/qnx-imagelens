@@ -34,6 +34,14 @@
     ls /proc/boot
     pidin
     imagelens-collector --once
+    # Timer self-test (10 Dec 2026 fix): sleep + mount used to hang
+    # forever here (timer IRQ 27 never delivered — GICC was never
+    # enabled). If this line prints, the generic timer ticks.
+    display_msg "=== timer test: sleep 2 (expect TIMER-TEST-AFTER) ==="
+    sleep 2
+    display_msg "=== TIMER-TEST-AFTER (sleep returned) ==="
+    mount -uo noexec /dev/shmem
+    display_msg "=== TIMER-TEST-MOUNT-DONE ==="
     ksh
 }
 

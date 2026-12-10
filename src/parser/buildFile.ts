@@ -93,6 +93,16 @@ const KNOWN_ATTRIBUTES = new Set([
   "+dupignore",
   "+optional",
   "-autolink",
+  // Filesystem-geometry attributes (mkqnximage inputs): recorded, not
+  // modeled — they size the image, they never change the file list.
+  // `prefix` / `mount` are deliberately NOT here: they change target
+  // paths, which the parser does not model, so they still warn.
+  "num_inodes",
+  "num_sectors",
+  "max_sectors",
+  "blksize",
+  "compressor",
+  "needs_expansion",
 ]);
 
 export function parseAttributes(text: string, lineNo: number, warnings: string[]): BuildAttribute[] {
@@ -104,9 +114,16 @@ export function parseAttributes(text: string, lineNo: number, warnings: string[]
     if (eq === -1) {
       // Bare token. Exception: after `virtual=arch` QNX allows a second
       // comma-separated value, e.g. [virtual=x86_64,elf] — it belongs to
-      // `virtual`, it is not a new attribute.
+      // `virtual`, it is not a new attribute. Same for `perms` /
+      // `dperms`: symbolic modes are comma-separated parts of one value,
+      // e.g. [perms=ugo=rx,u+s] (SDP mkqnximage inputs: bin/login,
+      // bin/su, bin/passwd are setuid).
       const last = attrs[attrs.length - 1];
-      if (last && last.name === "virtual" && typeof last.value === "string") {
+      if (
+        last &&
+        (last.name === "virtual" || last.name === "perms" || last.name === "dperms") &&
+        typeof last.value === "string"
+      ) {
         last.value = `${last.value},${tokenTrim}`;
         last.raw = `${last.raw},${tokenTrim}`;
         continue;
@@ -271,12 +288,15 @@ export function parseBuildFile(
     // mkqnximage also emits inline config blocks `NAME.cfg = { ... }`
     // and `NAME.conf = { ... }` (pci_server.cfg, pci_hw.cfg,
     // qcrypto.conf): those are `config` entries, no warning.
+    // A `PATH = { ... }` block (name contains `/`, e.g. the SDP
+    // mkqnximage inputs' `etc/pam/login = { ... }`) is an inline-data
+    // FILE: its content is the file's bytes, recorded in blockLines.
     // Any other NAME = { is consumed as a script-kind block with a
     // warning, so its inner lines never leak out as fake file entries.
     // Config blocks track brace depth, so a nested `X.cfg = {` inside
     // one is consumed as part of the outer block instead of closing it
     // early and leaking its `}` as a fake entry.
-    const blockMatch = rest.match(/^([A-Za-z0-9_.\-]+)\s*=\s*\{\s*$/);
+    const blockMatch = rest.match(/^([A-Za-z0-9_.\-/]+)\s*=\s*\{\s*$/);
     if (blockMatch) {
       const name = blockMatch[1];
       const isConfig = name.endsWith(".cfg") || name.endsWith(".conf");
@@ -295,7 +315,7 @@ export function parseBuildFile(
           blockLines.push(lines[i].text.trimEnd());
           continue;
         }
-        if (isConfig && /^([A-Za-z0-9_.\-]+)\s*=\s*\{\s*$/.test(innerLine)) {
+        if (isConfig && /^([A-Za-z0-9_.\-/]+)\s*=\s*\{\s*$/.test(innerLine)) {
           depth++;
         }
         blockLines.push(lines[i].text.trimEnd());
@@ -311,6 +331,12 @@ export function parseBuildFile(
         target = name;
       } else if (isConfig) {
         kind = "config";
+        target = name;
+      } else if (name.includes("/")) {
+        // Inline-data file (SDP mkqnximage inputs): `etc/pam/login = {`
+        // defines a real file whose content is the block. No warning —
+        // this is a documented mkifs construct, not an unknown block.
+        kind = "file";
         target = name;
       } else {
         warnings.push(`line ${lineNo}: unknown block '${name}' — treating as script`);

@@ -40,7 +40,7 @@ extern void init_system_private(void);          /* parses cmdline, syspage */
 extern void fdt_init(uint64_t paddr);           /* fdt_init(dtb phys addr) */
 extern void init_raminfo_fdt(void);             /* RAM from DTB (global fdt) */
 extern void gic_v2_init(uint64_t gicd, uint64_t gicc);
-extern void init_qtime(void);                   /* -> init_qtime_v8gt(27,28) */
+extern void init_qtime_v8gt(unsigned timer0, unsigned timer1);
 extern void init_cpuinfo(void);
 extern void init_cacheattr(void);               /* no-op on aarch64 */
 extern void init_mmu(void);
@@ -717,9 +717,20 @@ int main(int argc, char **argv, char **envp)
     set_debug(0, debug_devices_pl011, "");
     pl011_puts("imagelens-startup: debug callout set (pl011 0x9000000)\n");
 
-    /* 4. System timer (ARM generic timer, PPI 27/28). */
-    init_qtime();
-    pl011_puts("imagelens-startup: qtime init done\n");
+    /* 4. System timer (ARM generic timer).
+     * TIMER FIX (10 Dec 2026): init_qtime() hardcodes
+     * init_qtime_v8gt(27, 28) — and 27 IS the right tick IRQ: the
+     * kernel arms the VIRTUAL timer (CNTV) and the DTB's arch_timer
+     * order is the standard secure/non-secure/virtual/hypervisor
+     * binding, so PPI 11 = IRQ 27 is the virtual timer. Proved live
+     * with gdb: CNTV armed+asserting (ISTATUS=1) and the distributor
+     * showed ONLY IRQ 27 pending (ISPENDR0 bit 27). The earlier
+     * (29,30)/(30,29) attempts enabled the wrong IRQ in the
+     * distributor and still hung. The tick IRQ was never the problem
+     * — the missing GIC CPU-interface enable (below) was. Call
+     * init_qtime_v8gt() directly so the numbers are explicit here. */
+    init_qtime_v8gt(27, 28);
+    pl011_puts("imagelens-startup: qtime init done (timer 27/28)\n");
 
     /* 5. CPU / cache / MMU / hardware info. Find the kernel entry
      * before the MMU goes on (imagefs is read by physical address). */
@@ -754,6 +765,30 @@ int main(int argc, char **argv, char **envp)
     map_part0(gicd, gicd, 0x1000, 0x700);
     map_part0(gicc, gicc, 0x2000, 0x700);
     gic_v2_init(gicd, gicc);
+    /* GICC FIX (10 Dec 2026): gic_v2_init() programs ONLY the
+     * distributor (GICD) — it never touches the CPU interface
+     * (GICC). The per-CPU enable lives in libstartup's
+     * gic_v2_gicc_init(), but that symbol is LOCAL and this shim
+     * boot skips init_system_private(), so nothing ever calls it.
+     * Live gdb probe proved it: GICC_CTLR=0, GICC_PMR=0 while
+     * GICD_CTLR=1, the timer PPI enabled and CNTV armed+asserting —
+     * so NO interrupt ever reached the CPU. That is why `sleep`
+     * hung AND serial input never arrived. Enable the CPU interface
+     * here, exactly as gic_v2_gicc_init() does: PMR=0xf0,
+     * CTLR=EnableGrp0. Write through the PHYSICAL base: map_part0()
+     * identity-mapped it above (gic_gicc_vaddr is a VA for the
+     * kernel's page tables, not the startup's — writing through it
+     * faults and the boot stops silently after "RAM mapped"). */
+    {
+        volatile uint32_t *gicc_regs = (volatile uint32_t *)(uintptr_t)gicc;
+        gicc_regs[1] = 0xf0;  /* GICC_PMR */
+        gicc_regs[0] = 0x1;   /* GICC_CTLR, EnableGrp0 */
+        pl011_puts("imagelens-startup: GICC enabled, CTLR=");
+        pl011_puthex(gicc_regs[0]);
+        pl011_puts(" PMR=");
+        pl011_puthex(gicc_regs[1]);
+        pl011_puts("\n");
+    }
     {
         extern uint64_t gic_gicd_vaddr;
         extern uint64_t gic_gicc_vaddr;

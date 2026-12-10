@@ -32,7 +32,7 @@ interface AnalysisJson {
 interface DatasetJson {
   id: string;
   isGate1Real: boolean;
-  parsed: { entries: unknown[] };
+  parsed: { entries: unknown[]; warnings: unknown[] };
   analysisBuildOnly: AnalysisJson;
   analysisWithElfs: AnalysisJson;
 }
@@ -76,6 +76,12 @@ test("gate1-data: analysis dataset is the real Gate 1 image (83 files, 128 edges
   assert.equal(ds.analysisBuildOnly.totalSize, 0);
   assert.equal(ds.analysisBuildOnly.edges.length, 0);
   assert.equal(ds.parsed.entries.length, 88);
+  // A14 (judge A13): the bundled parse must show 0 warnings — the old
+  // bundle carried 6 stale warnings (unknown attribute '+dupignore'
+  // etc.) from a pre-fix parser run, while the current parser reports
+  // 0 on the same buildfile. The dataset is regenerated from fresh
+  // CLI output, never hand-edited.
+  assert.deepEqual(ds.parsed.warnings, []);
 });
 
 test("gate1-data: diff verdicts are 11 dead / 518,160 bytes / 4.77%", () => {

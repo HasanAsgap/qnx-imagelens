@@ -123,7 +123,7 @@ export default function App() {
             onClick={() => setActiveTab("launcher")}
           >
             <span>2. Recorded Boot</span>
-            <span className="nav-badge-ok">Gate 1 ✓</span>
+            <span className="nav-badge-ok">Real ✓</span>
           </button>
           <button
             type="button"
@@ -131,7 +131,7 @@ export default function App() {
             onClick={() => setActiveTab("monitor")}
           >
             <span>3. Snapshot Replay</span>
-            <span className="nav-badge-ok">Gate 1 ✓</span>
+            <span className="nav-badge-ok">Real ✓</span>
           </button>
         </nav>
       </header>
@@ -317,7 +317,7 @@ export default function App() {
                   ["files", `File Inventory (${activeAnalysis.fileCount})`],
                   ["latency", "Boot Latency — 10×10 QEMU boots"],
                   ...(activeDataset.isGate1Real
-                    ? ([["diff", "Gate 1 Diff — 11 dead · 518,160 B"]] as [InspectorSubView, string][])
+                    ? ([["diff", "Diff — 11 dead · 518,160 B"]] as [InspectorSubView, string][])
                     : []),
                 ] as [InspectorSubView, string][]
               ).map(([key, label]) => (
@@ -392,7 +392,7 @@ export default function App() {
         </div>
         <div className="muted">
           Data source: <code>{sampleBundle.cliBinary}</code> via{" "}
-          <code>{sampleBundle.generator}</code> · Gate 1 recorded QEMU evidence in-app (boot
+          <code>{sampleBundle.generator}</code> · recorded QEMU evidence in-app (boot
           logs + snapshots, 5 Dec 2026) · Sample datasets stay labelled as synthetic
         </div>
       </footer>

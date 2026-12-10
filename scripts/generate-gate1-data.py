@@ -64,15 +64,15 @@ parsed["sourceName"] = BUILD_REL
 
 dataset = {
     "id": "gate1-real",
-    "label": "Gate 1 — real image",
-    "title": "Gate 1 — Real QNX 8.0 Image (QEMU boot, 5 Dec 2026)",
+    "label": "Real image",
+    "title": "Real QNX 8.0 Image (QEMU boot, Dec 5, 2026)",
     "buildFilePath": BUILD_REL,
     "description": (
         "Real mkqnximage QEMU image (IFS 10,852,928 bytes, sha256 4a72434d\u202691d265), "
-        "booted in QEMU 5 Dec 2026 (Gate 1, run 5, exit 0): 19 processes, 1,055 maps, "
+        "booted in QEMU Dec 5, 2026 (run 5, exit 0): 19 processes, 1,055 maps, "
         "0 errors. ELF sizes + DT_NEEDED edges parsed from the real QNX SDP 8.0 "
         "sysroot binaries staged by tools/stage-elf-dir.py. Dead-weight verdicts "
-        "come from the live runtime snapshot — see the Gate 1 Diff view."
+        "come from the live runtime snapshot — see the Diff view."
     ),
     "syntheticElfNotice": (
         "REAL data — no synthetic fixtures. ELF sizes and DT_NEEDED edges parsed "
@@ -115,7 +115,7 @@ missing_lib_anomaly = [
 ]
 diff_data = {
     "schemaVersion": 1,
-    "source": "hidden_files/gate1-20261205-003940/diff-real.json + diff-optimized.json + attack-surface-gate1.json (Gate 1, run 5, 5 Dec 2026)",
+    "source": "hidden_files/gate1-20261205-003940/diff-real.json + diff-optimized.json + attack-surface-gate1.json (run 5, Dec 5, 2026)",
     "image": {
         "bytes": diff_real["image"]["imageBytes"],
         "sha256": ifs_sha,
@@ -161,15 +161,15 @@ diff_data = {
         "10-library saving is 477,232 bytes (4.40%)."
     ),
     "bootLogFinding": (
-        "The optimized image boots to 'Startup complete' with the same 19 processes "
-        "and SSH up — but its serial log shows one boot-time error the original log "
-        "does not: 'ldd:FATAL: Could not load library libjail.so.1'. The loader is "
-        "io-sock (network stack, started by startup.sh), which dlopens libjail at "
-        "startup; no image ELF declares DT_NEEDED libjail.so.1. io-sock still runs "
-        "(pid 167948 in both snapshots) and networking works, so the failure is "
-        "non-fatal here — but jail enforcement inside io-sock may be silently off; "
-        "that impact is unmeasured. Keeping libjail.so.1 (25,280 bytes) would avoid "
-        "this error; that 9-library variant has no measured rebuild/re-boot evidence yet."
+        "The shipped 9-library image boots to 'Startup complete' with the same 19 processes, "
+        "SSH up, and 0 ldd:FATAL; its re-diff has 0 missing-library anomalies. The 11-library "
+        "comparison image also boots — but its serial log shows one boot-time error the original "
+        "log does not: 'ldd:FATAL: Could not load library libjail.so.1'. The error appears during "
+        "Networking startup; no image ELF declares DT_NEEDED libjail.so.1, and a sysroot-wide scan "
+        "found no binary referencing it, so the exact loader is unidentified. io-sock still runs "
+        "(pid 167948 in both snapshots) and networking works, so the failure is non-fatal here — "
+        "but jail enforcement may be silently off; that impact is unmeasured. That is why the "
+        "shipped variant keeps libjail.so.1."
     ),
 }
 with open(os.path.join(OUT, "gate1-diff.json"), "w", encoding="utf-8") as f:
@@ -219,7 +219,7 @@ def trim_snapshot(path):
                 distinct.add(m["object"])
     return {
         "id": "gate1-boot" if "runtime2" not in path else "gate1-reboot",
-        "label": "Gate 1 boot (original image)" if "runtime2" not in path else "Gate 1 re-boot (optimized image)",
+        "label": "Boot (original image)" if "runtime2" not in path else "Re-boot (optimized image)",
         "generatedIso": snap["generatedIso"],
         "errors": snap["errors"],
         "processes": sorted(procs, key=lambda x: x["pid"]),
@@ -254,13 +254,13 @@ boot = {
     "bootSecondsToBanner": 10,
     "sshUp": True,
     "original": {
-        "label": "Original image — Gate 1 boot",
+        "label": "Original image — boot",
         "processCountAtBanner": 22,
         "fatalLines": [],
         "lines": read_log(os.path.join(G1, "qemu-serial.log")),
     },
     "optimized": {
-        "label": "Optimized image (11 libs removed) — Gate 1 re-boot",
+        "label": "Optimized image (11 libs removed) — re-boot",
         "processCountAtBanner": 21,
         "fatalLines": ["ldd:FATAL: Could not load library libjail.so.1"],
         "lines": read_log(os.path.join(G1, "qemu-opt.log")),

@@ -172,6 +172,55 @@ test("parser: .conf block with no space before brace parses as config", () => {
   assert.equal(build.entries[0].kind, "config");
   assert.equal(build.entries[0].target, "qcrypto.conf");
   assert.ok(build.entries[0].blockLines!.some((l) => l.includes("openssl-3 tags=*")));
+
+// --- External validation (10 Dec 2026): SDP mkqnximage inputs --------
+
+test("parser: PATH = { } inline-data file (SDP system.build PAM config)", () => {
+  // Real syntax from the official QNX SDP 8.0 mkqnximage inputs:
+  // `etc/pam/login = { ... }` defines a file whose content is the
+  // block. Before the fix the block name (with `/`) missed the block
+  // pattern, so every content line leaked out as a fake file entry
+  // (24 duplicate-target warnings in system.build).
+  const build = parseBuildFile(
+    "[perms=444] etc/pam/login = {\n" +
+      "auth requisite pam_qnx.so\n" +
+      "account requisite pam_qnx.so\n" +
+      "session requisite pam_qnx.so\n" +
+      "password requisite pam_qnx.so\n" +
+      "}\n" +
+      "[perms=444] etc/pam/sshd = {\n" +
+      "auth requisite pam_qnx.so\n" +
+      "}\n" +
+      "/proc/boot/ksh = ksh\n",
+    "t.build",
+  );
+  assert.equal(build.warnings.length, 0, build.warnings.join("; "));
+  assert.equal(build.entries.length, 3, "two inline-data files + one real file");
+  assert.equal(build.entries[0].kind, "file");
+  assert.equal(build.entries[0].target, "etc/pam/login");
+  assert.ok(build.entries[0].blockLines!.some((l) => l.includes("auth requisite pam_qnx.so")));
+  assert.ok(build.entries[1].blockLines!.some((l) => l.includes("auth requisite pam_qnx.so")));
+  assert.ok(!build.entries.some((e) => e.target === "auth requisite pam_qnx.so"));
+  assert.ok(!build.entries.some((e) => e.target === "}"));
+});
+
+test("parser: [perms=ugo=rx,u+s] symbolic modes stay one value, no warning", () => {
+  // Real syntax from the SDP mkqnximage inputs (setuid login/su/passwd).
+  const build = parseBuildFile("[perms=ugo=rx,u+s] bin/login=bin/login\n", "t.build");
+  assert.equal(build.warnings.length, 0, build.warnings.join("; "));
+  assert.equal(
+    build.entries[0].attributes.find((a) => a.name === "perms")?.value,
+    "ugo=rx,u+s",
+  );
+});
+
+test("parser: mkqnximage filesystem-geometry attributes are known, not warned", () => {
+  const build = parseBuildFile(
+    "[num_inodes=100 num_sectors=200 max_sectors=300 blksize=512 compressor=lz4 needs_expansion] x=y\n",
+    "t.build",
+  );
+  assert.equal(build.warnings.length, 0, build.warnings.join("; "));
+});
 });
 
 test("parser: nested .cfg block is consumed, inner lines never leak", () => {

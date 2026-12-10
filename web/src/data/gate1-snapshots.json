@@ -4,7 +4,7 @@
   "snapshots": [
     {
       "id": "gate1-boot",
-      "label": "Gate 1 boot (original image)",
+      "label": "Boot (original image)",
       "generatedIso": "2026-12-05T00:40:32Z",
       "errors": 0,
       "processes": [
@@ -1296,7 +1296,7 @@
     },
     {
       "id": "gate1-reboot",
-      "label": "Gate 1 re-boot (optimized image)",
+      "label": "Re-boot (optimized image)",
       "generatedIso": "2026-12-05T00:40:59Z",
       "errors": 0,
       "processes": [

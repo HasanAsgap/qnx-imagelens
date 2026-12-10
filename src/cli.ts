@@ -9,18 +9,40 @@
  *                      [--elf-dir <dir>] [--image-bytes N] [--json | --format sarif]
  *   imagelens optimize <file.build> --runtime <snapshot.json> [--runtime <snapshot.json> ...]
  *                      [--elf-dir <dir>] [--ifs <file.ifs>] --out <file>
- *                      [--image-bytes N] [--protect <lib> ...] [--json | --format sarif]
+ *                      [--image-bytes N] [--protect <lib> ...]
+ *                      [--boot-log <file>] [--disk-elf-dir <dir>]
+ *                      [--json | --format sarif]
  *   imagelens inspect-ifs <file.ifs> [--json]
+ *   imagelens serve --ssh <user@host> [--ssh-port N] [--key <file>]
+ *                      [--interval <seconds>] [--port <local>] [--once] [--json]
  *
  * --protect <lib> (repeatable, optimize only): a library basename that
  * must never be removed, even when the Diff says it is removable.
  * Covers runtime (dlopen) loads no static analysis can see — a library
  * loaded by a disk service or lazily at runtime has no DT_NEEDED edge
- * anywhere in the image (Gate 1: libjail.so.1, dlopen'd by disk-loaded
- * io-sock; the unprotected 11-library image printed ldd:FATAL on
- * re-boot). The DT_NEEDED closure guard (any image file, live or cold)
- * is automatic and needs no flag; --protect is only for the dlopen
- * case, and each entry must cite its runtime evidence in the report.
+ * anywhere in the image (Gate 1: libjail.so.1 — the 11-library image
+ * printed `ldd:FATAL: Could not load library libjail.so.1` during
+ * Networking startup on re-boot). The DT_NEEDED closure guard (any
+ * image file, live or cold) is automatic and needs no flag; --protect
+ * is only for the dlopen case, and each entry must cite its runtime
+ * evidence in the report.
+ *
+ * --boot-log <file> / --disk-elf-dir <dir> (optimize only): derive the
+ * same protection AUTOMATICALLY, with no --protect flag (Rule 1d, see
+ * src/diff/runtimeGuard.ts). --boot-log reads a re-boot serial log and
+ * keeps every library named in an `ldd:FATAL` line (two-pass workflow:
+ * optimize once, rebuild, re-boot, feed the log back). --disk-elf-dir
+ * scans the ELFs of disk-loaded binaries (from the Diff's
+ * mapped-but-not-in-image anomalies) for DT_NEEDED entries and
+ * dlopen `.so` string references. Both sources cite their evidence
+ * verbatim in the kept reason; when neither flag is given, behavior
+ * is exactly as before.
+ *
+ * serve (see src/serve.ts): poll /dev/imagelens on a live QNX target
+ * over SSH and expose the latest snapshot as local JSON
+ * (http://127.0.0.1:<port>/snapshot) for the workbench Live Monitor,
+ * or print one snapshot with --once. The target must run the
+ * collector with --serve (src/collector/resmgr.c).
  *
  * --format sarif emits a SARIF 2.1.0 run (see src/sarif.ts) for GitHub
  * code scanning / CI gates instead of the human-readable text.
@@ -50,8 +72,9 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { parseBuildFile, parseElf, parseIfs, summarizeIfs } from "./parser";
 import { analyzeImage } from "./analyzer";
-import { diffStaticVsRuntime, summarizeDiff, optimizeBuildfile, mergeRuntimeSnapshots } from "./diff";
+import { diffStaticVsRuntime, summarizeDiff, optimizeBuildfile, mergeRuntimeSnapshots, detectRuntimeLoads } from "./diff";
 import { analysisToSarif, diffToSarif } from "./sarif";
+import { runServe } from "./serve";
 import type { RuntimeSnapshot } from "./diff";
 
 function usage(): never {
@@ -60,8 +83,9 @@ function usage(): never {
       "  imagelens parse    <file.build> [--json]\n" +
       "  imagelens analyze  <file.build> [--elf-dir <dir>] [--json | --format sarif]\n" +
       "  imagelens diff     <file.build> --runtime <snapshot.json> [--runtime <snapshot.json> ...] [--elf-dir <dir>] [--image-bytes N] [--json | --format sarif]\n" +
-      "  imagelens optimize <file.build> --runtime <snapshot.json> [--runtime <snapshot.json> ...] [--elf-dir <dir>] [--ifs <file.ifs>] --out <file> [--image-bytes N] [--protect <lib> ...] [--json | --format sarif]\n" +
-      "  imagelens inspect-ifs <file.ifs> [--json]",
+      "  imagelens optimize <file.build> --runtime <snapshot.json> [--runtime <snapshot.json> ...] [--elf-dir <dir>] [--ifs <file.ifs>] --out <file> [--image-bytes N] [--protect <lib> ...] [--boot-log <file>] [--disk-elf-dir <dir>] [--json | --format sarif]\n" +
+      "  imagelens inspect-ifs <file.ifs> [--json]\n" +
+      "  imagelens serve --ssh <user@host> [--ssh-port N] [--key <file>] [--interval <seconds>] [--port <local>] [--once] [--json]",
   );
   process.exit(2);
 }
@@ -103,6 +127,11 @@ function readElfDir(elfDir: string): {
 function main(): void {
   const args = process.argv.slice(2);
   const cmd = args[0];
+  // serve takes no <file.build> — route it before the file-based parsing.
+  if (cmd === "serve") {
+    runServe(args.slice(1));
+    return;
+  }
   if (cmd !== "parse" && cmd !== "analyze" && cmd !== "diff" && cmd !== "optimize" && cmd !== "inspect-ifs") usage();
   const file = args[1];
   if (!file) usage();
@@ -264,12 +293,46 @@ function main(): void {
       process.exit(1);
     }
   }
+  // Rule 1d (automatic runtime-load guard): derive protection from
+  // machine evidence instead of a hand-typed --protect list. Boot-log
+  // ldd:FATAL lines name libraries the re-boot actually failed to
+  // load; disk-loaded binaries' ELFs name libraries they need at
+  // runtime. Disk subjects come from the Diff's mapped-but-not-in-image
+  // anomalies; candidates are the dead libraries. With neither flag,
+  // autoProtected is [] and behavior is exactly as before.
+  const bootLogPath = flagValue(args, "--boot-log");
+  const diskElfDir = flagValue(args, "--disk-elf-dir");
+  let autoProtected: { library: string; evidence: string }[] = [];
+  if (bootLogPath !== undefined || diskElfDir !== undefined) {
+    let bootLogText: string | undefined;
+    if (bootLogPath !== undefined) {
+      try {
+        bootLogText = fs.readFileSync(bootLogPath, "utf8");
+      } catch (err) {
+        console.error(`imagelens: cannot read boot log '${bootLogPath}': ${(err as Error).message}`);
+        process.exit(1);
+      }
+    }
+    const diskSubjects = diff.anomalies
+      .filter((a) => a.kind === "mapped-but-not-in-image")
+      .map((a) => a.subject.split("/").pop()!)
+      .filter((s, i, arr) => s && arr.indexOf(s) === i);
+    autoProtected = detectRuntimeLoads({
+      ...(bootLogText !== undefined
+        ? { bootLogText, bootLogLabel: bootLogPath }
+        : {}),
+      ...(diskElfDir !== undefined ? { diskElfDir } : {}),
+      diskSubjects,
+      candidates: diff.deadWeight.map((r) => r.path.split("/").pop()!),
+    });
+  }
   const result = optimizeBuildfile(build, text, diff, {
     imageBytes,
     ...(ifs ? { ifs, ifsFile: ifsPath } : {}),
     ...(cmd === "optimize"
       ? { protectedLibraries: flagValues(args, "--protect") }
       : {}),
+    ...(autoProtected.length > 0 ? { autoProtected } : {}),
     outFile: outPath,
   });
   fs.writeFileSync(outPath, result.optimizedText, "utf8");
@@ -287,6 +350,10 @@ function main(): void {
     if (result.kept.length) {
       console.log(`  kept (dead but not removable): ${result.kept.length}`);
       for (const k of result.kept) console.log(`  ! ${k.path}: ${k.reason}`);
+    }
+    if (result.autoProtected.length) {
+      console.log(`  auto-protected by runtime guard (Rule 1d, no --protect needed): ${result.autoProtected.length}`);
+      for (const a of result.autoProtected) console.log(`  + ${a.path}: ${a.evidence}`);
     }
     if (result.ifsCheck) {
       const soname = result.ifsCheck.matched.filter((m) => m.match === "soname").length;

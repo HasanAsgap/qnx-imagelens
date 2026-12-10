@@ -1,9 +1,9 @@
 {
   "id": "gate1-real",
-  "label": "Gate 1 \u2014 real image",
-  "title": "Gate 1 \u2014 Real QNX 8.0 Image (QEMU boot, 5 Dec 2026)",
+  "label": "Real image",
+  "title": "Real QNX 8.0 Image (QEMU boot, 5 Dec 2026)",
   "buildFilePath": "gate0-build-20261202-195936/output/build/ifs.build",
-  "description": "Real mkqnximage QEMU image (IFS 10,852,928 bytes, sha256 4a72434d\u202691d265), booted in QEMU 5 Dec 2026 (Gate 1, run 5, exit 0): 19 processes, 1,055 maps, 0 errors. ELF sizes + DT_NEEDED edges parsed from the real QNX SDP 8.0 sysroot binaries staged by tools/stage-elf-dir.py. Dead-weight verdicts come from the live runtime snapshot \u2014 see the Gate 1 Diff view.",
+  "description": "Real mkqnximage QEMU image (IFS 10,852,928 bytes, sha256 4a72434d\u202691d265), booted in QEMU 5 Dec 2026 (run 5, exit 0): 19 processes, 1,055 maps, 0 errors. ELF sizes + DT_NEEDED edges parsed from the real QNX SDP 8.0 sysroot binaries staged by tools/stage-elf-dir.py. Dead-weight verdicts come from the live runtime snapshot \u2014 see the Diff view.",
   "syntheticElfNotice": "REAL data \u2014 no synthetic fixtures. ELF sizes and DT_NEEDED edges parsed from the real QNX SDP 8.0 sysroot binaries (50 ELFs, 0 unresolved).",
   "cliCommands": {
     "parse": "node dist/src/cli.js parse hidden_files/gate0-build-20261202-195936/output/build/ifs.build --json",
@@ -356,7 +356,7 @@
         "line": 92
       },
       {
-        "kind": "script",
+        "kind": "config",
         "target": "pci_server.cfg",
         "attributes": [
           {
@@ -377,7 +377,7 @@
         ]
       },
       {
-        "kind": "script",
+        "kind": "config",
         "target": "pci_hw.cfg",
         "attributes": [
           {
@@ -720,7 +720,7 @@
         "line": 180
       },
       {
-        "kind": "script",
+        "kind": "config",
         "target": "qcrypto.conf",
         "attributes": [
           {
@@ -915,27 +915,39 @@
     },
     "script": {
       "kind": "script",
-      "target": "qcrypto.conf",
+      "target": "startup-script",
       "attributes": [
         {
-          "name": "uid",
-          "value": "0 gid=0 perms=0444",
-          "raw": "uid=0 gid=0 perms=0444"
+          "name": "+script",
+          "value": true,
+          "raw": "+script"
         }
       ],
-      "line": 182,
+      "line": 25,
       "blockLines": [
-        "openssl-3 tags=*"
+        "",
+        "    TERM=qansi",
+        "    HOME=/data/home/root",
+        "    PCI_BKWD_COMPAT_MODULE=/proc/boot/pci_bkwd_compat.so",
+        "    PCI_SLOG_MODULE=pci_slog2.so",
+        "    PCI_CAP_MODULE_DIR=/proc/boot",
+        "    #50.builtin",
+        "    setconf TIMEZONE UTC0",
+        "    mount -uo noexec /dev/shmem",
+        "    rtc hw",
+        "# local/snippets/ifs_start.custom",
+        "# Commands executed from ifs start-up script prior to invoking main start-up script or slm",
+        "    #~30.builtin",
+        "    /proc/boot/startup.sh",
+        "    #~80.builtin",
+        "",
+        "    display_msg \"Startup complete\"",
+        "    uname -a",
+        "",
+        "    reopen /dev/ser1"
       ]
     },
-    "warnings": [
-      "line 9: unknown attribute '+dupignore'",
-      "line 10: unknown attribute '+optional'",
-      "line 99: unknown block 'pci_server.cfg' \u2014 treating as script",
-      "line 109: unknown block 'pci_hw.cfg' \u2014 treating as script",
-      "line 151: unknown attribute '-autolink'",
-      "line 182: unknown block 'qcrypto.conf' \u2014 treating as script"
-    ]
+    "warnings": []
   },
   "analysisBuildOnly": {
     "nodes": [

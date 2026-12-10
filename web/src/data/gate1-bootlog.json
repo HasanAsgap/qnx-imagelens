@@ -5,7 +5,7 @@
   "bootSecondsToBanner": 10,
   "sshUp": true,
   "original": {
-    "label": "Original image \u2014 Gate 1 boot",
+    "label": "Original image \u2014 boot",
     "processCountAtBanner": 22,
     "fatalLines": [],
     "lines": [
@@ -36,7 +36,7 @@
     ]
   },
   "optimized": {
-    "label": "Optimized image (11 libs removed) \u2014 Gate 1 re-boot",
+    "label": "Optimized image (11 libs removed) \u2014 re-boot",
     "processCountAtBanner": 21,
     "fatalLines": [
       "ldd:FATAL: Could not load library libjail.so.1"
@@ -70,7 +70,7 @@
     ]
   },
   "shipped": {
-    "label": "Shipped image (9 libs removed) — re-boot, 10 Dec 2026",
+    "label": "Shipped image (9 libs removed) \u2014 re-boot, 10 Dec 2026",
     "processCountAtBanner": 21,
     "fatalLines": [],
     "lines": [

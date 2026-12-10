@@ -18,11 +18,11 @@ export const Gate1DiffPanel: React.FC = () => {
   const keptNames = new Set(shipped.rebootDeadKept);
 
   return (
-    <section className="panel" aria-label="Gate 1 static-vs-runtime diff">
+    <section className="panel" aria-label="static-vs-runtime diff">
       <div className="panel-header">
         <div>
           <div className="title-with-badge">
-            <h2 className="panel-title">Gate 1 Diff — Dead Weight, Measured on a Live Boot</h2>
+            <h2 className="panel-title">Diff — Dead Weight, Measured on a Live Boot</h2>
             <span className="badge badge-real">REAL · QEMU BOOT 5 DEC 2026 · SHIPPED 9-LIB 10 DEC 2026</span>
           </div>
           <p className="panel-subtitle">
@@ -47,7 +47,7 @@ export const Gate1DiffPanel: React.FC = () => {
           </span>
         </div>
         <div className="kpi-card kpi-danger">
-          <span className="kpi-label">Dead Found (Gate 1)</span>
+          <span className="kpi-label">Dead Found</span>
           <strong className="kpi-value mono">{diff.deadRows.length}</strong>
           <span className="kpi-sub">
             {formatBytes(diff.savings.bytesUncompressed)} ({diff.savings.pctOfIfs}%) — 2 kept by
