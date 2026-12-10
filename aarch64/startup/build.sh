@@ -14,7 +14,7 @@ LD=/home/hatch/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld
 QCC=qcc
 
 echo "== 1. board startup (relocatable) =="
-"$QCC" -Vgcc_ntoaarch64le -c -ffreestanding -fno-stack-protector -O2 \
+"$QCC" -Vgcc_ntoaarch64le -c -ffreestanding -fno-stack-protector -O2 -mgeneral-regs-only \
     -Wall -Wextra -o "$STARTUP_DIR/board.o" "$STARTUP_DIR/startup-qemu-virt.c"
 "$LD" -r -u _start -o "$STARTUP_DIR/startup-qemu-virt" "$STARTUP_DIR/board.o" \
     /home/hatch/qnx800/target/qnx/aarch64le/usr/lib/libstartup.a \

@@ -10,8 +10,12 @@
 # A19-NET9-MMIO (folded from probe A18, 10 Des 2026; see
 # docs/evidence/aarch64-net-mmio/README.md): io-sock -m fdt -d vtnet_mmio
 # + ifconfig/ping + random (/dev/random) + pipe + devb-ram + mkqnx6fs
-# storage workload, driven by ksh a16-test9.sh. Startup registers the
-# DTB in syspage asinfo (fdt_asinfo, DTB shim copy at 0x4f000000).
+# storage workload, driven by ksh a16-test9.sh + a20-test-storage.sh.
+# A20 (11 Des 2026): storage RW via mount -o sync=optional (default
+# sync=mandatory fails EROFS on devb-ram, which has no sync support);
+# a20-test-storage.sh proves mount/write/remount/readback end-to-end.
+# Startup registers the DTB in syspage asinfo (fdt_asinfo, DTB shim
+# copy at 0x4f000000).
 # devb-virtio is STILL absent from the SDP sysroot; storage here is a
 # RAM disk (devb-ram), not a virtio-blk disk.
 ###############################################################################
@@ -46,6 +50,7 @@
     io-sock -m fdt -d vtnet_mmio &
     sleep 3
     ksh /proc/boot/a16-test9.sh
+    ksh /proc/boot/a20-test-storage.sh
     ls /proc/boot
     pidin
     imagelens-collector --once
@@ -94,7 +99,11 @@ bin/slogger2
 sbin/fsevmgr
 sbin/pipe
 imagelens-collector
-[perms=755] a16-test9.sh=/home/hatch/workspace/qnx-imagelens/aarch64/net/a16-test9.sh
+# A20 (11 Des 2026): path repo-relatif — clone mandiri; mkifs
+# mengikutsertakan salinan repo ini, bukan checkout asli di
+# /home/hatch/workspace/qnx-imagelens (byte-identik, tapi di luar clone).
+[perms=755] a16-test9.sh=a16-test9.sh
+[perms=755] a20-test-storage.sh=a20-test-storage.sh
 
 #############################################
 ### A16 network + storage workload
