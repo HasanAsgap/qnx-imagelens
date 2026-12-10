@@ -1,0 +1,174 @@
+{
+  "log": "/home/hatch/workspace/qnx-imagelens/docs/evidence/aarch64-net-mmio/boot-net-mmio.log",
+  "buildfile": "net9-mmio.build",
+  "target": "qnx8.0-aarch64le-qemu",
+  "processes": 9,
+  "errors": 0,
+  "so_in_image": 32,
+  "live": [
+    {
+      "lib": "cam-disk.so",
+      "bytes": 23992
+    },
+    {
+      "lib": "devs-vtnet_mmio.so",
+      "bytes": 120984
+    },
+    {
+      "lib": "fs-qnx6.so",
+      "bytes": 250456
+    },
+    {
+      "lib": "io-blk.so",
+      "bytes": 339136
+    },
+    {
+      "lib": "ldqnx-64.so.2",
+      "bytes": 311104
+    },
+    {
+      "lib": "libc.so.6",
+      "bytes": 970728
+    },
+    {
+      "lib": "libcam.so.2",
+      "bytes": 120248
+    },
+    {
+      "lib": "libcrypto.so.3",
+      "bytes": 5000216
+    },
+    {
+      "lib": "libfdt.so.1",
+      "bytes": 32760
+    },
+    {
+      "lib": "libfsnotify.so.1",
+      "bytes": 60400
+    },
+    {
+      "lib": "libgcc_s.so.1",
+      "bytes": 440520
+    },
+    {
+      "lib": "libqcrypto.so.1.0",
+      "bytes": 53384
+    },
+    {
+      "lib": "libqh.so.1",
+      "bytes": 97872
+    },
+    {
+      "lib": "libsecpol.so.1",
+      "bytes": 27608
+    },
+    {
+      "lib": "libslog2.so.1",
+      "bytes": 28216
+    },
+    {
+      "lib": "libsocket.so.4",
+      "bytes": 329168
+    },
+    {
+      "lib": "libz.so.2",
+      "bytes": 114376
+    },
+    {
+      "lib": "mods-fdt.so",
+      "bytes": 117528
+    },
+    {
+      "lib": "qcrypto-openssl-3.so",
+      "bytes": 104208
+    }
+  ],
+  "dead_safe": [
+    {
+      "lib": "devs-vtnet_pci.so",
+      "needed_by": [],
+      "bytes": 137936
+    },
+    {
+      "lib": "fs-dos.so",
+      "needed_by": [],
+      "bytes": 109576
+    },
+    {
+      "lib": "fs-qtd.so",
+      "needed_by": [],
+      "bytes": 59328
+    },
+    {
+      "lib": "libjson.so.1",
+      "needed_by": [],
+      "bytes": 52024
+    },
+    {
+      "lib": "libregex.so.1",
+      "needed_by": [],
+      "bytes": 71024
+    },
+    {
+      "lib": "libslog2shim.so.1",
+      "needed_by": [],
+      "bytes": 18296
+    },
+    {
+      "lib": "mods-pci.so",
+      "needed_by": [],
+      "bytes": 186840
+    },
+    {
+      "lib": "mods-phy.so",
+      "needed_by": [],
+      "bytes": 168384
+    }
+  ],
+  "dead_latent": [
+    {
+      "lib": "libexpat.so.2",
+      "needed_by": [
+        "ifconfig"
+      ],
+      "bytes": 194024
+    },
+    {
+      "lib": "libjail.so.1",
+      "needed_by": [
+        "ifconfig"
+      ],
+      "bytes": 26256
+    },
+    {
+      "lib": "libm.so.3",
+      "needed_by": [
+        "ifconfig",
+        "libexpat.so.2",
+        "ping",
+        "toybox"
+      ],
+      "bytes": 293008
+    },
+    {
+      "lib": "libpci.so.3.0",
+      "needed_by": [
+        "mods-pci.so",
+        "pci-server",
+        "pci-tool"
+      ],
+      "bytes": 208704
+    },
+    {
+      "lib": "libslog2parse.so.1",
+      "needed_by": [
+        "slog2info"
+      ],
+      "bytes": 42368
+    }
+  ],
+  "loaded_objects_total": 29,
+  "live_bytes": 8542904,
+  "dead_safe_bytes": 803408,
+  "dead_latent_bytes": 764360
+}

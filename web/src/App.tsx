@@ -100,7 +100,7 @@ export default function App() {
           <div>
             <div className="brand-title-row">
               <span className="brand-name">QNX ImageLens</span>
-              <span className="version-pill mono">v0.3.0</span>
+              <span className="version-pill mono">v0.4.0</span>
             </div>
             <div className="brand-tagline">
               See inside your QNX 8.0 image — IFS/.build parser, ELF DT_NEEDED graph &amp; target

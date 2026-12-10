@@ -286,6 +286,18 @@ static const uint8_t *find_dtb(void)
     return NULL;
 }
 
+/* FDT-PROBE (WORKER F, A18, boot 3): the shim ALSO embeds its own copy of
+ * the DTB at a fixed address (0x4f000000, see shim-net9.ld: .dtb section).
+ * That copy is the one fdt_init() must be given (see main() step 4). */
+#define QEMU_DTB_SHIM_BASE 0x4f000000ULL
+static const uint8_t *find_dtb_shim(void)
+{
+    const uint8_t *p = (const uint8_t *)QEMU_DTB_SHIM_BASE;
+    if (fdt32(p) == FDT_MAGIC)
+        return p;
+    return NULL;
+}
+
 struct fdt_info {
     uint64_t ram_base;
     uint64_t ram_size;
@@ -673,12 +685,43 @@ int main(int argc, char **argv, char **envp)
      * already done ws_alloc + init_syspage_memory; the kernel handoff
      * does not need the cmdline parse for the minimal image. */
 
-    /* 4. Map the DTB for the framework (now safe: RAM is registered). */
+    /* 4. Map the DTB for the framework (now safe: RAM is registered).
+     * FDT-PROBE (WORKER F, A18, boot 3): the fdt_init() argument MUST be
+     * the SHIM's DTB copy at 0x4f000000, NOT the QEMU DTB at 0x40000000
+     * that find_dtb() returns. Proof from boot 2: fdt_init(0x40000000)
+     * stored fdt_paddr but left fdt_size=0 — its fdt_check_header failed
+     * because add_ram() (step 3) had already run reloc_syspage_memory,
+     * which moves the syspage build to RAM base 0x40000000 and overwrites
+     * QEMU's DTB there (Gate 2 FIX 2 notes: "menimpa DTB (sudah di-parse,
+     * tak berbahaya)" — harmless for the board's own parser, which runs
+     * in step 2 before add_ram, but fatal for the framework's fdt_init,
+     * which runs here, after add_ram). The shim DTB at 0x4f000000 is
+     * untouched (top of RAM, nothing allocates there), so give fdt_init()
+     * that address; fdt_asinfo() in the finalisation block then has
+     * valid fdt_paddr/fdt_size to register. */
     if (dtb != NULL) {
+        const uint8_t *dtb_fw = find_dtb_shim();
         pl011_puts("imagelens-startup: DTB at ");
         pl011_puthex((uint64_t)dtb);
         pl011_puts("\n");
-        fdt_init((uint64_t)dtb);
+        if (dtb_fw != NULL) {
+            extern uint64_t fdt_paddr;
+            extern uint64_t fdt_size;
+            extern void *fdt;
+            pl011_puts("imagelens-startup: FDT-PROBE shim DTB at ");
+            pl011_puthex((uint64_t)dtb_fw);
+            pl011_puts("\n");
+            fdt_init((uint64_t)dtb_fw);
+            pl011_puts("imagelens-startup: FDT-PROBE after fdt_init: paddr ");
+            pl011_puthex(fdt_paddr);
+            pl011_puts(" size ");
+            pl011_puthex(fdt_size);
+            pl011_puts(" fdt va ");
+            pl011_puthex((uint64_t)fdt);
+            pl011_puts("\n");
+        } else {
+            fdt_init((uint64_t)dtb);
+        }
         if (info.have_ram) {
             pl011_puts("imagelens-startup: RAM ");
             pl011_puthex(info.ram_base);
@@ -912,6 +955,35 @@ int main(int argc, char **argv, char **envp)
                 pl011_puts(" size ");
                 pl011_puthex(ifs_size);
                 pl011_puts("\n");
+            }
+            /* FDT-PROBE (WORKER F, A18, 10 Des 2026) — ONE precise fix:
+             * register the DTB in syspage asinfo as "fdt" via the official
+             * framework helper fdt_asinfo() (libstartup.a, fdt_init.c).
+             * Disassembly proof: fdt_asinfo() (void, no args) reads the
+             * globals fdt/fdt_paddr/fdt_size set by fdt_init() (already
+             * called above), then as_add_containing(fdt_paddr,
+             * fdt_paddr+fdt_size-1, attr=0, name="fdt", owner=?) and
+             * reserves the DTB range via alloc_ram(fdt_paddr, fdt_size,
+             * 1) so calloc_ram never overwrites the DTB. mods-fdt (the
+             * io-sock FDT module) looks the DTB up by this asinfo entry;
+             * without it the FDT is invisible to userspace even though
+             * the startup itself parsed it. Must run here — before
+             * add_sysram()/alloc_syspage_memory() copy asinfo into the
+             * final syspage — exactly like the imagefs as_add above. */
+            {
+                extern void fdt_asinfo(void);
+                extern uint64_t fdt_paddr;
+                extern uint64_t fdt_size;
+                extern void *fdt;
+                pl011_puts("imagelens-startup: FDT-PROBE fdt_paddr ");
+                pl011_puthex(fdt_paddr);
+                pl011_puts(" size ");
+                pl011_puthex(fdt_size);
+                pl011_puts(" fdt va ");
+                pl011_puthex((uint64_t)fdt);
+                pl011_puts("\n");
+                fdt_asinfo();
+                pl011_puts("imagelens-startup: FDT-PROBE fdt_asinfo done\n");
             }
         }
         add_sysram();
