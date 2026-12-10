@@ -1,0 +1,5291 @@
+{
+  "schemaVersion": 1,
+  "generator": "imagelens-diff 0.1.0",
+  "image": {
+    "buildFile": "optimized-complex.build",
+    "fileCount": 499,
+    "totalSizeBytes": 21754032,
+    "imageBytes": 28895788
+  },
+  "runtime": {
+    "snapshotTime": "2026-12-10T10:33:40Z",
+    "synthetic": false,
+    "processes": 43,
+    "distinctLoadedObjects": 77
+  },
+  "rows": [
+    {
+      "path": "startup.sh",
+      "name": "startup.sh",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "mount_fs.sh",
+      "name": "mount_fs.sh",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "toybox",
+      "name": "toybox",
+      "size": 395208,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "cat",
+      "name": "cat",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of cat — not a file of its own"
+    },
+    {
+      "path": "chmod",
+      "name": "chmod",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of chmod — not a file of its own"
+    },
+    {
+      "path": "dd",
+      "name": "dd",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of dd — not a file of its own"
+    },
+    {
+      "path": "echo",
+      "name": "echo",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of echo — not a file of its own"
+    },
+    {
+      "path": "ln",
+      "name": "ln",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of ln — not a file of its own"
+    },
+    {
+      "path": "ls",
+      "name": "ls",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of ls — not a file of its own"
+    },
+    {
+      "path": "rm",
+      "name": "rm",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of rm — not a file of its own"
+    },
+    {
+      "path": "grep",
+      "name": "grep",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of grep — not a file of its own"
+    },
+    {
+      "path": "sleep",
+      "name": "sleep",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of sleep — not a file of its own"
+    },
+    {
+      "path": "bin/on",
+      "name": "on",
+      "size": 40760,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "waitfor",
+      "name": "waitfor",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of waitfor — not a file of its own"
+    },
+    {
+      "path": "ability",
+      "name": "ability",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of ability — not a file of its own"
+    },
+    {
+      "path": "sbin/rtc",
+      "name": "rtc",
+      "size": 68336,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/setfacl",
+      "name": "setfacl",
+      "size": 18928,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/ksh",
+      "name": "ksh",
+      "size": 299984,
+      "verdict": "loaded",
+      "loadedByPids": [
+        57351,
+        720915,
+        901122
+      ],
+      "removable": false,
+      "reason": "mapped by 3 process(es): 57351, 720915, 901122"
+    },
+    {
+      "path": "bin/pidin",
+      "name": "pidin",
+      "size": 111928,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "sh",
+      "name": "sh",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [
+        720915,
+        901122
+      ],
+      "removable": false,
+      "reason": "alias of sh — not a file of its own"
+    },
+    {
+      "path": "bin/mount",
+      "name": "mount",
+      "size": 23944,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/umount",
+      "name": "umount",
+      "size": 8256,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "usr/bin/getconf",
+      "name": "getconf",
+      "size": 34736,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "setconf",
+      "name": "setconf",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of setconf — not a file of its own"
+    },
+    {
+      "path": "sbin/devc-ser8250",
+      "name": "devc-ser8250",
+      "size": 88344,
+      "verdict": "loaded",
+      "loadedByPids": [
+        49157
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 49157"
+    },
+    {
+      "path": "bin/slog2info",
+      "name": "slog2info",
+      "size": 34336,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "sbin/devb-eide",
+      "name": "devb-eide",
+      "size": 159208,
+      "verdict": "loaded",
+      "loadedByPids": [
+        65544
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 65544"
+    },
+    {
+      "path": "bin/slogger2",
+      "name": "slogger2",
+      "size": 91528,
+      "verdict": "loaded",
+      "loadedByPids": [
+        16387
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 16387"
+    },
+    {
+      "path": "sbin/fsevmgr",
+      "name": "fsevmgr",
+      "size": 35216,
+      "verdict": "loaded",
+      "loadedByPids": [
+        61446
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 61446"
+    },
+    {
+      "path": "lib/dll/pci/pci_hw-Intel_x86.so",
+      "name": "pci_hw-Intel_x86.so",
+      "size": 133032,
+      "verdict": "loaded",
+      "loadedByPids": [
+        28676,
+        65544,
+        167948
+      ],
+      "removable": false,
+      "reason": "mapped by 3 process(es): 28676, 65544, 167948"
+    },
+    {
+      "path": "lib/dll/pci/pci_slog2.so",
+      "name": "pci_slog2.so",
+      "size": 13376,
+      "verdict": "loaded",
+      "loadedByPids": [
+        28676,
+        65544,
+        167948,
+        286738
+      ],
+      "removable": false,
+      "reason": "mapped by 4 process(es): 28676, 65544, 167948, 286738"
+    },
+    {
+      "path": "lib/dll/pci/pci_cap-0x11.so",
+      "name": "pci_cap-0x11.so",
+      "size": 39304,
+      "verdict": "loaded",
+      "loadedByPids": [
+        28676,
+        167948
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 28676, 167948"
+    },
+    {
+      "path": "lib/dll/pci/pci_bkwd_compat.so",
+      "name": "pci_bkwd_compat.so",
+      "size": 28088,
+      "verdict": "loaded",
+      "loadedByPids": [
+        65544
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 65544"
+    },
+    {
+      "path": "lib/dll/pci/pci_debug2.so",
+      "name": "pci_debug2.so",
+      "size": 13168,
+      "verdict": "loaded",
+      "loadedByPids": [
+        28676
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 28676"
+    },
+    {
+      "path": "sbin/pci-server",
+      "name": "pci-server",
+      "size": 209800,
+      "verdict": "loaded",
+      "loadedByPids": [
+        28676
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 28676"
+    },
+    {
+      "path": "build/options",
+      "name": "options",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "build/options.inc",
+      "name": "options.inc",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "build/ifs.build",
+      "name": "ifs.build",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "build/system.build",
+      "name": "system.build",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "build/data.build",
+      "name": "data.build",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "build.date",
+      "name": "build.date",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "lib/libc.so.6",
+      "name": "libc.so.6",
+      "size": 1044256,
+      "verdict": "loaded",
+      "loadedByPids": [
+        16387,
+        28676,
+        49157,
+        57351,
+        61446,
+        65544,
+        131081,
+        143370,
+        155659,
+        167948,
+        229392,
+        249871,
+        258061,
+        262158,
+        286738,
+        315409,
+        344088,
+        712706,
+        720915,
+        725012,
+        786452,
+        888851,
+        901122,
+        913430
+      ],
+      "removable": false,
+      "reason": "mapped by 24 process(es): 16387, 28676, 49157, 57351, 61446, 65544, 131081, 143370, 155659, 167948, 229392, 249871, 258061, 262158, 286738, 315409, 344088, 712706, 720915, 725012, 786452, 888851, 901122, 913430"
+    },
+    {
+      "path": "usr/lib/ldqnx-64.so.2",
+      "name": "ldqnx-64.so.2",
+      "size": 306784,
+      "verdict": "loaded",
+      "loadedByPids": [
+        16387,
+        28676,
+        49157,
+        57351,
+        61446,
+        65544,
+        131081,
+        143370,
+        155659,
+        167948,
+        229392,
+        249871,
+        258061,
+        262158,
+        286738,
+        315409,
+        344088,
+        712706,
+        720915,
+        725012,
+        786452,
+        888851,
+        901122,
+        913430
+      ],
+      "removable": false,
+      "reason": "mapped by 24 process(es): 16387, 28676, 49157, 57351, 61446, 65544, 131081, 143370, 155659, 167948, 229392, 249871, 258061, 262158, 286738, 315409, 344088, 712706, 720915, 725012, 786452, 888851, 901122, 913430"
+    },
+    {
+      "path": "lib/libgcc_s.so.1",
+      "name": "libgcc_s.so.1",
+      "size": 564832,
+      "verdict": "loaded",
+      "loadedByPids": [
+        16387,
+        28676,
+        49157,
+        57351,
+        61446,
+        65544,
+        131081,
+        143370,
+        155659,
+        167948,
+        229392,
+        249871,
+        258061,
+        262158,
+        286738,
+        315409,
+        344088,
+        712706,
+        720915,
+        725012,
+        786452,
+        888851,
+        901122,
+        913430
+      ],
+      "removable": false,
+      "reason": "mapped by 24 process(es): 16387, 28676, 49157, 57351, 61446, 65544, 131081, 143370, 155659, 167948, 229392, 249871, 258061, 262158, 286738, 315409, 344088, 712706, 720915, 725012, 786452, 888851, 901122, 913430"
+    },
+    {
+      "path": "lib/libm.so.3",
+      "name": "libm.so.3",
+      "size": 243472,
+      "verdict": "loaded",
+      "loadedByPids": [
+        286738,
+        315409,
+        344088,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 4 process(es): 286738, 315409, 344088, 786452"
+    },
+    {
+      "path": "lib/libcam.so.2",
+      "name": "libcam.so.2",
+      "size": 118992,
+      "verdict": "loaded",
+      "loadedByPids": [
+        65544
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 65544"
+    },
+    {
+      "path": "lib/dll/io-blk.so",
+      "name": "io-blk.so",
+      "size": 347176,
+      "verdict": "loaded",
+      "loadedByPids": [
+        65544
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 65544"
+    },
+    {
+      "path": "lib/dll/cam-disk.so",
+      "name": "cam-disk.so",
+      "size": 19536,
+      "verdict": "loaded",
+      "loadedByPids": [
+        65544
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 65544"
+    },
+    {
+      "path": "lib/dll/fs-qnx6.so",
+      "name": "fs-qnx6.so",
+      "size": 247024,
+      "verdict": "loaded",
+      "loadedByPids": [
+        65544
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 65544"
+    },
+    {
+      "path": "lib/libslog2.so.1",
+      "name": "libslog2.so.1",
+      "size": 26440,
+      "verdict": "loaded",
+      "loadedByPids": [
+        16387,
+        28676,
+        61446,
+        65544,
+        131081,
+        167948,
+        286738
+      ],
+      "removable": false,
+      "reason": "mapped by 7 process(es): 16387, 28676, 61446, 65544, 131081, 167948, 286738"
+    },
+    {
+      "path": "libslog2.so",
+      "name": "libslog2.so",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of libslog2.so — not a file of its own"
+    },
+    {
+      "path": "usr/lib/libcrypto.so.3",
+      "name": "libcrypto.so.3",
+      "size": 5256752,
+      "verdict": "loaded",
+      "loadedByPids": [
+        131081,
+        249871,
+        315409,
+        712706,
+        786452,
+        888851
+      ],
+      "removable": false,
+      "reason": "mapped by 6 process(es): 131081, 249871, 315409, 712706, 786452, 888851"
+    },
+    {
+      "path": "lib/libsocket.so.4",
+      "name": "libsocket.so.4",
+      "size": 332680,
+      "verdict": "loaded",
+      "loadedByPids": [
+        131081,
+        167948,
+        229392,
+        249871,
+        258061,
+        315409,
+        344088,
+        712706,
+        786452,
+        888851
+      ],
+      "removable": false,
+      "reason": "mapped by 10 process(es): 131081, 167948, 229392, 249871, 258061, 315409, 344088, 712706, 786452, 888851"
+    },
+    {
+      "path": "libsocket.so",
+      "name": "libsocket.so",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of libsocket.so — not a file of its own"
+    },
+    {
+      "path": "usr/lib/libz.so.2",
+      "name": "libz.so.2",
+      "size": 116320,
+      "verdict": "loaded",
+      "loadedByPids": [
+        167948,
+        249871,
+        315409,
+        712706,
+        786452,
+        888851
+      ],
+      "removable": false,
+      "reason": "mapped by 6 process(es): 167948, 249871, 315409, 712706, 786452, 888851"
+    },
+    {
+      "path": "lib/libsecpol.so.1",
+      "name": "libsecpol.so.1",
+      "size": 26952,
+      "verdict": "loaded",
+      "loadedByPids": [
+        16387,
+        28676,
+        49157,
+        61446,
+        65544,
+        131081,
+        143370,
+        155659,
+        167948,
+        249871,
+        262158,
+        286738,
+        712706,
+        888851
+      ],
+      "removable": false,
+      "reason": "mapped by 14 process(es): 16387, 28676, 49157, 61446, 65544, 131081, 143370, 155659, 167948, 249871, 262158, 286738, 712706, 888851"
+    },
+    {
+      "path": "lib/libpci.so.3.0",
+      "name": "libpci.so.3.0",
+      "size": 199488,
+      "verdict": "loaded",
+      "loadedByPids": [
+        28676,
+        65544,
+        167948,
+        286738
+      ],
+      "removable": false,
+      "reason": "mapped by 4 process(es): 28676, 65544, 167948, 286738"
+    },
+    {
+      "path": "lib/libslog2parse.so.1",
+      "name": "libslog2parse.so.1",
+      "size": 40928,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libjail.so.1",
+      "name": "libjail.so.1",
+      "size": 25280,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libfsnotify.so.1",
+      "name": "libfsnotify.so.1",
+      "size": 55184,
+      "verdict": "loaded",
+      "loadedByPids": [
+        61446,
+        65544
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 61446, 65544"
+    },
+    {
+      "path": "usr/lib/libqcrypto.so.1.0",
+      "name": "libqcrypto.so.1.0",
+      "size": 47696,
+      "verdict": "loaded",
+      "loadedByPids": [
+        131081,
+        167948
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 131081, 167948"
+    },
+    {
+      "path": "lib/dll/qcrypto-openssl-3.so",
+      "name": "qcrypto-openssl-3.so",
+      "size": 101792,
+      "verdict": "loaded",
+      "loadedByPids": [
+        131081
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 131081"
+    },
+    {
+      "path": "lib/libqh.so.1",
+      "name": "libqh.so.1",
+      "size": 96432,
+      "verdict": "loaded",
+      "loadedByPids": [
+        61446,
+        131081
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 61446, 131081"
+    },
+    {
+      "path": "lib/libregex.so.1",
+      "name": "libregex.so.1",
+      "size": 77616,
+      "verdict": "loaded",
+      "loadedByPids": [
+        249871,
+        712706,
+        888851
+      ],
+      "removable": false,
+      "reason": "mapped by 3 process(es): 249871, 712706, 888851"
+    },
+    {
+      "path": "/bin/ksh",
+      "name": "ksh",
+      "size": 299984,
+      "verdict": "alias",
+      "loadedByPids": [
+        57351,
+        720915,
+        901122
+      ],
+      "removable": false,
+      "reason": "alias of /bin/ksh — not a file of its own"
+    },
+    {
+      "path": "/bin/sh",
+      "name": "sh",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [
+        720915,
+        901122
+      ],
+      "removable": false,
+      "reason": "alias of /bin/sh — not a file of its own"
+    },
+    {
+      "path": "/bin/cp",
+      "name": "cp",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of /bin/cp — not a file of its own"
+    },
+    {
+      "path": "/bin/rm",
+      "name": "rm",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of /bin/rm — not a file of its own"
+    },
+    {
+      "path": "/usr/bin/ssh",
+      "name": "ssh",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of /usr/bin/ssh — not a file of its own"
+    },
+    {
+      "path": "/tmp",
+      "name": "tmp",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of /tmp — not a file of its own"
+    },
+    {
+      "path": "/usr/share/terminfo",
+      "name": "terminfo",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of /usr/share/terminfo — not a file of its own"
+    },
+    {
+      "path": "/etc",
+      "name": "etc",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of /etc — not a file of its own"
+    },
+    {
+      "path": "/var",
+      "name": "var",
+      "size": 0,
+      "verdict": "alias",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "alias of /var — not a file of its own"
+    },
+    {
+      "path": "qtd_public_key.pem",
+      "name": "qtd_public_key.pem",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/bin/python3.13",
+      "name": "python3.13",
+      "size": 12000,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/bin/curl",
+      "name": "curl",
+      "size": 310904,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "usr/bin/openssl",
+      "name": "openssl",
+      "size": 1087584,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "usr/bin/iperf3",
+      "name": "iperf3",
+      "size": 35608,
+      "verdict": "loaded",
+      "loadedByPids": [
+        344088
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 344088"
+    },
+    {
+      "path": "usr/lib/libpython3.13.so.1.0",
+      "name": "libpython3.13.so.1.0",
+      "size": 5723800,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/libssl.so.3",
+      "name": "libssl.so.3",
+      "size": 798008,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/libcurl.so.12",
+      "name": "libcurl.so.12",
+      "size": 638544,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "usr/lib/libcares.so.8",
+      "name": "libcares.so.8",
+      "size": 102712,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "usr/lib/libiperf.so.0",
+      "name": "libiperf.so.0",
+      "size": 182096,
+      "verdict": "loaded",
+      "loadedByPids": [
+        344088
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 344088"
+    },
+    {
+      "path": "usr/lib/libintl.so.1",
+      "name": "libintl.so.1",
+      "size": 96440,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/libbz2.so.1",
+      "name": "libbz2.so.1",
+      "size": 74176,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/liblzma.so.5",
+      "name": "liblzma.so.5",
+      "size": 162800,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/__future__.py",
+      "name": "__future__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/__hello__.py",
+      "name": "__hello__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_aix_support.py",
+      "name": "_aix_support.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_android_support.py",
+      "name": "_android_support.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_apple_support.py",
+      "name": "_apple_support.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_collections_abc.py",
+      "name": "_collections_abc.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_colorize.py",
+      "name": "_colorize.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_compat_pickle.py",
+      "name": "_compat_pickle.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_compression.py",
+      "name": "_compression.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_ios_support.py",
+      "name": "_ios_support.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_markupbase.py",
+      "name": "_markupbase.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_opcode_metadata.py",
+      "name": "_opcode_metadata.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_osx_support.py",
+      "name": "_osx_support.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_py_abc.py",
+      "name": "_py_abc.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_pydatetime.py",
+      "name": "_pydatetime.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_pydecimal.py",
+      "name": "_pydecimal.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_pyio.py",
+      "name": "_pyio.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_pylong.py",
+      "name": "_pylong.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_sitebuiltins.py",
+      "name": "_sitebuiltins.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_strptime.py",
+      "name": "_strptime.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_sysconfigdata__qnx_.py",
+      "name": "_sysconfigdata__qnx_.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_threading_local.py",
+      "name": "_threading_local.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/_weakrefset.py",
+      "name": "_weakrefset.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/abc.py",
+      "name": "abc.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/antigravity.py",
+      "name": "antigravity.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/argparse.py",
+      "name": "argparse.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/ast.py",
+      "name": "ast.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/base64.py",
+      "name": "base64.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/bdb.py",
+      "name": "bdb.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/bisect.py",
+      "name": "bisect.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/bz2.py",
+      "name": "bz2.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/cProfile.py",
+      "name": "cProfile.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/calendar.py",
+      "name": "calendar.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/cmd.py",
+      "name": "cmd.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/code.py",
+      "name": "code.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/codecs.py",
+      "name": "codecs.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/codeop.py",
+      "name": "codeop.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/collections/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/colorsys.py",
+      "name": "colorsys.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/compileall.py",
+      "name": "compileall.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/configparser.py",
+      "name": "configparser.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/contextlib.py",
+      "name": "contextlib.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/contextvars.py",
+      "name": "contextvars.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/copy.py",
+      "name": "copy.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/copyreg.py",
+      "name": "copyreg.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/csv.py",
+      "name": "csv.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/curses/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/curses/ascii.py",
+      "name": "ascii.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/curses/has_key.py",
+      "name": "has_key.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/curses/panel.py",
+      "name": "panel.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/curses/textpad.py",
+      "name": "textpad.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/dataclasses.py",
+      "name": "dataclasses.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/datetime.py",
+      "name": "datetime.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/dbm/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/dbm/dumb.py",
+      "name": "dumb.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/dbm/gnu.py",
+      "name": "gnu.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/dbm/ndbm.py",
+      "name": "ndbm.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/dbm/sqlite3.py",
+      "name": "sqlite3.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/decimal.py",
+      "name": "decimal.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/difflib.py",
+      "name": "difflib.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/dis.py",
+      "name": "dis.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/doctest.py",
+      "name": "doctest.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/_encoded_words.py",
+      "name": "_encoded_words.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/_header_value_parser.py",
+      "name": "_header_value_parser.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/_parseaddr.py",
+      "name": "_parseaddr.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/_policybase.py",
+      "name": "_policybase.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/base64mime.py",
+      "name": "base64mime.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/charset.py",
+      "name": "charset.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/contentmanager.py",
+      "name": "contentmanager.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/encoders.py",
+      "name": "encoders.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/errors.py",
+      "name": "errors.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/feedparser.py",
+      "name": "feedparser.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/generator.py",
+      "name": "generator.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/header.py",
+      "name": "header.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/headerregistry.py",
+      "name": "headerregistry.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/iterators.py",
+      "name": "iterators.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/message.py",
+      "name": "message.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/mime/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/mime/application.py",
+      "name": "application.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/mime/audio.py",
+      "name": "audio.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/mime/base.py",
+      "name": "base.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/mime/image.py",
+      "name": "image.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/mime/message.py",
+      "name": "message.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/mime/multipart.py",
+      "name": "multipart.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/mime/nonmultipart.py",
+      "name": "nonmultipart.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/mime/text.py",
+      "name": "text.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/parser.py",
+      "name": "parser.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/policy.py",
+      "name": "policy.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/quoprimime.py",
+      "name": "quoprimime.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/email/utils.py",
+      "name": "utils.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/aliases.py",
+      "name": "aliases.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/ascii.py",
+      "name": "ascii.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/base64_codec.py",
+      "name": "base64_codec.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/big5.py",
+      "name": "big5.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/big5hkscs.py",
+      "name": "big5hkscs.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/bz2_codec.py",
+      "name": "bz2_codec.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/charmap.py",
+      "name": "charmap.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp037.py",
+      "name": "cp037.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp1006.py",
+      "name": "cp1006.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp1026.py",
+      "name": "cp1026.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp1125.py",
+      "name": "cp1125.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp1140.py",
+      "name": "cp1140.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp1250.py",
+      "name": "cp1250.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp1251.py",
+      "name": "cp1251.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp1252.py",
+      "name": "cp1252.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp1253.py",
+      "name": "cp1253.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp1254.py",
+      "name": "cp1254.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp1255.py",
+      "name": "cp1255.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp1256.py",
+      "name": "cp1256.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp1257.py",
+      "name": "cp1257.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp1258.py",
+      "name": "cp1258.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp273.py",
+      "name": "cp273.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp424.py",
+      "name": "cp424.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp437.py",
+      "name": "cp437.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp500.py",
+      "name": "cp500.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp720.py",
+      "name": "cp720.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp737.py",
+      "name": "cp737.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp775.py",
+      "name": "cp775.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp850.py",
+      "name": "cp850.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp852.py",
+      "name": "cp852.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp855.py",
+      "name": "cp855.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp856.py",
+      "name": "cp856.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp857.py",
+      "name": "cp857.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp858.py",
+      "name": "cp858.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp860.py",
+      "name": "cp860.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp861.py",
+      "name": "cp861.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp862.py",
+      "name": "cp862.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp863.py",
+      "name": "cp863.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp864.py",
+      "name": "cp864.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp865.py",
+      "name": "cp865.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp866.py",
+      "name": "cp866.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp869.py",
+      "name": "cp869.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp874.py",
+      "name": "cp874.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp875.py",
+      "name": "cp875.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp932.py",
+      "name": "cp932.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp949.py",
+      "name": "cp949.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/cp950.py",
+      "name": "cp950.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/euc_jis_2004.py",
+      "name": "euc_jis_2004.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/euc_jisx0213.py",
+      "name": "euc_jisx0213.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/euc_jp.py",
+      "name": "euc_jp.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/euc_kr.py",
+      "name": "euc_kr.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/gb18030.py",
+      "name": "gb18030.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/gb2312.py",
+      "name": "gb2312.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/gbk.py",
+      "name": "gbk.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/hex_codec.py",
+      "name": "hex_codec.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/hp_roman8.py",
+      "name": "hp_roman8.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/hz.py",
+      "name": "hz.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/idna.py",
+      "name": "idna.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso2022_jp.py",
+      "name": "iso2022_jp.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso2022_jp_1.py",
+      "name": "iso2022_jp_1.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso2022_jp_2.py",
+      "name": "iso2022_jp_2.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso2022_jp_2004.py",
+      "name": "iso2022_jp_2004.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso2022_jp_3.py",
+      "name": "iso2022_jp_3.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso2022_jp_ext.py",
+      "name": "iso2022_jp_ext.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso2022_kr.py",
+      "name": "iso2022_kr.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_1.py",
+      "name": "iso8859_1.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_10.py",
+      "name": "iso8859_10.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_11.py",
+      "name": "iso8859_11.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_13.py",
+      "name": "iso8859_13.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_14.py",
+      "name": "iso8859_14.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_15.py",
+      "name": "iso8859_15.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_16.py",
+      "name": "iso8859_16.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_2.py",
+      "name": "iso8859_2.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_3.py",
+      "name": "iso8859_3.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_4.py",
+      "name": "iso8859_4.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_5.py",
+      "name": "iso8859_5.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_6.py",
+      "name": "iso8859_6.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_7.py",
+      "name": "iso8859_7.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_8.py",
+      "name": "iso8859_8.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/iso8859_9.py",
+      "name": "iso8859_9.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/johab.py",
+      "name": "johab.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/koi8_r.py",
+      "name": "koi8_r.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/koi8_t.py",
+      "name": "koi8_t.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/koi8_u.py",
+      "name": "koi8_u.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/kz1048.py",
+      "name": "kz1048.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/latin_1.py",
+      "name": "latin_1.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/mac_arabic.py",
+      "name": "mac_arabic.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/mac_croatian.py",
+      "name": "mac_croatian.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/mac_cyrillic.py",
+      "name": "mac_cyrillic.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/mac_farsi.py",
+      "name": "mac_farsi.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/mac_greek.py",
+      "name": "mac_greek.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/mac_iceland.py",
+      "name": "mac_iceland.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/mac_latin2.py",
+      "name": "mac_latin2.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/mac_roman.py",
+      "name": "mac_roman.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/mac_romanian.py",
+      "name": "mac_romanian.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/mac_turkish.py",
+      "name": "mac_turkish.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/mbcs.py",
+      "name": "mbcs.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/oem.py",
+      "name": "oem.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/palmos.py",
+      "name": "palmos.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/ptcp154.py",
+      "name": "ptcp154.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/punycode.py",
+      "name": "punycode.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/quopri_codec.py",
+      "name": "quopri_codec.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/raw_unicode_escape.py",
+      "name": "raw_unicode_escape.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/rot_13.py",
+      "name": "rot_13.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/shift_jis.py",
+      "name": "shift_jis.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/shift_jis_2004.py",
+      "name": "shift_jis_2004.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/shift_jisx0213.py",
+      "name": "shift_jisx0213.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/tis_620.py",
+      "name": "tis_620.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/undefined.py",
+      "name": "undefined.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/unicode_escape.py",
+      "name": "unicode_escape.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/utf_16.py",
+      "name": "utf_16.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/utf_16_be.py",
+      "name": "utf_16_be.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/utf_16_le.py",
+      "name": "utf_16_le.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/utf_32.py",
+      "name": "utf_32.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/utf_32_be.py",
+      "name": "utf_32_be.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/utf_32_le.py",
+      "name": "utf_32_le.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/utf_7.py",
+      "name": "utf_7.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/utf_8.py",
+      "name": "utf_8.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/utf_8_sig.py",
+      "name": "utf_8_sig.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/uu_codec.py",
+      "name": "uu_codec.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/encodings/zlib_codec.py",
+      "name": "zlib_codec.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/enum.py",
+      "name": "enum.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/filecmp.py",
+      "name": "filecmp.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/fileinput.py",
+      "name": "fileinput.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/fnmatch.py",
+      "name": "fnmatch.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/fractions.py",
+      "name": "fractions.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/ftplib.py",
+      "name": "ftplib.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/functools.py",
+      "name": "functools.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/genericpath.py",
+      "name": "genericpath.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/getopt.py",
+      "name": "getopt.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/getpass.py",
+      "name": "getpass.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/gettext.py",
+      "name": "gettext.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/glob.py",
+      "name": "glob.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/graphlib.py",
+      "name": "graphlib.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/gzip.py",
+      "name": "gzip.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/hashlib.py",
+      "name": "hashlib.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/heapq.py",
+      "name": "heapq.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/hmac.py",
+      "name": "hmac.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/html/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/html/entities.py",
+      "name": "entities.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/html/parser.py",
+      "name": "parser.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/http/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/http/client.py",
+      "name": "client.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/http/cookiejar.py",
+      "name": "cookiejar.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/http/cookies.py",
+      "name": "cookies.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/http/server.py",
+      "name": "server.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/imaplib.py",
+      "name": "imaplib.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/_abc.py",
+      "name": "_abc.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/_bootstrap.py",
+      "name": "_bootstrap.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/_bootstrap_external.py",
+      "name": "_bootstrap_external.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/abc.py",
+      "name": "abc.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/machinery.py",
+      "name": "machinery.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/metadata/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/metadata/_adapters.py",
+      "name": "_adapters.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/metadata/_collections.py",
+      "name": "_collections.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/metadata/_functools.py",
+      "name": "_functools.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/metadata/_itertools.py",
+      "name": "_itertools.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/metadata/_meta.py",
+      "name": "_meta.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/metadata/_text.py",
+      "name": "_text.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/metadata/diagnose.py",
+      "name": "diagnose.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/readers.py",
+      "name": "readers.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/resources/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/resources/_adapters.py",
+      "name": "_adapters.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/resources/_common.py",
+      "name": "_common.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/resources/_functional.py",
+      "name": "_functional.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/resources/_itertools.py",
+      "name": "_itertools.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/resources/abc.py",
+      "name": "abc.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/resources/readers.py",
+      "name": "readers.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/resources/simple.py",
+      "name": "simple.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/simple.py",
+      "name": "simple.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/importlib/util.py",
+      "name": "util.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/inspect.py",
+      "name": "inspect.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/io.py",
+      "name": "io.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/ipaddress.py",
+      "name": "ipaddress.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/json/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/json/decoder.py",
+      "name": "decoder.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/json/encoder.py",
+      "name": "encoder.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/json/scanner.py",
+      "name": "scanner.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/json/tool.py",
+      "name": "tool.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/keyword.py",
+      "name": "keyword.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/linecache.py",
+      "name": "linecache.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/locale.py",
+      "name": "locale.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/logging/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/logging/config.py",
+      "name": "config.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/logging/handlers.py",
+      "name": "handlers.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/lzma.py",
+      "name": "lzma.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/mailbox.py",
+      "name": "mailbox.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/mimetypes.py",
+      "name": "mimetypes.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/modulefinder.py",
+      "name": "modulefinder.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/netrc.py",
+      "name": "netrc.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/ntpath.py",
+      "name": "ntpath.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/nturl2path.py",
+      "name": "nturl2path.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/numbers.py",
+      "name": "numbers.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/opcode.py",
+      "name": "opcode.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/operator.py",
+      "name": "operator.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/optparse.py",
+      "name": "optparse.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/os.py",
+      "name": "os.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/pathlib/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/pathlib/_abc.py",
+      "name": "_abc.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/pathlib/_local.py",
+      "name": "_local.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/pdb.py",
+      "name": "pdb.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/pickle.py",
+      "name": "pickle.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/pickletools.py",
+      "name": "pickletools.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/pkgutil.py",
+      "name": "pkgutil.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/platform.py",
+      "name": "platform.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/plistlib.py",
+      "name": "plistlib.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/poplib.py",
+      "name": "poplib.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/posixpath.py",
+      "name": "posixpath.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/pprint.py",
+      "name": "pprint.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/profile.py",
+      "name": "profile.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/pstats.py",
+      "name": "pstats.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/pty.py",
+      "name": "pty.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/py_compile.py",
+      "name": "py_compile.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/pyclbr.py",
+      "name": "pyclbr.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/pydoc.py",
+      "name": "pydoc.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/queue.py",
+      "name": "queue.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/quopri.py",
+      "name": "quopri.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/random.py",
+      "name": "random.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/re/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/re/_casefix.py",
+      "name": "_casefix.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/re/_compiler.py",
+      "name": "_compiler.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/re/_constants.py",
+      "name": "_constants.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/re/_parser.py",
+      "name": "_parser.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/reprlib.py",
+      "name": "reprlib.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/rlcompleter.py",
+      "name": "rlcompleter.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/runpy.py",
+      "name": "runpy.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/sched.py",
+      "name": "sched.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/secrets.py",
+      "name": "secrets.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/selectors.py",
+      "name": "selectors.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/shelve.py",
+      "name": "shelve.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/shlex.py",
+      "name": "shlex.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/shutil.py",
+      "name": "shutil.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/signal.py",
+      "name": "signal.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/site.py",
+      "name": "site.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/smtplib.py",
+      "name": "smtplib.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/socket.py",
+      "name": "socket.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/socketserver.py",
+      "name": "socketserver.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/sqlite3/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/sqlite3/__main__.py",
+      "name": "__main__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/sqlite3/dbapi2.py",
+      "name": "dbapi2.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/sqlite3/dump.py",
+      "name": "dump.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/sre_compile.py",
+      "name": "sre_compile.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/sre_constants.py",
+      "name": "sre_constants.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/sre_parse.py",
+      "name": "sre_parse.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/ssl.py",
+      "name": "ssl.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/stat.py",
+      "name": "stat.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/statistics.py",
+      "name": "statistics.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/string.py",
+      "name": "string.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/stringprep.py",
+      "name": "stringprep.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/struct.py",
+      "name": "struct.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/subprocess.py",
+      "name": "subprocess.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/symtable.py",
+      "name": "symtable.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/sysconfig/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/sysconfig/__main__.py",
+      "name": "__main__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/tabnanny.py",
+      "name": "tabnanny.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/tarfile.py",
+      "name": "tarfile.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/tempfile.py",
+      "name": "tempfile.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/textwrap.py",
+      "name": "textwrap.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/this.py",
+      "name": "this.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/threading.py",
+      "name": "threading.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/timeit.py",
+      "name": "timeit.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/token.py",
+      "name": "token.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/tokenize.py",
+      "name": "tokenize.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/tomllib/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/tomllib/_parser.py",
+      "name": "_parser.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/tomllib/_re.py",
+      "name": "_re.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/tomllib/_types.py",
+      "name": "_types.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/trace.py",
+      "name": "trace.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/traceback.py",
+      "name": "traceback.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/tracemalloc.py",
+      "name": "tracemalloc.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/tty.py",
+      "name": "tty.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/turtle.py",
+      "name": "turtle.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/types.py",
+      "name": "types.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/typing.py",
+      "name": "typing.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/urllib/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/urllib/error.py",
+      "name": "error.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/urllib/parse.py",
+      "name": "parse.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/urllib/request.py",
+      "name": "request.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/urllib/response.py",
+      "name": "response.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/urllib/robotparser.py",
+      "name": "robotparser.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/uuid.py",
+      "name": "uuid.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/warnings.py",
+      "name": "warnings.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/wave.py",
+      "name": "wave.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/weakref.py",
+      "name": "weakref.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/webbrowser.py",
+      "name": "webbrowser.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/wsgiref/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/wsgiref/handlers.py",
+      "name": "handlers.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/wsgiref/headers.py",
+      "name": "headers.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/wsgiref/simple_server.py",
+      "name": "simple_server.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/wsgiref/types.py",
+      "name": "types.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/wsgiref/util.py",
+      "name": "util.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/wsgiref/validate.py",
+      "name": "validate.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/xmlrpc/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/xmlrpc/client.py",
+      "name": "client.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/xmlrpc/server.py",
+      "name": "server.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/zipapp.py",
+      "name": "zipapp.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/zipfile/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/zipfile/__main__.py",
+      "name": "__main__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/zipfile/_path/__init__.py",
+      "name": "__init__.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/zipfile/_path/glob.py",
+      "name": "glob.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/zipimport.py",
+      "name": "zipimport.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_blake2.cpython-313.so",
+      "name": "_blake2.cpython-313.so",
+      "size": 49944,
+      "verdict": "loaded",
+      "loadedByPids": [
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_bz2.cpython-313.so",
+      "name": "_bz2.cpython-313.so",
+      "size": 24224,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_csv.cpython-313.so",
+      "name": "_csv.cpython-313.so",
+      "size": 43896,
+      "verdict": "loaded",
+      "loadedByPids": [
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_datetime.cpython-313.so",
+      "name": "_datetime.cpython-313.so",
+      "size": 129240,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_hashlib.cpython-313.so",
+      "name": "_hashlib.cpython-313.so",
+      "size": 70896,
+      "verdict": "loaded",
+      "loadedByPids": [
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_json.cpython-313.so",
+      "name": "_json.cpython-313.so",
+      "size": 46208,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_lzma.cpython-313.so",
+      "name": "_lzma.cpython-313.so",
+      "size": 43128,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_socket.cpython-313.so",
+      "name": "_socket.cpython-313.so",
+      "size": 103984,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so",
+      "name": "_ssl.cpython-313.so",
+      "size": 255440,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/_struct.cpython-313.so",
+      "name": "_struct.cpython-313.so",
+      "size": 55864,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/array.cpython-313.so",
+      "name": "array.cpython-313.so",
+      "size": 69656,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/binascii.cpython-313.so",
+      "name": "binascii.cpython-313.so",
+      "size": 32480,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/math.cpython-313.so",
+      "name": "math.cpython-313.so",
+      "size": 80408,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/select.cpython-313.so",
+      "name": "select.cpython-313.so",
+      "size": 23288,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409,
+        786452
+      ],
+      "removable": false,
+      "reason": "mapped by 2 process(es): 315409, 786452"
+    },
+    {
+      "path": "usr/lib/python3.13/lib-dynload/zlib.cpython-313.so",
+      "name": "zlib.cpython-313.so",
+      "size": 57608,
+      "verdict": "loaded",
+      "loadedByPids": [
+        315409
+      ],
+      "removable": false,
+      "reason": "mapped by 1 process(es): 315409"
+    },
+    {
+      "path": "app/httpd.py",
+      "name": "httpd.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "app/workload.py",
+      "name": "workload.py",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "app/www/index.html",
+      "name": "index.html",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    },
+    {
+      "path": "app/www/testfile.bin",
+      "name": "testfile.bin",
+      "size": 0,
+      "verdict": "data",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "not an ELF file (script, config or data) — never counted"
+    }
+  ],
+  "deadWeight": [
+    {
+      "path": "lib/libslog2parse.so.1",
+      "name": "libslog2parse.so.1",
+      "size": 40928,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libjail.so.1",
+      "name": "libjail.so.1",
+      "size": 25280,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "usr/lib/libcurl.so.12",
+      "name": "libcurl.so.12",
+      "size": 638544,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "usr/lib/libcares.so.8",
+      "name": "libcares.so.8",
+      "size": 102712,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    }
+  ],
+  "coldBinaries": [
+    {
+      "path": "toybox",
+      "name": "toybox",
+      "size": 395208,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/on",
+      "name": "on",
+      "size": 40760,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "sbin/rtc",
+      "name": "rtc",
+      "size": 68336,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/setfacl",
+      "name": "setfacl",
+      "size": 18928,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/pidin",
+      "name": "pidin",
+      "size": 111928,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/mount",
+      "name": "mount",
+      "size": 23944,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/umount",
+      "name": "umount",
+      "size": 8256,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "usr/bin/getconf",
+      "name": "getconf",
+      "size": 34736,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "bin/slog2info",
+      "name": "slog2info",
+      "size": 34336,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "usr/bin/curl",
+      "name": "curl",
+      "size": 310904,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    },
+    {
+      "path": "usr/bin/openssl",
+      "name": "openssl",
+      "size": 1087584,
+      "verdict": "cold",
+      "loadedByPids": [],
+      "removable": false,
+      "reason": "executable never mapped in this snapshot — may run interactively; not auto-removable (needs a longer observation window)"
+    }
+  ],
+  "removable": [
+    {
+      "path": "lib/libslog2parse.so.1",
+      "name": "libslog2parse.so.1",
+      "size": 40928,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "lib/libjail.so.1",
+      "name": "libjail.so.1",
+      "size": 25280,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "usr/lib/libcurl.so.12",
+      "name": "libcurl.so.12",
+      "size": 638544,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    },
+    {
+      "path": "usr/lib/libcares.so.8",
+      "name": "libcares.so.8",
+      "size": 102712,
+      "verdict": "dead",
+      "loadedByPids": [],
+      "removable": true,
+      "reason": "shared object never mapped by any process in this snapshot; removable — no live dependent"
+    }
+  ],
+  "neededBy": {
+    "libbz2.so.1": [
+      "usr/lib/python3.13/lib-dynload/_bz2.cpython-313.so"
+    ],
+    "libc.so.6": [
+      "/bin/ksh",
+      "bin/ksh",
+      "bin/mount",
+      "bin/on",
+      "bin/pidin",
+      "bin/setfacl",
+      "bin/slog2info",
+      "bin/slogger2",
+      "bin/umount",
+      "lib/dll/cam-disk.so",
+      "lib/dll/fs-qnx6.so",
+      "lib/dll/io-blk.so",
+      "lib/dll/pci/pci_bkwd_compat.so",
+      "lib/dll/pci/pci_cap-0x11.so",
+      "lib/dll/pci/pci_debug2.so",
+      "lib/dll/pci/pci_hw-Intel_x86.so",
+      "lib/dll/pci/pci_slog2.so",
+      "lib/dll/qcrypto-openssl-3.so",
+      "lib/libcam.so.2",
+      "lib/libfsnotify.so.1",
+      "lib/libgcc_s.so.1",
+      "lib/libjail.so.1",
+      "lib/libm.so.3",
+      "lib/libpci.so.3.0",
+      "lib/libqh.so.1",
+      "lib/libregex.so.1",
+      "lib/libsecpol.so.1",
+      "lib/libslog2.so.1",
+      "lib/libslog2parse.so.1",
+      "lib/libsocket.so.4",
+      "sbin/devb-eide",
+      "sbin/devc-ser8250",
+      "sbin/fsevmgr",
+      "sbin/pci-server",
+      "sbin/rtc",
+      "toybox",
+      "usr/bin/curl",
+      "usr/bin/getconf",
+      "usr/bin/iperf3",
+      "usr/bin/openssl",
+      "usr/bin/python3.13",
+      "usr/lib/libbz2.so.1",
+      "usr/lib/libcares.so.8",
+      "usr/lib/libcrypto.so.3",
+      "usr/lib/libcurl.so.12",
+      "usr/lib/libintl.so.1",
+      "usr/lib/libiperf.so.0",
+      "usr/lib/liblzma.so.5",
+      "usr/lib/libpython3.13.so.1.0",
+      "usr/lib/libqcrypto.so.1.0",
+      "usr/lib/libssl.so.3",
+      "usr/lib/libz.so.2",
+      "usr/lib/python3.13/lib-dynload/_blake2.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/_bz2.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/_csv.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/_datetime.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/_hashlib.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/_json.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/_lzma.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/_socket.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/_struct.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/array.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/binascii.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/math.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/select.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/zlib.cpython-313.so"
+    ],
+    "libcam.so.2": [
+      "lib/dll/cam-disk.so",
+      "sbin/devb-eide"
+    ],
+    "libcares.so.8": [
+      "usr/bin/curl",
+      "usr/lib/libcurl.so.12"
+    ],
+    "libcrypto.so.3": [
+      "lib/dll/qcrypto-openssl-3.so",
+      "usr/bin/curl",
+      "usr/bin/openssl",
+      "usr/lib/libcurl.so.12",
+      "usr/lib/libssl.so.3",
+      "usr/lib/python3.13/lib-dynload/_hashlib.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so"
+    ],
+    "libcurl.so.12": [
+      "usr/bin/curl"
+    ],
+    "libfsnotify.so.1": [
+      "lib/dll/io-blk.so",
+      "sbin/fsevmgr",
+      "toybox"
+    ],
+    "libgcc_s.so.1": [
+      "/bin/ksh",
+      "bin/ksh",
+      "bin/mount",
+      "bin/on",
+      "bin/pidin",
+      "bin/setfacl",
+      "bin/slog2info",
+      "bin/slogger2",
+      "bin/umount",
+      "lib/dll/cam-disk.so",
+      "lib/dll/fs-qnx6.so",
+      "lib/dll/io-blk.so",
+      "lib/dll/pci/pci_bkwd_compat.so",
+      "lib/dll/pci/pci_cap-0x11.so",
+      "lib/dll/pci/pci_debug2.so",
+      "lib/dll/pci/pci_hw-Intel_x86.so",
+      "lib/dll/pci/pci_slog2.so",
+      "lib/dll/qcrypto-openssl-3.so",
+      "lib/libc.so.6",
+      "lib/libcam.so.2",
+      "lib/libfsnotify.so.1",
+      "lib/libjail.so.1",
+      "lib/libm.so.3",
+      "lib/libpci.so.3.0",
+      "lib/libqh.so.1",
+      "lib/libregex.so.1",
+      "lib/libsecpol.so.1",
+      "lib/libslog2.so.1",
+      "lib/libslog2parse.so.1",
+      "lib/libsocket.so.4",
+      "sbin/devb-eide",
+      "sbin/devc-ser8250",
+      "sbin/fsevmgr",
+      "sbin/pci-server",
+      "sbin/rtc",
+      "usr/bin/getconf",
+      "usr/lib/libintl.so.1",
+      "usr/lib/libqcrypto.so.1.0",
+      "usr/lib/libz.so.2"
+    ],
+    "libintl.so.1": [
+      "usr/bin/python3.13",
+      "usr/lib/libpython3.13.so.1.0"
+    ],
+    "libiperf.so.0": [
+      "usr/bin/iperf3"
+    ],
+    "liblzma.so.5": [
+      "usr/lib/python3.13/lib-dynload/_lzma.cpython-313.so"
+    ],
+    "libm.so.3": [
+      "toybox",
+      "usr/bin/iperf3",
+      "usr/bin/python3.13",
+      "usr/lib/libiperf.so.0",
+      "usr/lib/libpython3.13.so.1.0",
+      "usr/lib/python3.13/lib-dynload/_datetime.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/math.cpython-313.so"
+    ],
+    "libpci.so.3.0": [
+      "lib/dll/pci/pci_bkwd_compat.so",
+      "sbin/pci-server"
+    ],
+    "libpython3.13.so.1.0": [
+      "usr/bin/python3.13"
+    ],
+    "libqcrypto.so.1.0": [
+      "lib/dll/qcrypto-openssl-3.so"
+    ],
+    "libqh.so.1": [
+      "sbin/fsevmgr"
+    ],
+    "libsecpol.so.1": [
+      "bin/slogger2",
+      "lib/libcam.so.2",
+      "sbin/devb-eide",
+      "sbin/devc-ser8250",
+      "sbin/fsevmgr",
+      "sbin/pci-server",
+      "toybox"
+    ],
+    "libslog2.so.1": [
+      "bin/slogger2",
+      "lib/dll/pci/pci_debug2.so",
+      "lib/dll/pci/pci_slog2.so",
+      "lib/libcam.so.2",
+      "lib/libqh.so.1",
+      "sbin/devb-eide",
+      "sbin/fsevmgr",
+      "usr/lib/libqcrypto.so.1.0"
+    ],
+    "libslog2parse.so.1": [
+      "bin/slog2info"
+    ],
+    "libsocket.so.4": [
+      "usr/bin/curl",
+      "usr/bin/iperf3",
+      "usr/bin/openssl",
+      "usr/bin/python3.13",
+      "usr/lib/libcares.so.8",
+      "usr/lib/libcrypto.so.3",
+      "usr/lib/libcurl.so.12",
+      "usr/lib/libiperf.so.0",
+      "usr/lib/libpython3.13.so.1.0",
+      "usr/lib/libssl.so.3"
+    ],
+    "libssl.so.3": [
+      "usr/bin/curl",
+      "usr/bin/openssl",
+      "usr/lib/libcurl.so.12",
+      "usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so"
+    ],
+    "libz.so.2": [
+      "toybox",
+      "usr/bin/curl",
+      "usr/lib/libcurl.so.12",
+      "usr/lib/python3.13/lib-dynload/binascii.cpython-313.so",
+      "usr/lib/python3.13/lib-dynload/zlib.cpython-313.so"
+    ]
+  },
+  "anomalies": [
+    {
+      "kind": "missing-library",
+      "subject": "libiconv.so.1",
+      "detail": "DT_NEEDED by usr/lib/libintl.so.1 but no file of that name is in the image"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "devc-pty",
+      "detail": "mapped by pid(s) 155659 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "devs-vtnet_pci.so",
+      "detail": "mapped by pid(s) 167948 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "devu-hcd-ehci.so",
+      "detail": "mapped by pid(s) 286738 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "devu-hcd-uhci.so",
+      "detail": "mapped by pid(s) 286738 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "devu-hcd-xhci.so",
+      "detail": "mapped by pid(s) 286738 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "dhcpcd",
+      "detail": "mapped by pid(s) 229392 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "imagelens-collector",
+      "detail": "mapped by pid(s) 725012, 913430 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "io-sock",
+      "detail": "mapped by pid(s) 167948 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "io-usb-otg",
+      "detail": "mapped by pid(s) 286738 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "libiconv.so.1",
+      "detail": "mapped by pid(s) 315409, 786452 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "libpam.so.2",
+      "detail": "mapped by pid(s) 249871, 712706, 888851 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "libtracelog.so.1",
+      "detail": "mapped by pid(s) 258061 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "libusbdci.so.2",
+      "detail": "mapped by pid(s) 167948 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "mods-pci.so",
+      "detail": "mapped by pid(s) 167948 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "mods-phy.so",
+      "detail": "mapped by pid(s) 167948 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "mods-usb.so",
+      "detail": "mapped by pid(s) 167948 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "mqueue",
+      "detail": "mapped by pid(s) 262158 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "pam_qnx.so",
+      "detail": "mapped by pid(s) 712706, 888851 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "pipe",
+      "detail": "mapped by pid(s) 143370 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "procnto-smp-instr",
+      "detail": "mapped by pid(s) 1 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "qconn",
+      "detail": "mapped by pid(s) 258061 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "random",
+      "detail": "mapped by pid(s) 131081 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    },
+    {
+      "kind": "mapped-but-not-in-image",
+      "subject": "sshd",
+      "detail": "mapped by pid(s) 249871, 712706, 888851 but no file of that name is in the image (e.g. a /system/bin service on the disk image, not the IFS) — not removable via .build"
+    }
+  ],
+  "savingsBytes": 807464,
+  "savingsPct": 2.7944003465141702,
+  "warnings": [
+    "collector skipped 2 process(es) during the walk — the snapshot may be incomplete; re-run the collector if the dead-weight list looks wrong"
+  ]
+}

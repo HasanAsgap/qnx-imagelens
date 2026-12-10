@@ -51,7 +51,7 @@
         "sourceFile": "aarch64/full-aarch64.build",
         "blockLines": [
           "    TERM=qansi",
-          "    display_msg \"=== ImageLens Gate 2 aarch64: kernel up ===\"",
+          "    display_msg \"=== ImageLens aarch64: kernel up ===\"",
           "    devc-serpl011 -F 0x9000000,33 &",
           "    waitfor /dev/ser1 10",
           "    reopen /dev/ser1",
@@ -560,7 +560,7 @@
       "sourceFile": "aarch64/full-aarch64.build",
       "blockLines": [
         "    TERM=qansi",
-        "    display_msg \"=== ImageLens Gate 2 aarch64: kernel up ===\"",
+        "    display_msg \"=== ImageLens aarch64: kernel up ===\"",
         "    devc-serpl011 -F 0x9000000,33 &",
         "    waitfor /dev/ser1 10",
         "    reopen /dev/ser1",

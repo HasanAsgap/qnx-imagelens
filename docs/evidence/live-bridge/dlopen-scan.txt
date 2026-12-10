@@ -1,0 +1,81 @@
+ELFs scanned: 202
+files containing 'libjail': [('libjail.so.1', 'ifs'), ('on', 'ifs'), ('libjail.so.1', 'disk'), ('on', 'disk')]
+dlopen importers: 37
+  dlopen: _ctypes.cpython-313.so ifs ['dlclose', 'dlopen', 'dlsym']
+  dlopen: cam-disk.so ifs ['dlclose', 'dlopen', 'dlsym']
+  dlopen: devb-eide ifs ['dlclose', 'dlopen', 'dlsym']
+  dlopen: fs-qnx6.so ifs ['dlclose', 'dlopen', 'dlsym']
+  dlopen: io-blk.so ifs ['dlclose', 'dlopen', 'dlsym']
+  dlopen: ksh ifs ['dlclose', 'dlopen', 'dlsym']
+  dlopen: libEGL.so.1 ifs ['dladdr', 'dlclose', 'dlopen', 'dlsym']
+  dlopen: libWFD.so.1 ifs ['dladdr', 'dlclose', 'dlopen', 'dlsym']
+  dlopen: libcam.so.2 ifs ['dlclose', 'dlopen', 'dlsym']
+  dlopen: libcrypto.so.3 ifs ['dladdr', 'dlclose', 'dlopen', 'dlsym']
+  dlopen: libpci.so.3.0 ifs ['dlclose', 'dlopen', 'dlsym']
+  dlopen: libpython3.13.so.1.0 ifs ['dlopen', 'dlsym']
+  dlopen: libqcrypto.so.1.0 ifs ['dlclose', 'dlopen', 'dlsym']
+  dlopen: libslog2shim.so.1 ifs ['dlopen', 'dlsym']
+  dlopen: libsocket.so.4 ifs ['dlclose', 'dlopen', 'dlsym']
+  dlopen: libswblit.so.1 ifs ['dlopen', 'dlsym']
+  dlopen: libvulkan.so.1 ifs ['dlclose', 'dlopen', 'dlsym']
+  dlopen: libxml2.so.2.10.3 ifs ['dlclose', 'dlopen', 'dlsym']
+  dlopen: on ifs ['dlclose', 'dlopen', 'dlsym']
+  dlopen: pidin ifs ['dlopen', 'dlsym']
+  dlopen: rtc ifs ['dlopen', 'dlsym']
+  dlopen: slogger2 ifs ['dlopen', 'dlsym']
+  dlopen: cam-disk.so disk ['dlclose', 'dlopen', 'dlsym']
+  dlopen: devb-eide disk ['dlclose', 'dlopen', 'dlsym']
+  dlopen: fs-qnx6.so disk ['dlclose', 'dlopen', 'dlsym']
+  dlopen: io-blk.so disk ['dlclose', 'dlopen', 'dlsym']
+  dlopen: ksh disk ['dlclose', 'dlopen', 'dlsym']
+  dlopen: libcam.so.2 disk ['dlclose', 'dlopen', 'dlsym']
+  dlopen: libcrypto.so.3 disk ['dladdr', 'dlclose', 'dlopen', 'dlsym']
+  dlopen: libpci.so.3.0 disk ['dlclose', 'dlopen', 'dlsym']
+  dlopen: libqcrypto.so.1.0 disk ['dlclose', 'dlopen', 'dlsym']
+  dlopen: libslog2shim.so.1 disk ['dlopen', 'dlsym']
+  dlopen: libsocket.so.4 disk ['dlclose', 'dlopen', 'dlsym']
+  dlopen: on disk ['dlclose', 'dlopen', 'dlsym']
+  dlopen: pidin disk ['dlopen', 'dlsym']
+  dlopen: rtc disk ['dlopen', 'dlsym']
+  dlopen: slogger2 disk ['dlopen', 'dlsym']
+non-DT_NEEDED .so strings: 722
+   _asyncio.cpython-313.so -> NAME=_asyncio.cpython-313.so
+   _asyncio.cpython-313.so -> _asyncio.cpython-313.so.sym
+   _bisect.cpython-313.so -> KNAME=_bisect.cpython-313.so
+   _bisect.cpython-313.so -> _bisect.cpython-313.so.sym
+   _blake2.cpython-313.so -> NAME=_blake2.cpython-313.so
+   _blake2.cpython-313.so -> _blake2.cpython-313.so.sym
+   _bz2.cpython-313.so -> /;sNAME=_bz2.cpython-313.so
+   _bz2.cpython-313.so -> _bz2.cpython-313.so.sym
+   _codecs_cn.cpython-313.so -> NAME=_codecs_cn.cpython-313.so
+   _codecs_cn.cpython-313.so -> _codecs_cn.cpython-313.so.sym
+   _codecs_hk.cpython-313.so -> 8.NAME=_codecs_hk.cpython-313.so
+   _codecs_hk.cpython-313.so -> _codecs_hk.cpython-313.so.sym
+   _codecs_iso2022.cpython-313.so -> NAME=_codecs_iso2022.cpython-313.so
+   _codecs_iso2022.cpython-313.so -> _codecs_iso2022.cpython-313.so.sym
+   _codecs_jp.cpython-313.so -> NAME=_codecs_jp.cpython-313.so
+   _codecs_jp.cpython-313.so -> _codecs_jp.cpython-313.so.sym
+   _codecs_kr.cpython-313.so -> NAME=_codecs_kr.cpython-313.so
+   _codecs_kr.cpython-313.so -> _codecs_kr.cpython-313.so.sym
+   _codecs_tw.cpython-313.so -> NAME=_codecs_tw.cpython-313.so
+   _codecs_tw.cpython-313.so -> _codecs_tw.cpython-313.so.sym
+   _contextvars.cpython-313.so -> NAME=_contextvars.cpython-313.so
+   _contextvars.cpython-313.so -> _contextvars.cpython-313.so.sym
+   _csv.cpython-313.so -> NAME=_csv.cpython-313.so
+   _csv.cpython-313.so -> _csv.cpython-313.so.sym
+   _ctypes.cpython-313.so -> NAME=_ctypes.cpython-313.so
+   _ctypes.cpython-313.so -> _ctypes.cpython-313.so.sym
+   _ctypes_test.cpython-313.so -> _ctypes_test.cpython-313.so.sym
+   _ctypes_test.cpython-313.so -> sNAME=_ctypes_test.cpython-313.so
+   _curses.cpython-313.so -> NAME=_curses.cpython-313.so
+   _curses.cpython-313.so -> _curses.cpython-313.so.sym
+   _curses_panel.cpython-313.so -> NAME=_curses_panel.cpython-313.so
+   _curses_panel.cpython-313.so -> _curses_panel.cpython-313.so.sym
+   _datetime.cpython-313.so -> _datetime.cpython-313.so.sym
+   _datetime.cpython-313.so -> haANAME=_datetime.cpython-313.so
+   _decimal.cpython-313.so -> NAME=_decimal.cpython-313.so
+   _decimal.cpython-313.so -> _decimal.cpython-313.so.sym
+   _elementtree.cpython-313.so -> NAME=_elementtree.cpython-313.so
+   _elementtree.cpython-313.so -> _elementtree.cpython-313.so.sym
+   _hashlib.cpython-313.so -> NAME=_hashlib.cpython-313.so
+   _hashlib.cpython-313.so -> _hashlib.cpython-313.so.sym

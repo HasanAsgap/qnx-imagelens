@@ -1,0 +1,544 @@
+{
+  "removedCount": 76,
+  "exportedSymbols": {
+    "FUNC": 7805,
+    "OBJECT": 976,
+    "NOTYPE": 152,
+    "OTHER": 0
+  },
+  "total": 8933,
+  "perLib": {
+    "_asyncio.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_bisect.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_codecs_cn.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_codecs_hk.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_codecs_iso2022.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_codecs_jp.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_codecs_kr.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_codecs_tw.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_ctypes.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_ctypes_test.cpython-313.so": {
+      "total": 108,
+      "FUNC": 98,
+      "OBJECT": 8,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_curses.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_curses_panel.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_decimal.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_elementtree.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_heapq.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_interpchannels.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_interpqueues.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_interpreters.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_md5.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_multibytecodec.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_multiprocessing.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_pickle.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_posixshmem.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_queue.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_sha1.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_sha2.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_sha3.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_sqlite3.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_statistics.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_testbuffer.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_testcapi.cpython-313.so": {
+      "total": 6,
+      "FUNC": 4,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_testclinic.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_testclinic_limited.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_testexternalinspection.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_testimportmultiple.cpython-313.so": {
+      "total": 7,
+      "FUNC": 5,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_testinternalcapi.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_testlimitedcapi.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_testmultiphase.cpython-313.so": {
+      "total": 33,
+      "FUNC": 31,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_testsinglephase.cpython-313.so": {
+      "total": 13,
+      "FUNC": 11,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_uuid.cpython-313.so": {
+      "total": 85,
+      "FUNC": 82,
+      "OBJECT": 1,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_xxtestfuzz.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "_zoneinfo.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "fcntl.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "fs-dos.so": {
+      "total": 108,
+      "FUNC": 103,
+      "OBJECT": 3,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "fs-qtd.so": {
+      "total": 69,
+      "FUNC": 63,
+      "OBJECT": 4,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "grp.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libEGL.so.1": {
+      "total": 83,
+      "FUNC": 74,
+      "OBJECT": 7,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libGLESv2.so.1": {
+      "total": 391,
+      "FUNC": 389,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libWFD.so.1": {
+      "total": 71,
+      "FUNC": 69,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libc++.so.2.0": {
+      "total": 3033,
+      "FUNC": 2229,
+      "OBJECT": 802,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libexpat.so.2": {
+      "total": 72,
+      "FUNC": 70,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libjson.so.1": {
+      "total": 97,
+      "FUNC": 95,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libncursesw.so.6.4": {
+      "total": 797,
+      "FUNC": 745,
+      "OBJECT": 50,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libpci_hw_common.so.3.0": {
+      "total": 119,
+      "FUNC": 115,
+      "OBJECT": 2,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libscreen.so.1": {
+      "total": 164,
+      "FUNC": 162,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libslog2shim.so.1": {
+      "total": 25,
+      "FUNC": 23,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libswblit.so.1": {
+      "total": 141,
+      "FUNC": 133,
+      "OBJECT": 6,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libtss2-esys.so.1": {
+      "total": 448,
+      "FUNC": 446,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libtss2-mu.so.1": {
+      "total": 291,
+      "FUNC": 289,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libtss2-sys.so.1": {
+      "total": 387,
+      "FUNC": 385,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libvulkan.so.1": {
+      "total": 269,
+      "FUNC": 267,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libxml2.so.2.10.3": {
+      "total": 1677,
+      "FUNC": 1585,
+      "OBJECT": 90,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "libzstd.so.1": {
+      "total": 181,
+      "FUNC": 179,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "mmap.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "pci_cap-0x01.so": {
+      "total": 5,
+      "FUNC": 2,
+      "OBJECT": 1,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "pci_cap-0x05.so": {
+      "total": 5,
+      "FUNC": 2,
+      "OBJECT": 1,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "pci_cap-0x10.so": {
+      "total": 6,
+      "FUNC": 3,
+      "OBJECT": 1,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "pci_strings.so": {
+      "total": 7,
+      "FUNC": 5,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "pyexpat.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "readline.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "resource.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "syslog.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "termios.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "xxlimited.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "xxlimited_35.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    },
+    "xxsubtype.cpython-313.so": {
+      "total": 5,
+      "FUNC": 3,
+      "OBJECT": 0,
+      "NOTYPE": 2,
+      "OTHER": 0
+    }
+  }
+}

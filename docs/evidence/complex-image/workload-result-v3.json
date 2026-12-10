@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "app": "imagelens-complex-workload",
+  "pid": 774166,
+  "elapsed_seconds": 9.609,
+  "python": "3.13.7",
+  "imports": {
+    "socket": {
+      "ok": true,
+      "module": "socket",
+      "file": "/proc/boot/usr/lib/python3.13/socket.py"
+    },
+    "ssl": {
+      "ok": true,
+      "module": "ssl",
+      "file": "/proc/boot/usr/lib/python3.13/ssl.py"
+    },
+    "hashlib": {
+      "ok": true,
+      "module": "hashlib",
+      "file": "/proc/boot/usr/lib/python3.13/hashlib.py"
+    },
+    "json": {
+      "ok": true,
+      "module": "json",
+      "file": "/proc/boot/usr/lib/python3.13/json/__init__.py"
+    },
+    "http.client": {
+      "ok": true,
+      "module": "http.client",
+      "file": "/proc/boot/usr/lib/python3.13/http/__init__.py"
+    },
+    "urllib.request": {
+      "ok": true,
+      "module": "urllib.request",
+      "file": "/proc/boot/usr/lib/python3.13/urllib/__init__.py"
+    },
+    "urllib.parse": {
+      "ok": true,
+      "module": "urllib.parse",
+      "file": "/proc/boot/usr/lib/python3.13/urllib/__init__.py"
+    },
+    "base64": {
+      "ok": true,
+      "module": "base64",
+      "file": "/proc/boot/usr/lib/python3.13/base64.py"
+    },
+    "bz2": {
+      "ok": true,
+      "module": "bz2",
+      "file": "/proc/boot/usr/lib/python3.13/bz2.py"
+    },
+    "lzma": {
+      "ok": true,
+      "module": "lzma",
+      "file": "/proc/boot/usr/lib/python3.13/lzma.py"
+    },
+    "csv": {
+      "ok": true,
+      "module": "csv",
+      "file": "/proc/boot/usr/lib/python3.13/csv.py"
+    },
+    "decimal": {
+      "ok": true,
+      "module": "decimal",
+      "file": "/proc/boot/usr/lib/python3.13/_pydecimal.py"
+    },
+    "ctypes": {
+      "ok": false,
+      "module": "ctypes",
+      "error": "ModuleNotFoundError: No module named 'ctypes'"
+    },
+    "struct": {
+      "ok": true,
+      "module": "struct",
+      "file": "/proc/boot/usr/lib/python3.13/struct.py"
+    },
+    "array": {
+      "ok": true,
+      "module": "array",
+      "file": "/proc/boot/usr/lib/python3.13/lib-dynload/array.cpython-313.so"
+    },
+    "math": {
+      "ok": true,
+      "module": "math",
+      "file": "/proc/boot/usr/lib/python3.13/lib-dynload/math.cpython-313.so"
+    },
+    "datetime": {
+      "ok": true,
+      "module": "datetime",
+      "file": "/proc/boot/usr/lib/python3.13/datetime.py"
+    },
+    "threading": {
+      "ok": true,
+      "module": "threading",
+      "file": "/proc/boot/usr/lib/python3.13/threading.py"
+    }
+  },
+  "work": {
+    "sha256_200x1MiB_seconds": 2.67,
+    "sha256_digest": "bb2657a2569ab6310adc93f33eb1a7568f30c4934a218017ecdc695225c7f1b4",
+    "tls_context": "created (protocol=16)",
+    "http_get_health_ok": 20,
+    "http_get_health_bytes": 1732,
+    "http_get_20x_seconds": 0.649,
+    "http_get_index_status": 200,
+    "http_get_index_bytes": 407,
+    "bz2_roundtrip_ok": true,
+    "lzma_roundtrip_ok": true,
+    "csv_rows": 2,
+    "struct_pack_ok": true,
+    "array_sum": 10,
+    "math_sqrt2": 1.414214,
+    "datetime_now": "2026-12-10T10:56:16.049397+00:00"
+  }
+}

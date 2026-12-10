@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "target": "root@127.0.0.1",
+  "lastPollIso": "2026-12-10T11:02:56.000Z",
+  "lastError": null,
+  "polls": 15,
+  "failures": 0
+}

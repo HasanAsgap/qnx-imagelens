@@ -1,0 +1,2513 @@
+TRACEPRINTER version 1.02
+TRACEPARSER LIBRARY version 1.02
+ -- HEADER FILE INFORMATION -- 
+            TRACE_DATE:: Thu Dec 10 11:03:53 2026
+       TRACE_VER_MAJOR:: 2
+       TRACE_VER_MINOR:: 01
+   TRACE_LITTLE_ENDIAN:: TRUE
+        TRACE_ENCODING:: 16 byte events
+       TRACE_BOOT_DATE:: Thu Dec 10 10:57:32 2026
+  TRACE_CYCLES_PER_SEC:: 1493661137
+         TRACE_CPU_NUM:: 2
+         TRACE_SYSNAME:: QNX
+        TRACE_NODENAME:: noname
+     TRACE_SYS_RELEASE:: 8.0.0
+     TRACE_SYS_VERSION:: 2026/10/30-09:10:05EDT
+         TRACE_MACHINE:: x86pc
+     TRACE_SYSPAGE_LEN:: 2384
+       TRACE_FILE_NAME:: /tmp/trace-a15.kev
+TRACE_TRACELOGGER_ARGS:: /system/bin/tracelogger -n 2 -s 3 -f /tmp/trace-a15.kev
+ -- KERNEL EVENTS -- 
+t:0x84b14c06d1 CPU:01 CONTROL         :TIME               msb:0x00000084 lsb(offset):0xb14c06d1
+t:0x84b14c06d1 CPU:01 CONTROL         :BUFFER             sequence = 1, num_events = 1011
+
+t:0x84b14c06d1 CPU:01 THREAD          :THRUNNING          pid:3604502 tid:1 
+t:0x84b15b4277 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84b1642e55 CPU:01 THREAD          :THREADY            pid:3604502 tid:1 
+t:0x84b1657e7c CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84b166117f CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84b16eac9f CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84b1725061 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000008,  RESCHED_PREEMPT
+t:0x84b1758970 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84b175bb02 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84b1765e31 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84b1767fd3 CPU:01 THREAD          :THRUNNING          pid:3604502 tid:1 
+t:0x84b18294c1 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:0
+                       pid:1
+                      name:/proc/boot/procnto-smp-instr
+t:0x84b1889c1d CPU:01 THREAD          :THCREATE           pid:1 tid:1
+t:0x84b18a124b CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:1
+                      name:idle_cpu_0
+t:0x84b18ad938 CPU:01 THREAD          :THCREATE           pid:1 tid:2
+t:0x84b18ae26b CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:2
+                      name:idle_cpu_1
+t:0x84b18c86b6 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84b18d3192 CPU:01 THREAD          :THCREATE           pid:1 tid:3
+t:0x84b18d37f5 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:3
+                      name:ipi_cpu_0
+t:0x84b18df285 CPU:01 THREAD          :THINTR             pid:1 tid:3 
+t:0x84b18df9c9 CPU:01 THREAD          :THCREATE           pid:1 tid:4
+t:0x84b18dfe6a CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:4
+                      name:ipi_cpu_1
+t:0x84b18e0464 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84b18e0a5e CPU:01 THREAD          :THCREATE           pid:1 tid:5
+t:0x84b18e0f86 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:5
+                      name:clock_cpu_0
+t:0x84b18e13eb CPU:01 THREAD          :THINTR             pid:1 tid:5 
+t:0x84b18e17ba CPU:01 THREAD          :THCREATE           pid:1 tid:6
+t:0x84b18e1dc3 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:6
+                      name:clock_cpu_1
+t:0x84b18e2219 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84b18e2840 CPU:01 THREAD          :THCREATE           pid:1 tid:7
+t:0x84b18e2e0d CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:7
+                      name:sched_sporadic
+t:0x84b18e6170 CPU:01 THREAD          :THNANOSLEEP        pid:1 tid:7 
+t:0x84b18e6878 CPU:01 THREAD          :THCREATE           pid:1 tid:8
+t:0x84b18e7133 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:8
+                      name:proc_pool_manager
+t:0x84b18e7e9e CPU:01 THREAD          :THCREATE           pid:1 tid:9
+t:0x84b18e8489 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:9
+                      name:proc_pool_thread
+t:0x84b18e89b1 CPU:01 THREAD          :THRECEIVE          pid:1 tid:9 
+t:0x84b18e8fba CPU:01 THREAD          :THCREATE           pid:1 tid:10
+t:0x84b18e9596 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:10
+                      name:proc_pool_thread
+t:0x84b18e9a64 CPU:01 THREAD          :THRECEIVE          pid:1 tid:10 
+t:0x84b18ea0e5 CPU:01 THREAD          :THCREATE           pid:1 tid:11
+t:0x84b18ea784 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:11
+                      name:proc_pool_thread
+t:0x84b18eac7f CPU:01 THREAD          :THRECEIVE          pid:1 tid:11 
+t:0x84b18eb30f CPU:01 THREAD          :THCREATE           pid:1 tid:12
+t:0x84b18eb9ae CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:12
+                      name:proc_pool_thread
+t:0x84b18ec002 CPU:01 THREAD          :THRECEIVE          pid:1 tid:12 
+t:0x84b18ec395 CPU:01 THREAD          :THCREATE           pid:1 tid:13
+t:0x84b18ec89f CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:13
+                      name:proc_pool_thread
+t:0x84b18ece3f CPU:01 THREAD          :THRECEIVE          pid:1 tid:13 
+t:0x84b18ed484 CPU:01 THREAD          :THCREATE           pid:1 tid:14
+t:0x84b18edb9b CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:14
+                      name:proc_pool_thread
+t:0x84b18ee555 CPU:01 THREAD          :THRECEIVE          pid:1 tid:14 
+t:0x84b18eebf4 CPU:01 THREAD          :THCREATE           pid:1 tid:15
+t:0x84b18ef176 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:15
+                      name:proc_pool_thread
+t:0x84b18ef6bc CPU:01 THREAD          :THRECEIVE          pid:1 tid:15 
+t:0x84b18efdf1 CPU:01 THREAD          :THCREATE           pid:1 tid:16
+t:0x84b18f02b0 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:16
+                      name:proc_pool_thread
+t:0x84b18f0814 CPU:01 THREAD          :THRECEIVE          pid:1 tid:16 
+t:0x84b19587ca CPU:01 SYSTEM          :IST_ATTACH        pid:1 tid:5 intr_id:0x80010000(2147549184) intr_cpu:00 flags:0x000000a8 ist_prio:254
+t:0x84b1962919 CPU:01 SYSTEM          :IST_ATTACH        pid:1 tid:6 intr_id:0x80010000(2147549184) intr_cpu:01 flags:0x000000a8 ist_prio:254
+t:0x84b198da56 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:253966
+                       pid:3575810
+                      name:system/bin/sshd
+t:0x84b198e9a1 CPU:01 THREAD          :THCREATE           pid:3575810 tid:1
+t:0x84b198f1d5 CPU:01 THREAD          :THSIGWAITINFO      pid:3575810 tid:1 
+t:0x84b199d113 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:16387
+                      name:proc/boot/slogger2
+t:0x84b199dee7 CPU:01 THREAD          :THCREATE           pid:16387 tid:1
+t:0x84b199e400 CPU:01 THREAD          :THRECEIVE          pid:16387 tid:1 
+t:0x84b199f41d CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:28676
+                      name:proc/boot/pci-server
+t:0x84b199fe5e CPU:01 THREAD          :THCREATE           pid:28676 tid:1
+t:0x84b19a02c3 CPU:01 THREAD          :THRECEIVE          pid:28676 tid:1 
+t:0x84b19a0980 CPU:01 THREAD          :THCREATE           pid:28676 tid:2
+t:0x84b19a0d4f CPU:01 THREAD          :THRECEIVE          pid:28676 tid:2 
+t:0x84b19a1286 CPU:01 THREAD          :THCREATE           pid:28676 tid:3
+t:0x84b19a1619 CPU:01 THREAD          :THRECEIVE          pid:28676 tid:3 
+t:0x84b19a205a CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:49157
+                      name:proc/boot/devc-ser8250
+t:0x84b19a2ab9 CPU:01 THREAD          :THCREATE           pid:49157 tid:1
+t:0x84b19a31d0 CPU:01 THREAD          :THRECEIVE          pid:49157 tid:1 
+t:0x84b19a3914 CPU:01 THREAD          :THCREATE           pid:49157 tid:2
+t:0x84b19a3eb4 CPU:01 THREAD          :THINTR             pid:49157 tid:2 
+t:0x84b19a43fa CPU:01 THREAD          :THCREATE           pid:49157 tid:3
+t:0x84b19a485f CPU:01 THREAD          :THINTR             pid:49157 tid:3 
+t:0x84b19a5075 CPU:01 SYSTEM          :IST_ATTACH        pid:49157 tid:2 intr_id:0x4(4) flags:0x10000008 EVENT ist_prio:254
+t:0x84b19a568d CPU:01 SYSTEM          :IST_ATTACH        pid:49157 tid:3 intr_id:0x3(3) flags:0x10000008 EVENT ist_prio:254
+t:0x84b19a66d7 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:61446
+                      name:proc/boot/fsevmgr
+t:0x84b19a7091 CPU:01 THREAD          :THCREATE           pid:61446 tid:1
+t:0x84b19a758c CPU:01 THREAD          :THSIGWAITINFO      pid:61446 tid:1 
+t:0x84b19a7b86 CPU:01 THREAD          :THCREATE           pid:61446 tid:2
+t:0x84b19a8207 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:61446
+                       tid:2
+                      name:fsys_resmgr
+t:0x84b19a868a CPU:01 THREAD          :THRECEIVE          pid:61446 tid:2 
+t:0x84b19a8c57 CPU:01 THREAD          :THCREATE           pid:61446 tid:3
+t:0x84b19a927e CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:61446
+                       tid:3
+                      name:client_resmgr
+t:0x84b19a9788 CPU:01 THREAD          :THRECEIVE          pid:61446 tid:3 
+t:0x84b19a9eae CPU:01 THREAD          :THCREATE           pid:61446 tid:4
+t:0x84b19aa46c CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:61446
+                       tid:4
+                      name:fsys_resmgr
+t:0x84b19aa958 CPU:01 THREAD          :THRECEIVE          pid:61446 tid:4 
+t:0x84b19ab402 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:53254
+                       pid:57351
+                      name:proc/boot/ksh
+t:0x84b19ae201 CPU:01 THREAD          :THCREATE           pid:57351 tid:1
+t:0x84b19ae738 CPU:01 THREAD          :THREPLY            pid:57351 tid:1 
+t:0x84b19af22d CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:65544
+                      name:proc/boot/devb-eide
+t:0x84b19afae8 CPU:01 THREAD          :THCREATE           pid:65544 tid:1
+t:0x84b19b011e CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:65544
+                       tid:1
+                      name:xpt_signal_handler
+t:0x84b19b0646 CPU:01 THREAD          :THSIGWAITINFO      pid:65544 tid:1 
+t:0x84b19b0c31 CPU:01 THREAD          :THCREATE           pid:65544 tid:2
+t:0x84b19b1339 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:65544
+                       tid:2
+                      name:eide_driver_thread
+t:0x84b19b1816 CPU:01 THREAD          :THRECEIVE          pid:65544 tid:2 
+t:0x84b19b1de3 CPU:01 THREAD          :THCREATE           pid:65544 tid:3
+t:0x84b19b2383 CPU:01 THREAD          :THINTR             pid:65544 tid:3 
+t:0x84b19b2905 CPU:01 THREAD          :THCREATE           pid:65544 tid:4
+t:0x84b19b2eff CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:65544
+                       tid:4
+                      name:eide_driver_thread
+t:0x84b19b33af CPU:01 THREAD          :THRECEIVE          pid:65544 tid:4 
+t:0x84b19b3940 CPU:01 THREAD          :THCREATE           pid:65544 tid:5
+t:0x84b19b3e1d CPU:01 THREAD          :THINTR             pid:65544 tid:5 
+t:0x84b19b4444 CPU:01 THREAD          :THCREATE           pid:65544 tid:6
+t:0x84b19b494e CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:65544
+                       tid:6
+                      name:async_io
+t:0x84b19b4e76 CPU:01 THREAD          :THRECEIVE          pid:65544 tid:6 
+t:0x84b19b547f CPU:01 THREAD          :THCREATE           pid:65544 tid:7
+t:0x84b19b5a01 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:65544
+                       tid:7
+                      name:fsnotify_flusher
+t:0x84b19b5eb1 CPU:01 THREAD          :THRECEIVE          pid:65544 tid:7 
+t:0x84b19b6451 CPU:01 THREAD          :THCREATE           pid:65544 tid:8
+t:0x84b19b69e2 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:65544
+                       tid:8
+                      name:fsnotify_waiter
+t:0x84b19b6efb CPU:01 THREAD          :THRECEIVE          pid:65544 tid:8 
+t:0x84b19b746e CPU:01 THREAD          :THCREATE           pid:65544 tid:9
+t:0x84b19b79f0 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:65544
+                       tid:9
+                      name:fsys_resmgr
+t:0x84b19b7eaf CPU:01 THREAD          :THRECEIVE          pid:65544 tid:9 
+t:0x84b19b848b CPU:01 THREAD          :THCREATE           pid:65544 tid:10
+t:0x84b19b89fe CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:65544
+                       tid:10
+                      name:fsys_resmgr
+t:0x84b19b8ebd CPU:01 THREAD          :THRECEIVE          pid:65544 tid:10 
+t:0x84b19b943f CPU:01 THREAD          :THCREATE           pid:65544 tid:11
+t:0x84b19b99c1 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:65544
+                       tid:11
+                      name:fsys_resmgr
+t:0x84b19b9eda CPU:01 THREAD          :THRECEIVE          pid:65544 tid:11 
+t:0x84b19ba4f2 CPU:01 THREAD          :THCREATE           pid:65544 tid:12
+t:0x84b19baa56 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:65544
+                       tid:12
+                      name:fsys_resmgr
+t:0x84b19baeca CPU:01 THREAD          :THRECEIVE          pid:65544 tid:12 
+t:0x84b19bb45b CPU:01 THREAD          :THCREATE           pid:65544 tid:13
+t:0x84b19bb9ce CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:65544
+                       tid:13
+                      name:fsys_resmgr
+t:0x84b19bbe6f CPU:01 THREAD          :THRECEIVE          pid:65544 tid:13 
+t:0x84b19bdb7f CPU:01 THREAD          :THCREATE           pid:65544 tid:14
+t:0x84b19be05c CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:65544
+                       tid:14
+                      name:fsys_resmgr
+t:0x84b19be494 CPU:01 THREAD          :THRECEIVE          pid:65544 tid:14 
+t:0x84b19bea8e CPU:01 THREAD          :THCREATE           pid:65544 tid:15
+t:0x84b19bef89 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:65544
+                       tid:15
+                      name:fsys_resmgr
+t:0x84b19bf439 CPU:01 THREAD          :THRECEIVE          pid:65544 tid:15 
+t:0x84b19bfa33 CPU:01 THREAD          :THCREATE           pid:65544 tid:16
+t:0x84b19bff4c CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:65544
+                       tid:16
+                      name:fsys_resmgr
+t:0x84b19c03fc CPU:01 THREAD          :THRECEIVE          pid:65544 tid:16 
+t:0x84b19c0be5 CPU:01 SYSTEM          :IST_ATTACH        pid:65544 tid:3 intr_id:0xe(14) flags:0x10000008 EVENT ist_prio:254
+t:0x84b19c0fd2 CPU:01 SYSTEM          :IST_ATTACH        pid:65544 tid:5 intr_id:0xf(15) flags:0x10000008 EVENT ist_prio:254
+t:0x84b19c18d8 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:131081
+                      name:system/bin/random
+t:0x84b19c211b CPU:01 THREAD          :THCREATE           pid:131081 tid:1
+t:0x84b19c2724 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:131081
+                       tid:1
+                      name:Signal Thread
+t:0x84b19c2bf2 CPU:01 THREAD          :THSIGWAITINFO      pid:131081 tid:1 
+t:0x84b19c3237 CPU:01 THREAD          :THCREATE           pid:131081 tid:2
+t:0x84b19c385e CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:131081
+                       tid:2
+                      name:Entropy Collection Thread
+t:0x84b19c3d4a CPU:01 THREAD          :THNANOSLEEP        pid:131081 tid:2 
+t:0x84b19c44bb CPU:01 THREAD          :THCREATE           pid:131081 tid:3
+t:0x84b19c4ad3 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:131081
+                       tid:3
+                      name:Resmgr Thread
+t:0x84b19c4fb0 CPU:01 THREAD          :THRECEIVE          pid:131081 tid:3 
+t:0x84b19c5640 CPU:01 THREAD          :THCREATE           pid:131081 tid:4
+t:0x84b19c5c67 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:131081
+                       tid:4
+                      name:Seed Save Thread
+t:0x84b19c6144 CPU:01 THREAD          :THRECEIVE          pid:131081 tid:4 
+t:0x84b19c6cc0 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:143370
+                      name:system/bin/pipe
+t:0x84b19c75a8 CPU:01 THREAD          :THCREATE           pid:143370 tid:1
+t:0x84b19c7ad0 CPU:01 THREAD          :THSIGWAITINFO      pid:143370 tid:1 
+t:0x84b19cbc43 CPU:01 THREAD          :THCREATE           pid:143370 tid:2
+t:0x84b19cc40e CPU:01 THREAD          :THRECEIVE          pid:143370 tid:2 
+t:0x84b19cce04 CPU:01 THREAD          :THCREATE           pid:143370 tid:4
+t:0x84b19cd40d CPU:01 THREAD          :THRECEIVE          pid:143370 tid:4 
+t:0x84b19cdc05 CPU:01 THREAD          :THCREATE           pid:143370 tid:5
+t:0x84b19ce1c3 CPU:01 THREAD          :THRECEIVE          pid:143370 tid:5 
+t:0x84b19cea6f CPU:01 THREAD          :THCREATE           pid:143370 tid:6
+t:0x84b19cf00f CPU:01 THREAD          :THRECEIVE          pid:143370 tid:6 
+t:0x84b19cfdb6 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:155659
+                      name:system/bin/devc-pty
+t:0x84b19d0b12 CPU:01 THREAD          :THCREATE           pid:155659 tid:1
+t:0x84b19d100d CPU:01 THREAD          :THRECEIVE          pid:155659 tid:1 
+t:0x84b19d1d78 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:167948
+                      name:system/bin/io-sock
+t:0x84b19d2903 CPU:01 THREAD          :THCREATE           pid:167948 tid:1
+t:0x84b19d2f2a CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:1
+                      name:io-sock main
+t:0x84b19d3407 CPU:01 THREAD          :THSIGWAITINFO      pid:167948 tid:1 
+t:0x84b19d3b2d CPU:01 THREAD          :THCREATE           pid:167948 tid:2
+t:0x84b19d4154 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:2
+                      name:qnx_kthread_context
+t:0x84b19d467c CPU:01 THREAD          :THSIGWAITINFO      pid:167948 tid:2 
+t:0x84b19d4cb2 CPU:01 THREAD          :THCREATE           pid:167948 tid:3
+t:0x84b19d5243 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:3
+                      name:softirq_0
+t:0x84b19d56d5 CPU:01 THREAD          :THSEM              pid:167948 tid:3 
+t:0x84b19d5d56 CPU:01 THREAD          :THCREATE           pid:167948 tid:4
+t:0x84b19d6332 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:4
+                      name:softirq_1
+t:0x84b19d6800 CPU:01 THREAD          :THSEM              pid:167948 tid:4 
+t:0x84b19d6e18 CPU:01 THREAD          :THCREATE           pid:167948 tid:5
+t:0x84b19d738b CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:5
+                      name:in6m_free taskq
+t:0x84b19d784a CPU:01 THREAD          :THSEM              pid:167948 tid:5 
+t:0x84b19d7dea CPU:01 THREAD          :THCREATE           pid:167948 tid:6
+t:0x84b19d837b CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:6
+                      name:kqueue_ctx taskq
+t:0x84b19d8885 CPU:01 THREAD          :THSEM              pid:167948 tid:6 
+t:0x84b19d8e25 CPU:01 THREAD          :THCREATE           pid:167948 tid:7
+t:0x84b19d93a7 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:7
+                      name:inm_free taskq
+t:0x84b19d9866 CPU:01 THREAD          :THSEM              pid:167948 tid:7 
+t:0x84b19d9ee7 CPU:01 THREAD          :THCREATE           pid:167948 tid:8
+t:0x84b19da469 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:8
+                      name:fast_taskqueue
+t:0x84b19da919 CPU:01 THREAD          :THSEM              pid:167948 tid:8 
+t:0x84b19daeaa CPU:01 THREAD          :THCREATE           pid:167948 tid:9
+t:0x84b19db3ff CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:9
+                      name:thread taskq
+t:0x84b19db891 CPU:01 THREAD          :THSEM              pid:167948 tid:9 
+t:0x84b19dbdd7 CPU:01 THREAD          :THCREATE           pid:167948 tid:10
+t:0x84b19dc647 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:10
+                      name:Giant taskq
+t:0x84b19dcb51 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:10 
+t:0x84b19dd079 CPU:01 THREAD          :THCREATE           pid:167948 tid:11
+t:0x84b19dd5fb CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:11
+                      name:task queue
+t:0x84b19ddaba CPU:01 THREAD          :THRECEIVE          pid:167948 tid:11 
+t:0x84b19ddfa6 CPU:01 THREAD          :THCREATE           pid:167948 tid:12
+t:0x84b19de4fb CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:12
+                      name:clock (0)
+t:0x84b19de906 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84b19dede3 CPU:01 THREAD          :THCREATE           pid:167948 tid:13
+t:0x84b19df2fc CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:13
+                      name:netisr 0
+t:0x84b19df79d CPU:01 THREAD          :THRECEIVE          pid:167948 tid:13 
+t:0x84b19dfcc5 CPU:01 THREAD          :THCREATE           pid:167948 tid:14
+t:0x84b19e0166 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:14
+                      name:crypto_0
+t:0x84b19e0661 CPU:01 THREAD          :THSEM              pid:167948 tid:14 
+t:0x84b19e0b2f CPU:01 THREAD          :THCREATE           pid:167948 tid:15
+t:0x84b19e11a1 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:15
+                      name:crypto_1
+t:0x84b19e17c8 CPU:01 THREAD          :THSEM              pid:167948 tid:15 
+t:0x84b19e1d2c CPU:01 THREAD          :THCREATE           pid:167948 tid:16
+t:0x84b19e23bc CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:16
+                      name:crypto
+t:0x84b19f2dc0 CPU:01 THREAD          :THCONDVAR          pid:167948 tid:16 
+t:0x84b19f336f CPU:01 THREAD          :THCREATE           pid:167948 tid:17
+t:0x84b19f38a6 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:17
+                      name:crypto returns 0
+t:0x84b19f3e82 CPU:01 THREAD          :THCONDVAR          pid:167948 tid:17 
+t:0x84b19f43b9 CPU:01 THREAD          :THCREATE           pid:167948 tid:18
+t:0x84b19f48a5 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:18
+                      name:crypto returns 1
+t:0x84b19f4d82 CPU:01 THREAD          :THCONDVAR          pid:167948 tid:18 
+t:0x84b19f525f CPU:01 THREAD          :THCREATE           pid:167948 tid:19
+t:0x84b19f573c CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:19
+                      name:epair_task
+t:0x84b19f5bdd CPU:01 THREAD          :THSEM              pid:167948 tid:19 
+t:0x84b19f618c CPU:01 THREAD          :THCREATE           pid:167948 tid:20
+t:0x84b19f66f0 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:20
+                      name:sctp_iterator
+t:0x84b19f6baf CPU:01 THREAD          :THCONDVAR          pid:167948 tid:20 
+t:0x84b19f7140 CPU:01 THREAD          :THCREATE           pid:167948 tid:21
+t:0x84b19f7677 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:21
+                      name:pf purge
+t:0x84b19f7afa CPU:01 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x84b19f8199 CPU:01 THREAD          :THCREATE           pid:167948 tid:22
+t:0x84b19f86c1 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:22
+                      name:pf send
+t:0x84b19f8c43 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:22 
+t:0x84b19f91d4 CPU:01 THREAD          :THCREATE           pid:167948 tid:23
+t:0x84b19f970b CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:23
+                      name:pfsync
+t:0x84b19f9b43 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:23 
+t:0x84b19fa14c CPU:01 THREAD          :THCREATE           pid:167948 tid:24
+t:0x84b19fa773 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:24
+                      name:proc death listener
+t:0x84b19fac41 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:24 
+t:0x84b19fb1e1 CPU:01 THREAD          :THCREATE           pid:167948 tid:25
+t:0x84b19fb7ae CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:25
+                      name:resmgr worker
+t:0x84b19fbc8b CPU:01 THREAD          :THRECEIVE          pid:167948 tid:25 
+t:0x84b19fc384 CPU:01 THREAD          :THCREATE           pid:167948 tid:26
+t:0x84b19fc98d CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:26
+                      name:resmgr worker
+t:0x84b19fce5b CPU:01 THREAD          :THRECEIVE          pid:167948 tid:26 
+t:0x84b19fd374 CPU:01 THREAD          :THCREATE           pid:167948 tid:27
+t:0x84b19fd914 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:27
+                      name:resmgr worker
+t:0x84b19fddd3 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:27 
+t:0x84b19fe319 CPU:01 THREAD          :THCREATE           pid:167948 tid:28
+t:0x84b19fe841 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:28
+                      name:resmgr worker
+t:0x84b19fecc4 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:28 
+t:0x84b19ff255 CPU:01 THREAD          :THCREATE           pid:167948 tid:29
+t:0x84b19ff77d CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:29
+                      name:resmgr worker
+t:0x84b19ffc1e CPU:01 THREAD          :THRECEIVE          pid:167948 tid:29 
+t:0x84b1a001dc CPU:01 THREAD          :THCREATE           pid:167948 tid:30
+t:0x84b1a00704 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:30
+                      name:resmgr worker
+t:0x84b1a00b78 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:30 
+t:0x84b1a011ae CPU:01 THREAD          :THCREATE           pid:167948 tid:31
+t:0x84b1a01820 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:31
+                      name:resmgr worker
+t:0x84b1a022e8 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:31 
+t:0x84b1a02ad1 CPU:01 THREAD          :THCREATE           pid:167948 tid:32
+t:0x84b1a02f90 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:32
+                      name:resmgr worker
+t:0x84b1a0347c CPU:01 THREAD          :THRECEIVE          pid:167948 tid:32 
+t:0x84b1a03a85 CPU:01 THREAD          :THCREATE           pid:167948 tid:33
+t:0x84b1a03fad CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:33
+                      name:resmgr worker
+t:0x84b1a0444e CPU:01 THREAD          :THRECEIVE          pid:167948 tid:33 
+t:0x84b1a04976 CPU:01 THREAD          :THCREATE           pid:167948 tid:34
+t:0x84b1a04e26 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:34
+                      name:resmgr worker
+t:0x84b1a052b8 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:34 
+t:0x84b1a057ef CPU:01 THREAD          :THCREATE           pid:167948 tid:35
+t:0x84b1a05cbd CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:35
+                      name:resmgr worker
+t:0x84b1a0614f CPU:01 THREAD          :THRECEIVE          pid:167948 tid:35 
+t:0x84b1a0670d CPU:01 THREAD          :THCREATE           pid:167948 tid:36
+t:0x84b1a06bae CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:36
+                      name:resmgr worker
+t:0x84b1a0704f CPU:01 THREAD          :THRECEIVE          pid:167948 tid:36 
+t:0x84b1a0754a CPU:01 THREAD          :THCREATE           pid:167948 tid:37
+t:0x84b1a079dc CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:37
+                      name:resmgr worker
+t:0x84b1a08e22 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:37 
+t:0x84b1a093b3 CPU:01 THREAD          :THCREATE           pid:167948 tid:38
+t:0x84b1a09854 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:38
+                      name:resmgr worker
+t:0x84b1a09d31 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:38 
+t:0x84b1a0a2fe CPU:01 THREAD          :THCREATE           pid:167948 tid:39
+t:0x84b1a0a99d CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:39
+                      name:resmgr worker
+t:0x84b1a0aec5 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:39 
+t:0x84b1a0b5a0 CPU:01 THREAD          :THCREATE           pid:167948 tid:40
+t:0x84b1a0bb22 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:40
+                      name:resmgr worker
+t:0x84b1a0c01d CPU:01 THREAD          :THRECEIVE          pid:167948 tid:40 
+t:0x84b1a0c671 CPU:01 THREAD          :THCREATE           pid:167948 tid:42
+t:0x84b1a0cc4d CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:42
+                      name:if_config_tqg_0
+t:0x84b1a0d0fd CPU:01 THREAD          :THSEM              pid:167948 tid:42 
+t:0x84b1a0d724 CPU:01 THREAD          :THCREATE           pid:167948 tid:43
+t:0x84b1a0dc88 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:43
+                      name:if_io_tqg_0
+t:0x84b1a0e183 CPU:01 THREAD          :THSEM              pid:167948 tid:43 
+t:0x84b1a0e76e CPU:01 THREAD          :THCREATE           pid:167948 tid:44
+t:0x84b1a0ecff CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:44
+                      name:if_io_tqg_1
+t:0x84b1a0f1cd CPU:01 THREAD          :THSEM              pid:167948 tid:44 
+t:0x84b1a0f75e CPU:01 THREAD          :THCREATE           pid:167948 tid:45
+t:0x84b1a0fcc2 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:45
+                      name:iousb_poll_tq
+t:0x84b1a10181 CPU:01 THREAD          :THSEM              pid:167948 tid:45 
+t:0x84b1a1083e CPU:01 THREAD          :THCREATE           pid:167948 tid:46
+t:0x84b1a10dde CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:46
+                      name:virtio_pci0 irq 256
+t:0x84b1a113ba CPU:01 THREAD          :THINTR             pid:167948 tid:46 
+t:0x84b1a1195a CPU:01 THREAD          :THCREATE           pid:167948 tid:47
+t:0x84b1a11edc CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:47
+                      name:virtio_pci0 irq 257
+t:0x84b1a1247c CPU:01 THREAD          :THINTR             pid:167948 tid:47 
+t:0x84b1a129fe CPU:01 THREAD          :THCREATE           pid:167948 tid:48
+t:0x84b1a12fbc CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:48
+                      name:virtio_pci0 irq 258
+t:0x84b1a1354d CPU:01 THREAD          :THINTR             pid:167948 tid:48 
+t:0x84b1a13c0a CPU:01 THREAD          :THCREATE           pid:167948 tid:49
+t:0x84b1a144e3 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:49
+                      name:vtnet0 rxq 0
+t:0x84b1a149b1 CPU:01 THREAD          :THSEM              pid:167948 tid:49 
+t:0x84b1a14f24 CPU:01 THREAD          :THCREATE           pid:167948 tid:50
+t:0x84b1a1552d CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:167948
+                       tid:50
+                      name:vtnet0 txq 0
+t:0x84b1a159bf CPU:01 THREAD          :THSEM              pid:167948 tid:50 
+t:0x84b1a160f4 CPU:01 SYSTEM          :IST_ATTACH        pid:167948 tid:46 intr_id:0x100(256) flags:0x0000000a ist_prio:21
+t:0x84b1a1654a CPU:01 SYSTEM          :IST_ATTACH        pid:167948 tid:47 intr_id:0x101(257) flags:0x0000000a ist_prio:21
+t:0x84b1a16982 CPU:01 SYSTEM          :IST_ATTACH        pid:167948 tid:48 intr_id:0x102(258) flags:0x0000000a ist_prio:21
+t:0x84b1a1741d CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:258061
+                      name:system/bin/qconn
+t:0x84b1a17d7d CPU:01 THREAD          :THCREATE           pid:258061 tid:1
+t:0x84b1a18368 CPU:01 THREAD          :THSIGWAITINFO      pid:258061 tid:1 
+t:0x84b1a188f9 CPU:01 THREAD          :THCREATE           pid:258061 tid:2
+t:0x84b1a18db8 CPU:01 THREAD          :THRECEIVE          pid:258061 tid:2 
+t:0x84b1a196dc CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:241677
+                       pid:253966
+                      name:system/bin/sshd
+t:0x84b1a19fc4 CPU:01 THREAD          :THCREATE           pid:253966 tid:1
+t:0x84b1a1a50a CPU:01 THREAD          :THSIGWAITINFO      pid:253966 tid:1 
+t:0x84b1a1b1d0 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:262159
+                      name:system/bin/mqueue
+t:0x84b1a1ba31 CPU:01 THREAD          :THCREATE           pid:262159 tid:1
+t:0x84b1a1bf59 CPU:01 THREAD          :THRECEIVE          pid:262159 tid:1 
+t:0x84b1a1cb5c CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:229391
+                       pid:229392
+                      name:system/bin/dhcpcd
+t:0x84b1a1d543 CPU:01 THREAD          :THCREATE           pid:229392 tid:1
+t:0x84b1a1da98 CPU:01 THREAD          :THSIGWAITINFO      pid:229392 tid:1 
+t:0x84b1a1e57e CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:311313
+                      name:proc/boot/python3.13
+t:0x84b1a1ee93 CPU:01 THREAD          :THCREATE           pid:311313 tid:1
+t:0x84b1a1f352 CPU:01 THREAD          :THSIGWAITINFO      pid:311313 tid:1 
+t:0x84b1a1ff91 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:266257
+                       pid:286738
+                      name:system/bin/io-usb-otg
+t:0x84b1a207f2 CPU:01 THREAD          :THCREATE           pid:286738 tid:1
+t:0x84b1a20fbd CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:286738
+                       tid:1
+                      name:signal_handler
+t:0x84b1a214b8 CPU:01 THREAD          :THSIGWAITINFO      pid:286738 tid:1 
+t:0x84b1a21aee CPU:01 THREAD          :THCREATE           pid:286738 tid:2
+t:0x84b1a2207f CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:286738
+                       tid:2
+                      name:usbmgr 0
+t:0x84b1a22598 CPU:01 THREAD          :THCONDVAR          pid:286738 tid:2 
+t:0x84b1a22b83 CPU:01 THREAD          :THCREATE           pid:286738 tid:3
+t:0x84b1a2315f CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:286738
+                       tid:3
+                      name:hub 1
+t:0x84b1a235b5 CPU:01 THREAD          :THCONDVAR          pid:286738 tid:3 
+t:0x84b1a23b46 CPU:01 THREAD          :THCREATE           pid:286738 tid:4
+t:0x84b1a240e6 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:286738
+                       tid:4
+                      name:enumerator 2
+t:0x84b1a24587 CPU:01 THREAD          :THCONDVAR          pid:286738 tid:4 
+t:0x84b1a24b18 CPU:01 THREAD          :THCREATE           pid:286738 tid:5
+t:0x84b1a2513f CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:286738
+                       tid:5
+                      name:usbdi_resmgr
+t:0x84b1a255e0 CPU:01 THREAD          :THRECEIVE          pid:286738 tid:5 
+t:0x84b1a25bf8 CPU:01 THREAD          :THCREATE           pid:286738 tid:6
+t:0x84b1a26198 CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:286738
+                       tid:6
+                      name:usbdi_resmgr
+t:0x84b1a26639 CPU:01 THREAD          :THRECEIVE          pid:286738 tid:6 
+t:0x84b1a26cf6 CPU:01 THREAD          :THCREATE           pid:286738 tid:7
+t:0x84b1a2725a CPU:01 PROCESS         :PROCTHREAD_NAME   
+                       pid:286738
+                       tid:7
+                      name:usbdi_resmgr
+t:0x84b1a276ec CPU:01 THREAD          :THRECEIVE          pid:286738 tid:7 
+t:0x84b1a28664 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:3575810
+                       pid:3584019
+                      name:bin/sh
+t:0x84b1a291e0 CPU:01 THREAD          :THCREATE           pid:3584019 tid:1
+t:0x84b1a296db CPU:01 THREAD          :THSIGSUSPEND       pid:3584019 tid:1 
+t:0x84b1a2a0ef CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:319507
+                       pid:331796
+                      name:proc/boot/iperf3
+t:0x84b1a2a97d CPU:01 THREAD          :THCREATE           pid:331796 tid:1
+t:0x84b1a2aeff CPU:01 THREAD          :THSIGWAITINFO      pid:331796 tid:1 
+t:0x84b1a2b88c CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:712723
+                       pid:716821
+                      name:proc/boot/python3.13
+t:0x84b1a2c20a CPU:01 THREAD          :THCREATE           pid:716821 tid:1
+t:0x84b1a2c6f6 CPU:01 THREAD          :THNANOSLEEP        pid:716821 tid:1 
+t:0x84b1a2cf48 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:3584019
+                       pid:3604502
+                      name:system/bin/tracelogger
+t:0x84b1a2d49d CPU:01 THREAD          :THCREATE           pid:3604502 tid:1
+t:0x84b1a2db1e CPU:01 THREAD          :THCREATE           pid:3604502 tid:2
+t:0x84b1a2deb1 CPU:01 THREAD          :THSIGWAITINFO      pid:3604502 tid:2 
+t:0x84b1a2e3f7 CPU:01 THREAD          :THCREATE           pid:3604502 tid:3
+t:0x84b1a2e76c CPU:01 THREAD          :THSEM              pid:3604502 tid:3 
+t:0x84b1a2eab4 CPU:01 THREAD          :THCREATE           pid:3604502 tid:4
+t:0x84b1a2ef28 CPU:01 THREAD          :THREADY            pid:3604502 tid:4 
+t:0x84b1a2fcb1 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:2969624
+                       pid:2973722
+                      name:system/bin/nohup
+t:0x84b1a306e3 CPU:01 THREAD          :THCREATE           pid:2973722 tid:1
+t:0x84b1a30dbe CPU:01 THREAD          :THNANOSLEEP        pid:2973722 tid:1 
+t:0x84b1a483ec CPU:01 KER_EXIT        :TRACE_EVENT/01     ret_val:0x00000000 empty:0x00000000
+t:0x84b1a78ea2 CPU:01 THREAD          :THREADY            pid:3604502 tid:1 
+t:0x84b1a9fdd6 CPU:01 THREAD          :THRUNNING          pid:3604502 tid:4 
+t:0x84b1ae25aa CPU:01 KER_CALL        :SIGNAL_PROCMASK/30 pid:0 tid:0
+t:0x84b1ae64b6 CPU:01 KER_EXIT        :SIGNAL_PROCMASK/30 ret_val:0 old_sig_blocked->bits[0]:0x00000000
+t:0x84b1ae9300 CPU:01 KER_CALL        :SYNC_SEM_WAIT/85   sync_p:0x00000036f682e1b8
+t:0x84b1b13e8e CPU:01 THREAD          :THSEM              pid:3604502 tid:4 
+t:0x84b1b1a0b3 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84b1b754db CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84b1b78037 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84b1b7b26e CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84b1b7d569 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84b1b80836 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84b1b82d5c CPU:01 THREAD          :THRUNNING          pid:3604502 tid:4 
+t:0x84b1ba1e96 CPU:01 KER_EXIT        :SYNC_SEM_WAIT/85   ret_val:0 empty:0x00000000
+t:0x84b1c2eddc CPU:01 THREAD          :THTRACEBUFFER      pid:3604502 tid:4 
+t:0x84b1c30ccc CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84b20189f2 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84b201b64d CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84b201ca1b CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84b20210b6 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84b20280eb CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84b2029e19 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84b41bba0f CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84b41bf26d CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84b41c5c8a CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84b41d88c6 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84b41dc796 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84b41df24d CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84b4302c5b CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84b4303d3b CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84b430afaa CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84b430c0e4 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84b430d188 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84b430e20e CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84b4de08fd CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84b4de2865 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84b4de3387 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84b4de79e6 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84b4dfaf37 CPU:01 SYSTEM          :TIMER              pid:65544 tid:0 timer_id:1 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84b4e0e70d CPU:01 COMM            :SND_PULSE_EXE      scoid:0x00010002 pid:65544
+t:0x84b4e158aa CPU:01 THREAD          :THREADY            pid:65544 tid:4 
+t:0x84b4e241b1 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84b4e25534 CPU:01 THREAD          :THRUNNING          pid:65544 tid:4 
+t:0x84b4e46b76 CPU:01 COMM            :REC_PULSE          scoid:0x00010002 pid:65544
+t:0x84b4e5fa8b CPU:01 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000002
+                    rparts:1
+t:0x84b4e65d37 CPU:01 THREAD          :THRECEIVE          pid:65544 tid:4 
+t:0x84b4e67baf CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84b53723c5 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84b53741c5 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84b5375935 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84b5379ab7 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84b5382013 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84b5383909 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84b8f90956 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84b8f95cc6 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84b8f99e39 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84b8fb0d8c CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84b8fc4a03 CPU:01 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84b8fd2c3e CPU:01 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84b8fdbdf7 CPU:01 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84b8ff6d82 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84b8ffb42c CPU:01 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84b900dd98 CPU:01 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84b9012c58 CPU:01 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84b9036829 CPU:01 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84b903a41a CPU:01 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84b9078f3a CPU:01 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000002e0fd3a64c
+t:0x84b908350c CPU:01 THREAD          :THMUTEX            pid:167948 tid:21 
+t:0x84b908d52f CPU:01 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x84b90913c3 CPU:01 KER_CALL        :SYNC_MUTEX_UNLOCK/81 sync_p:0x00000059feb22b60
+t:0x84b909ce8f CPU:01 THREAD          :THREADY            pid:167948 tid:21 
+t:0x84b90a46e9 CPU:01 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+t:0x84b90b1f97 CPU:01 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84b90c4264 CPU:01 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84b90cc0b8 CPU:01 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84b90d5082 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84b90d6b76 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84b96659e3 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84b9668995 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84b966aafb CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84b96713dd CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84b967b23e CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84b967d962 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84bdc75f00 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84bdc7b90f CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84bdc7fe33 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84bdc8d61e CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84bdca1853 CPU:01 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84bdcb48f4 CPU:01 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84bdcbcc16 CPU:01 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84bdce2173 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84bdcf0e0d CPU:01 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84bdcfa287 CPU:01 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84bdcfc3ed CPU:01 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84bdd2d8f3 CPU:01 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84bdd3b264 CPU:01 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84bdd65f69 CPU:01 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84bdd6c332 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84bdd6d6e2 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84be1d64fe CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84be1d823b CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84be1d9b04 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84be1dcffc CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84be1e316d CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84be1e49eb CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84c26b230c CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84c26bb24f CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84c26c1627 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84c26d45ba CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84c26eabad CPU:01 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84c26f7939 CPU:01 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84c27001bf CPU:01 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84c272a2a3 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84c273065d CPU:01 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84c273a905 CPU:01 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84c273cf48 CPU:01 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84c2767ffe CPU:01 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000002e0fd3a64c
+t:0x84c276fa74 CPU:01 THREAD          :THMUTEX            pid:167948 tid:21 
+t:0x84c2776806 CPU:01 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x84c2779989 CPU:01 KER_CALL        :SYNC_MUTEX_UNLOCK/81 sync_p:0x00000059feb22b60
+t:0x84c278220f CPU:01 THREAD          :THREADY            pid:167948 tid:21 
+t:0x84c2787d0e CPU:01 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+t:0x84c2792628 CPU:01 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84c279f9ae CPU:01 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84c27a5a20 CPU:01 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84c27acef6 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84c27ae44a CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84c2beb7ab CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84c2bed38f CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84c2bef063 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84c2bf24b6 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84c2bf8c6c CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84c2bfa6ac CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84c7cb5c5e CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84c7cba8f3 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84c7ccc1f7 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84c7cd21b5 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84c7cd9145 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84c7cde0b9 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84cc237a89 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84cc23d5a6 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84cc2465ca CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84cc24b8e0 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84cc251a7e CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84cc2569b6 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84cc2de190 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84cc2df94b CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84cc2e36fe CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84cc2e5210 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84cc2e6d13 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84cc2e86bd CPU:01 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x84cc2f3289 CPU:01 KER_EXIT        :SYNC_CONDVAR_WAIT/82 ret_val:0 empty:0x00000000
+t:0x84cc567312 CPU:01 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:3
+                     count:0
+                     owner:0
+t:0x84cc573edc CPU:01 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84cc5cc5aa CPU:01 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:4
+                     count:-2147483648
+                     owner:269221909
+t:0x84cc5cf958 CPU:01 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84cc5d610e CPU:01 KER_CALL        :SYNC_CONDVAR_WAIT/82 sync_p:0x0000002e0fd3a64c
+t:0x84cc5e324b CPU:01 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x84cc5e5564 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84cc81992a CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84cc81c837 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84cc81ece5 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84cc825e82 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84cc83186d CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84cc833640 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84cd36eea6 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84cd37229f CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84cd37a111 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84cd37dd6b CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84cd3822ad CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84cd38626d CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84cde11f07 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84cde14b9e CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84cde16b24 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84cde1d3ac CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84cde2be93 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84cde2fb56 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84cfddffcd CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84cfde2f8e CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84cfde9e4c CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84cfdeda1f CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84cfdf1f43 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84cfdf5756 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84d10351a0 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84d1037ae0 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84d103c9a0 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84d103f41b CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84d10422ec CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84d1044b78 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84d5ab9d4d CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84d5abd85d CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84d5ac54fe CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84d5ac9c2f CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84d5acf224 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84d5ad2a19 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84d5b24292 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84d5b24fd0 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84d5b26d2b CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84d5b279b5 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84d5b28699 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84d5b29800 CPU:01 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x84d5b324af CPU:01 KER_EXIT        :SYNC_CONDVAR_WAIT/82 ret_val:0 empty:0x00000000
+t:0x84d5b397d2 CPU:01 THREAD          :THREADY            pid:167948 tid:21 
+t:0x84d5b3c42d CPU:01 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x84d5b4dfe3 CPU:01 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:3
+                     count:0
+                     owner:0
+t:0x84d5b553c9 CPU:01 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84d5ba6873 CPU:01 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84d5bb6773 CPU:01 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84d5bbbfb1 CPU:01 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:4
+                     count:-2147483648
+                     owner:269221909
+t:0x84d5bbeb49 CPU:01 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84d5bc2e6f CPU:01 KER_CALL        :SYNC_CONDVAR_WAIT/82 sync_p:0x0000002e0fd3a64c
+t:0x84d5bcc244 CPU:01 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x84d5bcd0ae CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84d6116d53 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84d6119ada CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84d611c456 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84d6123d91 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84d612f227 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84d613248b CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84ddb4191b CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84ddb45b33 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84ddb4f304 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84ddb54110 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84ddb59a20 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84ddb5df17 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84df5bc39a CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84df5c161a CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84df5c520b CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84df5d10a6 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84df5e8d0a CPU:01 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84df5f8520 CPU:01 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84df5ff933 CPU:01 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84df617d9e CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84df61ba07 CPU:01 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84df623fcc CPU:01 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84df6264a7 CPU:01 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84df64dbd3 CPU:01 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000002e0fd3a64c
+t:0x84df6554ff CPU:01 THREAD          :THMUTEX            pid:167948 tid:21 
+t:0x84df65bda5 CPU:01 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x84df65f38d CPU:01 KER_CALL        :SYNC_MUTEX_UNLOCK/81 sync_p:0x00000059feb22b60
+t:0x84df6684a1 CPU:01 THREAD          :THREADY            pid:167948 tid:21 
+t:0x84df66e270 CPU:01 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+t:0x84df679b7a CPU:01 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84df68d93b CPU:01 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84df69360b CPU:01 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84df69a29e CPU:01 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84df69b798 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84df8167d0 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84df8198ae CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84df81c329 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84df823106 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84df82d58e CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84df83085b CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84e0c9f2ec CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84e0ca2532 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84e0ca99db CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84e0cad6da CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84e0cbc3ec CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84e0cbfa88 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84e0ece18f CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84e0ed632b CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84e0edab88 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84e0edd4e6 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84e0ee00c9 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84e0ee2955 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84e1edde09 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84e1edfd53 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84e1ee0f7d CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84e1ee5e10 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84e1eee957 CPU:01 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84e1ef7ad4 CPU:01 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84e1efd25e CPU:01 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84e1f0c65a CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84e1f0e07c CPU:01 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84e1f14a7b CPU:01 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84e1f14a7b CPU:01 CONTROL         :BUFFER_END         cookie1 = e6e6e6e6, cookie2 = e6e6e6e6
+
+t:0x84b14b171c CPU:00 CONTROL         :TIME               msb:0x00000084 lsb(offset):0xb14b171c
+t:0x84b14b171c CPU:00 CONTROL         :BUFFER             sequence = 1, num_events = 1011
+
+t:0x84b14b171c CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x84b157d740 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x84b1592d9d CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84b19010dd CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84b190419d CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84b193d146 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84b1955188 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84b196a065 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84b196ceeb CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84b1ae6b64 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x84b1ae82e3 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84b1aea926 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x84b1aebe3e CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84b1aee058 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x84b1aef76e CPU:00 THREAD          :THRUNNING          pid:3604502 tid:1 
+t:0x84b1b19a6e CPU:00 KER_CALL        :SYNC_SEM_POST/84   sync_p:0x00000036f682e1a8
+t:0x84b1b4252c CPU:00 THREAD          :THREADY            pid:3604502 tid:3 
+t:0x84b1b5208a CPU:00 KER_EXIT        :SYNC_SEM_POST/84   ret_val:0x00000000 empty:0x00000000
+t:0x84b1b5cb84 CPU:00 KER_CALL        :SYNC_SEM_POST/84   sync_p:0x00000036f682e1b8
+t:0x84b1b5e37b CPU:00 THREAD          :THREADY            pid:3604502 tid:4 
+t:0x84b1b68cef CPU:00 KER_EXIT        :SYNC_SEM_POST/84   ret_val:0x00000000 empty:0x00000000
+t:0x84b1b75cd3 CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000001
+                    rparts:1
+t:0x84b1b7d72b CPU:00 THREAD          :THRECEIVE          pid:3604502 tid:1 
+t:0x84b1b7fdc8 CPU:00 THREAD          :THRUNNING          pid:3604502 tid:3 
+t:0x84b1b9fb8c CPU:00 KER_EXIT        :SYNC_SEM_WAIT/85   ret_val:0 empty:0x00000000
+t:0x84b1c2b470 CPU:00 THREAD          :THTRACEBUFFER      pid:3604502 tid:3 
+t:0x84b1c2bf83 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84b1eaa674 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84b1ee6ce6 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84b1ee930b CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84b1eee4aa CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84b1ef5386 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84b1ef7654 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84b40fd06e CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84b4101907 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84b410569c CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84b410e0d5 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84b412cc60 CPU:00 SYSTEM          :TIMER              pid:311313 tid:1 timer_id:-1 flags:0x00000003 ACTIVE ABSOLUTE
+t:0x84b4151182 CPU:00 THREAD          :THREADY            pid:311313 tid:1 
+t:0x84b4197b5f CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84b41997bb CPU:00 THREAD          :THRUNNING          pid:311313 tid:1 
+t:0x84b41d4e88 CPU:00 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000005567908010
+t:0x84b41dd759 CPU:00 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x84b42516d6 CPU:00 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000005567908000
+t:0x84b425246e CPU:00 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x84b42620cb CPU:00 KER_CALL        :SIGNAL_ACTION/29   signo:57
+t:0x84b426c5ad CPU:00 KER_EXIT        :SIGNAL_ACTION/29   ret_val:0x00000000
+t:0x84b4274faa CPU:00 KER_CALL        :MSG_SENDV/11       coid:0x00000003 msg[0]:"" (0x00580105)
+t:0x84b427d092 CPU:00 COMM            :SND_MESSAGE        rcvid:0x00000012 pid:167948
+t:0x84b428d46f CPU:00 THREAD          :THREPLY            pid:311313 tid:1 
+t:0x84b428fdbe CPU:00 THREAD          :THRUNNING          pid:167948 tid:40 
+t:0x84b429ccee CPU:00 COMM            :REC_MESSAGE        rcvid:0x00000012 pid:167948
+t:0x84b42e9e27 CPU:00 KER_CALL        :MSG_REPLYV/15      rcvid:0x00000012 status:0x00000000
+t:0x84b42f0ac9 CPU:00 COMM            :REPLY_MESSAGE      tid:1 pid:311313
+t:0x84b42f3f85 CPU:00 THREAD          :THREADY            pid:311313 tid:1 
+t:0x84b42fcabd CPU:00 KER_EXIT        :MSG_REPLYV/15      ret_val:0 empty:0x00000000
+t:0x84b4303165 CPU:00 KER_CALL        :MSG_RECEIVEV/14   
+                      chid:0x00000001
+                    rparts:1
+t:0x84b430b15d CPU:00 THREAD          :THRECEIVE          pid:167948 tid:40 
+t:0x84b430d089 CPU:00 THREAD          :THRUNNING          pid:311313 tid:1 
+t:0x84b4317430 CPU:00 KER_EXIT        :MSG_SENDV/11      
+                    status:0
+                   rmsg[0]:"" (0x00580105 0x00000000 0xd0001065)
+t:0x84b433bf3d CPU:00 KER_CALL        :CLOCK_TIME/65      id:2 new(sec):0
+t:0x84b434e5e8 CPU:00 KER_EXIT        :CLOCK_TIME/65      ret_val:0 old(sec):381
+t:0x84b4361995 CPU:00 KER_CALL        :TIMER_TIMEOUT/75   timeout_flags:0x80000800 ntime(sec):381
+t:0x84b436f324 CPU:00 KER_EXIT        :TIMER_TIMEOUT/75   prev_timeout_flags:0x00000000 otime(sec):0
+t:0x84b438a1ec CPU:00 KER_CALL        :SIGNAL_WAITINFO/32 sig_wait->bits[0]:0x00000000 sig_wait->bits[1]:0x01000000
+t:0x84b439afce CPU:00 THREAD          :THSIGWAITINFO      pid:311313 tid:1 
+t:0x84b439ed45 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84b457f858 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84b4583ff2 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84b45875e9 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84b4593187 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84b45a4a04 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84b45a95f4 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84b4e2e6b1 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x84b4e32158 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84b4e38a0d CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x84b4e3c72a CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84b4e40db6 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x84b4e43642 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84b8ffef87 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x84b9003415 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84b9009766 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x84b900d2ee CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84b9011eed CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x84b9014f62 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84b90aa2e7 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x84b90ab3d6 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84b90ad320 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x84b90ae32e CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84b90af486 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x84b90b1e20 CPU:00 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x84b90c2d6a CPU:00 KER_EXIT        :SYNC_CONDVAR_WAIT/82 ret_val:0 empty:0x00000000
+t:0x84b90e40a0 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:3
+                     count:0
+                     owner:0
+t:0x84b9109288 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84b916600f CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:4
+                     count:-2147483648
+                     owner:269221909
+t:0x84b9169999 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84b916fc27 CPU:00 KER_CALL        :SYNC_CONDVAR_WAIT/82 sync_p:0x0000002e0fd3a64c
+t:0x84b917c224 CPU:00 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x84b917eafb CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84b94edaa7 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84b94f0e37 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84b94f2ab1 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84b94f94b0 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84b9503c35 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84b9505882 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84bdcf5b83 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x84bdcf930f CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84bdd00173 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x84bdd03c0b CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84bdd090e3 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x84bdd0bf78 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84c273ce0d CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x84c27415c5 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84c274f125 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x84c27537a2 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84c27591ed CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x84c275cb1d CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84c278c7d2 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x84c278d62d CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84c278f23e CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x84c278fee6 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84c2790cd8 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x84c2791fa7 CPU:00 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x84c27a1f10 CPU:00 KER_EXIT        :SYNC_CONDVAR_WAIT/82 ret_val:0 empty:0x00000000
+t:0x84c27b2f3b CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:3
+                     count:0
+                     owner:0
+t:0x84c27b9ba1 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84c2821530 CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84c2834a09 CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84c283b057 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:4
+                     count:-2147483648
+                     owner:269221909
+t:0x84c283e540 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84c2843220 CPU:00 KER_CALL        :SYNC_CONDVAR_WAIT/82 sync_p:0x0000002e0fd3a64c
+t:0x84c284c988 CPU:00 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x84c284db0d CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84c2bf90b3 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84c2bfbab6 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84c2bfdd75 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84c2c04639 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84c2c14f02 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84c2c182fb CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84c7c2d25a CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84c7c3486b CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84c7c3ac07 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84c7c4b011 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84c7c6543e CPU:00 SYSTEM          :TIMER              pid:65544 tid:0 timer_id:2 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84c7c7edee CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:65544
+t:0x84c7c8920d CPU:00 THREAD          :THREADY            pid:65544 tid:6 
+t:0x84c7caa552 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84c7caf331 CPU:00 THREAD          :THRUNNING          pid:65544 tid:6 
+t:0x84c7cd08ce CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:65544
+t:0x84c7cf09da CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84c7cfb885 CPU:00 THREAD          :THRECEIVE          pid:65544 tid:6 
+t:0x84c7cfde6e CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84c7ff76f1 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84c7ffaa72 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84c7ffcd5e CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84c800419e CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84c80135c7 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84c801548a CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84cc1b870c CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84cc1bddc4 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84cc1c2dec CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84cc1d14c8 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84cc1eb742 CPU:00 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84cc1f9ef0 CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84cc210579 CPU:00 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84cc22cddc CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84cc23221e CPU:00 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84cc2540c1 CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84cc2591d9 CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84cc29b287 CPU:00 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000002e0fd3a64c
+t:0x84cc2a6768 CPU:00 THREAD          :THMUTEX            pid:167948 tid:21 
+t:0x84cc2b15aa CPU:00 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x84cc2b59cf CPU:00 KER_CALL        :SYNC_MUTEX_UNLOCK/81 sync_p:0x00000059feb22b60
+t:0x84cc2ceea2 CPU:00 THREAD          :THREADY            pid:167948 tid:21 
+t:0x84cc2d7935 CPU:00 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+t:0x84cc2e503f CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84cc2f8671 CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84cc300e43 CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84cc30a7e5 CPU:00 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84cc30c7e3 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84cc7426e6 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84cc745a49 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84cc7477e0 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84cc74e04a CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84cc75970b CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84cc75cac8 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84cd2bd7b9 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84cd2c0f72 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84cd2c3849 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84cd2cb49f CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84cd2d9b3f CPU:00 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84cd2ea912 CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84cd2f263a CPU:00 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84cd30849e CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84cd30b270 CPU:00 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84cd312f02 CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84cd314c5d CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84cd34b4f1 CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84cd358f70 CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84cd38ad40 CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84cd3916c7 CPU:00 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84cd393698 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84cd6f3743 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84cd6f6281 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84cd6f8c2a CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84cd6fed50 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84cd708008 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84cd70b27b CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84cfd93eed CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84cfd985c4 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84cfd9bd8c CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84cfda64f3 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84cfdb34aa CPU:00 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84cfdbe49f CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84cfdc555b CPU:00 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84cfddb68f CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84cfddee66 CPU:00 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84cfde74a3 CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84cfde93de CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84cfe23a9d CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84cfe30c61 CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84cfe51dc6 CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84cfe58450 CPU:00 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84cfe59869 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84d002dbf9 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84d002f7ec CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84d003150b CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84d0034ca6 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84d003b5b5 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84d003d45a CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84d0ff007d CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84d0ff2f03 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84d0ff5177 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84d0ffc869 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84d100668e CPU:00 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84d100f121 CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84d1014473 CPU:00 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84d1025d0e CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84d10287d4 CPU:00 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84d102f638 CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84d1031285 CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84d1050f77 CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84d105cb9c CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84d106abac CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x0000002e0fe0bbf8
+                        op:3
+                     count:0
+                     owner:0
+t:0x84d1076ace CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84d107b853 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x0000002e0fe0bbf8
+                        op:4
+                     count:-2147483648
+                     owner:269221900
+t:0x84d107e427 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84d108617c CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x0000002e0fe0bbf8
+                        op:3
+                     count:0
+                     owner:0
+t:0x84d10871d5 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84d108a259 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x0000002e0fe0bbf8
+                        op:4
+                     count:-2147483648
+                     owner:269221900
+t:0x84d108b186 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84d10ac6c9 CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84d10b29cf CPU:00 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84d10b4211 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84d12a66be CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84d12a811c CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84d12a9c1f CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84d12ad522 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84d12b603c CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84d12b7af4 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84d5a50cc6 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84d5a5746d CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84d5a63d76 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84d5a72be1 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84d5a8619b CPU:00 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84d5a92b58 CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84d5a99eb7 CPU:00 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84d5ab67ec CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84d5abc0de CPU:00 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84d5ac57b0 CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84d5ac7b23 CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84d5affd07 CPU:00 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000002e0fd3a64c
+t:0x84d5b07255 CPU:00 THREAD          :THMUTEX            pid:167948 tid:21 
+t:0x84d5b0e5d2 CPU:00 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x84d5b117cd CPU:00 KER_CALL        :SYNC_MUTEX_UNLOCK/81 sync_p:0x00000059feb22b60
+t:0x84d5b1abcf CPU:00 THREAD          :THREADY            pid:167948 tid:21 
+t:0x84d5b2120e CPU:00 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+t:0x84d5b2c3e3 CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84d5b39b74 CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84d5b3f100 CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84d5b45d0c CPU:00 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84d5b471bb CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84d5cc8ca6 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84d5ccba78 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84d5cce304 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84d5cd4baa CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84d5cdfa19 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84d5ce2aac CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84ddab1627 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84ddac2f67 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84ddac8c0a CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84ddadb7ec CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84ddaf5511 CPU:00 SYSTEM          :TIMER              pid:65544 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84ddb0a24a CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010001 pid:65544
+t:0x84ddb12c47 CPU:00 THREAD          :THREADY            pid:65544 tid:2 
+t:0x84ddb2e3ca CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84ddb33ce9 CPU:00 THREAD          :THRUNNING          pid:65544 tid:2 
+t:0x84ddb49f2b CPU:00 COMM            :REC_PULSE          scoid:0x00010001 pid:65544
+t:0x84ddb6e321 CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000001
+                    rparts:1
+t:0x84ddb7956e CPU:00 THREAD          :THRECEIVE          pid:65544 tid:2 
+t:0x84ddb7bba2 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84de1556b8 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84de15a5a5 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84de15dae8 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84de1683d5 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84de17ad05 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84de17e01d CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84df62732f CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x84df62b2ef CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84df633b93 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x84df6384b3 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84df63e20a CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x84df64184c CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84df672f9b CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x84df673d7e CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84df675791 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x84df6765bf CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84df677474 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x84df678e69 CPU:00 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x84df6a1927 CPU:00 KER_EXIT        :SYNC_CONDVAR_WAIT/82 ret_val:0 empty:0x00000000
+t:0x84df6c0a8e CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:3
+                     count:0
+                     owner:0
+t:0x84df6ccf32 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84df71e1cf CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:4
+                     count:-2147483648
+                     owner:269221909
+t:0x84df7214ba CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84df727cbb CPU:00 KER_CALL        :SYNC_CONDVAR_WAIT/82 sync_p:0x0000002e0fd3a64c
+t:0x84df73618a CPU:00 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x84df7386bf CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84dfc66650 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84dfc6a5e3 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84dfc6d22f CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84dfc767b7 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84dfc8af5f CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84dfc8dec6 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84e0c37633 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84e0c3a68a CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84e0c3cf07 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84e0c44c7a CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84e0c61fe1 CPU:00 SYSTEM          :TIMER              pid:311313 tid:1 timer_id:-1 flags:0x00000003 ACTIVE ABSOLUTE
+t:0x84e0c67e19 CPU:00 THREAD          :THREADY            pid:311313 tid:1 
+t:0x84e0c8d4b1 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84e0c900fd CPU:00 THREAD          :THRUNNING          pid:311313 tid:1 
+t:0x84e0ce1994 CPU:00 KER_EXIT        :SIGNAL_WAITINFO/32 ret_val:-1, errno:260
+t:0x84e0d3faf8 CPU:00 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000005567908010
+t:0x84e0d47280 CPU:00 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x84e0e01d9c CPU:00 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000005567908000
+t:0x84e0e03a70 CPU:00 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x84e0e12665 CPU:00 KER_CALL        :SIGNAL_ACTION/29   signo:57
+t:0x84e0e1659e CPU:00 KER_EXIT        :SIGNAL_ACTION/29   ret_val:0x00000000
+t:0x84e0e23258 CPU:00 KER_CALL        :MSG_SENDV/11       coid:0x00000003 msg[0]:"" (0x00580105)
+t:0x84e0e38bb2 CPU:00 COMM            :SND_MESSAGE        rcvid:0x00000012 pid:167948
+t:0x84e0e4783d CPU:00 THREAD          :THREPLY            pid:311313 tid:1 
+t:0x84e0e4c559 CPU:00 THREAD          :THRUNNING          pid:167948 tid:40 
+t:0x84e0e61d96 CPU:00 COMM            :REC_MESSAGE        rcvid:0x00000012 pid:167948
+t:0x84e0e689a2 CPU:00 KER_EXIT        :MSG_RECEIVEV/14    rcvid:0x00000012 rmsg[0]:"" (0x00580105)
+t:0x84e0ea3c0a CPU:00 KER_CALL        :MSG_REPLYV/15      rcvid:0x00000012 status:0x00000000
+t:0x84e0eaa5be CPU:00 COMM            :REPLY_MESSAGE      tid:1 pid:311313
+t:0x84e0eb225f CPU:00 THREAD          :THREADY            pid:311313 tid:1 
+t:0x84e0ebc444 CPU:00 KER_EXIT        :MSG_REPLYV/15      ret_val:0 empty:0x00000000
+t:0x84e0ec29ed CPU:00 KER_CALL        :MSG_RECEIVEV/14   
+                      chid:0x00000001
+                    rparts:1
+t:0x84e0eca88c CPU:00 THREAD          :THRECEIVE          pid:167948 tid:40 
+t:0x84e0eccf0b CPU:00 THREAD          :THRUNNING          pid:311313 tid:1 
+t:0x84e0ee1f23 CPU:00 KER_EXIT        :MSG_SENDV/11      
+                    status:0
+                   rmsg[0]:"" (0x00580105 0x00000000 0xd0001065)
+t:0x84e0ef1c34 CPU:00 KER_CALL        :CLOCK_TIME/65      id:2 new(sec):0
+t:0x84e0efb2ac CPU:00 KER_EXIT        :CLOCK_TIME/65      ret_val:0 old(sec):381
+t:0x84e0efe984 CPU:00 KER_CALL        :TIMER_TIMEOUT/75   timeout_flags:0x80000800 ntime(sec):382
+t:0x84e0f029f8 CPU:00 KER_EXIT        :TIMER_TIMEOUT/75   prev_timeout_flags:0x00000000 otime(sec):0
+t:0x84e0f04e10 CPU:00 KER_CALL        :SIGNAL_WAITINFO/32 sig_wait->bits[0]:0x00000000 sig_wait->bits[1]:0x01000000
+t:0x84e0f178c6 CPU:00 THREAD          :THSIGWAITINFO      pid:311313 tid:1 
+t:0x84e0f1cf9c CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84e104af6d CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84e1052ede CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84e105da05 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84e106a728 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84e107a934 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84e107c9b9 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84e1f202e0 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x84e1f2af7e CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84e1f31f59 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x84e1f35bd1 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84e1f3aa37 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x84e1f3d4c1 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84e216cd96 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x84e216f84d CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84e2174005 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x84e21764d1 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84e2179429 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x84e217d353 CPU:00 THREAD          :THRUNNING          pid:3604502 tid:1 
+t:0x84e21a0bfa CPU:00 COMM            :REC_PULSE          scoid:0x00010001 pid:3604502
+t:0x84e21b2756 CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84e21e1aba CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000001
+                    rparts:1
+t:0x84e21ed649 CPU:00 THREAD          :THRECEIVE          pid:3604502 tid:1 
+t:0x84e21f1fb4 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84e24395b0 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84e244a248 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84e244cf48 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84e2459ad6 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84e246b254 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84e246e94a CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84e8e90378 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x84e8e951ed CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84e8e9fe9a CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x84e8ea5b88 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84e8eb2c11 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x84e8eb8440 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84e8f0f470 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x84e8f107d5 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84e8f1262f CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x84e8f136b5 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84e8f14939 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x84e8f1614e CPU:00 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x84e8f26891 CPU:00 KER_EXIT        :SYNC_CONDVAR_WAIT/82 ret_val:0 empty:0x00000000
+t:0x84e8f42974 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:3
+                     count:0
+                     owner:0
+t:0x84e8f4cbb3 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84e8fa8c0b CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84e8fb90ba CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84e8fbf159 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:4
+                     count:-2147483648
+                     owner:269221909
+t:0x84e8fc25ca CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84e8fc8132 CPU:00 KER_CALL        :SYNC_CONDVAR_WAIT/82 sync_p:0x0000002e0fd3a64c
+t:0x84e8fd4bb2 CPU:00 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x84e8fd70e7 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84e9351565 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84e9354265 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84e935587c CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84e935ca55 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84e936a006 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84e936b938 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84f299436f CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84f299d41a CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84f29b7766 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84f29cb0d1 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84f29e59db CPU:00 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84f29f94ae CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84f2a04845 CPU:00 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84f2a2779b CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84f2a2da56 CPU:00 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84f2a3afe9 CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84f2a3e5ef CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84f2a7d961 CPU:00 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000002e0fd3a64c
+t:0x84f2a882a8 CPU:00 THREAD          :THMUTEX            pid:167948 tid:21 
+t:0x84f2a91bb4 CPU:00 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x84f2a960c9 CPU:00 KER_CALL        :SYNC_MUTEX_UNLOCK/81 sync_p:0x00000059feb22b60
+t:0x84f2aa1622 CPU:00 THREAD          :THREADY            pid:167948 tid:21 
+t:0x84f2aa8936 CPU:00 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+t:0x84f2ab5032 CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84f2ac3f6f CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84f2ad73ee CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84f2ae0769 CPU:00 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84f2ae1cbd CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84f2e9065c CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84f2e92885 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84f2e94301 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84f2e98348 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84f2eaf08e CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84f2eb163b CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84f3feb4a6 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84f3fef646 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84f3ff2553 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84f3ffb4c3 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84f400b21f CPU:00 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84f401509e CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84f401baca CPU:00 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84f403740f CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84f403a5bf CPU:00 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84f404263e CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84f4044afb CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84f4078cc5 CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84f409778d CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84f40c0395 CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84f40c6d94 CPU:00 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84f40c8207 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84f43eb0a6 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84f43eced3 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84f43eee86 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84f43f2a2c CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84f43f941c CPU:00 SYSTEM          :TIMER              pid:65544 tid:0 timer_id:2 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84f440186a CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:65544
+t:0x84f44057fd CPU:00 THREAD          :THREADY            pid:65544 tid:6 
+t:0x84f4417aac CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84f44190ff CPU:00 THREAD          :THRUNNING          pid:65544 tid:6 
+t:0x84f4428195 CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:65544
+t:0x84f442c056 CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84f4446d4d CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84f444e7f0 CPU:00 THREAD          :THRECEIVE          pid:65544 tid:6 
+t:0x84f44509ce CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84f46e4d16 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84f46e897f CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84f46eb3dc CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84f46fc01a CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84f470a093 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84f470d7f2 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84fa3c2a1a CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84fa3cf878 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84fa3d5e7b CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84fa3e957f CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84fa404f3c CPU:00 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84fa416d0e CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84fa42133a CPU:00 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84fa442d2d CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84fa448bb0 CPU:00 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84fa45e690 CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84fa463dfc CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84fa4a2bce CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84fa4b8fc3 CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84fa4edc55 CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84fa4f9361 CPU:00 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84fa4fbd73 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84fa7a2568 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84fa7a5e20 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84fa7a85cb CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84fa7afd9e CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84fa7c44fb CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84fa7c64ae CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84fbbb72ab CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84fbbbbc61 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84fbbbeb6e CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84fbbc908c CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84fbbdb638 CPU:00 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84fbbe9bca CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84fbbf25c7 CPU:00 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84fbc1806a CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84fbc1baf3 CPU:00 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84fbc246c1 CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84fbc26b33 CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84fbc53fc5 CPU:00 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000002e0fd3a64c
+t:0x84fbc5f72b CPU:00 THREAD          :THMUTEX            pid:167948 tid:21 
+t:0x84fbc69a4b CPU:00 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x84fbc6d7fe CPU:00 KER_CALL        :SYNC_MUTEX_UNLOCK/81 sync_p:0x00000059feb22b60
+t:0x84fbc79504 CPU:00 THREAD          :THREADY            pid:167948 tid:21 
+t:0x84fbc80a8e CPU:00 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+t:0x84fbc8a5d4 CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84fbc9748c CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84fbc9ca81 CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84fbca396c CPU:00 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84fbca4d67 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x84fbe69977 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84fbe6d14e CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x84fbe6f14c CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x84fbe74fa2 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x84fbe7ee8a CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x84fbe80fd2 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x850587f5d9 CPU:00 CONTROL         :TIME               msb:0x00000085 lsb(offset):0x0587f5d9
+t:0x850587f5d9 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x850588e77d CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x85058a02d9 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x85058a9672 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x85058b3e8d CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x85058bc95c CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x85058f9532 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x85058fa8a6 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x85058fca75 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x85058fde34 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x85058ff022 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x85059008fa CPU:00 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x8505910089 CPU:00 KER_EXIT        :SYNC_CONDVAR_WAIT/82 ret_val:0 empty:0x00000000
+t:0x850593d99e CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:3
+                     count:0
+                     owner:0
+t:0x850594a07c CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x85059daaf0 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:4
+                     count:-2147483648
+                     owner:269221909
+t:0x85059e5a5e CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x85059ee43d CPU:00 KER_CALL        :SYNC_CONDVAR_WAIT/82 sync_p:0x0000002e0fd3a64c
+t:0x85059fb610 CPU:00 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x85059fcc81 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x8505b25a77 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x8505b29a37 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x8505b2d31c CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x8505b348b5 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x8505b44170 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x8505b4814e CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x8505f847ad CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x8505f86319 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x8505f8f9dc CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x8505f91eb7 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x8505f9954f CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x8505f9acec CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x8506add668 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x8506ae21c2 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x8506ae4e4a CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x8506af02d1 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x8506b0b289 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x8506b0f6ae CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x850d8eba06 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x850d8f3f17 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x850d8fa961 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x850d911e63 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x850d92b9a8 CPU:00 SYSTEM          :TIMER              pid:311313 tid:1 timer_id:-1 flags:0x00000003 ACTIVE ABSOLUTE
+t:0x850d9341b6 CPU:00 THREAD          :THREADY            pid:311313 tid:1 
+t:0x850d952459 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x850d957c1f CPU:00 THREAD          :THRUNNING          pid:311313 tid:1 
+t:0x850d96c0e8 CPU:00 KER_EXIT        :SIGNAL_WAITINFO/32 ret_val:-1, errno:260
+t:0x850d999016 CPU:00 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000005567908010
+t:0x850d99ffb5 CPU:00 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x850da1414e CPU:00 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000005567908000
+t:0x850da14ff4 CPU:00 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x850da19842 CPU:00 KER_CALL        :SIGNAL_ACTION/29   signo:57
+t:0x850da1d532 CPU:00 KER_EXIT        :SIGNAL_ACTION/29   ret_val:0x00000000
+t:0x850da23c16 CPU:00 KER_CALL        :MSG_SENDV/11       coid:0x00000003 msg[0]:"" (0x00580105)
+t:0x850da2d360 CPU:00 COMM            :SND_MESSAGE        rcvid:0x00000012 pid:167948
+t:0x850da3b2e9 CPU:00 THREAD          :THREPLY            pid:311313 tid:1 
+t:0x850da3fa47 CPU:00 THREAD          :THRUNNING          pid:167948 tid:40 
+t:0x850da4dab1 CPU:00 COMM            :REC_MESSAGE        rcvid:0x00000012 pid:167948
+t:0x850da55086 CPU:00 KER_EXIT        :MSG_RECEIVEV/14    rcvid:0x00000012 rmsg[0]:"" (0x00580105)
+t:0x850da927d8 CPU:00 KER_CALL        :MSG_REPLYV/15      rcvid:0x00000012 status:0x00000000
+t:0x850da99420 CPU:00 COMM            :REPLY_MESSAGE      tid:1 pid:311313
+t:0x850da9c927 CPU:00 THREAD          :THREADY            pid:311313 tid:1 
+t:0x850daa676a CPU:00 KER_EXIT        :MSG_REPLYV/15      ret_val:0 empty:0x00000000
+t:0x850daad3c1 CPU:00 KER_CALL        :MSG_RECEIVEV/14   
+                      chid:0x00000001
+                    rparts:1
+t:0x850dab5d91 CPU:00 THREAD          :THRECEIVE          pid:167948 tid:40 
+t:0x850dab835c CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x850db4e6ef CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x850db51575 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x850db53bd6 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x850db5a053 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x850db64b89 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x850db6659c CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x850df08ba5 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x850df0b9fe CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x850df123d0 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x850df16246 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x850df1b47b CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x850df1df5f CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x850f3ecb25 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x850f3efc99 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x850f3f5fcc CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x850f3f942e CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x850f3fd50b CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x850f4009a9 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x850f466bf5 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x850f467b13 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x850f469544 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x850f46a354 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x850f46c8f2 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x850f46e161 CPU:00 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x850f47cca2 CPU:00 KER_EXIT        :SYNC_CONDVAR_WAIT/82 ret_val:0 empty:0x00000000
+t:0x850f495d2e CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:3
+                     count:0
+                     owner:0
+t:0x850f4a2448 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x850f4f8faa CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:4
+                     count:-2147483648
+                     owner:269221909
+t:0x850f4fc22c CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x850f503072 CPU:00 KER_CALL        :SYNC_CONDVAR_WAIT/82 sync_p:0x0000002e0fd3a64c
+t:0x850f513b1b CPU:00 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x850f514b65 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x850f6583fa CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x850f65a416 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x850f65b343 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x850f660398 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x850f668741 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x850f669fbf CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x8518925c37 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x851892e79c CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x851893e8a9 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x85189467c0 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x851894fc58 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x8518956c9c CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x85189978e6 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x8518998b01 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x851899a979 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x851899ba68 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x851899cd19 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x851899e498 CPU:00 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x85189aa630 CPU:00 KER_EXIT        :SYNC_CONDVAR_WAIT/82 ret_val:0 empty:0x00000000
+t:0x85189cbd26 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:3
+                     count:0
+                     owner:0
+t:0x85189d575e CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x8518a44f14 CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x8518a5e090 CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x8518a64891 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:4
+                     count:-2147483648
+                     owner:269221909
+t:0x8518a67b40 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x8518a6becf CPU:00 KER_CALL        :SYNC_CONDVAR_WAIT/82 sync_p:0x0000002e0fd3a64c
+t:0x8518a76780 CPU:00 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x8518a7788d CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x8518a7ccde CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x8518a7f411 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x8518a8027b CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x8518a8677f CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x8518a91e04 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x8518a9330d CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x8520c9d371 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x8520ca5729 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x8520cabd95 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x8520cbff43 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x8520ce39f7 CPU:00 SYSTEM          :TIMER              pid:65544 tid:0 timer_id:2 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x8520cf9e19 CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:65544
+t:0x8520d03b03 CPU:00 THREAD          :THREADY            pid:65544 tid:6 
+t:0x8520d26b94 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x8520d2c558 CPU:00 THREAD          :THRUNNING          pid:65544 tid:6 
+t:0x8520d40d00 CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:65544
+t:0x8520d462e6 CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x8520d62d56 CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x8520d6da12 CPU:00 THREAD          :THRECEIVE          pid:65544 tid:6 
+t:0x8520d700a0 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x8520f02517 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x8520f05028 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x8520f072c9 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x8520f0cc33 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x8520f19848 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x8520f1b198 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x8522480010 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x852248277f CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x8522484822 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x852248b3d4 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x85224999cf CPU:00 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x85224a2453 CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x85224a79d0 CPU:00 THREAD          :THREADY            pid:167948 tid:12 
+t:0x85224b8d9d CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x85224bbe5d CPU:00 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x85224c8e14 CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x85224cbb23 CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x85224f9f96 CPU:00 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000002e0fd3a64c
+t:0x8522504298 CPU:00 THREAD          :THMUTEX            pid:167948 tid:21 
+t:0x852250e3ba CPU:00 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x852251260e CPU:00 KER_CALL        :SYNC_MUTEX_UNLOCK/81 sync_p:0x00000059feb22b60
+t:0x8522527ae5 CPU:00 THREAD          :THREADY            pid:167948 tid:21 
+t:0x852252f7e0 CPU:00 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+t:0x852253d25f CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x852254ee24 CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x852255610b CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x852255ce7f CPU:00 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x852255ef04 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x8522a2975a CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x8522a2f466 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x8522a32a8a CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x8522a40392 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x8522a55edb CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x8522a5a22e CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x852733dbf8 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x8527344a20 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x852734ab46 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x852735bcd9 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x8527373730 CPU:00 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x8527384fbc CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x852738ede1 CPU:00 THREAD          :THREADY            pid:167948 tid:12 
+t:0x85273b84c0 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x85273bdbb4 CPU:00 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x85273c7295 CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x85273c96cb CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x8527403394 CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x8527411eb7 CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x8527444461 CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x852744b400 CPU:00 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x852744c8cd CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x852786bffd CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x852786e190 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x852786fafe CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x852787404f CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x852787ad5a CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x852787cddf CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x852a4c8902 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x852a4caf81 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x852a4cd0d8 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x852a4d2be6 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x852a4db7b4 CPU:00 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x852a4e3ab8 CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x852a4f43ae CPU:00 THREAD          :THREADY            pid:167948 tid:12 
+t:0x852a504155 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x852a506a68 CPU:00 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x852a50c648 CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x852a50e0b5 CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x852a534869 CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x852a543053 CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x852a563aa1 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x0000002e0fe0bbf8
+                        op:3
+                     count:0
+                     owner:0
+t:0x852a56f009 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x852a5733a7 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x0000002e0fe0bbf8
+                        op:4
+                     count:-2147483648
+                     owner:269221900
+t:0x852a575d50 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x852a57cb69 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x0000002e0fe0bbf8
+                        op:3
+                     count:0
+                     owner:0
+t:0x852a57db2c CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x852a580d72 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x0000002e0fe0bbf8
+                        op:4
+                     count:-2147483648
+                     owner:269221900
+t:0x852a581c45 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x852a587933 CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x852a58d54f CPU:00 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x852a58eb84 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x852a76599e CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x852a7672fd CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x852a768e3c CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x852a76c56e CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x852a770597 CPU:00 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x852a7728dd CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x852a7742d2 CPU:00 THREAD          :THREADY            pid:167948 tid:12 
+t:0x852a77b028 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x852a77c39c CPU:00 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x852a77e28c CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x852a77e9df CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x852a794e6a CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x852a798281 CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x852a7aa38c CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x852a7acd44 CPU:00 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x852a7ad71c CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x852abae8ac CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x852abaf87e CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x852abb05cb CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x852abb2d76 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x852abba15c CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x852abbb836 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x852b5b3a32 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x852b5b5f2b CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x852b5b7dfd CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x852b5bdb18 CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x852b5c4a30 CPU:00 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x852b5c8b2b CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x852b5cce06 CPU:00 THREAD          :THREADY            pid:167948 tid:12 
+t:0x852b5d8ac1 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x852b5db023 CPU:00 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x852b5dec50 CPU:00 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x852b5dfb6e CPU:00 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x852b602425 CPU:00 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000002e0fd3a64c
+t:0x852b60827b CPU:00 THREAD          :THMUTEX            pid:167948 tid:21 
+t:0x852b61a980 CPU:00 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x852b61dab8 CPU:00 KER_CALL        :SYNC_MUTEX_UNLOCK/81 sync_p:0x00000059feb22b60
+t:0x852b6247f0 CPU:00 THREAD          :THREADY            pid:167948 tid:21 
+t:0x852b62aa9c CPU:00 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+t:0x852b6310db CPU:00 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x852b636c52 CPU:00 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x852b639952 CPU:00 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x852b63df48 CPU:00 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x852b63f316 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x852b9fea4c CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x852b9ffeb0 CPU:00 THREAD          :THREADY            pid:1 tid:5 
+t:0x852ba0135f CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x852ba0433e CPU:00 THREAD          :THRUNNING          pid:1 tid:5 
+t:0x852ba09096 CPU:00 THREAD          :THINTR             pid:1 tid:5 
+t:0x852ba0aba8 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x8535231549 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x8535235b99 CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x853523f0c7 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x8535243cc6 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x853524a3b9 CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x853524e577 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x853528d673 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x853528e6cc CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x8535290391 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x85352912be CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x853529239e CPU:00 THREAD          :THINTR             pid:1 tid:3 
+t:0x8535293640 CPU:00 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x853529cf6a CPU:00 KER_EXIT        :SYNC_CONDVAR_WAIT/82 ret_val:0 empty:0x00000000
+t:0x85352b1e83 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:3
+                     count:0
+                     owner:0
+t:0x85352b8dc8 CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x85353055b0 CPU:00 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:4
+                     count:-2147483648
+                     owner:269221909
+t:0x8535307b6c CPU:00 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x8535307b6c CPU:00 CONTROL         :BUFFER_END         cookie1 = e6e6e6e6, cookie2 = e6e6e6e6
+
+t:0x853530caa4 CPU:00 CONTROL         :TIME               msb:0x00000085 lsb(offset):0x3530caa4
+t:0x853530caa4 CPU:00 CONTROL         :BUFFER             sequence = 2, num_events = 22
+
+t:0x853530caa4 CPU:00 THREAD          :THREADY            pid:3604502 tid:3 
+t:0x853531810b CPU:00 KER_CALL        :SYNC_CONDVAR_WAIT/82 sync_p:0x0000002e0fd3a64c
+t:0x85353234cf CPU:00 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x8535324159 CPU:00 THREAD          :THRUNNING          pid:3604502 tid:3 
+t:0x8535339504 CPU:00 KER_EXIT        :TRACE_EVENT/01     ret_val:0x00000000 empty:0x00000000
+t:0x8535388e24 CPU:00 KER_CALL        :MSG_SEND_PULSE/20  coid:0x40000001 code:0x00000001
+t:0x853539e6ac CPU:00 THREAD          :THREADY            pid:3604502 tid:1 
+t:0x85353b5023 CPU:00 COMM            :SND_PULSE          scoid:0x00010001 pid:3604502
+t:0x85353b6d51 CPU:00 KER_EXIT        :MSG_SEND_PULSE/20  status:0 empty:0x00000000
+t:0x85353c7d6d CPU:00 THREAD          :THTRACEBUFFER      pid:3604502 tid:3 
+t:0x85353cdd94 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 
+t:0x853544b587 CPU:00 THREAD          :THREADY            pid:1 tid:3 
+t:0x85354535ca CPU:00 THREAD          :THREADY            pid:1 tid:1 
+t:0x853545c3b4 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0x85354615e9 CPU:00 SYSTEM          :IPI_64             ipicmd = 0x000200,  TRACE_STOP
+t:0x8535487023 CPU:00 CONTROL         :BUFFER_END         cookie1 = e6e6e6e6, cookie2 = e6e6e6e6
+
+t:0x84e1f83769 CPU:01 CONTROL         :TIME               msb:0x00000084 lsb(offset):0xe1f83769
+t:0x84e1f83769 CPU:01 CONTROL         :BUFFER             sequence = 2, num_events = 483
+
+t:0x84e1f83769 CPU:01 THREAD          :THREADY            pid:3604502 tid:4 
+t:0x84e1f8e5d8 CPU:01 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84e1f94c71 CPU:01 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84e1f97c50 CPU:01 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84e1fbc190 CPU:01 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84e1fca074 CPU:01 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84e1fe9aa5 CPU:01 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84e1fef040 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84e1ff00c6 CPU:01 THREAD          :THRUNNING          pid:3604502 tid:4 
+t:0x84e20578fc CPU:01 KER_EXIT        :TRACE_EVENT/01     ret_val:0x00000000 empty:0x00000000
+t:0x84e212ff59 CPU:01 KER_CALL        :MSG_SEND_PULSE/20  coid:0x40000001 code:0x00000002
+t:0x84e2146993 CPU:01 THREAD          :THREADY            pid:3604502 tid:1 
+t:0x84e215ab50 CPU:01 COMM            :SND_PULSE          scoid:0x00010001 pid:3604502
+t:0x84e215dc10 CPU:01 KER_EXIT        :MSG_SEND_PULSE/20  status:0 empty:0x00000000
+t:0x84e2179e5b CPU:01 THREAD          :THTRACEBUFFER      pid:3604502 tid:4 
+t:0x84e2181886 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84e2439448 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84e2444aeb CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84e2449ab9 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84e245c0ce CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84e246d28e CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84e246ff34 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84e8e10c95 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84e8e19d22 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84e8e20a0f CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84e8e33330 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84e8e4e0db CPU:01 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x84e8e61d34 CPU:01 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x84e8e6c27f CPU:01 THREAD          :THREADY            pid:167948 tid:12 
+t:0x84e8e893e8 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84e8e8ebf9 CPU:01 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x84e8ea1ae7 CPU:01 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x84e8ea5efd CPU:01 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x84e8ee04db CPU:01 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000002e0fd3a64c
+t:0x84e8eea7ec CPU:01 THREAD          :THMUTEX            pid:167948 tid:21 
+t:0x84e8ef482d CPU:01 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x84e8ef8928 CPU:01 KER_CALL        :SYNC_MUTEX_UNLOCK/81 sync_p:0x00000059feb22b60
+t:0x84e8f04afc CPU:01 THREAD          :THREADY            pid:167948 tid:21 
+t:0x84e8f0c176 CPU:01 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+t:0x84e8f19da8 CPU:01 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84e8f2be86 CPU:01 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84e8f33974 CPU:01 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x84e8f3d78a CPU:01 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x84e8f3fa2b CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84e935b9c0 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84e935f764 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84e936220c CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84e936aa92 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84e93775b7 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84e937ad34 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84f2a3cb0a CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84f2a40b15 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84f2a57f36 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84f2a6619e CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84f2a6c585 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84f2a6ffa5 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84f2aaf899 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84f2ab1054 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84f2ab3f9d CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84f2ab5839 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84f2ab726a CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84f2ab8e3f CPU:01 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x84f2ac372c CPU:01 KER_EXIT        :SYNC_CONDVAR_WAIT/82 ret_val:0 empty:0x00000000
+t:0x84f2ada49f CPU:01 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:3
+                     count:0
+                     owner:0
+t:0x84f2ae31c6 CPU:01 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84f2b37a5a CPU:01 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:4
+                     count:-2147483648
+                     owner:269221909
+t:0x84f2b3a985 CPU:01 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84f2b41c99 CPU:01 KER_CALL        :SYNC_CONDVAR_WAIT/82 sync_p:0x0000002e0fd3a64c
+t:0x84f2b4d32d CPU:01 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x84f2b4e188 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84f2eae76a CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84f2eb1e42 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84f2eb49f8 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84f2ebd107 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84f2ece411 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84f2ed2656 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84f31726c2 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84f31737b1 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84f3174729 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84f31771a4 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84f317e6d4 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84f318641a CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84f404ba8b CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84f404e5f6 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84f4054cbc CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84f40580b5 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84f405c10b CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84f405ecee CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84f4439427 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84f443a741 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84f443d018 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84f443e2f6 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84f443f92b CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84f4440eac CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84fa4489b2 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84fa44dec6 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84fa457877 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84fa45c818 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84fa4629f2 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84fa46761e CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84fbc18826 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84fbc1cbc4 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84fbc25d05 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84fbc2ab4d CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84fbc3043f CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84fbc34675 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84fbc86092 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84fbc871cc CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84fbc895f3 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84fbc8adbd CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x84fbc8c0c8 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84fbc8dcca CPU:01 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x84fbc97e0a CPU:01 KER_EXIT        :SYNC_CONDVAR_WAIT/82 ret_val:0 empty:0x00000000
+t:0x84fbcab52c CPU:01 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:3
+                     count:0
+                     owner:0
+t:0x84fbcb27e6 CPU:01 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84fbd24ec7 CPU:01 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x84fbd3521d CPU:01 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x84fbd3af47 CPU:01 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:4
+                     count:-2147483648
+                     owner:269221909
+t:0x84fbd3e421 CPU:01 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x84fbd435ed CPU:01 KER_CALL        :SYNC_CONDVAR_WAIT/82 sync_p:0x0000002e0fd3a64c
+t:0x84fbd4e024 CPU:01 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x84fbd4f677 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x84fbfd751b CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84fbfd9a8c CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84fbfdb724 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x84fbfe06f2 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84fbfe8b13 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84fbfeaf85 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x850578ac05 CPU:01 CONTROL         :TIME               msb:0x00000085 lsb(offset):0x0578ac05
+t:0x850578ac05 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x85057ea5ba CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x85057f0965 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x8505802728 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x850581a67a CPU:01 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x850582c9b0 CPU:01 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x8505835e39 CPU:01 THREAD          :THREADY            pid:167948 tid:12 
+t:0x8505883c38 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x850588c6e9 CPU:01 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x85058982b4 CPU:01 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x850589af1e CPU:01 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x85058ccb0e CPU:01 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000002e0fd3a64c
+t:0x85058d3d5f CPU:01 THREAD          :THMUTEX            pid:167948 tid:21 
+t:0x85058daf65 CPU:01 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x85058debb0 CPU:01 KER_CALL        :SYNC_MUTEX_UNLOCK/81 sync_p:0x00000059feb22b60
+t:0x85058e8a7a CPU:01 THREAD          :THREADY            pid:167948 tid:21 
+t:0x85058f3718 CPU:01 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+t:0x85058fde43 CPU:01 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x850590c5c4 CPU:01 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x85059128e8 CPU:01 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x850591a895 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x850591c23f CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x8505b27ca0 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x8505b2b70b CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x8505b2eb04 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x8505b39559 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x8505b4dc4d CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x8505b500ce CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x8505f5e233 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x8505f5f3d6 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x8505f60312 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x8505f62b53 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x8505f6a443 CPU:01 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x8505f72783 CPU:01 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x8505f76842 CPU:01 THREAD          :THREADY            pid:167948 tid:12 
+t:0x8505f815ee CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x8505f82fb6 CPU:01 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x8505f86be3 CPU:01 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x8505f87c78 CPU:01 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x8505faec24 CPU:01 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x8505fb61ea CPU:01 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x8505fdbb70 CPU:01 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x8505fdfb7b CPU:01 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x8505fe094f CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x85060d23e9 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x85060d3910 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x85060d4c57 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x85060d774a CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x85060e0b01 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x85060e1fce CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x850d9668d7 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x850d96e767 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x850d97f927 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x850d988414 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x850d992833 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x850d99b2b7 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x850daac20f CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x850daad0b5 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x850daaf293 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x850dab01fc CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x850dab10a2 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x850dab32f8 CPU:01 THREAD          :THRUNNING          pid:311313 tid:1 
+t:0x850dac8abd CPU:01 KER_EXIT        :MSG_SENDV/11      
+                    status:0
+                   rmsg[0]:"" (0x00580105 0x00000000 0xd0001065)
+t:0x850dadf4ca CPU:01 THREAD          :THREADY            pid:311313 tid:1 
+t:0x850dae930d CPU:01 THREAD          :THRUNNING          pid:311313 tid:1 
+t:0x850db0be85 CPU:01 KER_CALL        :CLOCK_TIME/65      id:2 new(sec):0
+t:0x850db13379 CPU:01 KER_EXIT        :CLOCK_TIME/65      ret_val:0 old(sec):382
+t:0x850db172b2 CPU:01 KER_CALL        :TIMER_TIMEOUT/75   timeout_flags:0x80000800 ntime(sec):382
+t:0x850db1b57e CPU:01 KER_EXIT        :TIMER_TIMEOUT/75   prev_timeout_flags:0x00000000 otime(sec):0
+t:0x850db1dbee CPU:01 KER_CALL        :SIGNAL_WAITINFO/32 sig_wait->bits[0]:0x00000000 sig_wait->bits[1]:0x01000000
+t:0x850db3be0a CPU:01 THREAD          :THSIGWAITINFO      pid:311313 tid:1 
+t:0x850db42ff2 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x850de7d906 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x850de85dea CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x850de8ca14 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x850de9d1a2 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x850debc77d CPU:01 SYSTEM          :TIMER              pid:65544 tid:0 timer_id:1 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x850ded2f05 CPU:01 COMM            :SND_PULSE_EXE      scoid:0x00010002 pid:65544
+t:0x850dedc9c4 CPU:01 THREAD          :THREADY            pid:65544 tid:4 
+t:0x850defe0d8 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x850defffe6 CPU:01 THREAD          :THRUNNING          pid:65544 tid:4 
+t:0x850df0ce71 CPU:01 COMM            :REC_PULSE          scoid:0x00010002 pid:65544
+t:0x850df114df CPU:01 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x850df25e58 CPU:01 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000002
+                    rparts:1
+t:0x850df2e972 CPU:01 THREAD          :THRECEIVE          pid:65544 tid:4 
+t:0x850df30826 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x850e3dec60 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x850e3e2a6d CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x850e3e493f CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x850e3ec739 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x850e3f5235 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x850e3f69c3 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x850f3a9c1c CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x850f3ac37c CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x850f3ae686 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x850f3b4db5 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x850f3c3266 CPU:01 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x850f3cb64b CPU:01 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x850f3d08e9 CPU:01 THREAD          :THREADY            pid:167948 tid:12 
+t:0x850f3e2229 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x850f3e4ddf CPU:01 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x850f3f0ab8 CPU:01 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x850f3f38c6 CPU:01 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x850f434b73 CPU:01 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000002e0fd3a64c
+t:0x850f43f7c6 CPU:01 THREAD          :THMUTEX            pid:167948 tid:21 
+t:0x850f4499e7 CPU:01 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x850f44db0f CPU:01 KER_CALL        :SYNC_MUTEX_UNLOCK/81 sync_p:0x00000059feb22b60
+t:0x850f459d2e CPU:01 THREAD          :THREADY            pid:167948 tid:21 
+t:0x850f46227b CPU:01 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+t:0x850f46fccd CPU:01 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x850f4819af CPU:01 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x850f4890ce CPU:01 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x850f48fb36 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x850f491c60 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x850f4f09a9 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x850f4f2b0f CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x850f4f41cb CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x850f4f85f0 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x850f4ff049 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x850f5006f6 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x851885a9f6 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x8518863894 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x8518869cc6 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x851887c8b7 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x8518895259 CPU:01 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x85188a702b CPU:01 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x85188ca4e5 CPU:01 THREAD          :THREADY            pid:167948 tid:12 
+t:0x85188eacbd CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x85188f1248 CPU:01 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x85188fb103 CPU:01 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x85188fd6fb CPU:01 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x8518906c74 CPU:01 THREAD          :THREADY            pid:167948 tid:12 
+t:0x8518909b09 CPU:01 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x851894b860 CPU:01 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000002e0fd3a64c
+t:0x8518952e71 CPU:01 THREAD          :THMUTEX            pid:167948 tid:21 
+t:0x85189598f7 CPU:01 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x851895cc5a CPU:01 KER_CALL        :SYNC_MUTEX_UNLOCK/81 sync_p:0x00000059feb22b60
+t:0x8518965594 CPU:01 THREAD          :THREADY            pid:167948 tid:21 
+t:0x8518975fb6 CPU:01 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+t:0x85189812a8 CPU:01 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x851898e92b CPU:01 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x85189b697b CPU:01 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x85189bdd52 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x85189bf40e CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x8518ede291 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x8518ee0343 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x8518ee28b4 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x8518ee6c07 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x8518eed525 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x8518eeef74 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x8520d3de2f CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x8520d4581e CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x8520d5a5b1 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x8520d62414 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x8520d6c185 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x8520d7ae01 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x85224bd8e8 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x85224bea9a CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x85224c0ec1 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x85224c1f1a CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x85224c34e6 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x85224c4779 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x852253505a CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x8522535ca8 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x8522536f4a CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x8522537c3d CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x8522538624 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x8522539b3c CPU:01 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x8522548b1e CPU:01 KER_EXIT        :SYNC_CONDVAR_WAIT/82 ret_val:0 empty:0x00000000
+t:0x8522550774 CPU:01 THREAD          :THREADY            pid:167948 tid:21 
+t:0x8522553b6d CPU:01 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x8522570a7e CPU:01 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:3
+                     count:0
+                     owner:0
+t:0x852257c7c0 CPU:01 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x85225d3b47 CPU:01 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:4
+                     count:-2147483648
+                     owner:269221909
+t:0x85225d6cac CPU:01 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x85225dda4d CPU:01 KER_CALL        :SYNC_CONDVAR_WAIT/82 sync_p:0x0000002e0fd3a64c
+t:0x85225eb5e9 CPU:01 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x85225ec4da CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x8522b88eb6 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x8522b8b535 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x8522b8cf0c CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x8522b92c45 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x8522b9c1eb CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x8522b9dfa0 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x85273bf009 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x85273c2669 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x85273c9c02 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x85273cd889 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x85273d2d52 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x85273d6574 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x8527e52836 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x8527e54249 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x8527e550fe CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x8527e64806 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x8527e6fbac CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x8527e712c2 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x852a524e91 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x852a528140 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x852a52e98c CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x852a531bd2 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x852a535c73 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x852a538d51 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x852a78032f CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x852a780e6f CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x852a788c0f CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x852a7899e3 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x852a78aa2d CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x852a78b879 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x852b5eda9d CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x852b5efed3 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x852b5f4c58 CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x852b5f753e CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x852b5fa14e CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x852b5fccc8 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x852b62f7d6 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x852b630325 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x852b63186a CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x852b63257b CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x852b63316f CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x852b6341e6 CPU:01 THREAD          :THRUNNING          pid:167948 tid:21 
+t:0x852b63bc7a CPU:01 KER_EXIT        :SYNC_CONDVAR_WAIT/82 ret_val:0 empty:0x00000000
+t:0x852b64a770 CPU:01 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:3
+                     count:0
+                     owner:0
+t:0x852b64f72f CPU:01 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x852b694366 CPU:01 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x852b6a102f CPU:01 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x852b6a5a21 CPU:01 KER_CALL        :SYNC_RWLOCK/77    
+                     syncp:0x00000059fea0ee58
+                        op:4
+                     count:-2147483648
+                     owner:269221909
+t:0x852b6a77f4 CPU:01 KER_EXIT        :SYNC_RWLOCK/77     ret_val:0 empty:0x00000000
+t:0x852b6ab65b CPU:01 KER_CALL        :SYNC_CONDVAR_WAIT/82 sync_p:0x0000002e0fd3a64c
+t:0x852b6b41ed CPU:01 THREAD          :THCONDVAR          pid:167948 tid:21 
+t:0x852b6b50a2 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x852bb5e829 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x852bb603e0 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x852bb613ee CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x852bb6585e CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x852bb6c7b2 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x852bb6db8f CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x8535199014 CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x85351a1561 CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x85351a824e CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x85351bc10e CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x85351e7188 CPU:01 SYSTEM          :TIMER              pid:167948 tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+t:0x85351f6bd8 CPU:01 COMM            :SND_PULSE_EXE      scoid:0x00010004 pid:167948
+t:0x85351ff84b CPU:01 THREAD          :THREADY            pid:167948 tid:12 
+t:0x853521c6a8 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x8535222ada CPU:01 THREAD          :THRUNNING          pid:167948 tid:12 
+t:0x853522bf45 CPU:01 COMM            :REC_PULSE          scoid:0x00010004 pid:167948
+t:0x853522e330 CPU:01 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x853525f5de CPU:01 KER_CALL        :SYNC_CONDVAR_SIGNAL/83 sync_p:0x0000002e0fd3a64c
+t:0x8535266505 CPU:01 THREAD          :THMUTEX            pid:167948 tid:21 
+t:0x853526d07b CPU:01 KER_EXIT        :SYNC_CONDVAR_SIG/83 ret_val:0 empty:0x00000000
+t:0x8535270bd6 CPU:01 KER_CALL        :SYNC_MUTEX_UNLOCK/81 sync_p:0x00000059feb22b60
+t:0x85352795c4 CPU:01 THREAD          :THREADY            pid:167948 tid:21 
+t:0x85352894b5 CPU:01 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+t:0x8535294612 CPU:01 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):0
+t:0x853529fb4d CPU:01 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+t:0x85352a5601 CPU:01 KER_CALL        :MSG_RECEIVEPULSEV/24
+                      chid:0x00000004
+                    rparts:1
+t:0x85352ac2d0 CPU:01 THREAD          :THRECEIVE          pid:167948 tid:12 
+t:0x85352ad8c9 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 
+t:0x85353bb3fb CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x85353bcd00 CPU:01 THREAD          :THREADY            pid:1 tid:2 
+t:0x85353bfcfd CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x85353c181e CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0x85353c33e4 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x85353c4e7e CPU:01 THREAD          :THRUNNING          pid:3604502 tid:1 
+t:0x85353d3cad CPU:01 COMM            :REC_PULSE          scoid:0x00010001 pid:3604502
+t:0x85353d95bd CPU:01 KER_EXIT        :MSG_RECEIVEPULSEV/24 rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x8535455e56 CPU:01 CONTROL         :BUFFER_END         cookie1 = e6e6e6e6, cookie2 = e6e6e6e6
+

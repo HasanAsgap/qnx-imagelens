@@ -2,9 +2,11 @@ import rawSampleData from "./sample-analysis.json";
 import rawGate1Data from "./gate1-analysis.json";
 import rawAarch64Data from "./aarch64-analysis.json";
 import rawGate1Diff from "./gate1-diff.json";
+import rawAarch64Diff from "./aarch64-diff.json";
 import rawGate1Snapshots from "./gate1-snapshots.json";
 import rawGate1BootLog from "./gate1-bootlog.json";
 import type {
+  Aarch64DiffData,
   Analysis,
   BuildFile,
   Gate1BootLogData,
@@ -14,10 +16,53 @@ import type {
   SampleImageDataset,
 } from "./types";
 
-const bundle = rawSampleData as unknown as SampleBundle;
-const gate1Dataset = rawGate1Data as unknown as SampleImageDataset;
-const aarch64Dataset = rawAarch64Data as unknown as SampleImageDataset;
+/**
+ * Normalize an image path for display: `.build` targets are relative to
+ * the image root, so a multi-segment relative target (`bin/ksh`,
+ * `lib/libc.so.6`) denotes the same image location as its absolute
+ * spelling (`/bin/ksh`, `/lib/libc.so.6`). Bare single-segment names
+ * (`toybox`, `cat`) are left alone — they are not path spellings.
+ * Applied to the bundled datasets only (never to the JSON files on
+ * disk): it merges the duplicate `bin/ksh` file entry and `/bin/ksh`
+ * symlink entry into one graph node without touching any analysis
+ * number (totalSize / fileCount / edges are precomputed scalars).
+ */
+export function normalizeImagePath(path: string): string {
+  return path.includes("/") && !path.startsWith("/") ? `/${path}` : path;
+}
+
+function normalizeAnalysis(analysis: Analysis): Analysis {
+  return {
+    ...analysis,
+    nodes: analysis.nodes.map((n) => ({ ...n, path: normalizeImagePath(n.path) })),
+    edges: analysis.edges.map((e) => ({
+      from: normalizeImagePath(e.from),
+      to: normalizeImagePath(e.to),
+    })),
+    missingLibraries: analysis.missingLibraries.map((m) => ({
+      ...m,
+      neededBy: normalizeImagePath(m.neededBy),
+    })),
+  };
+}
+
+function normalizeDataset(ds: SampleImageDataset): SampleImageDataset {
+  return {
+    ...ds,
+    analysisBuildOnly: normalizeAnalysis(ds.analysisBuildOnly),
+    analysisWithElfs: normalizeAnalysis(ds.analysisWithElfs),
+  };
+}
+
+function normalizeBundle(bundle: SampleBundle): SampleBundle {
+  return { ...bundle, images: bundle.images.map(normalizeDataset) };
+}
+
+const bundle = normalizeBundle(rawSampleData as unknown as SampleBundle);
+const gate1Dataset = normalizeDataset(rawGate1Data as unknown as SampleImageDataset);
+const aarch64Dataset = normalizeDataset(rawAarch64Data as unknown as SampleImageDataset);
 const gate1Diff = rawGate1Diff as unknown as Gate1DiffData;
+const aarch64Diff = rawAarch64Diff as unknown as Aarch64DiffData;
 const gate1Snapshots = rawGate1Snapshots as unknown as Gate1SnapshotsData;
 const gate1BootLog = rawGate1BootLog as unknown as Gate1BootLogData;
 
@@ -26,7 +71,7 @@ export function getSampleBundle(): SampleBundle {
 }
 
 /**
- * The Gate 1 real-image dataset is FIRST (and therefore the default):
+ * The x86_64 real-image dataset is FIRST (and therefore the default):
  * the workbench now opens on measured QEMU-boot data, not on synthetic
  * fixtures. The aarch64 real-image dataset is SECOND. Sample datasets
  * follow, still clearly labelled as samples.
@@ -45,6 +90,10 @@ export function getAarch64Dataset(): SampleImageDataset {
 
 export function getGate1Diff(): Gate1DiffData {
   return gate1Diff;
+}
+
+export function getAarch64Diff(): Aarch64DiffData {
+  return aarch64Diff;
 }
 
 export function getGate1Snapshots(): Gate1SnapshotsData {

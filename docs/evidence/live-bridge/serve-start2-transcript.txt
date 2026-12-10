@@ -1,0 +1,4 @@
+crw-rw-rw-  1 root root 0,   1 2026-12-10 11:02 /dev/imagelens
+serve-pid: 2650135
+imagelens-collector: serving snapshots at /dev/imagelens
+imagelens-collector: /dev/imagelens attached at /dev/imagelens

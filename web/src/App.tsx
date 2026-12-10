@@ -17,6 +17,7 @@ import { DependencyGraphPanel } from "./components/DependencyGraphPanel";
 import { QemuLauncherPanel } from "./components/QemuLauncherPanel";
 import { LiveMonitorPanel } from "./components/LiveMonitorPanel";
 import { Gate1DiffPanel } from "./components/Gate1DiffPanel";
+import { Aarch64DiffPanel } from "./components/Aarch64DiffPanel";
 import { BootLatencyPanel } from "./components/BootLatencyPanel";
 
 export default function App() {
@@ -48,7 +49,7 @@ export default function App() {
     setSelectedDatasetId(id);
     setSelectedPath(null);
     setImportError(null);
-    // The Gate 1 Diff view only exists for the real dataset.
+    // The Diff view only exists for the real datasets (x86_64, aarch64).
     setSubView((prev) => (prev === "diff" ? "overview" : prev));
   };
 
@@ -230,7 +231,7 @@ export default function App() {
               {activeDataset.isUserImported
                 ? "USER-LOADED CLI JSON"
                 : activeDataset.isGate1Real
-                  ? "GATE 1 — REAL QNX 8.0 IMAGE · QEMU BOOT 5 DEC 2026"
+                  ? "X86_64 — REAL QNX 8.0 IMAGE · QEMU BOOT 5 DEC 2026"
                   : activeDataset.isAarch64Real
                     ? "AARCH64 — REAL QNX 8.0 IMAGE · QEMU VIRT BOOT 10 DEC 2026"
                     : analysisMode === "withElfs"
@@ -319,6 +320,9 @@ export default function App() {
                   ...(activeDataset.isGate1Real
                     ? ([["diff", "Diff — 11 dead · 518,160 B"]] as [InspectorSubView, string][])
                     : []),
+                  ...(activeDataset.isAarch64Real
+                    ? ([["diff", "Diff — 18 dead · 7,215,768 B"]] as [InspectorSubView, string][])
+                    : []),
                 ] as [InspectorSubView, string][]
               ).map(([key, label]) => (
                 <button
@@ -335,6 +339,8 @@ export default function App() {
             </div>
 
             {subView === "diff" && activeDataset.isGate1Real && <Gate1DiffPanel />}
+
+            {subView === "diff" && activeDataset.isAarch64Real && <Aarch64DiffPanel />}
 
             {subView === "latency" && <BootLatencyPanel />}
 
@@ -353,6 +359,7 @@ export default function App() {
                 <SizeBreakdownPanel
                   analysis={activeAnalysis}
                   mode={analysisMode}
+                  isRealDataset={activeDataset.isGate1Real === true || activeDataset.isAarch64Real === true}
                   selectedPath={selectedPath}
                   onSelectPath={setSelectedPath}
                   onSwitchToElfMode={() => setAnalysisMode("withElfs")}

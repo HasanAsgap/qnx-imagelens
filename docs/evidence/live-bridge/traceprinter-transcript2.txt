@@ -1,0 +1,65 @@
+
+traceprinter - prints events from an event file
+
+traceprinter [-vn] [-f in_file] [-o out_file]
+
+traceprinter - prints out trace data stored in the event file
+             to stdout/out_file. traceprinter looks in the default
+             file /dev/shmem/tracebuffer.kev for the event file.
+
+Options:
+             -v            verbose option
+             -n            remove new line characters from printed
+             			  argument lines
+             -f <in_file>  name of the file that contains trace info
+             			  (default is /dev/shmem/tracebuffer.kev)
+             -o <out_file> name of the output file where the data
+             			  should be printed/stored (default is stdout)
+             -p <fmt>
+             			  %% Print %
+             			  %c 64bit cycle count
+             			  %C CPU
+             			  %e Event Id
+             			  %t usec timestamp
+             			  %Z Event Class
+             			  %z Event Sub Type
+TRACEPRINTER version 1.02
+TRACEPARSER LIBRARY version 1.02
+ -- HEADER FILE INFORMATION -- 
+            TRACE_DATE:: Thu Dec 10 11:03:53 2026
+       TRACE_VER_MAJOR:: 2
+       TRACE_VER_MINOR:: 01
+   TRACE_LITTLE_ENDIAN:: TRUE
+        TRACE_ENCODING:: 16 byte events
+       TRACE_BOOT_DATE:: Thu Dec 10 10:57:32 2026
+  TRACE_CYCLES_PER_SEC:: 1493661137
+         TRACE_CPU_NUM:: 2
+         TRACE_SYSNAME:: QNX
+        TRACE_NODENAME:: noname
+     TRACE_SYS_RELEASE:: 8.0.0
+     TRACE_SYS_VERSION:: 2026/10/30-09:10:05EDT
+         TRACE_MACHINE:: x86pc
+     TRACE_SYSPAGE_LEN:: 2384
+       TRACE_FILE_NAME:: /tmp/trace-a15.kev
+TRACE_TRACELOGGER_ARGS:: /system/bin/tracelogger -n 2 -s 3 -f /tmp/trace-a15.kev
+ -- KERNEL EVENTS -- 
+t:0x84b14c06d1 CPU:01 CONTROL         :TIME               msb:0x00000084 lsb(offset):0xb14c06d1
+t:0x84b14c06d1 CPU:01 CONTROL         :BUFFER             sequence = 1, num_events = 1011
+
+t:0x84b14c06d1 CPU:01 THREAD          :THRUNNING          pid:3604502 tid:1 
+t:0x84b15b4277 CPU:01 THREAD          :THREADY            pid:1 tid:4 
+t:0x84b1642e55 CPU:01 THREAD          :THREADY            pid:3604502 tid:1 
+t:0x84b1657e7c CPU:01 THREAD          :THRUNNING          pid:1 tid:4 
+t:0x84b166117f CPU:01 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+t:0x84b16eac9f CPU:01 THREAD          :THREADY            pid:1 tid:6 
+t:0x84b1725061 CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000008,  RESCHED_PREEMPT
+t:0x84b1758970 CPU:01 THREAD          :THINTR             pid:1 tid:4 
+t:0x84b175bb02 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 
+t:0x84b1765e31 CPU:01 THREAD          :THINTR             pid:1 tid:6 
+t:0x84b1767fd3 CPU:01 THREAD          :THRUNNING          pid:3604502 tid:1 
+t:0x84b18294c1 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:0
+                       pid:1
+                      name:/proc/boot/procnto-smp-instr
+t:0x84b1889c1d CPU:01 THREAD          :THCREATE           pid:1 tid:1
+t:0x84b18a124b CPU:01 PROCESS         :PROCTHREAD_NAME   

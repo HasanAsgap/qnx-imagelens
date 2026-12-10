@@ -76,7 +76,7 @@ export interface SampleImageDataset {
   analysisWithElfs: Analysis;
   /** True for user-imported CLI JSON files (non-sample). */
   isUserImported?: boolean;
-  /** True for the Gate 1 real-image dataset (measured QEMU boot, not a sample). */
+  /** True for the x86_64 real-image dataset (measured QEMU boot, not a sample). */
   isGate1Real?: boolean;
   /** True for the aarch64 real-image dataset (measured QEMU virt boot, not a sample). */
   isAarch64Real?: boolean;
@@ -101,7 +101,7 @@ export interface Gate1DiffData {
   deadRows: Gate1DeadRow[];
   savings: { bytesUncompressed: number; pctOfIfs: number };
   coldBinaries: string[];
-  /** 11-lib comparison variant (Gate 1, 5–6 Dec 2026) — kept for comparison only. */
+  /** 11-lib comparison variant (x86_64 validation, 5–6 Dec 2026) — kept for comparison only. */
   optimized: {
     ifsBytes: number;
     deltaCompressedBytes: number;
@@ -168,6 +168,50 @@ export interface Gate1DiffData {
   };
   disclosure: string;
   bootLogFinding: string;
+}
+
+export interface Aarch64DeadRow {
+  path: string;
+  name: string;
+  size: number;
+  /** "safe" = removable; "latent" = kept by a safety guard (see reason). */
+  verdict: "safe" | "latent";
+  reason: string;
+}
+
+/** Static-vs-runtime diff for the aarch64 full stock image (QEMU virt boot, 10 Dec 2026). */
+export interface Aarch64DiffData {
+  schemaVersion: number;
+  source: string;
+  image: {
+    bytes: number;
+    fileCount: number;
+    totalUncompressedBytes: number;
+  };
+  snapshot: {
+    processes: number;
+    maps: number;
+    distinctObjects: number;
+    errors: number;
+  };
+  deadRows: Aarch64DeadRow[];
+  savings: { bytesUncompressed: number; pctOfIfs: number };
+  safe: { count: number; bytesUncompressed: number; pctOfIfs: number };
+  latent: { count: number; bytesUncompressed: number };
+  /** Optimized image (full image minus the 15 safe libs) + its re-diff. */
+  optimized: {
+    ifsBytes: number;
+    deltaCompressedBytes: number;
+    pctSavedCompressed: number;
+    rebootProcesses: number;
+    rebootMaps: number;
+    rebootErrors: number;
+    /** Dead verdicts in the optimized re-diff — exactly the 3 latent libs. */
+    rebootDead: number;
+    rebootDeadNames: string[];
+    rebootMissingLibraryAnomalies: number;
+  };
+  disclosure: string;
 }
 
 export interface Gate1SnapshotObject {

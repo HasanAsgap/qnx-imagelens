@@ -1,0 +1,22 @@
+=== TEST 1: on -j (should attempt libjail load):
+libs: dlopen("libsocket.so.4",256)
+libs: dlopen("libjail.so.1",0)
+libs: load_object: attempt load of libjail.so.1
+libs: find_file:2180: name=libjail.so.1 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libjail.so.1 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libjail.so.1
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libjail.so.1: file opened
+libs: searchpath:2139:/proc/boot/libjail.so.1: success
+exit: 0
+=== TEST 2: on WITHOUT -j (control, should NOT load libjail):
+(empty = no libjail load)
+=== io-sock plugin DT_NEEDED:
+devs-vtnet_pci.so
+devu-hcd-ehci.so
+devu-hcd-uhci.so
+devu-hcd-xhci.so
+fs-dos.so
+mods-pci.so
+mods-phy.so
+mods-usb.so
+pam

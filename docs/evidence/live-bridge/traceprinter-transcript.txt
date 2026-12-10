@@ -1,0 +1,5 @@
+TRACEPRINTER version 1.02
+TRACEPARSER LIBRARY version 1.02
+TRACEPARSER: function call traceparser() failed, internal error code(12)
+TRACEPARSER: couldn't open input trace file /dev/shmem/tracebuffer.kev, errno: No such file or directory
+traceprinter exit: 0

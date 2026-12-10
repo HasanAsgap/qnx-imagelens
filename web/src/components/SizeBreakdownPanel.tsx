@@ -5,6 +5,8 @@ import type { Analysis, AnalysisMode, GraphNode } from "../data/types";
 interface Props {
   analysis: Analysis;
   mode: AnalysisMode;
+  /** True for the measured real-image datasets (x86_64 / aarch64). */
+  isRealDataset: boolean;
   selectedPath: string | null;
   onSelectPath: (path: string | null) => void;
   onSwitchToElfMode: () => void;
@@ -95,6 +97,7 @@ function classifyNode(node: GraphNode, missingSet: Set<string>): UniqueSizeNode[
 export const SizeBreakdownPanel: React.FC<Props> = ({
   analysis,
   mode,
+  isRealDataset,
   selectedPath,
   onSelectPath,
   onSwitchToElfMode,
@@ -173,7 +176,11 @@ export const SizeBreakdownPanel: React.FC<Props> = ({
           <p className="panel-subtitle">
             Compare each binary&apos;s own footprint against its full transitive{" "}
             <code>DT_NEEDED</code> closure
-            {mode === "withElfs" ? " (synthetic ELF64 fixture sizes)" : ""}
+            {mode === "withElfs"
+              ? isRealDataset
+                ? " (measured ELF64 sizes from the real QNX image)"
+                : " (sample fixture sizes)"
+              : ""}
           </p>
         </div>
         <div className="segmented-control" role="group" aria-label="Treemap metric">
@@ -206,7 +213,7 @@ export const SizeBreakdownPanel: React.FC<Props> = ({
             pointing to ELF64 binaries.
           </p>
           <button type="button" className="btn-primary" onClick={onSwitchToElfMode}>
-            Switch to Synthetic ELF64 Fixture Mode (--elf-dir)
+            Switch to ELF Mode (--elf-dir)
           </button>
         </div>
       ) : (

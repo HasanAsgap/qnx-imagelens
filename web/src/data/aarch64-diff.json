@@ -1,0 +1,172 @@
+{
+ "deadRows": [
+  {
+   "name": "cam-disk.so",
+   "path": "lib/dll/cam-disk.so",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 23992,
+   "verdict": "safe"
+  },
+  {
+   "name": "fs-dos.so",
+   "path": "lib/dll/fs-dos.so",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 109576,
+   "verdict": "safe"
+  },
+  {
+   "name": "fs-qnx6.so",
+   "path": "lib/dll/fs-qnx6.so",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 250456,
+   "verdict": "safe"
+  },
+  {
+   "name": "fs-qtd.so",
+   "path": "fs-qtd.so",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 59328,
+   "verdict": "safe"
+  },
+  {
+   "name": "io-blk.so",
+   "path": "lib/dll/io-blk.so",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 339136,
+   "verdict": "safe"
+  },
+  {
+   "name": "libcam.so.2",
+   "path": "lib/libcam.so.2",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 120248,
+   "verdict": "safe"
+  },
+  {
+   "name": "libcrypto.so.3",
+   "path": "usr/lib/libcrypto.so.3",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 5000216,
+   "verdict": "safe"
+  },
+  {
+   "name": "libjail.so.1",
+   "path": "lib/libjail.so.1",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 26256,
+   "verdict": "safe"
+  },
+  {
+   "name": "libjson.so.1",
+   "path": "lib/libjson.so.1",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 52024,
+   "verdict": "safe"
+  },
+  {
+   "name": "libm.so.3",
+   "path": "lib/libm.so.3",
+   "reason": "Latent — kept: needed by toybox on demand.",
+   "size": 293008,
+   "verdict": "latent"
+  },
+  {
+   "name": "libpci.so.3.0",
+   "path": "lib/libpci.so.3.0",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 208704,
+   "verdict": "safe"
+  },
+  {
+   "name": "libqcrypto.so.1.0",
+   "path": "usr/lib/libqcrypto.so.1.0",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 53384,
+   "verdict": "safe"
+  },
+  {
+   "name": "libregex.so.1",
+   "path": "lib/libregex.so.1",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 71024,
+   "verdict": "safe"
+  },
+  {
+   "name": "libslog2parse.so.1",
+   "path": "lib/libslog2parse.so.1",
+   "reason": "Latent — kept: DT_NEEDED by cold slog2info, which never ran during the snapshot.",
+   "size": 42368,
+   "verdict": "latent"
+  },
+  {
+   "name": "libslog2shim.so.1",
+   "path": "lib/libslog2shim.so.1",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 18296,
+   "verdict": "safe"
+  },
+  {
+   "name": "libsocket.so.4",
+   "path": "lib/libsocket.so.4",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 329168,
+   "verdict": "safe"
+  },
+  {
+   "name": "libz.so.2",
+   "path": "usr/lib/libz.so.2",
+   "reason": "Latent — kept: needed by toybox on demand.",
+   "size": 114376,
+   "verdict": "latent"
+  },
+  {
+   "name": "qcrypto-openssl-3.so",
+   "path": "lib/dll/qcrypto-openssl-3.so",
+   "reason": "Not mapped in the live snapshot; no live dependent — safe to remove.",
+   "size": 104208,
+   "verdict": "safe"
+  }
+ ],
+ "disclosure": "Diskless image with no network (no devb-virtio / io-sock): the whole disk stack, network stack and crypto stack are genuinely unused in this configuration. 75.25% dead / 60.79% saved are honest measurements of this diskless configuration — not a claim that a full production image saves 75%. The optimized image re-booted clean (5 processes, 0 errors, no ELIBACC) and its re-diff flags only the 3 latent libraries above: 0 unexpected dead, 0 missing libraries.",
+ "image": {
+  "bytes": 9588804,
+  "fileCount": 72,
+  "totalUncompressedBytes": 10769376
+ },
+ "latent": {
+  "bytesUncompressed": 449752,
+  "count": 3
+ },
+ "optimized": {
+  "deltaCompressedBytes": 5828608,
+  "ifsBytes": 3760196,
+  "pctSavedCompressed": 60.79,
+  "rebootDead": 3,
+  "rebootDeadNames": [
+   "libm.so.3",
+   "libslog2parse.so.1",
+   "libz.so.2"
+  ],
+  "rebootErrors": 0,
+  "rebootMaps": 119,
+  "rebootMissingLibraryAnomalies": 0,
+  "rebootProcesses": 5
+ },
+ "safe": {
+  "bytesUncompressed": 6766016,
+  "count": 15,
+  "pctOfIfs": 70.56
+ },
+ "savings": {
+  "bytesUncompressed": 7215768,
+  "pctOfIfs": 75.25
+ },
+ "schemaVersion": 1,
+ "snapshot": {
+  "distinctObjects": 14,
+  "errors": 0,
+  "maps": 113,
+  "processes": 5
+ },
+ "source": "docs/evidence/aarch64/diff-aarch64-full2.json + diff-aarch64-safe.json + diff-aarch64-opt2.json + snapshot-aarch64-full2.json + snapshot-aarch64-opt.json; per-library sizes are the aarch64-analysis.json node sizes (the 18 dead rows sum to 7,215,768 B, exactly the deadBytes in diff-aarch64-full2.json)"
+}

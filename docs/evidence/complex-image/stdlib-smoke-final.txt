@@ -1,0 +1,13 @@
+OK (89): array, ast, base64, binascii, bisect, bz2, cProfile, calendar, cmath, code, collections, compileall, contextvars, copyreg, csv, dataclasses, datetime, decimal, dis, email, encodings.idna, enum, fnmatch, fractions, ftplib, functools, getpass, glob, gzip, hashlib, heapq, hmac, html.parser, http.client, http.server, imaplib, inspect, io, ipaddress, itertools, json, linecache, lzma, math, mimetypes, operator, os, pathlib, pickle, pkgutil, platform, poplib, pstats, py_compile, queue, random, re, runpy, secrets, selectors, shutil, signal, smtplib, socket, socketserver, ssl, statistics, string, stringprep, struct, subprocess, symtable, sys, sysconfig, tarfile, tempfile, textwrap, threading, time, tokenize, traceback, typing, unicodedata, urllib.parse, urllib.request, uuid, wave, zipfile, zlib
+FAILED (11): asyncio, concurrent.futures, ctypes, curses, doctest, multiprocessing, pydoc, readline, sqlite3, xml.etree.ElementTree, zoneinfo
+  asyncio: ModuleNotFoundError: No module named 'asyncio'
+  concurrent.futures: ModuleNotFoundError: No module named 'concurrent'
+  ctypes: ModuleNotFoundError: No module named 'ctypes'
+  curses: ModuleNotFoundError: No module named '_curses'
+  doctest: ModuleNotFoundError: No module named 'unittest'
+  multiprocessing: ModuleNotFoundError: No module named 'multiprocessing'
+  pydoc: ModuleNotFoundError: No module named '_pyrepl'
+  readline: ModuleNotFoundError: No module named 'readline'
+  sqlite3: ModuleNotFoundError: No module named '_sqlite3'
+  xml.etree.ElementTree: ModuleNotFoundError: No module named 'xml'
+  zoneinfo: ModuleNotFoundError: No module named 'zoneinfo'

@@ -1,0 +1,109 @@
+libs: load_object: attempt load of libpython3.13.so.1.0
+libs: find_file:2180: name=libpython3.13.so.1.0 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libpython3.13.so.1.0 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libpython3.13.so.1.0
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libpython3.13.so.1.0: file opened
+libs: searchpath:2139:/proc/boot/libpython3.13.so.1.0: success
+libs: libpython3.13.so.1.0: found; real path:/proc/boot/libpython3.13.so.1.0
+libs: load_elf: Shared library base: 0x472a81f000
+libs: load_elf: libpython3.13.so.1.0 TLS segment loaded
+libs: load_elf: libpython3.13.so.1.0 relro segment is now lazy mapping; 472ac5d000-472acac000
+libs: load_elf: loaded lib at addr 472a81f000(text) 472ac5dd28(data)
+libs: object libpython3.13.so.1.0 loaded; real soname: libpython3.13.so.1.0 loaded from: /proc/boot/libpython3.13.so.1.0
+libs: load_object: attempt load of libsocket.so.4
+libs: find_file:2180: name=libsocket.so.4 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libsocket.so.4 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libsocket.so.4
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libsocket.so.4: file opened
+libs: searchpath:2139:/proc/boot/libsocket.so.4: success
+libs: libsocket.so.4: found; real path:/proc/boot/libsocket.so.4
+libs: load_elf: Shared library base: 0x472ad9e000
+libs: load_elf: libsocket.so.4 relro segment is now lazy mapping; 472ade3000-472ade5000
+libs: load_elf: loaded lib at addr 472ad9e000(text) 472ade3208(data)
+libs: object libsocket.so.4 loaded; real soname: libsocket.so.4 loaded from: /proc/boot/libsocket.so.4
+libs: load_object: attempt load of libintl.so.1
+libs: find_file:2180: name=libintl.so.1 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libintl.so.1 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libintl.so.1
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libintl.so.1: file opened
+libs: searchpath:2139:/proc/boot/libintl.so.1: success
+libs: libintl.so.1: found; real path:/proc/boot/libintl.so.1
+libs: load_elf: Shared library base: 0x472adec000
+libs: load_elf: libintl.so.1 relro segment is now lazy mapping; 472ae01000-472ae02000
+libs: load_elf: loaded lib at addr 472adec000(text) 472ae01ad0(data)
+libs: object libintl.so.1 loaded; real soname: libintl.so.1 loaded from: /proc/boot/libintl.so.1
+libs: load_object: attempt load of libm.so.3
+libs: find_file:2180: name=libm.so.3 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libm.so.3 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libm.so.3
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libm.so.3: file opened
+libs: searchpath:2139:/proc/boot/libm.so.3: success
+libs: libm.so.3: found; real path:/proc/boot/libm.so.3
+libs: load_elf: Shared library base: 0x472ae03000
+libs: load_elf: libm.so.3 relro segment is now lazy mapping; 472ae37000-472ae38000
+libs: load_elf: loaded lib at addr 472ae03000(text) 472ae37950(data)
+libs: object libm.so.3 loaded; real soname: libm.so.3 loaded from: /proc/boot/libm.so.3
+libs: load_object: attempt load of libc.so.6
+libs: find_file:2180: name=libc.so.6 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libc.so.6 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libc.so.6
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libc.so.6: file opened
+libs: searchpath:2139:/proc/boot/libc.so.6: success
+libs: libc.so.6: found; real path:/proc/boot/libc.so.6
+libs: load_elf: Shared library base: 0x472ae39000
+libs: load_elf: libc.so.6 relro segment is now lazy mapping; 472aee0000-472aee4000
+libs: load_elf: loaded lib at addr 472ae39000(text) 472aee03b0(data)
+libs: object libc.so.6 loaded; real soname: libc.so.6 loaded from: /proc/boot/libc.so.6
+libs: load_object: attempt load of libgcc_s.so.1
+libs: find_file:2180: name=libgcc_s.so.1 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libgcc_s.so.1 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libgcc_s.so.1
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libgcc_s.so.1: file opened
+libs: searchpath:2139:/proc/boot/libgcc_s.so.1: success
+libs: libgcc_s.so.1: found; real path:/proc/boot/libgcc_s.so.1
+libs: load_elf: Shared library base: 0x472aeec000
+libs: load_elf: libgcc_s.so.1 relro segment is now lazy mapping; 472af08000-472af09000
+libs: load_elf: loaded lib at addr 472aeec000(text) 472af08c70(data)
+libs: object libgcc_s.so.1 loaded; real soname: libgcc_s.so.1 loaded from: /proc/boot/libgcc_s.so.1
+libs: load_object: attempt load of libiconv.so.1
+libs: find_file:2180: name=libiconv.so.1 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libiconv.so.1 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libiconv.so.1
+libs: sopen_elf_and_verify:2025:/proc/boot/libiconv.so.1: open failed (No such file or directory)
+libs: searchpath:2143:/proc/boot/libiconv.so.1: failed (-2)
+libs: searchpath:2133: trying /proc/boot/usr/lib/libiconv.so.1
+libs: sopen_elf_and_verify:2025:/proc/boot/usr/lib/libiconv.so.1: open failed (No such file or directory)
+libs: searchpath:2143:/proc/boot/usr/lib/libiconv.so.1: failed (-2)
+libs: searchpath:2133: trying /system/lib/libiconv.so.1
+libs: ldd:sopen_elf_and_verify:2095:/system/lib/libiconv.so.1: file opened
+libs: searchpath:2139:/system/lib/libiconv.so.1: success
+libs: libiconv.so.1: found; real path:/system/lib/libiconv.so.1
+libs: load_elf: Shared library base: 0x472af0a000
+libs: load_elf: libiconv.so.1 relro segment is now lazy mapping; 472afeb000-472afed000
+libs: load_elf: loaded lib at addr 472af0a000(text) 472afebc18(data)
+libs: object libiconv.so.1 loaded; real soname: libiconv.so.1 loaded from: /system/lib/libiconv.so.1
+
+libs: init: libiconv.so.1 obj->refcount: 1
+libs: init: libgcc_s.so.1 obj->refcount: 1
+libs: init: libc.so.6 obj->refcount: 1
+libs: init: ldqnx-64.so.2 obj->refcount: 0
+libs: init: libm.so.3 obj->refcount: 1
+libs: init: libintl.so.1 obj->refcount: 1
+libs: init: libsocket.so.4 obj->refcount: 1
+libs: init: libpython3.13.so.1.0 obj->refcount: 1
+Could not find platform independent libraries <prefix>
+Could not find platform dependent libraries <exec_prefix>
+Fatal Python error: Failed to import encodings module
+Python runtime state: core initialized
+ModuleNotFoundError: No module named 'encodings'
+
+Current thread 0x0000000000000001 (most recent call first):
+  <no Python frame>
+libs: fini: libpython3.13.so.1.0 obj->refcount: 1
+libs: fini: libsocket.so.4 obj->refcount: 1
+libs: fini: libintl.so.1 obj->refcount: 1
+libs: fini: libm.so.3 obj->refcount: 1
+libs: fini: ldqnx-64.so.2 obj->refcount: 0
+libs: fini: libc.so.6 obj->refcount: 1
+libs: fini: libgcc_s.so.1 obj->refcount: 1
+libs: fini: libiconv.so.1 obj->refcount: 1

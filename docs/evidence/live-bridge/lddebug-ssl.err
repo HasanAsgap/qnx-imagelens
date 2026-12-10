@@ -1,0 +1,254 @@
+libs: load_object: attempt load of libpython3.13.so.1.0
+libs: find_file:2180: name=libpython3.13.so.1.0 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libpython3.13.so.1.0 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libpython3.13.so.1.0
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libpython3.13.so.1.0: file opened
+libs: searchpath:2139:/proc/boot/libpython3.13.so.1.0: success
+libs: libpython3.13.so.1.0: found; real path:/proc/boot/libpython3.13.so.1.0
+libs: load_elf: Shared library base: 0x5d3f8ed000
+libs: load_elf: libpython3.13.so.1.0 TLS segment loaded
+libs: load_elf: libpython3.13.so.1.0 relro segment is now lazy mapping; 5d3fd2b000-5d3fd7a000
+libs: load_elf: loaded lib at addr 5d3f8ed000(text) 5d3fd2bd28(data)
+libs: object libpython3.13.so.1.0 loaded; real soname: libpython3.13.so.1.0 loaded from: /proc/boot/libpython3.13.so.1.0
+libs: load_object: attempt load of libsocket.so.4
+libs: find_file:2180: name=libsocket.so.4 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libsocket.so.4 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libsocket.so.4
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libsocket.so.4: file opened
+libs: searchpath:2139:/proc/boot/libsocket.so.4: success
+libs: libsocket.so.4: found; real path:/proc/boot/libsocket.so.4
+libs: load_elf: Shared library base: 0x5d3fe6c000
+libs: load_elf: libsocket.so.4 relro segment is now lazy mapping; 5d3feb1000-5d3feb3000
+libs: load_elf: loaded lib at addr 5d3fe6c000(text) 5d3feb1208(data)
+libs: object libsocket.so.4 loaded; real soname: libsocket.so.4 loaded from: /proc/boot/libsocket.so.4
+libs: load_object: attempt load of libintl.so.1
+libs: find_file:2180: name=libintl.so.1 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libintl.so.1 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libintl.so.1
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libintl.so.1: file opened
+libs: searchpath:2139:/proc/boot/libintl.so.1: success
+libs: libintl.so.1: found; real path:/proc/boot/libintl.so.1
+libs: load_elf: Shared library base: 0x5d3feba000
+libs: load_elf: libintl.so.1 relro segment is now lazy mapping; 5d3fecf000-5d3fed0000
+libs: load_elf: loaded lib at addr 5d3feba000(text) 5d3fecfad0(data)
+libs: object libintl.so.1 loaded; real soname: libintl.so.1 loaded from: /proc/boot/libintl.so.1
+libs: load_object: attempt load of libm.so.3
+libs: find_file:2180: name=libm.so.3 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libm.so.3 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libm.so.3
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libm.so.3: file opened
+libs: searchpath:2139:/proc/boot/libm.so.3: success
+libs: libm.so.3: found; real path:/proc/boot/libm.so.3
+libs: load_elf: Shared library base: 0x5d3fed1000
+libs: load_elf: libm.so.3 relro segment is now lazy mapping; 5d3ff05000-5d3ff06000
+libs: load_elf: loaded lib at addr 5d3fed1000(text) 5d3ff05950(data)
+libs: object libm.so.3 loaded; real soname: libm.so.3 loaded from: /proc/boot/libm.so.3
+libs: load_object: attempt load of libc.so.6
+libs: find_file:2180: name=libc.so.6 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libc.so.6 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libc.so.6
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libc.so.6: file opened
+libs: searchpath:2139:/proc/boot/libc.so.6: success
+libs: libc.so.6: found; real path:/proc/boot/libc.so.6
+libs: load_elf: Shared library base: 0x5d3ff07000
+libs: load_elf: libc.so.6 relro segment is now lazy mapping; 5d3ffae000-5d3ffb2000
+libs: load_elf: loaded lib at addr 5d3ff07000(text) 5d3ffae3b0(data)
+libs: object libc.so.6 loaded; real soname: libc.so.6 loaded from: /proc/boot/libc.so.6
+libs: load_object: attempt load of libgcc_s.so.1
+libs: find_file:2180: name=libgcc_s.so.1 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libgcc_s.so.1 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libgcc_s.so.1
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libgcc_s.so.1: file opened
+libs: searchpath:2139:/proc/boot/libgcc_s.so.1: success
+libs: libgcc_s.so.1: found; real path:/proc/boot/libgcc_s.so.1
+libs: load_elf: Shared library base: 0x5d3ffba000
+libs: load_elf: libgcc_s.so.1 relro segment is now lazy mapping; 5d3ffd6000-5d3ffd7000
+libs: load_elf: loaded lib at addr 5d3ffba000(text) 5d3ffd6c70(data)
+libs: object libgcc_s.so.1 loaded; real soname: libgcc_s.so.1 loaded from: /proc/boot/libgcc_s.so.1
+libs: load_object: attempt load of libiconv.so.1
+libs: find_file:2180: name=libiconv.so.1 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libiconv.so.1 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libiconv.so.1
+libs: sopen_elf_and_verify:2025:/proc/boot/libiconv.so.1: open failed (No such file or directory)
+libs: searchpath:2143:/proc/boot/libiconv.so.1: failed (-2)
+libs: searchpath:2133: trying /proc/boot/usr/lib/libiconv.so.1
+libs: sopen_elf_and_verify:2025:/proc/boot/usr/lib/libiconv.so.1: open failed (No such file or directory)
+libs: searchpath:2143:/proc/boot/usr/lib/libiconv.so.1: failed (-2)
+libs: searchpath:2133: trying /system/lib/libiconv.so.1
+libs: ldd:sopen_elf_and_verify:2095:/system/lib/libiconv.so.1: file opened
+libs: searchpath:2139:/system/lib/libiconv.so.1: success
+libs: libiconv.so.1: found; real path:/system/lib/libiconv.so.1
+libs: load_elf: Shared library base: 0x5d3ffd8000
+libs: load_elf: libiconv.so.1 relro segment is now lazy mapping; 5d400b9000-5d400bb000
+libs: load_elf: loaded lib at addr 5d3ffd8000(text) 5d400b9c18(data)
+libs: object libiconv.so.1 loaded; real soname: libiconv.so.1 loaded from: /system/lib/libiconv.so.1
+
+libs: init: libiconv.so.1 obj->refcount: 1
+libs: init: libgcc_s.so.1 obj->refcount: 1
+libs: init: libc.so.6 obj->refcount: 1
+libs: init: ldqnx-64.so.2 obj->refcount: 0
+libs: init: libm.so.3 obj->refcount: 1
+libs: init: libintl.so.1 obj->refcount: 1
+libs: init: libsocket.so.4 obj->refcount: 1
+libs: init: libpython3.13.so.1.0 obj->refcount: 1
+libs: dlopen("/proc/boot/usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so",2)
+Mode: NOW 
+
+libs: Neither RTLD_GROUP nor RTLD_WORLD specified, assuming RTLD_GROUP | RTLD_WORLD
+libs: load_object: attempt load of /proc/boot/usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so
+libs: find_file:2180: name=/proc/boot/usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so libpath=NULL rpath=NULL runpath=NULL
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so: file opened
+libs: /proc/boot/usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so: found; real path:/proc/boot/usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so
+libs: load_elf: Shared library base: 0x5d400bc000
+libs: load_elf: _ssl.cpython-313.so relro segment is now lazy mapping; 5d400ea000-5d400eb000
+libs: load_elf: loaded lib at addr 5d400bc000(text) 5d400ea1f8(data)
+libs: object /proc/boot/usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so loaded; real soname: _ssl.cpython-313.so loaded from: /proc/boot/usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so
+libs: load_object: attempt load of libssl.so.3
+libs: find_file:2180: name=libssl.so.3 libpath=NULL rpath=NULL runpath=/builds/workspace/build/qnx_sdp/target/qnx/usr/lib
+libs: searchpath:2161: name=libssl.so.3 path=/builds/workspace/build/qnx_sdp/target/qnx/usr/lib
+libs: searchpath:2133: trying /builds/workspace/build/qnx_sdp/target/qnx/usr/lib/libssl.so.3
+libs: sopen_elf_and_verify:2025:/builds/workspace/build/qnx_sdp/target/qnx/usr/lib/libssl.so.3: open failed (No such file or directory)
+libs: searchpath:2143:/builds/workspace/build/qnx_sdp/target/qnx/usr/lib/libssl.so.3: failed (-2)
+libs: searchpath:2161: name=libssl.so.3 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libssl.so.3
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libssl.so.3: file opened
+libs: searchpath:2139:/proc/boot/libssl.so.3: success
+libs: libssl.so.3: found; real path:/proc/boot/libssl.so.3
+libs: load_elf: Shared library base: 0x5d400f3000
+libs: load_elf: libssl.so.3 relro segment is now lazy mapping; 5d40191000-5d4019b000
+libs: load_elf: loaded lib at addr 5d400f3000(text) 5d40191d58(data)
+libs: object libssl.so.3 loaded; real soname: libssl.so.3 loaded from: /proc/boot/libssl.so.3
+libs: load_object: attempt load of libcrypto.so.3
+libs: find_file:2180: name=libcrypto.so.3 libpath=NULL rpath=NULL runpath=/builds/workspace/build/qnx_sdp/target/qnx/usr/lib
+libs: searchpath:2161: name=libcrypto.so.3 path=/builds/workspace/build/qnx_sdp/target/qnx/usr/lib
+libs: searchpath:2133: trying /builds/workspace/build/qnx_sdp/target/qnx/usr/lib/libcrypto.so.3
+libs: sopen_elf_and_verify:2025:/builds/workspace/build/qnx_sdp/target/qnx/usr/lib/libcrypto.so.3: open failed (No such file or directory)
+libs: searchpath:2143:/builds/workspace/build/qnx_sdp/target/qnx/usr/lib/libcrypto.so.3: failed (-2)
+libs: searchpath:2161: name=libcrypto.so.3 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libcrypto.so.3
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libcrypto.so.3: file opened
+libs: searchpath:2139:/proc/boot/libcrypto.so.3: success
+libs: libcrypto.so.3: found; real path:/proc/boot/libcrypto.so.3
+libs: load_elf: Shared library base: 0x5d4019f000
+libs: load_elf: libcrypto.so.3 relro segment is now lazy mapping; 5d405a7000-5d40603000
+libs: load_elf: loaded lib at addr 5d4019f000(text) 5d405a7cd8(data)
+libs: object libcrypto.so.3 loaded; real soname: libcrypto.so.3 loaded from: /proc/boot/libcrypto.so.3
+libs: init: libcrypto.so.3 obj->refcount: 1
+libs: init: libssl.so.3 obj->refcount: 1
+libs: init: _ssl.cpython-313.so obj->refcount: 1
+libs: dlopen("/proc/boot/usr/lib/python3.13/lib-dynload/_socket.cpython-313.so",2)
+Mode: NOW 
+
+libs: Neither RTLD_GROUP nor RTLD_WORLD specified, assuming RTLD_GROUP | RTLD_WORLD
+libs: load_object: attempt load of /proc/boot/usr/lib/python3.13/lib-dynload/_socket.cpython-313.so
+libs: find_file:2180: name=/proc/boot/usr/lib/python3.13/lib-dynload/_socket.cpython-313.so libpath=NULL rpath=NULL runpath=NULL
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/usr/lib/python3.13/lib-dynload/_socket.cpython-313.so: file opened
+libs: /proc/boot/usr/lib/python3.13/lib-dynload/_socket.cpython-313.so: found; real path:/proc/boot/usr/lib/python3.13/lib-dynload/_socket.cpython-313.so
+libs: load_elf: Shared library base: 0x5d40608000
+libs: load_elf: _socket.cpython-313.so relro segment is now lazy mapping; 5d4061c000-5d4061d000
+libs: load_elf: loaded lib at addr 5d40608000(text) 5d4061c978(data)
+libs: object /proc/boot/usr/lib/python3.13/lib-dynload/_socket.cpython-313.so loaded; real soname: _socket.cpython-313.so loaded from: /proc/boot/usr/lib/python3.13/lib-dynload/_socket.cpython-313.so
+libs: init: _socket.cpython-313.so obj->refcount: 1
+libs: dlopen("/proc/boot/usr/lib/python3.13/lib-dynload/math.cpython-313.so",2)
+Mode: NOW 
+
+libs: Neither RTLD_GROUP nor RTLD_WORLD specified, assuming RTLD_GROUP | RTLD_WORLD
+libs: load_object: attempt load of /proc/boot/usr/lib/python3.13/lib-dynload/math.cpython-313.so
+libs: find_file:2180: name=/proc/boot/usr/lib/python3.13/lib-dynload/math.cpython-313.so libpath=NULL rpath=NULL runpath=NULL
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/usr/lib/python3.13/lib-dynload/math.cpython-313.so: file opened
+libs: /proc/boot/usr/lib/python3.13/lib-dynload/math.cpython-313.so: found; real path:/proc/boot/usr/lib/python3.13/lib-dynload/math.cpython-313.so
+libs: load_elf: Shared library base: 0x5d4061e000
+libs: load_elf: math.cpython-313.so relro segment is now lazy mapping; 5d4062e000-5d4062f000
+libs: load_elf: loaded lib at addr 5d4061e000(text) 5d4062ea98(data)
+libs: object /proc/boot/usr/lib/python3.13/lib-dynload/math.cpython-313.so loaded; real soname: math.cpython-313.so loaded from: /proc/boot/usr/lib/python3.13/lib-dynload/math.cpython-313.so
+libs: init: math.cpython-313.so obj->refcount: 1
+libs: dlopen("/proc/boot/usr/lib/python3.13/lib-dynload/select.cpython-313.so",2)
+Mode: NOW 
+
+libs: Neither RTLD_GROUP nor RTLD_WORLD specified, assuming RTLD_GROUP | RTLD_WORLD
+libs: load_object: attempt load of /proc/boot/usr/lib/python3.13/lib-dynload/select.cpython-313.so
+libs: find_file:2180: name=/proc/boot/usr/lib/python3.13/lib-dynload/select.cpython-313.so libpath=NULL rpath=NULL runpath=NULL
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/usr/lib/python3.13/lib-dynload/select.cpython-313.so: file opened
+libs: /proc/boot/usr/lib/python3.13/lib-dynload/select.cpython-313.so: found; real path:/proc/boot/usr/lib/python3.13/lib-dynload/select.cpython-313.so
+libs: load_elf: Shared library base: 0x5d40630000
+libs: load_elf: select.cpython-313.so relro segment is now lazy mapping; 5d40634000-5d40635000
+libs: load_elf: loaded lib at addr 5d40630000(text) 5d40634ca8(data)
+libs: object /proc/boot/usr/lib/python3.13/lib-dynload/select.cpython-313.so loaded; real soname: select.cpython-313.so loaded from: /proc/boot/usr/lib/python3.13/lib-dynload/select.cpython-313.so
+libs: init: select.cpython-313.so obj->refcount: 1
+libs: dlopen("/proc/boot/usr/lib/python3.13/lib-dynload/array.cpython-313.so",2)
+Mode: NOW 
+
+libs: Neither RTLD_GROUP nor RTLD_WORLD specified, assuming RTLD_GROUP | RTLD_WORLD
+libs: load_object: attempt load of /proc/boot/usr/lib/python3.13/lib-dynload/array.cpython-313.so
+libs: find_file:2180: name=/proc/boot/usr/lib/python3.13/lib-dynload/array.cpython-313.so libpath=NULL rpath=NULL runpath=NULL
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/usr/lib/python3.13/lib-dynload/array.cpython-313.so: file opened
+libs: /proc/boot/usr/lib/python3.13/lib-dynload/array.cpython-313.so: found; real path:/proc/boot/usr/lib/python3.13/lib-dynload/array.cpython-313.so
+libs: load_elf: Shared library base: 0x5d40636000
+libs: load_elf: array.cpython-313.so relro segment is now lazy mapping; 5d40643000-5d40644000
+libs: load_elf: loaded lib at addr 5d40636000(text) 5d406437b8(data)
+libs: object /proc/boot/usr/lib/python3.13/lib-dynload/array.cpython-313.so loaded; real soname: array.cpython-313.so loaded from: /proc/boot/usr/lib/python3.13/lib-dynload/array.cpython-313.so
+libs: init: array.cpython-313.so obj->refcount: 1
+libs: dlopen("/proc/boot/usr/lib/python3.13/lib-dynload/_struct.cpython-313.so",2)
+Mode: NOW 
+
+libs: Neither RTLD_GROUP nor RTLD_WORLD specified, assuming RTLD_GROUP | RTLD_WORLD
+libs: load_object: attempt load of /proc/boot/usr/lib/python3.13/lib-dynload/_struct.cpython-313.so
+libs: find_file:2180: name=/proc/boot/usr/lib/python3.13/lib-dynload/_struct.cpython-313.so libpath=NULL rpath=NULL runpath=NULL
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/usr/lib/python3.13/lib-dynload/_struct.cpython-313.so: file opened
+libs: /proc/boot/usr/lib/python3.13/lib-dynload/_struct.cpython-313.so: found; real path:/proc/boot/usr/lib/python3.13/lib-dynload/_struct.cpython-313.so
+libs: load_elf: Shared library base: 0x5d40645000
+libs: load_elf: _struct.cpython-313.so relro segment is now lazy mapping; 5d4064f000-5d40650000
+libs: load_elf: loaded lib at addr 5d40645000(text) 5d4064f7d8(data)
+libs: object /proc/boot/usr/lib/python3.13/lib-dynload/_struct.cpython-313.so loaded; real soname: _struct.cpython-313.so loaded from: /proc/boot/usr/lib/python3.13/lib-dynload/_struct.cpython-313.so
+libs: init: _struct.cpython-313.so obj->refcount: 1
+libs: dlopen("/proc/boot/usr/lib/python3.13/lib-dynload/binascii.cpython-313.so",2)
+Mode: NOW 
+
+libs: Neither RTLD_GROUP nor RTLD_WORLD specified, assuming RTLD_GROUP | RTLD_WORLD
+libs: load_object: attempt load of /proc/boot/usr/lib/python3.13/lib-dynload/binascii.cpython-313.so
+libs: find_file:2180: name=/proc/boot/usr/lib/python3.13/lib-dynload/binascii.cpython-313.so libpath=NULL rpath=NULL runpath=NULL
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/usr/lib/python3.13/lib-dynload/binascii.cpython-313.so: file opened
+libs: /proc/boot/usr/lib/python3.13/lib-dynload/binascii.cpython-313.so: found; real path:/proc/boot/usr/lib/python3.13/lib-dynload/binascii.cpython-313.so
+libs: load_elf: Shared library base: 0x5d40651000
+libs: load_elf: binascii.cpython-313.so relro segment is now lazy mapping; 5d40656000-5d40657000
+libs: load_elf: loaded lib at addr 5d40651000(text) 5d40656c38(data)
+libs: object /proc/boot/usr/lib/python3.13/lib-dynload/binascii.cpython-313.so loaded; real soname: binascii.cpython-313.so loaded from: /proc/boot/usr/lib/python3.13/lib-dynload/binascii.cpython-313.so
+libs: load_object: attempt load of libz.so.2
+libs: find_file:2180: name=libz.so.2 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libz.so.2 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libz.so.2
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libz.so.2: file opened
+libs: searchpath:2139:/proc/boot/libz.so.2: success
+libs: libz.so.2: found; real path:/proc/boot/libz.so.2
+libs: load_elf: Shared library base: 0x5d40658000
+libs: load_elf: libz.so.2 relro segment is now lazy mapping; 5d40672000-5d40673000
+libs: load_elf: loaded lib at addr 5d40658000(text) 5d40672b38(data)
+libs: object libz.so.2 loaded; real soname: libz.so.2 loaded from: /proc/boot/libz.so.2
+libs: init: libz.so.2 obj->refcount: 1
+libs: init: binascii.cpython-313.so obj->refcount: 1
+libs: dlopen("/proc/boot/libcrypto.so.3",2)
+Mode: NOW 
+
+libs: Neither RTLD_GROUP nor RTLD_WORLD specified, assuming RTLD_GROUP | RTLD_WORLD
+libs: load_object: attempt load of /proc/boot/libcrypto.so.3
+libs: find_file:2180: name=/proc/boot/libcrypto.so.3 libpath=NULL rpath=NULL runpath=NULL
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libcrypto.so.3: file opened
+libs: /proc/boot/libcrypto.so.3: found; real path:/proc/boot/libcrypto.so.3
+libs: fini: libpython3.13.so.1.0 obj->refcount: 9
+libs: fini: libsocket.so.4 obj->refcount: 9
+libs: fini: libintl.so.1 obj->refcount: 9
+libs: fini: libm.so.3 obj->refcount: 9
+libs: fini: ldqnx-64.so.2 obj->refcount: 8
+libs: fini: libc.so.6 obj->refcount: 9
+libs: fini: libgcc_s.so.1 obj->refcount: 9
+libs: fini: libiconv.so.1 obj->refcount: 9
+libs: fini: _ssl.cpython-313.so obj->refcount: 1
+libs: fini: libssl.so.3 obj->refcount: 1
+libs: fini: libcrypto.so.3 obj->refcount: 2
+libs: fini: _socket.cpython-313.so obj->refcount: 1
+libs: fini: math.cpython-313.so obj->refcount: 1
+libs: fini: select.cpython-313.so obj->refcount: 1
+libs: fini: array.cpython-313.so obj->refcount: 1
+libs: fini: _struct.cpython-313.so obj->refcount: 1
+libs: fini: binascii.cpython-313.so obj->refcount: 1
+libs: fini: libz.so.2 obj->refcount: 1

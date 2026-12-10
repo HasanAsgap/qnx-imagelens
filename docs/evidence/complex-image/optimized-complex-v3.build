@@ -1,0 +1,728 @@
+# Optimized by ImageLens (rule-guided Optimizer) — complex.build
+#   Removed 77 dead shared object(s), saving 11683088 bytes (11.14 MB, 29.1% of image).
+#   Source: Static-vs-Runtime Diff against live snapshot 2026-12-10T10:29:53Z (43 processes, 77 objects loaded).
+#   IFS cross-check: 77/77 removed files found in the IFS table (complex.ifs), 0 missing.
+#   Each removed line below is commented out with '# IMAGELENS-REMOVE:' —
+#   revert by uncommenting. NOTHING else in this file was changed.
+#   DO NOT SHIP this image before the verification checklist passes:
+#     1. Rebuild: mkifs <this file> <image>.ifs
+#     2. Re-boot in QEMU and confirm the same process set comes up.
+#     3. Re-run the collector + 'imagelens diff' and confirm zero
+#        regression (same live processes, no new missing library).
+#     4. Only then replace the original .build with this file.
+
+###############################################################################
+#
+# IFS Build file
+#
+###############################################################################
+
+[search=/home/hatch/qnx800/target/qnx/x86_64:/home/hatch/qnx800/target/qnx/x86_64/boot/sys:/home/hatch/qnx800/target/qnx:.]
+
+[+dupignore]
+[+optional]
+
+
+[uid=0 gid=0 dperms=0555 perms=0555]
+
+[image=128m]
+[virtual=x86_64,multiboot ] boot = {
+    startup-x86 -D8250..115200 -zz  
+    # Setting PATH and LD_LIBRARY_PATH here allows them to be set both for
+    # procnto as well as programs run from the IFS startup script.
+    PATH=/proc/boot:/system/bin
+    LD_LIBRARY_PATH=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+    [+keeplinked uid=0 gid=0 perms=0700 ] LDQNX=/proc/boot/ldqnx-64.so.2 CONFIG_PATH=/proc/boot:/system/etc procnto-smp-instr -mr -d 0777 -u 0777  
+}
+
+[+script] startup-script = {
+
+    TERM=qansi
+    HOME=/data/home/root
+    PCI_BKWD_COMPAT_MODULE=/proc/boot/pci_bkwd_compat.so
+    PCI_SLOG_MODULE=pci_slog2.so
+    PCI_CAP_MODULE_DIR=/proc/boot
+    #50.builtin
+    setconf TIMEZONE UTC0
+    mount -uo noexec /dev/shmem
+    rtc hw
+# local/snippets/ifs_start.custom
+# Commands executed from ifs start-up script prior to invoking main start-up script or slm
+    #~30.builtin
+    /proc/boot/startup.sh
+    #~80.builtin
+
+    display_msg "Startup complete"
+    uname -a
+
+    reopen /dev/ser1
+}
+
+startup.sh=local-startup.sh
+mount_fs.sh=local-mount-fs.sh
+
+#############################################
+### Toybox
+#############################################
+toybox=usr/bin/toybox
+[type=link] cat=toybox
+[type=link] chmod=toybox
+[type=link] dd=toybox
+[type=link] echo=toybox
+[type=link] ln=toybox
+[type=link] ls=toybox
+[type=link] rm=toybox
+[type=link] grep=toybox
+[type=link] sleep=toybox
+
+#############################################
+### Utilities
+#############################################
+bin/on
+# waitfor and ability are same binary as on
+[type=link] waitfor=on
+[type=link] ability=on
+sbin/rtc
+bin/setfacl
+bin/ksh
+bin/pidin
+# Allow sh to be found in PATH
+[type=link] sh=ksh
+bin/mount
+bin/umount
+usr/bin/getconf
+# getconf and setconf are same binary
+[type=link] setconf=getconf
+sbin/devc-ser8250
+bin/slog2info
+
+
+#############################################
+### Services
+#############################################
+sbin/devb-eide
+bin/slogger2
+sbin/fsevmgr
+
+
+#############################################
+### PCI
+#############################################
+
+[perms=0444] pci_server.cfg = {
+[buscfg]
+DO_BUS_CONFIG=no
+
+[envars]
+PCI_DEBUG_MODULE=pci_debug2.so
+PCI_HW_MODULE=pci_hw-Intel_x86.so
+PCI_HW_CONFIG_FILE=/proc/boot/pci_hw.cfg
+}
+
+[perms=0444] pci_hw.cfg = {
+[interrupts]
+B0:D17:F0    A    18
+B0:D17:F0    B    19
+B0:D17:F0    C    16
+B0:D17:F0    D    17
+B3:D0:F0     A    18
+B3:D0:F0     B    19
+B3:D0:F0     C    16
+B3:D0:F0     D    17
+}
+
+lib/dll/pci/pci_hw-Intel_x86.so
+lib/dll/pci/pci_slog2.so
+#lib/dll/pci/pci_cap-0x01.so # IMAGELENS-REMOVE: lib/dll/pci/pci_cap-0x01.so (28216 bytes, dead in live snapshot)
+#lib/dll/pci/pci_cap-0x05.so # IMAGELENS-REMOVE: lib/dll/pci/pci_cap-0x05.so (29352 bytes, dead in live snapshot)
+#lib/dll/pci/pci_cap-0x10.so # IMAGELENS-REMOVE: lib/dll/pci/pci_cap-0x10.so (39400 bytes, dead in live snapshot)
+lib/dll/pci/pci_cap-0x11.so
+#lib/dll/pci/pci_strings.so # IMAGELENS-REMOVE: lib/dll/pci/pci_strings.so (26208 bytes, dead in live snapshot)
+lib/dll/pci/pci_bkwd_compat.so
+lib/dll/pci/pci_debug2.so
+#lib/libpci_hw_common.so.3.0 # IMAGELENS-REMOVE: lib/libpci_hw_common.so.3.0 (94984 bytes, dead in live snapshot)
+sbin/pci-server
+
+
+#############################################
+### Miscellaneous
+#############################################
+# Capture the build information
+
+[perms=0444] build/options=local-options
+[perms=0444] build/options.inc=local-options.inc
+[perms=0444] build/ifs.build=local-ifs.build
+[perms=0444] build/system.build=local-system.build
+[perms=0444] build/data.build=local-data.build
+
+[perms=0444] build.date = local-build.date
+
+#############################################
+### Customization
+#############################################
+
+[-autolink]
+
+lib/libc.so.6
+usr/lib/ldqnx-64.so.2
+lib/libgcc_s.so.1
+lib/libm.so.3
+lib/libcam.so.2
+lib/dll/io-blk.so
+lib/dll/cam-disk.so
+lib/dll/fs-qnx6.so
+#lib/dll/fs-dos.so # IMAGELENS-REMOVE: lib/dll/fs-dos.so (111968 bytes, dead in live snapshot)
+lib/libslog2.so.1
+[type=link] libslog2.so=libslog2.so.1
+usr/lib/libcrypto.so.3
+lib/libsocket.so.4
+[type=link] libsocket.so=libsocket.so.4
+usr/lib/libz.so.2
+#lib/libslog2shim.so.1 # IMAGELENS-REMOVE: lib/libslog2shim.so.1 (17352 bytes, dead in live snapshot)
+lib/libsecpol.so.1
+lib/libpci.so.3.0
+#lib/libjson.so.1 # IMAGELENS-REMOVE: lib/libjson.so.1 (46912 bytes, dead in live snapshot)
+lib/libslog2parse.so.1
+lib/libjail.so.1
+lib/libfsnotify.so.1
+
+
+usr/lib/libqcrypto.so.1.0
+lib/dll/qcrypto-openssl-3.so
+lib/libqh.so.1
+lib/libregex.so.1
+
+[uid=0 gid=0 perms=0444] qcrypto.conf={
+openssl-3 tags=*
+}
+
+[type=link] /bin/ksh=/proc/boot/ksh
+[type=link] /bin/sh=/proc/boot/ksh
+[type=link] /bin/cp=/proc/boot/toybox
+[type=link] /bin/rm=/proc/boot/toybox
+[type=link] /usr/bin/ssh=/system/bin/ssh
+[type=link] /tmp=/data/var/tmp
+[type=link] /usr/share/terminfo=/system/etc/terminfo
+[type=link] /etc=/data/var/etc
+[type=link] /var=/data/var
+# local/snippets/ifs_files.custom
+# Placeholder for local list of files to add to ifs
+#############################################
+### QTD
+#############################################
+qtd_public_key.pem=local-qtd-key.pem
+#fs-qtd.so=lib/dll/fs-qtd.so # IMAGELENS-REMOVE: fs-qtd.so (57560 bytes, dead in live snapshot)
+
+#############################################
+### ImageLens A15 complex image — additions
+### (generated by gen-complex-build.py; base above is the
+###  stock mkqnximage ifs.build from Gate 1, verbatim
+###  except the replacements listed in the generator)
+#############################################
+
+### Python 3.13 runtime: binaries + support libs
+usr/bin/python3.13
+usr/bin/curl
+usr/bin/openssl
+usr/bin/iperf3
+usr/lib/libpython3.13.so.1.0
+usr/lib/libssl.so.3
+usr/lib/libcurl.so.12
+usr/lib/libcares.so.8
+usr/lib/libiperf.so.0
+usr/lib/libintl.so.1
+usr/lib/libbz2.so.1
+usr/lib/liblzma.so.5
+#usr/lib/libEGL.so.1 # IMAGELENS-REMOVE: usr/lib/libEGL.so.1 (192096 bytes, dead in live snapshot)
+#usr/lib/libGLESv2.so.1 # IMAGELENS-REMOVE: usr/lib/libGLESv2.so.1 (499008 bytes, dead in live snapshot)
+#usr/lib/libvulkan.so.1 # IMAGELENS-REMOVE: usr/lib/libvulkan.so.1 (542800 bytes, dead in live snapshot)
+#usr/lib/libscreen.so.1 # IMAGELENS-REMOVE: usr/lib/libscreen.so.1 (106040 bytes, dead in live snapshot)
+#usr/lib/libWFD.so.1 # IMAGELENS-REMOVE: usr/lib/libWFD.so.1 (112144 bytes, dead in live snapshot)
+#usr/lib/libswblit.so.1 # IMAGELENS-REMOVE: usr/lib/libswblit.so.1 (165208 bytes, dead in live snapshot)
+#usr/lib/libtss2-esys.so.1 # IMAGELENS-REMOVE: usr/lib/libtss2-esys.so.1 (539432 bytes, dead in live snapshot)
+#usr/lib/libtss2-mu.so.1 # IMAGELENS-REMOVE: usr/lib/libtss2-mu.so.1 (253976 bytes, dead in live snapshot)
+#usr/lib/libtss2-sys.so.1 # IMAGELENS-REMOVE: usr/lib/libtss2-sys.so.1 (153736 bytes, dead in live snapshot)
+#usr/lib/libzstd.so.1 # IMAGELENS-REMOVE: usr/lib/libzstd.so.1 (937888 bytes, dead in live snapshot)
+#usr/lib/libexpat.so.2 # IMAGELENS-REMOVE: usr/lib/libexpat.so.2 (187104 bytes, dead in live snapshot)
+#usr/lib/libxml2.so.2.10.3 # IMAGELENS-REMOVE: usr/lib/libxml2.so.2.10.3 (1555016 bytes, dead in live snapshot)
+#usr/lib/libncursesw.so.6.4 # IMAGELENS-REMOVE: usr/lib/libncursesw.so.6.4 (484040 bytes, dead in live snapshot)
+#usr/lib/libc++.so.2.0 # IMAGELENS-REMOVE: usr/lib/libc++.so.2.0 (1620672 bytes, dead in live snapshot)
+
+### Python 3.13 stdlib .py (curated; see generator docstring)
+usr/lib/python3.13/__future__.py=usr/lib/python3.13/__future__.py
+usr/lib/python3.13/__hello__.py=usr/lib/python3.13/__hello__.py
+usr/lib/python3.13/_aix_support.py=usr/lib/python3.13/_aix_support.py
+usr/lib/python3.13/_android_support.py=usr/lib/python3.13/_android_support.py
+usr/lib/python3.13/_apple_support.py=usr/lib/python3.13/_apple_support.py
+usr/lib/python3.13/_collections_abc.py=usr/lib/python3.13/_collections_abc.py
+usr/lib/python3.13/_colorize.py=usr/lib/python3.13/_colorize.py
+usr/lib/python3.13/_compat_pickle.py=usr/lib/python3.13/_compat_pickle.py
+usr/lib/python3.13/_compression.py=usr/lib/python3.13/_compression.py
+usr/lib/python3.13/_ios_support.py=usr/lib/python3.13/_ios_support.py
+usr/lib/python3.13/_markupbase.py=usr/lib/python3.13/_markupbase.py
+usr/lib/python3.13/_opcode_metadata.py=usr/lib/python3.13/_opcode_metadata.py
+usr/lib/python3.13/_osx_support.py=usr/lib/python3.13/_osx_support.py
+usr/lib/python3.13/_py_abc.py=usr/lib/python3.13/_py_abc.py
+usr/lib/python3.13/_pydatetime.py=usr/lib/python3.13/_pydatetime.py
+usr/lib/python3.13/_pydecimal.py=usr/lib/python3.13/_pydecimal.py
+usr/lib/python3.13/_pyio.py=usr/lib/python3.13/_pyio.py
+usr/lib/python3.13/_pylong.py=usr/lib/python3.13/_pylong.py
+usr/lib/python3.13/_sitebuiltins.py=usr/lib/python3.13/_sitebuiltins.py
+usr/lib/python3.13/_strptime.py=usr/lib/python3.13/_strptime.py
+usr/lib/python3.13/_sysconfigdata__qnx_.py=usr/lib/python3.13/_sysconfigdata__qnx_.py
+usr/lib/python3.13/_threading_local.py=usr/lib/python3.13/_threading_local.py
+usr/lib/python3.13/_weakrefset.py=usr/lib/python3.13/_weakrefset.py
+usr/lib/python3.13/abc.py=usr/lib/python3.13/abc.py
+usr/lib/python3.13/antigravity.py=usr/lib/python3.13/antigravity.py
+usr/lib/python3.13/argparse.py=usr/lib/python3.13/argparse.py
+usr/lib/python3.13/ast.py=usr/lib/python3.13/ast.py
+usr/lib/python3.13/base64.py=usr/lib/python3.13/base64.py
+usr/lib/python3.13/bdb.py=usr/lib/python3.13/bdb.py
+usr/lib/python3.13/bisect.py=usr/lib/python3.13/bisect.py
+usr/lib/python3.13/bz2.py=usr/lib/python3.13/bz2.py
+usr/lib/python3.13/cProfile.py=usr/lib/python3.13/cProfile.py
+usr/lib/python3.13/calendar.py=usr/lib/python3.13/calendar.py
+usr/lib/python3.13/cmd.py=usr/lib/python3.13/cmd.py
+usr/lib/python3.13/code.py=usr/lib/python3.13/code.py
+usr/lib/python3.13/codecs.py=usr/lib/python3.13/codecs.py
+usr/lib/python3.13/codeop.py=usr/lib/python3.13/codeop.py
+usr/lib/python3.13/collections/__init__.py=usr/lib/python3.13/collections/__init__.py
+usr/lib/python3.13/colorsys.py=usr/lib/python3.13/colorsys.py
+usr/lib/python3.13/compileall.py=usr/lib/python3.13/compileall.py
+usr/lib/python3.13/configparser.py=usr/lib/python3.13/configparser.py
+usr/lib/python3.13/contextlib.py=usr/lib/python3.13/contextlib.py
+usr/lib/python3.13/contextvars.py=usr/lib/python3.13/contextvars.py
+usr/lib/python3.13/copy.py=usr/lib/python3.13/copy.py
+usr/lib/python3.13/copyreg.py=usr/lib/python3.13/copyreg.py
+usr/lib/python3.13/csv.py=usr/lib/python3.13/csv.py
+usr/lib/python3.13/curses/__init__.py=usr/lib/python3.13/curses/__init__.py
+usr/lib/python3.13/curses/ascii.py=usr/lib/python3.13/curses/ascii.py
+usr/lib/python3.13/curses/has_key.py=usr/lib/python3.13/curses/has_key.py
+usr/lib/python3.13/curses/panel.py=usr/lib/python3.13/curses/panel.py
+usr/lib/python3.13/curses/textpad.py=usr/lib/python3.13/curses/textpad.py
+usr/lib/python3.13/dataclasses.py=usr/lib/python3.13/dataclasses.py
+usr/lib/python3.13/datetime.py=usr/lib/python3.13/datetime.py
+usr/lib/python3.13/dbm/__init__.py=usr/lib/python3.13/dbm/__init__.py
+usr/lib/python3.13/dbm/dumb.py=usr/lib/python3.13/dbm/dumb.py
+usr/lib/python3.13/dbm/gnu.py=usr/lib/python3.13/dbm/gnu.py
+usr/lib/python3.13/dbm/ndbm.py=usr/lib/python3.13/dbm/ndbm.py
+usr/lib/python3.13/dbm/sqlite3.py=usr/lib/python3.13/dbm/sqlite3.py
+usr/lib/python3.13/decimal.py=usr/lib/python3.13/decimal.py
+usr/lib/python3.13/difflib.py=usr/lib/python3.13/difflib.py
+usr/lib/python3.13/dis.py=usr/lib/python3.13/dis.py
+usr/lib/python3.13/doctest.py=usr/lib/python3.13/doctest.py
+usr/lib/python3.13/email/__init__.py=usr/lib/python3.13/email/__init__.py
+usr/lib/python3.13/email/_encoded_words.py=usr/lib/python3.13/email/_encoded_words.py
+usr/lib/python3.13/email/_header_value_parser.py=usr/lib/python3.13/email/_header_value_parser.py
+usr/lib/python3.13/email/_parseaddr.py=usr/lib/python3.13/email/_parseaddr.py
+usr/lib/python3.13/email/_policybase.py=usr/lib/python3.13/email/_policybase.py
+usr/lib/python3.13/email/base64mime.py=usr/lib/python3.13/email/base64mime.py
+usr/lib/python3.13/email/charset.py=usr/lib/python3.13/email/charset.py
+usr/lib/python3.13/email/contentmanager.py=usr/lib/python3.13/email/contentmanager.py
+usr/lib/python3.13/email/encoders.py=usr/lib/python3.13/email/encoders.py
+usr/lib/python3.13/email/errors.py=usr/lib/python3.13/email/errors.py
+usr/lib/python3.13/email/feedparser.py=usr/lib/python3.13/email/feedparser.py
+usr/lib/python3.13/email/generator.py=usr/lib/python3.13/email/generator.py
+usr/lib/python3.13/email/header.py=usr/lib/python3.13/email/header.py
+usr/lib/python3.13/email/headerregistry.py=usr/lib/python3.13/email/headerregistry.py
+usr/lib/python3.13/email/iterators.py=usr/lib/python3.13/email/iterators.py
+usr/lib/python3.13/email/message.py=usr/lib/python3.13/email/message.py
+usr/lib/python3.13/email/mime/__init__.py=usr/lib/python3.13/email/mime/__init__.py
+usr/lib/python3.13/email/mime/application.py=usr/lib/python3.13/email/mime/application.py
+usr/lib/python3.13/email/mime/audio.py=usr/lib/python3.13/email/mime/audio.py
+usr/lib/python3.13/email/mime/base.py=usr/lib/python3.13/email/mime/base.py
+usr/lib/python3.13/email/mime/image.py=usr/lib/python3.13/email/mime/image.py
+usr/lib/python3.13/email/mime/message.py=usr/lib/python3.13/email/mime/message.py
+usr/lib/python3.13/email/mime/multipart.py=usr/lib/python3.13/email/mime/multipart.py
+usr/lib/python3.13/email/mime/nonmultipart.py=usr/lib/python3.13/email/mime/nonmultipart.py
+usr/lib/python3.13/email/mime/text.py=usr/lib/python3.13/email/mime/text.py
+usr/lib/python3.13/email/parser.py=usr/lib/python3.13/email/parser.py
+usr/lib/python3.13/email/policy.py=usr/lib/python3.13/email/policy.py
+usr/lib/python3.13/email/quoprimime.py=usr/lib/python3.13/email/quoprimime.py
+usr/lib/python3.13/email/utils.py=usr/lib/python3.13/email/utils.py
+usr/lib/python3.13/encodings/__init__.py=usr/lib/python3.13/encodings/__init__.py
+usr/lib/python3.13/encodings/aliases.py=usr/lib/python3.13/encodings/aliases.py
+usr/lib/python3.13/encodings/ascii.py=usr/lib/python3.13/encodings/ascii.py
+usr/lib/python3.13/encodings/base64_codec.py=usr/lib/python3.13/encodings/base64_codec.py
+usr/lib/python3.13/encodings/big5.py=usr/lib/python3.13/encodings/big5.py
+usr/lib/python3.13/encodings/big5hkscs.py=usr/lib/python3.13/encodings/big5hkscs.py
+usr/lib/python3.13/encodings/bz2_codec.py=usr/lib/python3.13/encodings/bz2_codec.py
+usr/lib/python3.13/encodings/charmap.py=usr/lib/python3.13/encodings/charmap.py
+usr/lib/python3.13/encodings/cp037.py=usr/lib/python3.13/encodings/cp037.py
+usr/lib/python3.13/encodings/cp1006.py=usr/lib/python3.13/encodings/cp1006.py
+usr/lib/python3.13/encodings/cp1026.py=usr/lib/python3.13/encodings/cp1026.py
+usr/lib/python3.13/encodings/cp1125.py=usr/lib/python3.13/encodings/cp1125.py
+usr/lib/python3.13/encodings/cp1140.py=usr/lib/python3.13/encodings/cp1140.py
+usr/lib/python3.13/encodings/cp1250.py=usr/lib/python3.13/encodings/cp1250.py
+usr/lib/python3.13/encodings/cp1251.py=usr/lib/python3.13/encodings/cp1251.py
+usr/lib/python3.13/encodings/cp1252.py=usr/lib/python3.13/encodings/cp1252.py
+usr/lib/python3.13/encodings/cp1253.py=usr/lib/python3.13/encodings/cp1253.py
+usr/lib/python3.13/encodings/cp1254.py=usr/lib/python3.13/encodings/cp1254.py
+usr/lib/python3.13/encodings/cp1255.py=usr/lib/python3.13/encodings/cp1255.py
+usr/lib/python3.13/encodings/cp1256.py=usr/lib/python3.13/encodings/cp1256.py
+usr/lib/python3.13/encodings/cp1257.py=usr/lib/python3.13/encodings/cp1257.py
+usr/lib/python3.13/encodings/cp1258.py=usr/lib/python3.13/encodings/cp1258.py
+usr/lib/python3.13/encodings/cp273.py=usr/lib/python3.13/encodings/cp273.py
+usr/lib/python3.13/encodings/cp424.py=usr/lib/python3.13/encodings/cp424.py
+usr/lib/python3.13/encodings/cp437.py=usr/lib/python3.13/encodings/cp437.py
+usr/lib/python3.13/encodings/cp500.py=usr/lib/python3.13/encodings/cp500.py
+usr/lib/python3.13/encodings/cp720.py=usr/lib/python3.13/encodings/cp720.py
+usr/lib/python3.13/encodings/cp737.py=usr/lib/python3.13/encodings/cp737.py
+usr/lib/python3.13/encodings/cp775.py=usr/lib/python3.13/encodings/cp775.py
+usr/lib/python3.13/encodings/cp850.py=usr/lib/python3.13/encodings/cp850.py
+usr/lib/python3.13/encodings/cp852.py=usr/lib/python3.13/encodings/cp852.py
+usr/lib/python3.13/encodings/cp855.py=usr/lib/python3.13/encodings/cp855.py
+usr/lib/python3.13/encodings/cp856.py=usr/lib/python3.13/encodings/cp856.py
+usr/lib/python3.13/encodings/cp857.py=usr/lib/python3.13/encodings/cp857.py
+usr/lib/python3.13/encodings/cp858.py=usr/lib/python3.13/encodings/cp858.py
+usr/lib/python3.13/encodings/cp860.py=usr/lib/python3.13/encodings/cp860.py
+usr/lib/python3.13/encodings/cp861.py=usr/lib/python3.13/encodings/cp861.py
+usr/lib/python3.13/encodings/cp862.py=usr/lib/python3.13/encodings/cp862.py
+usr/lib/python3.13/encodings/cp863.py=usr/lib/python3.13/encodings/cp863.py
+usr/lib/python3.13/encodings/cp864.py=usr/lib/python3.13/encodings/cp864.py
+usr/lib/python3.13/encodings/cp865.py=usr/lib/python3.13/encodings/cp865.py
+usr/lib/python3.13/encodings/cp866.py=usr/lib/python3.13/encodings/cp866.py
+usr/lib/python3.13/encodings/cp869.py=usr/lib/python3.13/encodings/cp869.py
+usr/lib/python3.13/encodings/cp874.py=usr/lib/python3.13/encodings/cp874.py
+usr/lib/python3.13/encodings/cp875.py=usr/lib/python3.13/encodings/cp875.py
+usr/lib/python3.13/encodings/cp932.py=usr/lib/python3.13/encodings/cp932.py
+usr/lib/python3.13/encodings/cp949.py=usr/lib/python3.13/encodings/cp949.py
+usr/lib/python3.13/encodings/cp950.py=usr/lib/python3.13/encodings/cp950.py
+usr/lib/python3.13/encodings/euc_jis_2004.py=usr/lib/python3.13/encodings/euc_jis_2004.py
+usr/lib/python3.13/encodings/euc_jisx0213.py=usr/lib/python3.13/encodings/euc_jisx0213.py
+usr/lib/python3.13/encodings/euc_jp.py=usr/lib/python3.13/encodings/euc_jp.py
+usr/lib/python3.13/encodings/euc_kr.py=usr/lib/python3.13/encodings/euc_kr.py
+usr/lib/python3.13/encodings/gb18030.py=usr/lib/python3.13/encodings/gb18030.py
+usr/lib/python3.13/encodings/gb2312.py=usr/lib/python3.13/encodings/gb2312.py
+usr/lib/python3.13/encodings/gbk.py=usr/lib/python3.13/encodings/gbk.py
+usr/lib/python3.13/encodings/hex_codec.py=usr/lib/python3.13/encodings/hex_codec.py
+usr/lib/python3.13/encodings/hp_roman8.py=usr/lib/python3.13/encodings/hp_roman8.py
+usr/lib/python3.13/encodings/hz.py=usr/lib/python3.13/encodings/hz.py
+usr/lib/python3.13/encodings/idna.py=usr/lib/python3.13/encodings/idna.py
+usr/lib/python3.13/encodings/iso2022_jp.py=usr/lib/python3.13/encodings/iso2022_jp.py
+usr/lib/python3.13/encodings/iso2022_jp_1.py=usr/lib/python3.13/encodings/iso2022_jp_1.py
+usr/lib/python3.13/encodings/iso2022_jp_2.py=usr/lib/python3.13/encodings/iso2022_jp_2.py
+usr/lib/python3.13/encodings/iso2022_jp_2004.py=usr/lib/python3.13/encodings/iso2022_jp_2004.py
+usr/lib/python3.13/encodings/iso2022_jp_3.py=usr/lib/python3.13/encodings/iso2022_jp_3.py
+usr/lib/python3.13/encodings/iso2022_jp_ext.py=usr/lib/python3.13/encodings/iso2022_jp_ext.py
+usr/lib/python3.13/encodings/iso2022_kr.py=usr/lib/python3.13/encodings/iso2022_kr.py
+usr/lib/python3.13/encodings/iso8859_1.py=usr/lib/python3.13/encodings/iso8859_1.py
+usr/lib/python3.13/encodings/iso8859_10.py=usr/lib/python3.13/encodings/iso8859_10.py
+usr/lib/python3.13/encodings/iso8859_11.py=usr/lib/python3.13/encodings/iso8859_11.py
+usr/lib/python3.13/encodings/iso8859_13.py=usr/lib/python3.13/encodings/iso8859_13.py
+usr/lib/python3.13/encodings/iso8859_14.py=usr/lib/python3.13/encodings/iso8859_14.py
+usr/lib/python3.13/encodings/iso8859_15.py=usr/lib/python3.13/encodings/iso8859_15.py
+usr/lib/python3.13/encodings/iso8859_16.py=usr/lib/python3.13/encodings/iso8859_16.py
+usr/lib/python3.13/encodings/iso8859_2.py=usr/lib/python3.13/encodings/iso8859_2.py
+usr/lib/python3.13/encodings/iso8859_3.py=usr/lib/python3.13/encodings/iso8859_3.py
+usr/lib/python3.13/encodings/iso8859_4.py=usr/lib/python3.13/encodings/iso8859_4.py
+usr/lib/python3.13/encodings/iso8859_5.py=usr/lib/python3.13/encodings/iso8859_5.py
+usr/lib/python3.13/encodings/iso8859_6.py=usr/lib/python3.13/encodings/iso8859_6.py
+usr/lib/python3.13/encodings/iso8859_7.py=usr/lib/python3.13/encodings/iso8859_7.py
+usr/lib/python3.13/encodings/iso8859_8.py=usr/lib/python3.13/encodings/iso8859_8.py
+usr/lib/python3.13/encodings/iso8859_9.py=usr/lib/python3.13/encodings/iso8859_9.py
+usr/lib/python3.13/encodings/johab.py=usr/lib/python3.13/encodings/johab.py
+usr/lib/python3.13/encodings/koi8_r.py=usr/lib/python3.13/encodings/koi8_r.py
+usr/lib/python3.13/encodings/koi8_t.py=usr/lib/python3.13/encodings/koi8_t.py
+usr/lib/python3.13/encodings/koi8_u.py=usr/lib/python3.13/encodings/koi8_u.py
+usr/lib/python3.13/encodings/kz1048.py=usr/lib/python3.13/encodings/kz1048.py
+usr/lib/python3.13/encodings/latin_1.py=usr/lib/python3.13/encodings/latin_1.py
+usr/lib/python3.13/encodings/mac_arabic.py=usr/lib/python3.13/encodings/mac_arabic.py
+usr/lib/python3.13/encodings/mac_croatian.py=usr/lib/python3.13/encodings/mac_croatian.py
+usr/lib/python3.13/encodings/mac_cyrillic.py=usr/lib/python3.13/encodings/mac_cyrillic.py
+usr/lib/python3.13/encodings/mac_farsi.py=usr/lib/python3.13/encodings/mac_farsi.py
+usr/lib/python3.13/encodings/mac_greek.py=usr/lib/python3.13/encodings/mac_greek.py
+usr/lib/python3.13/encodings/mac_iceland.py=usr/lib/python3.13/encodings/mac_iceland.py
+usr/lib/python3.13/encodings/mac_latin2.py=usr/lib/python3.13/encodings/mac_latin2.py
+usr/lib/python3.13/encodings/mac_roman.py=usr/lib/python3.13/encodings/mac_roman.py
+usr/lib/python3.13/encodings/mac_romanian.py=usr/lib/python3.13/encodings/mac_romanian.py
+usr/lib/python3.13/encodings/mac_turkish.py=usr/lib/python3.13/encodings/mac_turkish.py
+usr/lib/python3.13/encodings/mbcs.py=usr/lib/python3.13/encodings/mbcs.py
+usr/lib/python3.13/encodings/oem.py=usr/lib/python3.13/encodings/oem.py
+usr/lib/python3.13/encodings/palmos.py=usr/lib/python3.13/encodings/palmos.py
+usr/lib/python3.13/encodings/ptcp154.py=usr/lib/python3.13/encodings/ptcp154.py
+usr/lib/python3.13/encodings/punycode.py=usr/lib/python3.13/encodings/punycode.py
+usr/lib/python3.13/encodings/quopri_codec.py=usr/lib/python3.13/encodings/quopri_codec.py
+usr/lib/python3.13/encodings/raw_unicode_escape.py=usr/lib/python3.13/encodings/raw_unicode_escape.py
+usr/lib/python3.13/encodings/rot_13.py=usr/lib/python3.13/encodings/rot_13.py
+usr/lib/python3.13/encodings/shift_jis.py=usr/lib/python3.13/encodings/shift_jis.py
+usr/lib/python3.13/encodings/shift_jis_2004.py=usr/lib/python3.13/encodings/shift_jis_2004.py
+usr/lib/python3.13/encodings/shift_jisx0213.py=usr/lib/python3.13/encodings/shift_jisx0213.py
+usr/lib/python3.13/encodings/tis_620.py=usr/lib/python3.13/encodings/tis_620.py
+usr/lib/python3.13/encodings/undefined.py=usr/lib/python3.13/encodings/undefined.py
+usr/lib/python3.13/encodings/unicode_escape.py=usr/lib/python3.13/encodings/unicode_escape.py
+usr/lib/python3.13/encodings/utf_16.py=usr/lib/python3.13/encodings/utf_16.py
+usr/lib/python3.13/encodings/utf_16_be.py=usr/lib/python3.13/encodings/utf_16_be.py
+usr/lib/python3.13/encodings/utf_16_le.py=usr/lib/python3.13/encodings/utf_16_le.py
+usr/lib/python3.13/encodings/utf_32.py=usr/lib/python3.13/encodings/utf_32.py
+usr/lib/python3.13/encodings/utf_32_be.py=usr/lib/python3.13/encodings/utf_32_be.py
+usr/lib/python3.13/encodings/utf_32_le.py=usr/lib/python3.13/encodings/utf_32_le.py
+usr/lib/python3.13/encodings/utf_7.py=usr/lib/python3.13/encodings/utf_7.py
+usr/lib/python3.13/encodings/utf_8.py=usr/lib/python3.13/encodings/utf_8.py
+usr/lib/python3.13/encodings/utf_8_sig.py=usr/lib/python3.13/encodings/utf_8_sig.py
+usr/lib/python3.13/encodings/uu_codec.py=usr/lib/python3.13/encodings/uu_codec.py
+usr/lib/python3.13/encodings/zlib_codec.py=usr/lib/python3.13/encodings/zlib_codec.py
+usr/lib/python3.13/enum.py=usr/lib/python3.13/enum.py
+usr/lib/python3.13/filecmp.py=usr/lib/python3.13/filecmp.py
+usr/lib/python3.13/fileinput.py=usr/lib/python3.13/fileinput.py
+usr/lib/python3.13/fnmatch.py=usr/lib/python3.13/fnmatch.py
+usr/lib/python3.13/fractions.py=usr/lib/python3.13/fractions.py
+usr/lib/python3.13/ftplib.py=usr/lib/python3.13/ftplib.py
+usr/lib/python3.13/functools.py=usr/lib/python3.13/functools.py
+usr/lib/python3.13/genericpath.py=usr/lib/python3.13/genericpath.py
+usr/lib/python3.13/getopt.py=usr/lib/python3.13/getopt.py
+usr/lib/python3.13/getpass.py=usr/lib/python3.13/getpass.py
+usr/lib/python3.13/gettext.py=usr/lib/python3.13/gettext.py
+usr/lib/python3.13/glob.py=usr/lib/python3.13/glob.py
+usr/lib/python3.13/graphlib.py=usr/lib/python3.13/graphlib.py
+usr/lib/python3.13/gzip.py=usr/lib/python3.13/gzip.py
+usr/lib/python3.13/hashlib.py=usr/lib/python3.13/hashlib.py
+usr/lib/python3.13/heapq.py=usr/lib/python3.13/heapq.py
+usr/lib/python3.13/hmac.py=usr/lib/python3.13/hmac.py
+usr/lib/python3.13/html/__init__.py=usr/lib/python3.13/html/__init__.py
+usr/lib/python3.13/html/entities.py=usr/lib/python3.13/html/entities.py
+usr/lib/python3.13/html/parser.py=usr/lib/python3.13/html/parser.py
+usr/lib/python3.13/http/__init__.py=usr/lib/python3.13/http/__init__.py
+usr/lib/python3.13/http/client.py=usr/lib/python3.13/http/client.py
+usr/lib/python3.13/http/cookiejar.py=usr/lib/python3.13/http/cookiejar.py
+usr/lib/python3.13/http/cookies.py=usr/lib/python3.13/http/cookies.py
+usr/lib/python3.13/http/server.py=usr/lib/python3.13/http/server.py
+usr/lib/python3.13/imaplib.py=usr/lib/python3.13/imaplib.py
+usr/lib/python3.13/importlib/__init__.py=usr/lib/python3.13/importlib/__init__.py
+usr/lib/python3.13/importlib/_abc.py=usr/lib/python3.13/importlib/_abc.py
+usr/lib/python3.13/importlib/_bootstrap.py=usr/lib/python3.13/importlib/_bootstrap.py
+usr/lib/python3.13/importlib/_bootstrap_external.py=usr/lib/python3.13/importlib/_bootstrap_external.py
+usr/lib/python3.13/importlib/abc.py=usr/lib/python3.13/importlib/abc.py
+usr/lib/python3.13/importlib/machinery.py=usr/lib/python3.13/importlib/machinery.py
+usr/lib/python3.13/importlib/metadata/__init__.py=usr/lib/python3.13/importlib/metadata/__init__.py
+usr/lib/python3.13/importlib/metadata/_adapters.py=usr/lib/python3.13/importlib/metadata/_adapters.py
+usr/lib/python3.13/importlib/metadata/_collections.py=usr/lib/python3.13/importlib/metadata/_collections.py
+usr/lib/python3.13/importlib/metadata/_functools.py=usr/lib/python3.13/importlib/metadata/_functools.py
+usr/lib/python3.13/importlib/metadata/_itertools.py=usr/lib/python3.13/importlib/metadata/_itertools.py
+usr/lib/python3.13/importlib/metadata/_meta.py=usr/lib/python3.13/importlib/metadata/_meta.py
+usr/lib/python3.13/importlib/metadata/_text.py=usr/lib/python3.13/importlib/metadata/_text.py
+usr/lib/python3.13/importlib/metadata/diagnose.py=usr/lib/python3.13/importlib/metadata/diagnose.py
+usr/lib/python3.13/importlib/readers.py=usr/lib/python3.13/importlib/readers.py
+usr/lib/python3.13/importlib/resources/__init__.py=usr/lib/python3.13/importlib/resources/__init__.py
+usr/lib/python3.13/importlib/resources/_adapters.py=usr/lib/python3.13/importlib/resources/_adapters.py
+usr/lib/python3.13/importlib/resources/_common.py=usr/lib/python3.13/importlib/resources/_common.py
+usr/lib/python3.13/importlib/resources/_functional.py=usr/lib/python3.13/importlib/resources/_functional.py
+usr/lib/python3.13/importlib/resources/_itertools.py=usr/lib/python3.13/importlib/resources/_itertools.py
+usr/lib/python3.13/importlib/resources/abc.py=usr/lib/python3.13/importlib/resources/abc.py
+usr/lib/python3.13/importlib/resources/readers.py=usr/lib/python3.13/importlib/resources/readers.py
+usr/lib/python3.13/importlib/resources/simple.py=usr/lib/python3.13/importlib/resources/simple.py
+usr/lib/python3.13/importlib/simple.py=usr/lib/python3.13/importlib/simple.py
+usr/lib/python3.13/importlib/util.py=usr/lib/python3.13/importlib/util.py
+usr/lib/python3.13/inspect.py=usr/lib/python3.13/inspect.py
+usr/lib/python3.13/io.py=usr/lib/python3.13/io.py
+usr/lib/python3.13/ipaddress.py=usr/lib/python3.13/ipaddress.py
+usr/lib/python3.13/json/__init__.py=usr/lib/python3.13/json/__init__.py
+usr/lib/python3.13/json/decoder.py=usr/lib/python3.13/json/decoder.py
+usr/lib/python3.13/json/encoder.py=usr/lib/python3.13/json/encoder.py
+usr/lib/python3.13/json/scanner.py=usr/lib/python3.13/json/scanner.py
+usr/lib/python3.13/json/tool.py=usr/lib/python3.13/json/tool.py
+usr/lib/python3.13/keyword.py=usr/lib/python3.13/keyword.py
+usr/lib/python3.13/linecache.py=usr/lib/python3.13/linecache.py
+usr/lib/python3.13/locale.py=usr/lib/python3.13/locale.py
+usr/lib/python3.13/logging/__init__.py=usr/lib/python3.13/logging/__init__.py
+usr/lib/python3.13/logging/config.py=usr/lib/python3.13/logging/config.py
+usr/lib/python3.13/logging/handlers.py=usr/lib/python3.13/logging/handlers.py
+usr/lib/python3.13/lzma.py=usr/lib/python3.13/lzma.py
+usr/lib/python3.13/mailbox.py=usr/lib/python3.13/mailbox.py
+usr/lib/python3.13/mimetypes.py=usr/lib/python3.13/mimetypes.py
+usr/lib/python3.13/modulefinder.py=usr/lib/python3.13/modulefinder.py
+usr/lib/python3.13/netrc.py=usr/lib/python3.13/netrc.py
+usr/lib/python3.13/ntpath.py=usr/lib/python3.13/ntpath.py
+usr/lib/python3.13/nturl2path.py=usr/lib/python3.13/nturl2path.py
+usr/lib/python3.13/numbers.py=usr/lib/python3.13/numbers.py
+usr/lib/python3.13/opcode.py=usr/lib/python3.13/opcode.py
+usr/lib/python3.13/operator.py=usr/lib/python3.13/operator.py
+usr/lib/python3.13/optparse.py=usr/lib/python3.13/optparse.py
+usr/lib/python3.13/os.py=usr/lib/python3.13/os.py
+usr/lib/python3.13/pathlib/__init__.py=usr/lib/python3.13/pathlib/__init__.py
+usr/lib/python3.13/pathlib/_abc.py=usr/lib/python3.13/pathlib/_abc.py
+usr/lib/python3.13/pathlib/_local.py=usr/lib/python3.13/pathlib/_local.py
+usr/lib/python3.13/pdb.py=usr/lib/python3.13/pdb.py
+usr/lib/python3.13/pickle.py=usr/lib/python3.13/pickle.py
+usr/lib/python3.13/pickletools.py=usr/lib/python3.13/pickletools.py
+usr/lib/python3.13/pkgutil.py=usr/lib/python3.13/pkgutil.py
+usr/lib/python3.13/platform.py=usr/lib/python3.13/platform.py
+usr/lib/python3.13/plistlib.py=usr/lib/python3.13/plistlib.py
+usr/lib/python3.13/poplib.py=usr/lib/python3.13/poplib.py
+usr/lib/python3.13/posixpath.py=usr/lib/python3.13/posixpath.py
+usr/lib/python3.13/pprint.py=usr/lib/python3.13/pprint.py
+usr/lib/python3.13/profile.py=usr/lib/python3.13/profile.py
+usr/lib/python3.13/pstats.py=usr/lib/python3.13/pstats.py
+usr/lib/python3.13/pty.py=usr/lib/python3.13/pty.py
+usr/lib/python3.13/py_compile.py=usr/lib/python3.13/py_compile.py
+usr/lib/python3.13/pyclbr.py=usr/lib/python3.13/pyclbr.py
+usr/lib/python3.13/pydoc.py=usr/lib/python3.13/pydoc.py
+usr/lib/python3.13/queue.py=usr/lib/python3.13/queue.py
+usr/lib/python3.13/quopri.py=usr/lib/python3.13/quopri.py
+usr/lib/python3.13/random.py=usr/lib/python3.13/random.py
+usr/lib/python3.13/re/__init__.py=usr/lib/python3.13/re/__init__.py
+usr/lib/python3.13/re/_casefix.py=usr/lib/python3.13/re/_casefix.py
+usr/lib/python3.13/re/_compiler.py=usr/lib/python3.13/re/_compiler.py
+usr/lib/python3.13/re/_constants.py=usr/lib/python3.13/re/_constants.py
+usr/lib/python3.13/re/_parser.py=usr/lib/python3.13/re/_parser.py
+usr/lib/python3.13/reprlib.py=usr/lib/python3.13/reprlib.py
+usr/lib/python3.13/rlcompleter.py=usr/lib/python3.13/rlcompleter.py
+usr/lib/python3.13/runpy.py=usr/lib/python3.13/runpy.py
+usr/lib/python3.13/sched.py=usr/lib/python3.13/sched.py
+usr/lib/python3.13/secrets.py=usr/lib/python3.13/secrets.py
+usr/lib/python3.13/selectors.py=usr/lib/python3.13/selectors.py
+usr/lib/python3.13/shelve.py=usr/lib/python3.13/shelve.py
+usr/lib/python3.13/shlex.py=usr/lib/python3.13/shlex.py
+usr/lib/python3.13/shutil.py=usr/lib/python3.13/shutil.py
+usr/lib/python3.13/signal.py=usr/lib/python3.13/signal.py
+usr/lib/python3.13/site.py=usr/lib/python3.13/site.py
+usr/lib/python3.13/smtplib.py=usr/lib/python3.13/smtplib.py
+usr/lib/python3.13/socket.py=usr/lib/python3.13/socket.py
+usr/lib/python3.13/socketserver.py=usr/lib/python3.13/socketserver.py
+usr/lib/python3.13/sqlite3/__init__.py=usr/lib/python3.13/sqlite3/__init__.py
+usr/lib/python3.13/sqlite3/__main__.py=usr/lib/python3.13/sqlite3/__main__.py
+usr/lib/python3.13/sqlite3/dbapi2.py=usr/lib/python3.13/sqlite3/dbapi2.py
+usr/lib/python3.13/sqlite3/dump.py=usr/lib/python3.13/sqlite3/dump.py
+usr/lib/python3.13/sre_compile.py=usr/lib/python3.13/sre_compile.py
+usr/lib/python3.13/sre_constants.py=usr/lib/python3.13/sre_constants.py
+usr/lib/python3.13/sre_parse.py=usr/lib/python3.13/sre_parse.py
+usr/lib/python3.13/ssl.py=usr/lib/python3.13/ssl.py
+usr/lib/python3.13/stat.py=usr/lib/python3.13/stat.py
+usr/lib/python3.13/statistics.py=usr/lib/python3.13/statistics.py
+usr/lib/python3.13/string.py=usr/lib/python3.13/string.py
+usr/lib/python3.13/stringprep.py=usr/lib/python3.13/stringprep.py
+usr/lib/python3.13/struct.py=usr/lib/python3.13/struct.py
+usr/lib/python3.13/subprocess.py=usr/lib/python3.13/subprocess.py
+usr/lib/python3.13/symtable.py=usr/lib/python3.13/symtable.py
+usr/lib/python3.13/sysconfig/__init__.py=usr/lib/python3.13/sysconfig/__init__.py
+usr/lib/python3.13/sysconfig/__main__.py=usr/lib/python3.13/sysconfig/__main__.py
+usr/lib/python3.13/tabnanny.py=usr/lib/python3.13/tabnanny.py
+usr/lib/python3.13/tarfile.py=usr/lib/python3.13/tarfile.py
+usr/lib/python3.13/tempfile.py=usr/lib/python3.13/tempfile.py
+usr/lib/python3.13/textwrap.py=usr/lib/python3.13/textwrap.py
+usr/lib/python3.13/this.py=usr/lib/python3.13/this.py
+usr/lib/python3.13/threading.py=usr/lib/python3.13/threading.py
+usr/lib/python3.13/timeit.py=usr/lib/python3.13/timeit.py
+usr/lib/python3.13/token.py=usr/lib/python3.13/token.py
+usr/lib/python3.13/tokenize.py=usr/lib/python3.13/tokenize.py
+usr/lib/python3.13/tomllib/__init__.py=usr/lib/python3.13/tomllib/__init__.py
+usr/lib/python3.13/tomllib/_parser.py=usr/lib/python3.13/tomllib/_parser.py
+usr/lib/python3.13/tomllib/_re.py=usr/lib/python3.13/tomllib/_re.py
+usr/lib/python3.13/tomllib/_types.py=usr/lib/python3.13/tomllib/_types.py
+usr/lib/python3.13/trace.py=usr/lib/python3.13/trace.py
+usr/lib/python3.13/traceback.py=usr/lib/python3.13/traceback.py
+usr/lib/python3.13/tracemalloc.py=usr/lib/python3.13/tracemalloc.py
+usr/lib/python3.13/tty.py=usr/lib/python3.13/tty.py
+usr/lib/python3.13/turtle.py=usr/lib/python3.13/turtle.py
+usr/lib/python3.13/types.py=usr/lib/python3.13/types.py
+usr/lib/python3.13/typing.py=usr/lib/python3.13/typing.py
+usr/lib/python3.13/urllib/__init__.py=usr/lib/python3.13/urllib/__init__.py
+usr/lib/python3.13/urllib/error.py=usr/lib/python3.13/urllib/error.py
+usr/lib/python3.13/urllib/parse.py=usr/lib/python3.13/urllib/parse.py
+usr/lib/python3.13/urllib/request.py=usr/lib/python3.13/urllib/request.py
+usr/lib/python3.13/urllib/response.py=usr/lib/python3.13/urllib/response.py
+usr/lib/python3.13/urllib/robotparser.py=usr/lib/python3.13/urllib/robotparser.py
+usr/lib/python3.13/uuid.py=usr/lib/python3.13/uuid.py
+usr/lib/python3.13/warnings.py=usr/lib/python3.13/warnings.py
+usr/lib/python3.13/wave.py=usr/lib/python3.13/wave.py
+usr/lib/python3.13/weakref.py=usr/lib/python3.13/weakref.py
+usr/lib/python3.13/webbrowser.py=usr/lib/python3.13/webbrowser.py
+usr/lib/python3.13/wsgiref/__init__.py=usr/lib/python3.13/wsgiref/__init__.py
+usr/lib/python3.13/wsgiref/handlers.py=usr/lib/python3.13/wsgiref/handlers.py
+usr/lib/python3.13/wsgiref/headers.py=usr/lib/python3.13/wsgiref/headers.py
+usr/lib/python3.13/wsgiref/simple_server.py=usr/lib/python3.13/wsgiref/simple_server.py
+usr/lib/python3.13/wsgiref/types.py=usr/lib/python3.13/wsgiref/types.py
+usr/lib/python3.13/wsgiref/util.py=usr/lib/python3.13/wsgiref/util.py
+usr/lib/python3.13/wsgiref/validate.py=usr/lib/python3.13/wsgiref/validate.py
+usr/lib/python3.13/xmlrpc/__init__.py=usr/lib/python3.13/xmlrpc/__init__.py
+usr/lib/python3.13/xmlrpc/client.py=usr/lib/python3.13/xmlrpc/client.py
+usr/lib/python3.13/xmlrpc/server.py=usr/lib/python3.13/xmlrpc/server.py
+usr/lib/python3.13/zipapp.py=usr/lib/python3.13/zipapp.py
+usr/lib/python3.13/zipfile/__init__.py=usr/lib/python3.13/zipfile/__init__.py
+usr/lib/python3.13/zipfile/__main__.py=usr/lib/python3.13/zipfile/__main__.py
+usr/lib/python3.13/zipfile/_path/__init__.py=usr/lib/python3.13/zipfile/_path/__init__.py
+usr/lib/python3.13/zipfile/_path/glob.py=usr/lib/python3.13/zipfile/_path/glob.py
+usr/lib/python3.13/zipimport.py=usr/lib/python3.13/zipimport.py
+
+### Python 3.13 lib-dynload extensions (ALL 75 .so files)
+#usr/lib/python3.13/lib-dynload/_asyncio.cpython-313.so=usr/lib/python3.13/lib-dynload/_asyncio.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_asyncio.cpython-313.so (87552 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_bisect.cpython-313.so=usr/lib/python3.13/lib-dynload/_bisect.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_bisect.cpython-313.so (22560 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/_blake2.cpython-313.so=usr/lib/python3.13/lib-dynload/_blake2.cpython-313.so
+usr/lib/python3.13/lib-dynload/_bz2.cpython-313.so=usr/lib/python3.13/lib-dynload/_bz2.cpython-313.so
+#usr/lib/python3.13/lib-dynload/_codecs_cn.cpython-313.so=usr/lib/python3.13/lib-dynload/_codecs_cn.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_codecs_cn.cpython-313.so (152848 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_codecs_hk.cpython-313.so=usr/lib/python3.13/lib-dynload/_codecs_hk.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_codecs_hk.cpython-313.so (160968 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_codecs_iso2022.cpython-313.so=usr/lib/python3.13/lib-dynload/_codecs_iso2022.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_codecs_iso2022.cpython-313.so (27720 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_codecs_jp.cpython-313.so=usr/lib/python3.13/lib-dynload/_codecs_jp.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_codecs_jp.cpython-313.so (268112 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_codecs_kr.cpython-313.so=usr/lib/python3.13/lib-dynload/_codecs_kr.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_codecs_kr.cpython-313.so (140728 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_codecs_tw.cpython-313.so=usr/lib/python3.13/lib-dynload/_codecs_tw.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_codecs_tw.cpython-313.so (115560 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/_contextvars.cpython-313.so=usr/lib/python3.13/lib-dynload/_contextvars.cpython-313.so
+usr/lib/python3.13/lib-dynload/_csv.cpython-313.so=usr/lib/python3.13/lib-dynload/_csv.cpython-313.so
+#usr/lib/python3.13/lib-dynload/_ctypes.cpython-313.so=usr/lib/python3.13/lib-dynload/_ctypes.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_ctypes.cpython-313.so (160696 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_ctypes_test.cpython-313.so=usr/lib/python3.13/lib-dynload/_ctypes_test.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_ctypes_test.cpython-313.so (29048 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_curses.cpython-313.so=usr/lib/python3.13/lib-dynload/_curses.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_curses.cpython-313.so (148296 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_curses_panel.cpython-313.so=usr/lib/python3.13/lib-dynload/_curses_panel.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_curses_panel.cpython-313.so (24952 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/_datetime.cpython-313.so=usr/lib/python3.13/lib-dynload/_datetime.cpython-313.so
+#usr/lib/python3.13/lib-dynload/_decimal.cpython-313.so=usr/lib/python3.13/lib-dynload/_decimal.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_decimal.cpython-313.so (365800 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_elementtree.cpython-313.so=usr/lib/python3.13/lib-dynload/_elementtree.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_elementtree.cpython-313.so (90552 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/_hashlib.cpython-313.so=usr/lib/python3.13/lib-dynload/_hashlib.cpython-313.so
+#usr/lib/python3.13/lib-dynload/_heapq.cpython-313.so=usr/lib/python3.13/lib-dynload/_heapq.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_heapq.cpython-313.so (21608 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_interpchannels.cpython-313.so=usr/lib/python3.13/lib-dynload/_interpchannels.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_interpchannels.cpython-313.so (52960 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_interpqueues.cpython-313.so=usr/lib/python3.13/lib-dynload/_interpqueues.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_interpqueues.cpython-313.so (33440 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_interpreters.cpython-313.so=usr/lib/python3.13/lib-dynload/_interpreters.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_interpreters.cpython-313.so (39840 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/_json.cpython-313.so=usr/lib/python3.13/lib-dynload/_json.cpython-313.so
+#usr/lib/python3.13/lib-dynload/_lsprof.cpython-313.so=usr/lib/python3.13/lib-dynload/_lsprof.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_lsprof.cpython-313.so (28736 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/_lzma.cpython-313.so=usr/lib/python3.13/lib-dynload/_lzma.cpython-313.so
+#usr/lib/python3.13/lib-dynload/_md5.cpython-313.so=usr/lib/python3.13/lib-dynload/_md5.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_md5.cpython-313.so (23416 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_multibytecodec.cpython-313.so=usr/lib/python3.13/lib-dynload/_multibytecodec.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_multibytecodec.cpython-313.so (52184 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_multiprocessing.cpython-313.so=usr/lib/python3.13/lib-dynload/_multiprocessing.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_multiprocessing.cpython-313.so (25168 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/_opcode.cpython-313.so=usr/lib/python3.13/lib-dynload/_opcode.cpython-313.so
+#usr/lib/python3.13/lib-dynload/_pickle.cpython-313.so=usr/lib/python3.13/lib-dynload/_pickle.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_pickle.cpython-313.so (123008 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_posixshmem.cpython-313.so=usr/lib/python3.13/lib-dynload/_posixshmem.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_posixshmem.cpython-313.so (12800 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/_posixsubprocess.cpython-313.so=usr/lib/python3.13/lib-dynload/_posixsubprocess.cpython-313.so
+#usr/lib/python3.13/lib-dynload/_queue.cpython-313.so=usr/lib/python3.13/lib-dynload/_queue.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_queue.cpython-313.so (19592 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/_random.cpython-313.so=usr/lib/python3.13/lib-dynload/_random.cpython-313.so
+#usr/lib/python3.13/lib-dynload/_sha1.cpython-313.so=usr/lib/python3.13/lib-dynload/_sha1.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_sha1.cpython-313.so (23448 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_sha2.cpython-313.so=usr/lib/python3.13/lib-dynload/_sha2.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_sha2.cpython-313.so (68352 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_sha3.cpython-313.so=usr/lib/python3.13/lib-dynload/_sha3.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_sha3.cpython-313.so (35536 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/_socket.cpython-313.so=usr/lib/python3.13/lib-dynload/_socket.cpython-313.so
+#usr/lib/python3.13/lib-dynload/_sqlite3.cpython-313.so=usr/lib/python3.13/lib-dynload/_sqlite3.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_sqlite3.cpython-313.so (148768 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so=usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so
+#usr/lib/python3.13/lib-dynload/_statistics.cpython-313.so=usr/lib/python3.13/lib-dynload/_statistics.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_statistics.cpython-313.so (12304 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/_struct.cpython-313.so=usr/lib/python3.13/lib-dynload/_struct.cpython-313.so
+#usr/lib/python3.13/lib-dynload/_testbuffer.cpython-313.so=usr/lib/python3.13/lib-dynload/_testbuffer.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_testbuffer.cpython-313.so (48496 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_testcapi.cpython-313.so=usr/lib/python3.13/lib-dynload/_testcapi.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_testcapi.cpython-313.so (376456 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_testclinic.cpython-313.so=usr/lib/python3.13/lib-dynload/_testclinic.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_testclinic.cpython-313.so (122016 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_testclinic_limited.cpython-313.so=usr/lib/python3.13/lib-dynload/_testclinic_limited.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_testclinic_limited.cpython-313.so (12664 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_testexternalinspection.cpython-313.so=usr/lib/python3.13/lib-dynload/_testexternalinspection.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_testexternalinspection.cpython-313.so (7832 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_testimportmultiple.cpython-313.so=usr/lib/python3.13/lib-dynload/_testimportmultiple.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_testimportmultiple.cpython-313.so (7912 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_testinternalcapi.cpython-313.so=usr/lib/python3.13/lib-dynload/_testinternalcapi.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_testinternalcapi.cpython-313.so (94224 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_testlimitedcapi.cpython-313.so=usr/lib/python3.13/lib-dynload/_testlimitedcapi.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_testlimitedcapi.cpython-313.so (218672 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_testmultiphase.cpython-313.so=usr/lib/python3.13/lib-dynload/_testmultiphase.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_testmultiphase.cpython-313.so (36472 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_testsinglephase.cpython-313.so=usr/lib/python3.13/lib-dynload/_testsinglephase.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_testsinglephase.cpython-313.so (19616 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_uuid.cpython-313.so=usr/lib/python3.13/lib-dynload/_uuid.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_uuid.cpython-313.so (57800 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_xxtestfuzz.cpython-313.so=usr/lib/python3.13/lib-dynload/_xxtestfuzz.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_xxtestfuzz.cpython-313.so (23304 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/_zoneinfo.cpython-313.so=usr/lib/python3.13/lib-dynload/_zoneinfo.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/_zoneinfo.cpython-313.so (43288 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/array.cpython-313.so=usr/lib/python3.13/lib-dynload/array.cpython-313.so
+usr/lib/python3.13/lib-dynload/binascii.cpython-313.so=usr/lib/python3.13/lib-dynload/binascii.cpython-313.so
+usr/lib/python3.13/lib-dynload/cmath.cpython-313.so=usr/lib/python3.13/lib-dynload/cmath.cpython-313.so
+#usr/lib/python3.13/lib-dynload/fcntl.cpython-313.so=usr/lib/python3.13/lib-dynload/fcntl.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/fcntl.cpython-313.so (21680 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/grp.cpython-313.so=usr/lib/python3.13/lib-dynload/grp.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/grp.cpython-313.so (18320 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/math.cpython-313.so=usr/lib/python3.13/lib-dynload/math.cpython-313.so
+#usr/lib/python3.13/lib-dynload/mmap.cpython-313.so=usr/lib/python3.13/lib-dynload/mmap.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/mmap.cpython-313.so (33496 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/pyexpat.cpython-313.so=usr/lib/python3.13/lib-dynload/pyexpat.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/pyexpat.cpython-313.so (73352 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/readline.cpython-313.so=usr/lib/python3.13/lib-dynload/readline.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/readline.cpython-313.so (41160 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/resource.cpython-313.so=usr/lib/python3.13/lib-dynload/resource.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/resource.cpython-313.so (18552 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/select.cpython-313.so=usr/lib/python3.13/lib-dynload/select.cpython-313.so
+#usr/lib/python3.13/lib-dynload/syslog.cpython-313.so=usr/lib/python3.13/lib-dynload/syslog.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/syslog.cpython-313.so (18048 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/termios.cpython-313.so=usr/lib/python3.13/lib-dynload/termios.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/termios.cpython-313.so (29640 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/unicodedata.cpython-313.so=usr/lib/python3.13/lib-dynload/unicodedata.cpython-313.so
+#usr/lib/python3.13/lib-dynload/xxlimited.cpython-313.so=usr/lib/python3.13/lib-dynload/xxlimited.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/xxlimited.cpython-313.so (14296 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/xxlimited_35.cpython-313.so=usr/lib/python3.13/lib-dynload/xxlimited_35.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/xxlimited_35.cpython-313.so (13936 bytes, dead in live snapshot)
+#usr/lib/python3.13/lib-dynload/xxsubtype.cpython-313.so=usr/lib/python3.13/lib-dynload/xxsubtype.cpython-313.so # IMAGELENS-REMOVE: usr/lib/python3.13/lib-dynload/xxsubtype.cpython-313.so (14192 bytes, dead in live snapshot)
+usr/lib/python3.13/lib-dynload/zlib.cpython-313.so=usr/lib/python3.13/lib-dynload/zlib.cpython-313.so
+
+### ImageLens complex-workload app
+app/httpd.py=app/httpd.py
+app/workload.py=app/workload.py
+app/www/index.html=app/www/index.html
+app/www/testfile.bin=app/www/testfile.bin

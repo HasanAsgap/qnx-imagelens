@@ -1,11 +1,11 @@
 ###############################################################################
-# ImageLens Gate 2 — FULL aarch64 QEMU virt boot image (stock library set)
+# ImageLens — FULL aarch64 QEMU virt boot image (stock library set)
 #
 # Same proven boot path as minimal.build (hand-written startup-qemu-virt,
 # kernel + serial console + ksh + collector), but with the FULL stock
 # aarch64 library set from mkqnximage (aarch64.build [-autolink] section)
 # so the collector can measure which stock libraries are actually loaded
-# at runtime on aarch64 (Gate 2 diff/optimize, mirroring Gate 1).
+# at runtime on aarch64 (diff/optimize, mirroring the x86_64 validation).
 #
 # Diskless / RAM-only: no devb-virtio (missing from this SDP), no disk,
 # no network (io-sock/vtnet not in the stock aarch64 buildfile), no sshd.
@@ -24,7 +24,7 @@
 
 [+script] startup-script = {
     TERM=qansi
-    display_msg "=== ImageLens Gate 2 aarch64: kernel up ==="
+    display_msg "=== ImageLens aarch64: kernel up ==="
     devc-serpl011 -F 0x9000000,33 &
     waitfor /dev/ser1 10
     reopen /dev/ser1

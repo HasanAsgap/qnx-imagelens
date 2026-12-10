@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "app": "imagelens-stdlib-smoke",
+  "python": "3.13.7",
+  "ok": [
+    "array",
+    "base64",
+    "binascii",
+    "bisect",
+    "bz2",
+    "calendar",
+    "collections",
+    "copyreg",
+    "csv",
+    "datetime",
+    "email",
+    "encodings.idna",
+    "enum",
+    "fnmatch",
+    "functools",
+    "glob",
+    "gzip",
+    "hashlib",
+    "heapq",
+    "hmac",
+    "html.parser",
+    "http.client",
+    "http.server",
+    "io",
+    "ipaddress",
+    "itertools",
+    "json",
+    "lzma",
+    "math",
+    "mimetypes",
+    "operator",
+    "os",
+    "pathlib",
+    "pickle",
+    "queue",
+    "re",
+    "selectors",
+    "shutil",
+    "signal",
+    "socket",
+    "socketserver",
+    "ssl",
+    "string",
+    "stringprep",
+    "struct",
+    "sys",
+    "tarfile",
+    "textwrap",
+    "threading",
+    "time",
+    "typing",
+    "unicodedata",
+    "urllib.parse",
+    "uuid",
+    "zipfile",
+    "zlib"
+  ],
+  "failed": [
+    "asyncio",
+    "cmath",
+    "concurrent.futures",
+    "contextvars",
+    "ctypes",
+    "curses",
+    "dataclasses",
+    "decimal",
+    "fractions",
+    "multiprocessing",
+    "random",
+    "readline",
+    "secrets",
+    "sqlite3",
+    "statistics",
+    "subprocess",
+    "tempfile",
+    "urllib.request",
+    "xml.etree.ElementTree",
+    "zoneinfo"
+  ],
+  "detail": {
+    "bisect": {
+      "ok": true
+    },
+    "heapq": {
+      "ok": true
+    },
+    "struct": {
+      "ok": true
+    },
+    "array": {
+      "ok": true
+    },
+    "math": {
+      "ok": true
+    },
+    "cmath": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'cmath'"
+    },
+    "statistics": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_random'"
+    },
+    "decimal": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_contextvars'"
+    },
+    "fractions": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_contextvars'"
+    },
+    "random": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_random'"
+    },
+    "datetime": {
+      "ok": true
+    },
+    "calendar": {
+      "ok": true
+    },
+    "time": {
+      "ok": true
+    },
+    "json": {
+      "ok": true
+    },
+    "csv": {
+      "ok": true
+    },
+    "pickle": {
+      "ok": true
+    },
+    "copyreg": {
+      "ok": true
+    },
+    "collections": {
+      "ok": true
+    },
+    "functools": {
+      "ok": true
+    },
+    "itertools": {
+      "ok": true
+    },
+    "operator": {
+      "ok": true
+    },
+    "enum": {
+      "ok": true
+    },
+    "typing": {
+      "ok": true
+    },
+    "dataclasses": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_opcode'"
+    },
+    "urllib.request": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_random'"
+    },
+    "urllib.parse": {
+      "ok": true
+    },
+    "http.client": {
+      "ok": true
+    },
+    "http.server": {
+      "ok": true
+    },
+    "email": {
+      "ok": true
+    },
+    "mimetypes": {
+      "ok": true
+    },
+    "base64": {
+      "ok": true
+    },
+    "binascii": {
+      "ok": true
+    },
+    "hashlib": {
+      "ok": true
+    },
+    "hmac": {
+      "ok": true
+    },
+    "ssl": {
+      "ok": true
+    },
+    "socket": {
+      "ok": true
+    },
+    "socketserver": {
+      "ok": true
+    },
+    "threading": {
+      "ok": true
+    },
+    "queue": {
+      "ok": true
+    },
+    "selectors": {
+      "ok": true
+    },
+    "bz2": {
+      "ok": true
+    },
+    "lzma": {
+      "ok": true
+    },
+    "gzip": {
+      "ok": true
+    },
+    "zipfile": {
+      "ok": true
+    },
+    "tarfile": {
+      "ok": true
+    },
+    "zlib": {
+      "ok": true
+    },
+    "xml.etree.ElementTree": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'xml'"
+    },
+    "html.parser": {
+      "ok": true
+    },
+    "re": {
+      "ok": true
+    },
+    "string": {
+      "ok": true
+    },
+    "textwrap": {
+      "ok": true
+    },
+    "io": {
+      "ok": true
+    },
+    "os": {
+      "ok": true
+    },
+    "sys": {
+      "ok": true
+    },
+    "pathlib": {
+      "ok": true
+    },
+    "glob": {
+      "ok": true
+    },
+    "fnmatch": {
+      "ok": true
+    },
+    "shutil": {
+      "ok": true
+    },
+    "tempfile": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_random'"
+    },
+    "subprocess": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_posixsubprocess'"
+    },
+    "signal": {
+      "ok": true
+    },
+    "contextvars": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_contextvars'"
+    },
+    "uuid": {
+      "ok": true
+    },
+    "secrets": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_random'"
+    },
+    "asyncio": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'asyncio'"
+    },
+    "concurrent.futures": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'concurrent'"
+    },
+    "multiprocessing": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'multiprocessing'"
+    },
+    "sqlite3": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_sqlite3'"
+    },
+    "ctypes": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'ctypes'"
+    },
+    "curses": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_curses'"
+    },
+    "readline": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'readline'"
+    },
+    "unicodedata": {
+      "ok": true
+    },
+    "stringprep": {
+      "ok": true
+    },
+    "encodings.idna": {
+      "ok": true
+    },
+    "zoneinfo": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'zoneinfo'"
+    },
+    "ipaddress": {
+      "ok": true
+    }
+  }
+}

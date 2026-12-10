@@ -1,0 +1,22 @@
+=== io-sock: libjail string?
+0
+=== io-sock undef dlopen?
+     pid tid name                         prio STATE          Blocked                     
+  167948   1 system/bin/io-sock            10r SIGWAITINFO                                
+=== plugin files: libjail refs + DT_NEEDED:
+-- /system/lib/dll/devs-vtnet_pci.so
+-- /system/lib/dll/mods-pci.so
+-- /system/lib/dll/mods-phy.so
+-- /system/lib/dll/mods-usb.so
+=== any on -j in /system (strings scan of binaries)?
+/system/bin/tcpdump
+(done)
+=== grep libjail across /system/bin + /system/lib/dll:
+/system/bin/ifconfig
+/system/bin/sockstat
+(end)
+=== dhcpcd dlopen/libjail:
+/system/bin/dhcpcd
+-- /system/bin/dhcpcd
+=== who spawns on? strings io-sock for /proc/boot/on:
+(end)

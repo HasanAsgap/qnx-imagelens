@@ -1,0 +1,35 @@
+--- which tracelogger:
+/system/bin/tracelogger
+login
+logname
+slog2info
+tracelogger
+traceroute
+traceroute6
+--- LD_DEBUG=libs on python:
+exit: 1
+stderr:
+libs: load_object: attempt load of libpython3.13.so.1.0
+libs: find_file:2180: name=libpython3.13.so.1.0 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libpython3.13.so.1.0 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libpython3.13.so.1.0
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libpython3.13.so.1.0: file opened
+libs: searchpath:2139:/proc/boot/libpython3.13.so.1.0: success
+libs: libpython3.13.so.1.0: found; real path:/proc/boot/libpython3.13.so.1.0
+libs: load_elf: Shared library base: 0x472a81f000
+libs: load_elf: libpython3.13.so.1.0 TLS segment loaded
+libs: load_elf: libpython3.13.so.1.0 relro segment is now lazy mapping; 472ac5d000-472acac000
+libs: load_elf: loaded lib at addr 472a81f000(text) 472ac5dd28(data)
+libs: object libpython3.13.so.1.0 loaded; real soname: libpython3.13.so.1.0 loaded from: /proc/boot/libpython3.13.so.1.0
+libs: load_object: attempt load of libsocket.so.4
+libs: find_file:2180: name=libsocket.so.4 libpath=NULL rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libsocket.so.4 path=/proc/boot:/proc/boot/usr/lib:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libsocket.so.4
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libsocket.so.4: file opened
+libs: searchpath:2139:/proc/boot/libsocket.so.4: success
+libs: libsocket.so.4: found; real path:/proc/boot/libsocket.so.4
+libs: load_elf: Shared library base: 0x472ad9e000
+109 /tmp/lddebug.err
+tracelogger: illegal option -- h
+---
+-r-xr-xr-x  1 root root 24760 2026-12-02 17:17 /system/bin/tracelogger

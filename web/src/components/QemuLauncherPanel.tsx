@@ -6,7 +6,7 @@ interface Props {
 }
 
 /**
- * Recorded Boot — the console shows the REAL recorded Gate 1 boot logs
+ * Recorded Boot — the console shows the REAL recorded x86_64 validation boot logs
  * (qemu-serial.log + qemu-opt.log, 5 Dec 2026; qemu-9lib.log, 10 Dec 2026)
  * instead of a live session.
  *
@@ -39,7 +39,7 @@ export const QemuLauncherPanel: React.FC<Props> = ({ buildFilePath }) => {
         <div>
           <div className="title-with-badge">
             <h2 className="panel-title">Recorded Boot — QEMU Target</h2>
-            <span className="badge badge-real">RECORDED BOOT — GATE 1 + SHIPPED 9-LIB</span>
+            <span className="badge badge-real">RECORDED BOOT — STOCK + SHIPPED 9-LIB</span>
           </div>
           <p className="panel-subtitle">
             Build a QNX 8.0 x86_64 IFS image via <code>mkqnximage</code> and boot it in QEMU with
@@ -164,7 +164,7 @@ export const QemuLauncherPanel: React.FC<Props> = ({ buildFilePath }) => {
           </div>
         </form>
 
-        {/* Recorded Serial Console — real Gate 1 logs */}
+        {/* Recorded Serial Console — real x86_64 validation logs */}
         <div className="console-card">
           <div className="console-header">
             <span className="card-section-title">Serial Boot Console — Recorded</span>

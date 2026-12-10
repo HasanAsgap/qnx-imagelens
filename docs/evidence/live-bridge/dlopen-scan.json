@@ -1,0 +1,7938 @@
+{
+  "schemaVersion": 1,
+  "elfsScanned": 202,
+  "libjailReferences": [
+    {
+      "file": "libjail.so.1",
+      "dir": "ifs"
+    },
+    {
+      "file": "on",
+      "dir": "ifs"
+    },
+    {
+      "file": "libjail.so.1",
+      "dir": "disk"
+    },
+    {
+      "file": "on",
+      "dir": "disk"
+    }
+  ],
+  "dlopenImporters": [
+    {
+      "file": "_ctypes.cpython-313.so",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "devb-eide",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "fs-qnx6.so",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "io-blk.so",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "ksh",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libEGL.so.1",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dladdr",
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libWFD.so.1",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dladdr",
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dladdr",
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libpython3.13.so.1.0",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libqcrypto.so.1.0",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libslog2shim.so.1",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libsocket.so.4",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libswblit.so.1",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libvulkan.so.1",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libxml2.so.2.10.3",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "on",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "pidin",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "rtc",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "slogger2",
+      "dir": "ifs",
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "disk",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "devb-eide",
+      "dir": "disk",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "fs-qnx6.so",
+      "dir": "disk",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "io-blk.so",
+      "dir": "disk",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "ksh",
+      "dir": "disk",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "disk",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "undefSymbols": [
+        "dladdr",
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libqcrypto.so.1.0",
+      "dir": "disk",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libslog2shim.so.1",
+      "dir": "disk",
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libsocket.so.4",
+      "dir": "disk",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "on",
+      "dir": "disk",
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "pidin",
+      "dir": "disk",
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "rtc",
+      "dir": "disk",
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "slogger2",
+      "dir": "disk",
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    }
+  ],
+  "nonNeededSoStrings": [
+    {
+      "file": "_asyncio.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_asyncio.cpython-313.so"
+    },
+    {
+      "file": "_asyncio.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_asyncio.cpython-313.so.sym"
+    },
+    {
+      "file": "_bisect.cpython-313.so",
+      "dir": "ifs",
+      "soString": "KNAME=_bisect.cpython-313.so"
+    },
+    {
+      "file": "_bisect.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_bisect.cpython-313.so.sym"
+    },
+    {
+      "file": "_blake2.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_blake2.cpython-313.so"
+    },
+    {
+      "file": "_blake2.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_blake2.cpython-313.so.sym"
+    },
+    {
+      "file": "_bz2.cpython-313.so",
+      "dir": "ifs",
+      "soString": "/;sNAME=_bz2.cpython-313.so"
+    },
+    {
+      "file": "_bz2.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_bz2.cpython-313.so.sym"
+    },
+    {
+      "file": "_codecs_cn.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_codecs_cn.cpython-313.so"
+    },
+    {
+      "file": "_codecs_cn.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_codecs_cn.cpython-313.so.sym"
+    },
+    {
+      "file": "_codecs_hk.cpython-313.so",
+      "dir": "ifs",
+      "soString": "8.NAME=_codecs_hk.cpython-313.so"
+    },
+    {
+      "file": "_codecs_hk.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_codecs_hk.cpython-313.so.sym"
+    },
+    {
+      "file": "_codecs_iso2022.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_codecs_iso2022.cpython-313.so"
+    },
+    {
+      "file": "_codecs_iso2022.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_codecs_iso2022.cpython-313.so.sym"
+    },
+    {
+      "file": "_codecs_jp.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_codecs_jp.cpython-313.so"
+    },
+    {
+      "file": "_codecs_jp.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_codecs_jp.cpython-313.so.sym"
+    },
+    {
+      "file": "_codecs_kr.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_codecs_kr.cpython-313.so"
+    },
+    {
+      "file": "_codecs_kr.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_codecs_kr.cpython-313.so.sym"
+    },
+    {
+      "file": "_codecs_tw.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_codecs_tw.cpython-313.so"
+    },
+    {
+      "file": "_codecs_tw.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_codecs_tw.cpython-313.so.sym"
+    },
+    {
+      "file": "_contextvars.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_contextvars.cpython-313.so"
+    },
+    {
+      "file": "_contextvars.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_contextvars.cpython-313.so.sym"
+    },
+    {
+      "file": "_csv.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_csv.cpython-313.so"
+    },
+    {
+      "file": "_csv.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_csv.cpython-313.so.sym"
+    },
+    {
+      "file": "_ctypes.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_ctypes.cpython-313.so"
+    },
+    {
+      "file": "_ctypes.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_ctypes.cpython-313.so.sym"
+    },
+    {
+      "file": "_ctypes_test.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_ctypes_test.cpython-313.so.sym"
+    },
+    {
+      "file": "_ctypes_test.cpython-313.so",
+      "dir": "ifs",
+      "soString": "sNAME=_ctypes_test.cpython-313.so"
+    },
+    {
+      "file": "_curses.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_curses.cpython-313.so"
+    },
+    {
+      "file": "_curses.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_curses.cpython-313.so.sym"
+    },
+    {
+      "file": "_curses_panel.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_curses_panel.cpython-313.so"
+    },
+    {
+      "file": "_curses_panel.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_curses_panel.cpython-313.so.sym"
+    },
+    {
+      "file": "_datetime.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_datetime.cpython-313.so.sym"
+    },
+    {
+      "file": "_datetime.cpython-313.so",
+      "dir": "ifs",
+      "soString": "haANAME=_datetime.cpython-313.so"
+    },
+    {
+      "file": "_decimal.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_decimal.cpython-313.so"
+    },
+    {
+      "file": "_decimal.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_decimal.cpython-313.so.sym"
+    },
+    {
+      "file": "_elementtree.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_elementtree.cpython-313.so"
+    },
+    {
+      "file": "_elementtree.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_elementtree.cpython-313.so.sym"
+    },
+    {
+      "file": "_hashlib.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_hashlib.cpython-313.so"
+    },
+    {
+      "file": "_hashlib.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_hashlib.cpython-313.so.sym"
+    },
+    {
+      "file": "_heapq.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_heapq.cpython-313.so"
+    },
+    {
+      "file": "_heapq.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_heapq.cpython-313.so.sym"
+    },
+    {
+      "file": "_heapq.cpython-313.so",
+      "dir": "ifs",
+      "soString": "without surprises: heap[0] is the smallest item, and heap.sort()"
+    },
+    {
+      "file": "_interpchannels.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_interpchannels.cpython-313.so"
+    },
+    {
+      "file": "_interpchannels.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_interpchannels.cpython-313.so.sym"
+    },
+    {
+      "file": "_interpqueues.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_interpqueues.cpython-313.so"
+    },
+    {
+      "file": "_interpqueues.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_interpqueues.cpython-313.so.sym"
+    },
+    {
+      "file": "_interpreters.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_interpreters.cpython-313.so"
+    },
+    {
+      "file": "_interpreters.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_interpreters.cpython-313.so.sym"
+    },
+    {
+      "file": "_json.cpython-313.so",
+      "dir": "ifs",
+      "soString": "ENAME=_json.cpython-313.so"
+    },
+    {
+      "file": "_json.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_json.cpython-313.so.sym"
+    },
+    {
+      "file": "_lsprof.cpython-313.so",
+      "dir": "ifs",
+      "soString": "?NAME=_lsprof.cpython-313.so"
+    },
+    {
+      "file": "_lsprof.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_lsprof.cpython-313.so.sym"
+    },
+    {
+      "file": "_lzma.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_lzma.cpython-313.so.sym"
+    },
+    {
+      "file": "_lzma.cpython-313.so",
+      "dir": "ifs",
+      "soString": "sNAME=_lzma.cpython-313.so"
+    },
+    {
+      "file": "_md5.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_md5.cpython-313.so"
+    },
+    {
+      "file": "_md5.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_md5.cpython-313.so.sym"
+    },
+    {
+      "file": "_multibytecodec.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_multibytecodec.cpython-313.so"
+    },
+    {
+      "file": "_multibytecodec.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_multibytecodec.cpython-313.so.sym"
+    },
+    {
+      "file": "_multiprocessing.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_multiprocessing.cpython-313.so"
+    },
+    {
+      "file": "_multiprocessing.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_multiprocessing.cpython-313.so.sym"
+    },
+    {
+      "file": "_opcode.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_opcode.cpython-313.so"
+    },
+    {
+      "file": "_opcode.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_opcode.cpython-313.so.sym"
+    },
+    {
+      "file": "_pickle.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_pickle.cpython-313.so"
+    },
+    {
+      "file": "_pickle.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_pickle.cpython-313.so.sym"
+    },
+    {
+      "file": "_posixshmem.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_posixshmem.cpython-313.so"
+    },
+    {
+      "file": "_posixshmem.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_posixshmem.cpython-313.so.sym"
+    },
+    {
+      "file": "_posixsubprocess.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_posixsubprocess.cpython-313.so"
+    },
+    {
+      "file": "_posixsubprocess.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_posixsubprocess.cpython-313.so.sym"
+    },
+    {
+      "file": "_queue.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_queue.cpython-313.so"
+    },
+    {
+      "file": "_queue.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_queue.cpython-313.so.sym"
+    },
+    {
+      "file": "_random.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_random.cpython-313.so"
+    },
+    {
+      "file": "_random.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_random.cpython-313.so.sym"
+    },
+    {
+      "file": "_sha1.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_sha1.cpython-313.so"
+    },
+    {
+      "file": "_sha1.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_sha1.cpython-313.so.sym"
+    },
+    {
+      "file": "_sha2.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_sha2.cpython-313.so"
+    },
+    {
+      "file": "_sha2.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_sha2.cpython-313.so.sym"
+    },
+    {
+      "file": "_sha3.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_sha3.cpython-313.so.sym"
+    },
+    {
+      "file": "_sha3.cpython-313.so",
+      "dir": "ifs",
+      "soString": "~NAME=_sha3.cpython-313.so"
+    },
+    {
+      "file": "_socket.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_socket.cpython-313.so"
+    },
+    {
+      "file": "_socket.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_socket.cpython-313.so.sym"
+    },
+    {
+      "file": "_socket.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_socket.socket"
+    },
+    {
+      "file": "_sqlite3.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_sqlite3.cpython-313.so"
+    },
+    {
+      "file": "_sqlite3.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_sqlite3.cpython-313.so.sym"
+    },
+    {
+      "file": "_ssl.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_ssl.cpython-313.so"
+    },
+    {
+      "file": "_ssl.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_ssl.cpython-313.so.sym"
+    },
+    {
+      "file": "_statistics.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_statistics.cpython-313.so"
+    },
+    {
+      "file": "_statistics.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_statistics.cpython-313.so.sym"
+    },
+    {
+      "file": "_struct.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_struct.cpython-313.so"
+    },
+    {
+      "file": "_struct.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_struct.cpython-313.so.sym"
+    },
+    {
+      "file": "_testbuffer.cpython-313.so",
+      "dir": "ifs",
+      "soString": "KfNAME=_testbuffer.cpython-313.so"
+    },
+    {
+      "file": "_testbuffer.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_testbuffer.cpython-313.so.sym"
+    },
+    {
+      "file": "_testcapi.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_testcapi.cpython-313.so"
+    },
+    {
+      "file": "_testcapi.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_testcapi.cpython-313.so.sym"
+    },
+    {
+      "file": "_testclinic.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_testclinic.cpython-313.so"
+    },
+    {
+      "file": "_testclinic.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_testclinic.cpython-313.so.sym"
+    },
+    {
+      "file": "_testclinic_limited.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_testclinic_limited.cpython-313.so"
+    },
+    {
+      "file": "_testclinic_limited.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_testclinic_limited.cpython-313.so.sym"
+    },
+    {
+      "file": "_testexternalinspection.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_testexternalinspection.cpython-313.so"
+    },
+    {
+      "file": "_testexternalinspection.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_testexternalinspection.cpython-313.so.sym"
+    },
+    {
+      "file": "_testimportmultiple.cpython-313.so",
+      "dir": "ifs",
+      "soString": "*+NAME=_testimportmultiple.cpython-313.so"
+    },
+    {
+      "file": "_testimportmultiple.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_testimportmultiple.cpython-313.so.sym"
+    },
+    {
+      "file": "_testinternalcapi.cpython-313.so",
+      "dir": "ifs",
+      "soString": ".NAME=_testinternalcapi.cpython-313.so"
+    },
+    {
+      "file": "_testinternalcapi.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_testinternalcapi.cpython-313.so.sym"
+    },
+    {
+      "file": "_testlimitedcapi.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_testlimitedcapi.cpython-313.so.sym"
+    },
+    {
+      "file": "_testlimitedcapi.cpython-313.so",
+      "dir": "ifs",
+      "soString": "wn.-NAME=_testlimitedcapi.cpython-313.so"
+    },
+    {
+      "file": "_testmultiphase.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_testmultiphase.cpython-313.so"
+    },
+    {
+      "file": "_testmultiphase.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_testmultiphase.cpython-313.so.sym"
+    },
+    {
+      "file": "_testsinglephase.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_testsinglephase.cpython-313.so"
+    },
+    {
+      "file": "_testsinglephase.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_testsinglephase.cpython-313.so.sym"
+    },
+    {
+      "file": "_uuid.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_uuid.cpython-313.so"
+    },
+    {
+      "file": "_uuid.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_uuid.cpython-313.so.sym"
+    },
+    {
+      "file": "_uuid.cpython-313.so",
+      "dir": "ifs",
+      "soString": "freeifaddrs@libsocket.so.4"
+    },
+    {
+      "file": "_uuid.cpython-313.so",
+      "dir": "ifs",
+      "soString": "getifaddrs@libsocket.so.4"
+    },
+    {
+      "file": "_xxtestfuzz.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_xxtestfuzz.cpython-313.so"
+    },
+    {
+      "file": "_xxtestfuzz.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_xxtestfuzz.cpython-313.so.sym"
+    },
+    {
+      "file": "_zoneinfo.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=_zoneinfo.cpython-313.so"
+    },
+    {
+      "file": "_zoneinfo.cpython-313.so",
+      "dir": "ifs",
+      "soString": "_zoneinfo.cpython-313.so.sym"
+    },
+    {
+      "file": "array.cpython-313.so",
+      "dir": "ifs",
+      "soString": "CNAME=array.cpython-313.so"
+    },
+    {
+      "file": "array.cpython-313.so",
+      "dir": "ifs",
+      "soString": "array.cpython-313.so.sym"
+    },
+    {
+      "file": "binascii.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=binascii.cpython-313.so"
+    },
+    {
+      "file": "binascii.cpython-313.so",
+      "dir": "ifs",
+      "soString": "binascii.cpython-313.so.sym"
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "ifs",
+      "soString": "%s: dlopen io-blk.so errno %s"
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "ifs",
+      "soString": "%s: dlsym io-blk.so errno %s"
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "ifs",
+      "soString": "(cam-disk.so)"
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "ifs",
+      "soString": "NAME=cam-disk.so"
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "ifs",
+      "soString": "cam-disk.so"
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "ifs",
+      "soString": "cam-disk.so.sym"
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "ifs",
+      "soString": "io-blk.so"
+    },
+    {
+      "file": "cmath.cpython-313.so",
+      "dir": "ifs",
+      "soString": "&,\"NAME=cmath.cpython-313.so"
+    },
+    {
+      "file": "cmath.cpython-313.so",
+      "dir": "ifs",
+      "soString": "cmath.cpython-313.so.sym"
+    },
+    {
+      "file": "curl",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "devb-eide",
+      "dir": "ifs",
+      "soString": "/lib/dll/pci/pci_bkwd_compat.so"
+    },
+    {
+      "file": "devb-eide",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "devc-ser8250",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "fcntl.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=fcntl.cpython-313.so"
+    },
+    {
+      "file": "fcntl.cpython-313.so",
+      "dir": "ifs",
+      "soString": "fcntl.cpython-313.so.sym"
+    },
+    {
+      "file": "fs-dos.so",
+      "dir": "ifs",
+      "soString": "NAME=fs-dos.so"
+    },
+    {
+      "file": "fs-dos.so",
+      "dir": "ifs",
+      "soString": "Refer also to the mount/file-system options of \"io-blk.so\"."
+    },
+    {
+      "file": "fs-dos.so",
+      "dir": "ifs",
+      "soString": "fs-dos.so"
+    },
+    {
+      "file": "fs-dos.so",
+      "dir": "ifs",
+      "soString": "fs-dos.so.sym"
+    },
+    {
+      "file": "fs-qnx6.so",
+      "dir": "ifs",
+      "soString": "NAME=fs-qnx6.so"
+    },
+    {
+      "file": "fs-qnx6.so",
+      "dir": "ifs",
+      "soString": "Refer also to the mount/file-system options of \"io-blk.so\"."
+    },
+    {
+      "file": "fs-qnx6.so",
+      "dir": "ifs",
+      "soString": "fs-qnx6.so"
+    },
+    {
+      "file": "fs-qnx6.so",
+      "dir": "ifs",
+      "soString": "fs-qnx6.so.sym"
+    },
+    {
+      "file": "fs-qnx6.so",
+      "dir": "ifs",
+      "soString": "libqcrypto.so.1.0"
+    },
+    {
+      "file": "fs-qtd.so",
+      "dir": "ifs",
+      "soString": "#NAME=fs-qtd.so"
+    },
+    {
+      "file": "fs-qtd.so",
+      "dir": "ifs",
+      "soString": "Refer also to the mount/file-system options of \"io-blk.so\"."
+    },
+    {
+      "file": "fs-qtd.so",
+      "dir": "ifs",
+      "soString": "fs-qtd.so"
+    },
+    {
+      "file": "fs-qtd.so",
+      "dir": "ifs",
+      "soString": "fs-qtd.so.sym"
+    },
+    {
+      "file": "fsevmgr",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "getconf",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "grp.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=grp.cpython-313.so"
+    },
+    {
+      "file": "grp.cpython-313.so",
+      "dir": "ifs",
+      "soString": "grp.cpython-313.so.sym"
+    },
+    {
+      "file": "io-blk.so",
+      "dir": "ifs",
+      "soString": "NAME=io-blk.so"
+    },
+    {
+      "file": "io-blk.so",
+      "dir": "ifs",
+      "soString": "charset.so"
+    },
+    {
+      "file": "io-blk.so",
+      "dir": "ifs",
+      "soString": "io-blk.so"
+    },
+    {
+      "file": "io-blk.so",
+      "dir": "ifs",
+      "soString": "io-blk.so.sym"
+    },
+    {
+      "file": "iperf3",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "ksh",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "ksh",
+      "dir": "ifs",
+      "soString": "Unable to load libsecpol.so.1 (%s)"
+    },
+    {
+      "file": "ksh",
+      "dir": "ifs",
+      "soString": "libsecpol.so.1"
+    },
+    {
+      "file": "ksh",
+      "dir": "ifs",
+      "soString": "libsecpol.so.1 missing symbol secpol_open"
+    },
+    {
+      "file": "ksh",
+      "dir": "ifs",
+      "soString": "libsecpol.so.1 missing symbol secpol_posix_spawnattr_settypeid"
+    },
+    {
+      "file": "ldqnx-64.so.2",
+      "dir": "ifs",
+      "soString": "'NAME=ldqnx-64.so.2"
+    },
+    {
+      "file": "ldqnx-64.so.2",
+      "dir": "ifs",
+      "soString": "ldqnx-64.so.2"
+    },
+    {
+      "file": "ldqnx-64.so.2",
+      "dir": "ifs",
+      "soString": "ldqnx-64.so.2.sym"
+    },
+    {
+      "file": "ldqnx-64.so.2",
+      "dir": "ifs",
+      "soString": "libc.so."
+    },
+    {
+      "file": "libEGL.so.1",
+      "dir": "ifs",
+      "soString": "LNAME=libEGL.so.1"
+    },
+    {
+      "file": "libEGL.so.1",
+      "dir": "ifs",
+      "soString": "implib-gen: libwayland-client.so: callback 'load_libwayland_client' failed to load library"
+    },
+    {
+      "file": "libEGL.so.1",
+      "dir": "ifs",
+      "soString": "implib-gen: libwayland-client.so: failed to resolve symbol '%s'"
+    },
+    {
+      "file": "libEGL.so.1",
+      "dir": "ifs",
+      "soString": "implib-gen: libwayland-server.so: callback 'load_libwayland_server' failed to load library"
+    },
+    {
+      "file": "libEGL.so.1",
+      "dir": "ifs",
+      "soString": "implib-gen: libwayland-server.so: failed to resolve symbol '%s'"
+    },
+    {
+      "file": "libEGL.so.1",
+      "dir": "ifs",
+      "soString": "libEGL.so.1"
+    },
+    {
+      "file": "libEGL.so.1",
+      "dir": "ifs",
+      "soString": "libEGL.so.1.sym"
+    },
+    {
+      "file": "libEGL.so.1",
+      "dir": "ifs",
+      "soString": "libwayland-client.so"
+    },
+    {
+      "file": "libEGL.so.1",
+      "dir": "ifs",
+      "soString": "libwayland-server.so"
+    },
+    {
+      "file": "libGLESv2.so.1",
+      "dir": "ifs",
+      "soString": "NAME=libGLESv2.so.1"
+    },
+    {
+      "file": "libGLESv2.so.1",
+      "dir": "ifs",
+      "soString": "libGLESv2.so.1"
+    },
+    {
+      "file": "libGLESv2.so.1",
+      "dir": "ifs",
+      "soString": "libGLESv2.so.1.sym"
+    },
+    {
+      "file": "libWFD.so.1",
+      "dir": "ifs",
+      "soString": "NAME=libWFD.so.1"
+    },
+    {
+      "file": "libWFD.so.1",
+      "dir": "ifs",
+      "soString": "libWFD.so.1"
+    },
+    {
+      "file": "libWFD.so.1",
+      "dir": "ifs",
+      "soString": "libWFD.so.1.sym"
+    },
+    {
+      "file": "libbz2.so.1",
+      "dir": "ifs",
+      "soString": "NAME=libbz2.so.1"
+    },
+    {
+      "file": "libbz2.so.1",
+      "dir": "ifs",
+      "soString": "libbz2.so.1"
+    },
+    {
+      "file": "libbz2.so.1",
+      "dir": "ifs",
+      "soString": "libbz2.so.1.sym"
+    },
+    {
+      "file": "libc.so.6",
+      "dir": "ifs",
+      "soString": "NAME=libc.so.6"
+    },
+    {
+      "file": "libc.so.6",
+      "dir": "ifs",
+      "soString": "dlopen in libc.so is not implemented"
+    },
+    {
+      "file": "libc.so.6",
+      "dir": "ifs",
+      "soString": "libc.so.6"
+    },
+    {
+      "file": "libc.so.6",
+      "dir": "ifs",
+      "soString": "libc.so.6.sym"
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "ifs",
+      "soString": "(libcam.so)"
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "ifs",
+      "soString": "NAME=libcam.so.2"
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "ifs",
+      "soString": "blk options:       Refer to io-blk.so."
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "ifs",
+      "soString": "cam-%s.so"
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "ifs",
+      "soString": "io-blk.so"
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "ifs",
+      "soString": "libcam.so.2"
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "ifs",
+      "soString": "libcam.so.2.sym"
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "ifs",
+      "soString": "pdrvr options:     Refer to cam peripheral drivers ie cam-disk.so, cam-cdrom.so"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "DESCRIPTION=libcares.so"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "^.NAME=libcares.so.8"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "__inet_ntop@libsocket.so.4"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "bind@libsocket.so.4"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "connect@libsocket.so.4"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "getservbyname@libsocket.so.4"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "getservbyport_r@libsocket.so.4"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "getsockname@libsocket.so.4"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "if_indextoname@libsocket.so.4"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "libcares.so.8"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "libcares.so.8.sym"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "recv@libsocket.so.4"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "recvfrom@libsocket.so.4"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "send@libsocket.so.4"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "setsockopt@libsocket.so.4"
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "soString": "socket@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "NAME=libcrypto.so.3"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "accept@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "bind@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "compiler: x86_64-pc-nto-qnx8.0.0-gcc -D__unix__ -DL_ENDIAN -Wa,--noexecstack -O2 -D_FORTIFY_SOURCE=2 -Wall -fplugin=/builds/workspace/QNXOS_800/stage_x86_64/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/plugin/cmdline_save.so -fplugin=srcversion -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/stage_x86_64/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/build_x86_64 -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/stage_x86_64/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/stage_x86_64/host/linux/x86_64 -fplugin-arg-srcversion-buildid=QNXOS_800-135 -g -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG  -I/builds/workspace/QNXOS_800/stage_x86_64/target/qnx/usr/include -I/builds/workspace/QNXOS_800/stage_x86_64/target/qnx/usr/include"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "connect@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "freeaddrinfo@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "gai_strerror@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "getaddrinfo@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "gethostbyname@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "getnameinfo@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "getsockname@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "getsockopt@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "lib%s.so"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "libcrypto.so.3"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "libcrypto.so.3.sym"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "listen@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "recvfrom@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "sendto@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "setsockopt@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "shutdown@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "soString": "socket@libsocket.so.4"
+    },
+    {
+      "file": "libcurl.so.12",
+      "dir": "ifs",
+      "soString": "2NAME=libcurl.so.12"
+    },
+    {
+      "file": "libcurl.so.12",
+      "dir": "ifs",
+      "soString": "DESCRIPTION=libcurl.so"
+    },
+    {
+      "file": "libcurl.so.12",
+      "dir": "ifs",
+      "soString": "libcurl.so.12"
+    },
+    {
+      "file": "libcurl.so.12",
+      "dir": "ifs",
+      "soString": "libcurl.so.12.sym"
+    },
+    {
+      "file": "libexpat.so.2",
+      "dir": "ifs",
+      "soString": "#NAME=libexpat.so.2"
+    },
+    {
+      "file": "libexpat.so.2",
+      "dir": "ifs",
+      "soString": "libexpat.so.2"
+    },
+    {
+      "file": "libexpat.so.2",
+      "dir": "ifs",
+      "soString": "libexpat.so.2.sym"
+    },
+    {
+      "file": "libfsnotify.so.1",
+      "dir": "ifs",
+      "soString": "libfsnotify.so.1"
+    },
+    {
+      "file": "libfsnotify.so.1",
+      "dir": "ifs",
+      "soString": "libfsnotify.so.1.sym"
+    },
+    {
+      "file": "libfsnotify.so.1",
+      "dir": "ifs",
+      "soString": "qXNAME=libfsnotify.so.1"
+    },
+    {
+      "file": "libgcc_s.so.1",
+      "dir": "ifs",
+      "soString": "NAME=libgcc_s.so.1"
+    },
+    {
+      "file": "libgcc_s.so.1",
+      "dir": "ifs",
+      "soString": "libgcc_s.so.1"
+    },
+    {
+      "file": "libintl.so.1",
+      "dir": "ifs",
+      "soString": "NAME=libintl.so.1"
+    },
+    {
+      "file": "libintl.so.1",
+      "dir": "ifs",
+      "soString": "libintl.so.1"
+    },
+    {
+      "file": "libintl.so.1",
+      "dir": "ifs",
+      "soString": "libintl.so.1.sym"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "DESCRIPTION=libiperf.so"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "NAME=libiperf.so.0"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "__inet_ntop@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "accept@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "bind@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "connect@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "freeaddrinfo@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "gai_strerror@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "getaddrinfo@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "getpeername@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "getsockname@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "getsockopt@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "in6addr_any@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "libiperf.so.0"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "libiperf.so.0.sym"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "listen@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "recv@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "recvfrom@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "sctp_bindx@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "setsockopt@libsocket.so.4"
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "soString": "socket@libsocket.so.4"
+    },
+    {
+      "file": "libjail.so.1",
+      "dir": "ifs",
+      "soString": "&NAME=libjail.so.1"
+    },
+    {
+      "file": "libjail.so.1",
+      "dir": "ifs",
+      "soString": "libjail.so.1.sym"
+    },
+    {
+      "file": "libjson.so.1",
+      "dir": "ifs",
+      "soString": "libjson.so.1"
+    },
+    {
+      "file": "libjson.so.1",
+      "dir": "ifs",
+      "soString": "libjson.so.1.sym"
+    },
+    {
+      "file": "libjson.so.1",
+      "dir": "ifs",
+      "soString": "uNAME=libjson.so.1"
+    },
+    {
+      "file": "liblzma.so.5",
+      "dir": "ifs",
+      "soString": "liblzma.so.5"
+    },
+    {
+      "file": "liblzma.so.5",
+      "dir": "ifs",
+      "soString": "liblzma.so.5.sym"
+    },
+    {
+      "file": "libm.so.3",
+      "dir": "ifs",
+      "soString": "NAME=libm.so.3"
+    },
+    {
+      "file": "libm.so.3",
+      "dir": "ifs",
+      "soString": "libm.so.3"
+    },
+    {
+      "file": "libm.so.3",
+      "dir": "ifs",
+      "soString": "libm.so.3.sym"
+    },
+    {
+      "file": "libncursesw.so.6.4",
+      "dir": "ifs",
+      "soString": "JNAME=libncursesw.so.6.4"
+    },
+    {
+      "file": "libncursesw.so.6.4",
+      "dir": "ifs",
+      "soString": "libncursesw.so.1"
+    },
+    {
+      "file": "libncursesw.so.6.4",
+      "dir": "ifs",
+      "soString": "libncursesw.so.6.4.sym"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "        This version supports the new library libpci_hw_common.so and facilitates"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "      environment. Similarly, libpci.so built for release 7.1 (and later) will"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "      libpci.so cannot be used"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "      libpci.so to be available on the target. See \"Using multiple compatible"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "      of libpci.so built for releases prior to 7.1 will not be usable in a 7.1"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "      the version of libc.so was updated to 5 and is binary incompatible with"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "%s/%s-0x%.*x-%.4x%.4x.so"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "%s/%s-0x%.*x.so"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "B%u:D%u:F%u - Check for %s/%s-0x%.*x-%.4x%.4x.so ... %s"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "B%u:D%u:F%u - Found %s/%s-0x%.*x-%.4x%.4x.so"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "B%u:D%u:F%u - Found %s/%s-0x%.*x.so"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "For example, if the 'pci-server' binary required libpci.so.2.1 but you have"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "Therefore all software with libpci.so linkage which is loaded into a given"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "_NAME=libpci.so.3.0"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "both libpci.so.2.0 and libpci.so.2.1 can be found in the library path of all"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "existing drivers linked against libpci.so.2.0, you are not required to relink"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "libpci.so version and another linked to a different libpci.so version, although"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "libpci.so.%hhu.%hu"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "libpci.so.3.0"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "libpci.so.3.0.sym"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "process context must all be linked against the same libpci.so version"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "they are compatible, both libpci.so versions will be loaded if the interfaces"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "soString": "those drivers against libpci.so.2.1. All you need to do is to make sure that"
+    },
+    {
+      "file": "libpci_hw_common.so.3.0",
+      "dir": "ifs",
+      "soString": "NAME=libpci_hw_common.so.3.0"
+    },
+    {
+      "file": "libpci_hw_common.so.3.0",
+      "dir": "ifs",
+      "soString": "libpci_hw_common.so.3.0"
+    },
+    {
+      "file": "libpci_hw_common.so.3.0",
+      "dir": "ifs",
+      "soString": "libpci_hw_common.so.3.0.sym"
+    },
+    {
+      "file": "libpython3.13.so.1.0",
+      "dir": "ifs",
+      "soString": "*source_hash* is the importlib.util.source_hash() of the source file."
+    },
+    {
+      "file": "libpython3.13.so.1.0",
+      "dir": "ifs",
+      "soString": ".abi3.so"
+    },
+    {
+      "file": "libpython3.13.so.1.0",
+      "dir": "ifs",
+      "soString": ".cpython-313.so"
+    },
+    {
+      "file": "libpython3.13.so.1.0",
+      "dir": "ifs",
+      "soString": "NAME=libpython3.13.so.1.0"
+    },
+    {
+      "file": "libpython3.13.so.1.0",
+      "dir": "ifs",
+      "soString": "SourceLoader.source_to_code="
+    },
+    {
+      "file": "libpython3.13.so.1.0",
+      "dir": "ifs",
+      "soString": "libpython3.13.so.1.0"
+    },
+    {
+      "file": "libpython3.13.so.1.0",
+      "dir": "ifs",
+      "soString": "libpython3.13.so.1.0.sym"
+    },
+    {
+      "file": "libqcrypto.so.1.0",
+      "dir": "ifs",
+      "soString": "NAME=libqcrypto.so.1.0"
+    },
+    {
+      "file": "libqcrypto.so.1.0",
+      "dir": "ifs",
+      "soString": "libqcrypto.so.1.0"
+    },
+    {
+      "file": "libqcrypto.so.1.0",
+      "dir": "ifs",
+      "soString": "libqcrypto.so.1.0.sym"
+    },
+    {
+      "file": "libqcrypto.so.1.0",
+      "dir": "ifs",
+      "soString": "qcrypto-%s.so"
+    },
+    {
+      "file": "libqh.so.1",
+      "dir": "ifs",
+      "soString": "B+NAME=libqh.so.1"
+    },
+    {
+      "file": "libqh.so.1",
+      "dir": "ifs",
+      "soString": "libqh.so.1"
+    },
+    {
+      "file": "libqh.so.1",
+      "dir": "ifs",
+      "soString": "libqh.so.1.sym"
+    },
+    {
+      "file": "libregex.so.1",
+      "dir": "ifs",
+      "soString": "NNAME=libregex.so.1"
+    },
+    {
+      "file": "libregex.so.1",
+      "dir": "ifs",
+      "soString": "libregex.so.1"
+    },
+    {
+      "file": "libregex.so.1",
+      "dir": "ifs",
+      "soString": "libregex.so.1.sym"
+    },
+    {
+      "file": "libscreen.so.1",
+      "dir": "ifs",
+      "soString": "NAME=libscreen.so.1"
+    },
+    {
+      "file": "libscreen.so.1",
+      "dir": "ifs",
+      "soString": "libscreen.so.1"
+    },
+    {
+      "file": "libscreen.so.1",
+      "dir": "ifs",
+      "soString": "libscreen.so.1.sym"
+    },
+    {
+      "file": "libsecpol.so.1",
+      "dir": "ifs",
+      "soString": "NAME=libsecpol.so.1"
+    },
+    {
+      "file": "libsecpol.so.1",
+      "dir": "ifs",
+      "soString": "libsecpol.so.1"
+    },
+    {
+      "file": "libsecpol.so.1",
+      "dir": "ifs",
+      "soString": "libsecpol.so.1.sym"
+    },
+    {
+      "file": "libslog2.so.1",
+      "dir": "ifs",
+      "soString": "NAME=libslog2.so.1"
+    },
+    {
+      "file": "libslog2.so.1",
+      "dir": "ifs",
+      "soString": "libslog2.so.1"
+    },
+    {
+      "file": "libslog2.so.1",
+      "dir": "ifs",
+      "soString": "libslog2.so.1.sym"
+    },
+    {
+      "file": "libslog2parse.so.1",
+      "dir": "ifs",
+      "soString": "NAME=libslog2parse.so.1"
+    },
+    {
+      "file": "libslog2parse.so.1",
+      "dir": "ifs",
+      "soString": "libslog2parse.so.1"
+    },
+    {
+      "file": "libslog2parse.so.1",
+      "dir": "ifs",
+      "soString": "libslog2parse.so.1.sym"
+    },
+    {
+      "file": "libslog2shim.so.1",
+      "dir": "ifs",
+      "soString": "1NAME=libslog2shim.so.1"
+    },
+    {
+      "file": "libslog2shim.so.1",
+      "dir": "ifs",
+      "soString": "libslog2.so.1"
+    },
+    {
+      "file": "libslog2shim.so.1",
+      "dir": "ifs",
+      "soString": "libslog2shim.so.1"
+    },
+    {
+      "file": "libslog2shim.so.1",
+      "dir": "ifs",
+      "soString": "libslog2shim.so.1.sym"
+    },
+    {
+      "file": "libsocket.so.4",
+      "dir": "ifs",
+      "soString": "NAME=libsocket.so.4"
+    },
+    {
+      "file": "libsocket.so.4",
+      "dir": "ifs",
+      "soString": "libsocket.so.4"
+    },
+    {
+      "file": "libsocket.so.4",
+      "dir": "ifs",
+      "soString": "libsocket.so.4.sym"
+    },
+    {
+      "file": "libsocket.so.4",
+      "dir": "ifs",
+      "soString": "nss_%s.so.%d"
+    },
+    {
+      "file": "libssl.so.3",
+      "dir": "ifs",
+      "soString": "NAME=libssl.so.3"
+    },
+    {
+      "file": "libssl.so.3",
+      "dir": "ifs",
+      "soString": "libssl.so.3"
+    },
+    {
+      "file": "libssl.so.3",
+      "dir": "ifs",
+      "soString": "libssl.so.3.sym"
+    },
+    {
+      "file": "libswblit.so.1",
+      "dir": "ifs",
+      "soString": "<libyuv.so"
+    },
+    {
+      "file": "libswblit.so.1",
+      "dir": "ifs",
+      "soString": "DNAME=libswblit.so.1"
+    },
+    {
+      "file": "libswblit.so.1",
+      "dir": "ifs",
+      "soString": "libswblit.so"
+    },
+    {
+      "file": "libswblit.so.1",
+      "dir": "ifs",
+      "soString": "libswblit.so.1.sym"
+    },
+    {
+      "file": "libswblit.so.1",
+      "dir": "ifs",
+      "soString": "screen-sw error: Failed to load libyuv.so"
+    },
+    {
+      "file": "libtss2-esys.so.1",
+      "dir": "ifs",
+      "soString": "NAME=libtss2-esys.so.1"
+    },
+    {
+      "file": "libtss2-esys.so.1",
+      "dir": "ifs",
+      "soString": "libtss2-esys.so.1"
+    },
+    {
+      "file": "libtss2-esys.so.1",
+      "dir": "ifs",
+      "soString": "libtss2-esys.so.1.sym"
+    },
+    {
+      "file": "libtss2-mu.so.1",
+      "dir": "ifs",
+      "soString": " NAME=libtss2-mu.so.1"
+    },
+    {
+      "file": "libtss2-mu.so.1",
+      "dir": "ifs",
+      "soString": "libtss2-mu.so.1"
+    },
+    {
+      "file": "libtss2-mu.so.1",
+      "dir": "ifs",
+      "soString": "libtss2-mu.so.1.sym"
+    },
+    {
+      "file": "libtss2-sys.so.1",
+      "dir": "ifs",
+      "soString": "NAME=libtss2-sys.so.1"
+    },
+    {
+      "file": "libtss2-sys.so.1",
+      "dir": "ifs",
+      "soString": "libtss2-sys.so.1"
+    },
+    {
+      "file": "libtss2-sys.so.1",
+      "dir": "ifs",
+      "soString": "libtss2-sys.so.1.sym"
+    },
+    {
+      "file": "libvulkan.so.1",
+      "dir": "ifs",
+      "soString": "libvulkan.so.1"
+    },
+    {
+      "file": "libvulkan.so.1",
+      "dir": "ifs",
+      "soString": "libvulkan.so.1.sym"
+    },
+    {
+      "file": "libvulkan.so.1",
+      "dir": "ifs",
+      "soString": "o0dNAME=libvulkan.so.1"
+    },
+    {
+      "file": "libxml2.so.2.10.3",
+      "dir": "ifs",
+      "soString": "NAME=libxml2.so.2.10.3"
+    },
+    {
+      "file": "libxml2.so.2.10.3",
+      "dir": "ifs",
+      "soString": "connect@libsocket.so.4"
+    },
+    {
+      "file": "libxml2.so.2.10.3",
+      "dir": "ifs",
+      "soString": "freeaddrinfo@libsocket.so.4"
+    },
+    {
+      "file": "libxml2.so.2.10.3",
+      "dir": "ifs",
+      "soString": "getaddrinfo@libsocket.so.4"
+    },
+    {
+      "file": "libxml2.so.2.10.3",
+      "dir": "ifs",
+      "soString": "gethostbyname@libsocket.so.4"
+    },
+    {
+      "file": "libxml2.so.2.10.3",
+      "dir": "ifs",
+      "soString": "getsockopt@libsocket.so.4"
+    },
+    {
+      "file": "libxml2.so.2.10.3",
+      "dir": "ifs",
+      "soString": "libxml2.so.2"
+    },
+    {
+      "file": "libxml2.so.2.10.3",
+      "dir": "ifs",
+      "soString": "libxml2.so.2.10.3.sym"
+    },
+    {
+      "file": "libxml2.so.2.10.3",
+      "dir": "ifs",
+      "soString": "recv@libsocket.so.4"
+    },
+    {
+      "file": "libxml2.so.2.10.3",
+      "dir": "ifs",
+      "soString": "send@libsocket.so.4"
+    },
+    {
+      "file": "libxml2.so.2.10.3",
+      "dir": "ifs",
+      "soString": "socket@libsocket.so.4"
+    },
+    {
+      "file": "libz.so.2",
+      "dir": "ifs",
+      "soString": "NAME=libz.so.2"
+    },
+    {
+      "file": "libz.so.2",
+      "dir": "ifs",
+      "soString": "libz.so.2"
+    },
+    {
+      "file": "libz.so.2",
+      "dir": "ifs",
+      "soString": "libz.so.2.sym"
+    },
+    {
+      "file": "libzstd.so.1",
+      "dir": "ifs",
+      "soString": "libzstd.so.1"
+    },
+    {
+      "file": "libzstd.so.1",
+      "dir": "ifs",
+      "soString": "libzstd.so.1.sym"
+    },
+    {
+      "file": "libzstd.so.1",
+      "dir": "ifs",
+      "soString": "nNAME=libzstd.so.1"
+    },
+    {
+      "file": "math.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=math.cpython-313.so"
+    },
+    {
+      "file": "math.cpython-313.so",
+      "dir": "ifs",
+      "soString": "math.cpython-313.so.sym"
+    },
+    {
+      "file": "mmap.cpython-313.so",
+      "dir": "ifs",
+      "soString": "eNAME=mmap.cpython-313.so"
+    },
+    {
+      "file": "mmap.cpython-313.so",
+      "dir": "ifs",
+      "soString": "mmap.cpython-313.so.sym"
+    },
+    {
+      "file": "mount",
+      "dir": "ifs",
+      "soString": "    % mount -T io-pkt /lib/dll/lsm-qnet.so"
+    },
+    {
+      "file": "mount",
+      "dir": "ifs",
+      "soString": "    Mount a Power-Safe (fs-qnx6.so) filesystem partition"
+    },
+    {
+      "file": "mount",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "on",
+      "dir": "ifs",
+      "soString": "%s: Unable to load libjail.so.1 (%s)"
+    },
+    {
+      "file": "on",
+      "dir": "ifs",
+      "soString": "%s: Unable to load libsecpol.so.1 (%s)"
+    },
+    {
+      "file": "on",
+      "dir": "ifs",
+      "soString": "%s: Unable to load libsocket.so.4 (%s)"
+    },
+    {
+      "file": "on",
+      "dir": "ifs",
+      "soString": "%s: libjail.so.1 missing symbols"
+    },
+    {
+      "file": "on",
+      "dir": "ifs",
+      "soString": "%s: libsecpol.so.1 missing symbols"
+    },
+    {
+      "file": "on",
+      "dir": "ifs",
+      "soString": "%s: libsocket.so.4 missing symbols"
+    },
+    {
+      "file": "on",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "on",
+      "dir": "ifs",
+      "soString": "libsecpol.so.1"
+    },
+    {
+      "file": "on",
+      "dir": "ifs",
+      "soString": "libsocket.so.4"
+    },
+    {
+      "file": "openssl",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "openssl",
+      "dir": "ifs",
+      "soString": "Commands are like \"SO_PATH:/lib/libdriver.so\""
+    },
+    {
+      "file": "openssl",
+      "dir": "ifs",
+      "soString": "setsockopt@libsocket.so.4"
+    },
+    {
+      "file": "openssl",
+      "dir": "ifs",
+      "soString": "shutdown@libsocket.so.4"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "            module (pci_server-event_handler.so) on a 64 bit system requires"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "         ln -s pci_server-buscfg-generic.so pci_server-buscfg-generic.so.1.2"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "        ARI capability module (pcie_xcap-0x000e.so)"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "        PCI_SERVER_BUSCFG_MODULE=/lib/dll/pci/pci_server-buscfg-generic.so.1.2"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "      (either the default /lib/dll/pci/pci_server-buscfg-generic.so or the one"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "      See also the 'use' information in libpci.so"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "      libpci.so and pci_server-error_event_handler.so"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "      module pci_hw-Intel_x86-hdc.so on server class systems. It will attempt"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "      neither required nor done (for example the pci_bkwd_compat.so module"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "      pci_server-buscfg-hotplug.so.1.1)"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "      pci_server-enable_features.so v2.1 or later"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "      pci_server-error_event_handler.so, adds support for error event handling"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "      pci_server-event_handler.so v2.1 or later"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "      server requires pci_server-event_handler.so.1.1 or higher"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "      server requires pci_server-event_handler.so.1.2 or higher"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "      versions 1.1 or higher (ie. pci_server-buscfg-generic.so.1.1 or"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "/lib/dll/pci/pci_server-buscfg-generic.so"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "1.1 - update to libpci.so.1.1"
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "soString": "1.2 - update to libpci.so.1.2 and added support for pci_device_reset()"
+    },
+    {
+      "file": "pci_bkwd_compat.so",
+      "dir": "ifs",
+      "soString": "NAME=pci_bkwd_compat.so.3.0"
+    },
+    {
+      "file": "pci_bkwd_compat.so",
+      "dir": "ifs",
+      "soString": "pci_bkwd_compat.so.3.0"
+    },
+    {
+      "file": "pci_bkwd_compat.so",
+      "dir": "ifs",
+      "soString": "pci_bkwd_compat.so.3.0.sym"
+    },
+    {
+      "file": "pci_cap-0x01.so",
+      "dir": "ifs",
+      "soString": "mNAME=pci_cap-0x01.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x01.so",
+      "dir": "ifs",
+      "soString": "pci_cap-0x01.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x01.so",
+      "dir": "ifs",
+      "soString": "pci_cap-0x01.so.3.0.sym"
+    },
+    {
+      "file": "pci_cap-0x05.so",
+      "dir": "ifs",
+      "soString": "NAME=pci_cap-0x05.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x05.so",
+      "dir": "ifs",
+      "soString": "pci_cap-0x05.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x05.so",
+      "dir": "ifs",
+      "soString": "pci_cap-0x05.so.3.0.sym"
+    },
+    {
+      "file": "pci_cap-0x10.so",
+      "dir": "ifs",
+      "soString": "NAME=pci_cap-0x10.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x10.so",
+      "dir": "ifs",
+      "soString": "pci_cap-0x10.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x10.so",
+      "dir": "ifs",
+      "soString": "pci_cap-0x10.so.3.0.sym"
+    },
+    {
+      "file": "pci_cap-0x11.so",
+      "dir": "ifs",
+      "soString": "      libpci.so.3.1 or greater"
+    },
+    {
+      "file": "pci_cap-0x11.so",
+      "dir": "ifs",
+      "soString": "NAME=pci_cap-0x11.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x11.so",
+      "dir": "ifs",
+      "soString": "pci_cap-0x11.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x11.so",
+      "dir": "ifs",
+      "soString": "pci_cap-0x11.so.3.0.sym"
+    },
+    {
+      "file": "pci_debug2.so",
+      "dir": "ifs",
+      "soString": "NAME=pci_debug2.so.3.0"
+    },
+    {
+      "file": "pci_debug2.so",
+      "dir": "ifs",
+      "soString": "instead of pci_debug.so"
+    },
+    {
+      "file": "pci_debug2.so",
+      "dir": "ifs",
+      "soString": "pci_debug2.so.3.0"
+    },
+    {
+      "file": "pci_debug2.so",
+      "dir": "ifs",
+      "soString": "pci_debug2.so.3.0.sym"
+    },
+    {
+      "file": "pci_hw-Intel_x86.so",
+      "dir": "ifs",
+      "soString": "      Note that Apollo Lake must still used pci_hw-Intel_x86_APL.so"
+    },
+    {
+      "file": "pci_hw-Intel_x86.so",
+      "dir": "ifs",
+      "soString": "      count variant HW module (pci_hw-Intel_x86-hdc.so) for XEON server class"
+    },
+    {
+      "file": "pci_hw-Intel_x86.so",
+      "dir": "ifs",
+      "soString": "      which uses libpci.so.1.2 or later"
+    },
+    {
+      "file": "pci_hw-Intel_x86.so",
+      "dir": "ifs",
+      "soString": "NAME=pci_hw-Intel_x86.so.3.1"
+    },
+    {
+      "file": "pci_hw-Intel_x86.so",
+      "dir": "ifs",
+      "soString": "pci_hw-Intel_x86.so.3.1"
+    },
+    {
+      "file": "pci_hw-Intel_x86.so",
+      "dir": "ifs",
+      "soString": "pci_hw-Intel_x86.so.3.1.sym"
+    },
+    {
+      "file": "pci_slog2.so",
+      "dir": "ifs",
+      "soString": "NAME=pci_slog2.so.3.0"
+    },
+    {
+      "file": "pci_slog2.so",
+      "dir": "ifs",
+      "soString": "instead of pci_slog.so"
+    },
+    {
+      "file": "pci_slog2.so",
+      "dir": "ifs",
+      "soString": "pci_slog2.so.3.0"
+    },
+    {
+      "file": "pci_slog2.so",
+      "dir": "ifs",
+      "soString": "pci_slog2.so.3.0.sym"
+    },
+    {
+      "file": "pci_strings.so",
+      "dir": "ifs",
+      "soString": "1NAME=pci_strings.so.3.0"
+    },
+    {
+      "file": "pci_strings.so",
+      "dir": "ifs",
+      "soString": "pci_strings.so module however it can also be dlopen()'d and the APIs defined"
+    },
+    {
+      "file": "pci_strings.so",
+      "dir": "ifs",
+      "soString": "pci_strings.so.3.0"
+    },
+    {
+      "file": "pci_strings.so",
+      "dir": "ifs",
+      "soString": "pci_strings.so.3.0.sym"
+    },
+    {
+      "file": "pidin",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "pidin",
+      "dir": "ifs",
+      "soString": "libbacktrace.so.1"
+    },
+    {
+      "file": "pidin",
+      "dir": "ifs",
+      "soString": "libsecpol.so.1"
+    },
+    {
+      "file": "pyexpat.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=pyexpat.cpython-313.so"
+    },
+    {
+      "file": "pyexpat.cpython-313.so",
+      "dir": "ifs",
+      "soString": "pyexpat.cpython-313.so.sym"
+    },
+    {
+      "file": "python3.13",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "qcrypto-openssl-3.so",
+      "dir": "ifs",
+      "soString": "NAME=qcrypto-openssl-3.so"
+    },
+    {
+      "file": "qcrypto-openssl-3.so",
+      "dir": "ifs",
+      "soString": "qcrypto-openssl-3.so"
+    },
+    {
+      "file": "qcrypto-openssl-3.so",
+      "dir": "ifs",
+      "soString": "qcrypto-openssl-3.so.sym"
+    },
+    {
+      "file": "readline.cpython-313.so",
+      "dir": "ifs",
+      "soString": "MNAME=readline.cpython-313.so"
+    },
+    {
+      "file": "readline.cpython-313.so",
+      "dir": "ifs",
+      "soString": "readline.cpython-313.so.sym"
+    },
+    {
+      "file": "resource.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=resource.cpython-313.so"
+    },
+    {
+      "file": "resource.cpython-313.so",
+      "dir": "ifs",
+      "soString": "resource.cpython-313.so.sym"
+    },
+    {
+      "file": "rtc",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "rtc",
+      "dir": "ifs",
+      "soString": "rtc-%s.so"
+    },
+    {
+      "file": "select.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=select.cpython-313.so"
+    },
+    {
+      "file": "select.cpython-313.so",
+      "dir": "ifs",
+      "soString": "select.cpython-313.so.sym"
+    },
+    {
+      "file": "setfacl",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "slog2info",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "slogger2",
+      "dir": "ifs",
+      "soString": "%s: cannot open libpps.so...errno=%s"
+    },
+    {
+      "file": "slogger2",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "slogger2",
+      "dir": "ifs",
+      "soString": "libpps.so"
+    },
+    {
+      "file": "syslog.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=syslog.cpython-313.so"
+    },
+    {
+      "file": "syslog.cpython-313.so",
+      "dir": "ifs",
+      "soString": "syslog.cpython-313.so.sym"
+    },
+    {
+      "file": "termios.cpython-313.so",
+      "dir": "ifs",
+      "soString": "t_NAME=termios.cpython-313.so"
+    },
+    {
+      "file": "termios.cpython-313.so",
+      "dir": "ifs",
+      "soString": "termios.cpython-313.so.sym"
+    },
+    {
+      "file": "toybox",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "umount",
+      "dir": "ifs",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "unicodedata.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=unicodedata.cpython-313.so"
+    },
+    {
+      "file": "unicodedata.cpython-313.so",
+      "dir": "ifs",
+      "soString": "unicodedata.cpython-313.so.sym"
+    },
+    {
+      "file": "xxlimited.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=xxlimited.cpython-313.so"
+    },
+    {
+      "file": "xxlimited.cpython-313.so",
+      "dir": "ifs",
+      "soString": "xxlimited.cpython-313.so.sym"
+    },
+    {
+      "file": "xxlimited_35.cpython-313.so",
+      "dir": "ifs",
+      "soString": "PNAME=xxlimited_35.cpython-313.so"
+    },
+    {
+      "file": "xxlimited_35.cpython-313.so",
+      "dir": "ifs",
+      "soString": "xxlimited_35.cpython-313.so.sym"
+    },
+    {
+      "file": "xxsubtype.cpython-313.so",
+      "dir": "ifs",
+      "soString": "NAME=xxsubtype.cpython-313.so"
+    },
+    {
+      "file": "xxsubtype.cpython-313.so",
+      "dir": "ifs",
+      "soString": "xxsubtype.cpython-313.so.sym"
+    },
+    {
+      "file": "zlib.cpython-313.so",
+      "dir": "ifs",
+      "soString": "dNAME=zlib.cpython-313.so"
+    },
+    {
+      "file": "zlib.cpython-313.so",
+      "dir": "ifs",
+      "soString": "zlib.cpython-313.so.sym"
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "disk",
+      "soString": "%s: dlopen io-blk.so errno %s"
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "disk",
+      "soString": "%s: dlsym io-blk.so errno %s"
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "disk",
+      "soString": "(cam-disk.so)"
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "disk",
+      "soString": "NAME=cam-disk.so"
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "disk",
+      "soString": "cam-disk.so"
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "disk",
+      "soString": "cam-disk.so.sym"
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "disk",
+      "soString": "io-blk.so"
+    },
+    {
+      "file": "devb-eide",
+      "dir": "disk",
+      "soString": "/lib/dll/pci/pci_bkwd_compat.so"
+    },
+    {
+      "file": "devb-eide",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "devc-ser8250",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "fs-dos.so",
+      "dir": "disk",
+      "soString": "NAME=fs-dos.so"
+    },
+    {
+      "file": "fs-dos.so",
+      "dir": "disk",
+      "soString": "Refer also to the mount/file-system options of \"io-blk.so\"."
+    },
+    {
+      "file": "fs-dos.so",
+      "dir": "disk",
+      "soString": "fs-dos.so"
+    },
+    {
+      "file": "fs-dos.so",
+      "dir": "disk",
+      "soString": "fs-dos.so.sym"
+    },
+    {
+      "file": "fs-qnx6.so",
+      "dir": "disk",
+      "soString": "NAME=fs-qnx6.so"
+    },
+    {
+      "file": "fs-qnx6.so",
+      "dir": "disk",
+      "soString": "Refer also to the mount/file-system options of \"io-blk.so\"."
+    },
+    {
+      "file": "fs-qnx6.so",
+      "dir": "disk",
+      "soString": "fs-qnx6.so"
+    },
+    {
+      "file": "fs-qnx6.so",
+      "dir": "disk",
+      "soString": "fs-qnx6.so.sym"
+    },
+    {
+      "file": "fs-qnx6.so",
+      "dir": "disk",
+      "soString": "libqcrypto.so.1.0"
+    },
+    {
+      "file": "fs-qtd.so",
+      "dir": "disk",
+      "soString": "#NAME=fs-qtd.so"
+    },
+    {
+      "file": "fs-qtd.so",
+      "dir": "disk",
+      "soString": "Refer also to the mount/file-system options of \"io-blk.so\"."
+    },
+    {
+      "file": "fs-qtd.so",
+      "dir": "disk",
+      "soString": "fs-qtd.so"
+    },
+    {
+      "file": "fs-qtd.so",
+      "dir": "disk",
+      "soString": "fs-qtd.so.sym"
+    },
+    {
+      "file": "fsevmgr",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "getconf",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "io-blk.so",
+      "dir": "disk",
+      "soString": "NAME=io-blk.so"
+    },
+    {
+      "file": "io-blk.so",
+      "dir": "disk",
+      "soString": "charset.so"
+    },
+    {
+      "file": "io-blk.so",
+      "dir": "disk",
+      "soString": "io-blk.so"
+    },
+    {
+      "file": "io-blk.so",
+      "dir": "disk",
+      "soString": "io-blk.so.sym"
+    },
+    {
+      "file": "ksh",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "ksh",
+      "dir": "disk",
+      "soString": "Unable to load libsecpol.so.1 (%s)"
+    },
+    {
+      "file": "ksh",
+      "dir": "disk",
+      "soString": "libsecpol.so.1"
+    },
+    {
+      "file": "ksh",
+      "dir": "disk",
+      "soString": "libsecpol.so.1 missing symbol secpol_open"
+    },
+    {
+      "file": "ksh",
+      "dir": "disk",
+      "soString": "libsecpol.so.1 missing symbol secpol_posix_spawnattr_settypeid"
+    },
+    {
+      "file": "ldqnx-64.so.2",
+      "dir": "disk",
+      "soString": "'NAME=ldqnx-64.so.2"
+    },
+    {
+      "file": "ldqnx-64.so.2",
+      "dir": "disk",
+      "soString": "ldqnx-64.so.2"
+    },
+    {
+      "file": "ldqnx-64.so.2",
+      "dir": "disk",
+      "soString": "ldqnx-64.so.2.sym"
+    },
+    {
+      "file": "ldqnx-64.so.2",
+      "dir": "disk",
+      "soString": "libc.so."
+    },
+    {
+      "file": "libc.so.6",
+      "dir": "disk",
+      "soString": "NAME=libc.so.6"
+    },
+    {
+      "file": "libc.so.6",
+      "dir": "disk",
+      "soString": "dlopen in libc.so is not implemented"
+    },
+    {
+      "file": "libc.so.6",
+      "dir": "disk",
+      "soString": "libc.so.6"
+    },
+    {
+      "file": "libc.so.6",
+      "dir": "disk",
+      "soString": "libc.so.6.sym"
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "disk",
+      "soString": "(libcam.so)"
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "disk",
+      "soString": "NAME=libcam.so.2"
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "disk",
+      "soString": "blk options:       Refer to io-blk.so."
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "disk",
+      "soString": "cam-%s.so"
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "disk",
+      "soString": "io-blk.so"
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "disk",
+      "soString": "libcam.so.2"
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "disk",
+      "soString": "libcam.so.2.sym"
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "disk",
+      "soString": "pdrvr options:     Refer to cam peripheral drivers ie cam-disk.so, cam-cdrom.so"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "NAME=libcrypto.so.3"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "accept@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "bind@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "compiler: x86_64-pc-nto-qnx8.0.0-gcc -D__unix__ -DL_ENDIAN -Wa,--noexecstack -O2 -D_FORTIFY_SOURCE=2 -Wall -fplugin=/builds/workspace/QNXOS_800/stage_x86_64/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/plugin/cmdline_save.so -fplugin=srcversion -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/stage_x86_64/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/build_x86_64 -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/stage_x86_64/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/stage_x86_64/host/linux/x86_64 -fplugin-arg-srcversion-buildid=QNXOS_800-135 -g -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG  -I/builds/workspace/QNXOS_800/stage_x86_64/target/qnx/usr/include -I/builds/workspace/QNXOS_800/stage_x86_64/target/qnx/usr/include"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "connect@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "freeaddrinfo@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "gai_strerror@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "getaddrinfo@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "gethostbyname@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "getnameinfo@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "getsockname@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "getsockopt@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "lib%s.so"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "libcrypto.so.3"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "libcrypto.so.3.sym"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "listen@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "recvfrom@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "sendto@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "setsockopt@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "shutdown@libsocket.so.4"
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "soString": "socket@libsocket.so.4"
+    },
+    {
+      "file": "libfsnotify.so.1",
+      "dir": "disk",
+      "soString": "libfsnotify.so.1"
+    },
+    {
+      "file": "libfsnotify.so.1",
+      "dir": "disk",
+      "soString": "libfsnotify.so.1.sym"
+    },
+    {
+      "file": "libfsnotify.so.1",
+      "dir": "disk",
+      "soString": "qXNAME=libfsnotify.so.1"
+    },
+    {
+      "file": "libgcc_s.so.1",
+      "dir": "disk",
+      "soString": "NAME=libgcc_s.so.1"
+    },
+    {
+      "file": "libgcc_s.so.1",
+      "dir": "disk",
+      "soString": "libgcc_s.so.1"
+    },
+    {
+      "file": "libjail.so.1",
+      "dir": "disk",
+      "soString": "&NAME=libjail.so.1"
+    },
+    {
+      "file": "libjail.so.1",
+      "dir": "disk",
+      "soString": "libjail.so.1.sym"
+    },
+    {
+      "file": "libjson.so.1",
+      "dir": "disk",
+      "soString": "libjson.so.1"
+    },
+    {
+      "file": "libjson.so.1",
+      "dir": "disk",
+      "soString": "libjson.so.1.sym"
+    },
+    {
+      "file": "libjson.so.1",
+      "dir": "disk",
+      "soString": "uNAME=libjson.so.1"
+    },
+    {
+      "file": "libm.so.3",
+      "dir": "disk",
+      "soString": "NAME=libm.so.3"
+    },
+    {
+      "file": "libm.so.3",
+      "dir": "disk",
+      "soString": "libm.so.3"
+    },
+    {
+      "file": "libm.so.3",
+      "dir": "disk",
+      "soString": "libm.so.3.sym"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "        This version supports the new library libpci_hw_common.so and facilitates"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "      environment. Similarly, libpci.so built for release 7.1 (and later) will"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "      libpci.so cannot be used"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "      libpci.so to be available on the target. See \"Using multiple compatible"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "      of libpci.so built for releases prior to 7.1 will not be usable in a 7.1"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "      the version of libc.so was updated to 5 and is binary incompatible with"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "%s/%s-0x%.*x-%.4x%.4x.so"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "%s/%s-0x%.*x.so"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "B%u:D%u:F%u - Check for %s/%s-0x%.*x-%.4x%.4x.so ... %s"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "B%u:D%u:F%u - Found %s/%s-0x%.*x-%.4x%.4x.so"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "B%u:D%u:F%u - Found %s/%s-0x%.*x.so"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "For example, if the 'pci-server' binary required libpci.so.2.1 but you have"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "Therefore all software with libpci.so linkage which is loaded into a given"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "_NAME=libpci.so.3.0"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "both libpci.so.2.0 and libpci.so.2.1 can be found in the library path of all"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "existing drivers linked against libpci.so.2.0, you are not required to relink"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "libpci.so version and another linked to a different libpci.so version, although"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "libpci.so.%hhu.%hu"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "libpci.so.3.0"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "libpci.so.3.0.sym"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "process context must all be linked against the same libpci.so version"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "they are compatible, both libpci.so versions will be loaded if the interfaces"
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "soString": "those drivers against libpci.so.2.1. All you need to do is to make sure that"
+    },
+    {
+      "file": "libpci_hw_common.so.3.0",
+      "dir": "disk",
+      "soString": "NAME=libpci_hw_common.so.3.0"
+    },
+    {
+      "file": "libpci_hw_common.so.3.0",
+      "dir": "disk",
+      "soString": "libpci_hw_common.so.3.0"
+    },
+    {
+      "file": "libpci_hw_common.so.3.0",
+      "dir": "disk",
+      "soString": "libpci_hw_common.so.3.0.sym"
+    },
+    {
+      "file": "libqcrypto.so.1.0",
+      "dir": "disk",
+      "soString": "NAME=libqcrypto.so.1.0"
+    },
+    {
+      "file": "libqcrypto.so.1.0",
+      "dir": "disk",
+      "soString": "libqcrypto.so.1.0"
+    },
+    {
+      "file": "libqcrypto.so.1.0",
+      "dir": "disk",
+      "soString": "libqcrypto.so.1.0.sym"
+    },
+    {
+      "file": "libqcrypto.so.1.0",
+      "dir": "disk",
+      "soString": "qcrypto-%s.so"
+    },
+    {
+      "file": "libqh.so.1",
+      "dir": "disk",
+      "soString": "B+NAME=libqh.so.1"
+    },
+    {
+      "file": "libqh.so.1",
+      "dir": "disk",
+      "soString": "libqh.so.1"
+    },
+    {
+      "file": "libqh.so.1",
+      "dir": "disk",
+      "soString": "libqh.so.1.sym"
+    },
+    {
+      "file": "libregex.so.1",
+      "dir": "disk",
+      "soString": "NNAME=libregex.so.1"
+    },
+    {
+      "file": "libregex.so.1",
+      "dir": "disk",
+      "soString": "libregex.so.1"
+    },
+    {
+      "file": "libregex.so.1",
+      "dir": "disk",
+      "soString": "libregex.so.1.sym"
+    },
+    {
+      "file": "libsecpol.so.1",
+      "dir": "disk",
+      "soString": "NAME=libsecpol.so.1"
+    },
+    {
+      "file": "libsecpol.so.1",
+      "dir": "disk",
+      "soString": "libsecpol.so.1"
+    },
+    {
+      "file": "libsecpol.so.1",
+      "dir": "disk",
+      "soString": "libsecpol.so.1.sym"
+    },
+    {
+      "file": "libslog2.so.1",
+      "dir": "disk",
+      "soString": "NAME=libslog2.so.1"
+    },
+    {
+      "file": "libslog2.so.1",
+      "dir": "disk",
+      "soString": "libslog2.so.1"
+    },
+    {
+      "file": "libslog2.so.1",
+      "dir": "disk",
+      "soString": "libslog2.so.1.sym"
+    },
+    {
+      "file": "libslog2parse.so.1",
+      "dir": "disk",
+      "soString": "NAME=libslog2parse.so.1"
+    },
+    {
+      "file": "libslog2parse.so.1",
+      "dir": "disk",
+      "soString": "libslog2parse.so.1"
+    },
+    {
+      "file": "libslog2parse.so.1",
+      "dir": "disk",
+      "soString": "libslog2parse.so.1.sym"
+    },
+    {
+      "file": "libslog2shim.so.1",
+      "dir": "disk",
+      "soString": "1NAME=libslog2shim.so.1"
+    },
+    {
+      "file": "libslog2shim.so.1",
+      "dir": "disk",
+      "soString": "libslog2.so.1"
+    },
+    {
+      "file": "libslog2shim.so.1",
+      "dir": "disk",
+      "soString": "libslog2shim.so.1"
+    },
+    {
+      "file": "libslog2shim.so.1",
+      "dir": "disk",
+      "soString": "libslog2shim.so.1.sym"
+    },
+    {
+      "file": "libsocket.so.4",
+      "dir": "disk",
+      "soString": "NAME=libsocket.so.4"
+    },
+    {
+      "file": "libsocket.so.4",
+      "dir": "disk",
+      "soString": "libsocket.so.4"
+    },
+    {
+      "file": "libsocket.so.4",
+      "dir": "disk",
+      "soString": "libsocket.so.4.sym"
+    },
+    {
+      "file": "libsocket.so.4",
+      "dir": "disk",
+      "soString": "nss_%s.so.%d"
+    },
+    {
+      "file": "libz.so.2",
+      "dir": "disk",
+      "soString": "NAME=libz.so.2"
+    },
+    {
+      "file": "libz.so.2",
+      "dir": "disk",
+      "soString": "libz.so.2"
+    },
+    {
+      "file": "libz.so.2",
+      "dir": "disk",
+      "soString": "libz.so.2.sym"
+    },
+    {
+      "file": "mount",
+      "dir": "disk",
+      "soString": "    % mount -T io-pkt /lib/dll/lsm-qnet.so"
+    },
+    {
+      "file": "mount",
+      "dir": "disk",
+      "soString": "    Mount a Power-Safe (fs-qnx6.so) filesystem partition"
+    },
+    {
+      "file": "mount",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "on",
+      "dir": "disk",
+      "soString": "%s: Unable to load libjail.so.1 (%s)"
+    },
+    {
+      "file": "on",
+      "dir": "disk",
+      "soString": "%s: Unable to load libsecpol.so.1 (%s)"
+    },
+    {
+      "file": "on",
+      "dir": "disk",
+      "soString": "%s: Unable to load libsocket.so.4 (%s)"
+    },
+    {
+      "file": "on",
+      "dir": "disk",
+      "soString": "%s: libjail.so.1 missing symbols"
+    },
+    {
+      "file": "on",
+      "dir": "disk",
+      "soString": "%s: libsecpol.so.1 missing symbols"
+    },
+    {
+      "file": "on",
+      "dir": "disk",
+      "soString": "%s: libsocket.so.4 missing symbols"
+    },
+    {
+      "file": "on",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "on",
+      "dir": "disk",
+      "soString": "libsecpol.so.1"
+    },
+    {
+      "file": "on",
+      "dir": "disk",
+      "soString": "libsocket.so.4"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "            module (pci_server-event_handler.so) on a 64 bit system requires"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "         ln -s pci_server-buscfg-generic.so pci_server-buscfg-generic.so.1.2"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "        ARI capability module (pcie_xcap-0x000e.so)"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "        PCI_SERVER_BUSCFG_MODULE=/lib/dll/pci/pci_server-buscfg-generic.so.1.2"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "      (either the default /lib/dll/pci/pci_server-buscfg-generic.so or the one"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "      See also the 'use' information in libpci.so"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "      libpci.so and pci_server-error_event_handler.so"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "      module pci_hw-Intel_x86-hdc.so on server class systems. It will attempt"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "      neither required nor done (for example the pci_bkwd_compat.so module"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "      pci_server-buscfg-hotplug.so.1.1)"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "      pci_server-enable_features.so v2.1 or later"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "      pci_server-error_event_handler.so, adds support for error event handling"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "      pci_server-event_handler.so v2.1 or later"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "      server requires pci_server-event_handler.so.1.1 or higher"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "      server requires pci_server-event_handler.so.1.2 or higher"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "      versions 1.1 or higher (ie. pci_server-buscfg-generic.so.1.1 or"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "/lib/dll/pci/pci_server-buscfg-generic.so"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "1.1 - update to libpci.so.1.1"
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "soString": "1.2 - update to libpci.so.1.2 and added support for pci_device_reset()"
+    },
+    {
+      "file": "pci_bkwd_compat.so",
+      "dir": "disk",
+      "soString": "NAME=pci_bkwd_compat.so.3.0"
+    },
+    {
+      "file": "pci_bkwd_compat.so",
+      "dir": "disk",
+      "soString": "pci_bkwd_compat.so.3.0"
+    },
+    {
+      "file": "pci_bkwd_compat.so",
+      "dir": "disk",
+      "soString": "pci_bkwd_compat.so.3.0.sym"
+    },
+    {
+      "file": "pci_cap-0x01.so",
+      "dir": "disk",
+      "soString": "mNAME=pci_cap-0x01.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x01.so",
+      "dir": "disk",
+      "soString": "pci_cap-0x01.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x01.so",
+      "dir": "disk",
+      "soString": "pci_cap-0x01.so.3.0.sym"
+    },
+    {
+      "file": "pci_cap-0x05.so",
+      "dir": "disk",
+      "soString": "NAME=pci_cap-0x05.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x05.so",
+      "dir": "disk",
+      "soString": "pci_cap-0x05.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x05.so",
+      "dir": "disk",
+      "soString": "pci_cap-0x05.so.3.0.sym"
+    },
+    {
+      "file": "pci_cap-0x10.so",
+      "dir": "disk",
+      "soString": "NAME=pci_cap-0x10.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x10.so",
+      "dir": "disk",
+      "soString": "pci_cap-0x10.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x10.so",
+      "dir": "disk",
+      "soString": "pci_cap-0x10.so.3.0.sym"
+    },
+    {
+      "file": "pci_cap-0x11.so",
+      "dir": "disk",
+      "soString": "      libpci.so.3.1 or greater"
+    },
+    {
+      "file": "pci_cap-0x11.so",
+      "dir": "disk",
+      "soString": "NAME=pci_cap-0x11.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x11.so",
+      "dir": "disk",
+      "soString": "pci_cap-0x11.so.3.0"
+    },
+    {
+      "file": "pci_cap-0x11.so",
+      "dir": "disk",
+      "soString": "pci_cap-0x11.so.3.0.sym"
+    },
+    {
+      "file": "pci_debug2.so",
+      "dir": "disk",
+      "soString": "NAME=pci_debug2.so.3.0"
+    },
+    {
+      "file": "pci_debug2.so",
+      "dir": "disk",
+      "soString": "instead of pci_debug.so"
+    },
+    {
+      "file": "pci_debug2.so",
+      "dir": "disk",
+      "soString": "pci_debug2.so.3.0"
+    },
+    {
+      "file": "pci_debug2.so",
+      "dir": "disk",
+      "soString": "pci_debug2.so.3.0.sym"
+    },
+    {
+      "file": "pci_hw-Intel_x86.so",
+      "dir": "disk",
+      "soString": "      Note that Apollo Lake must still used pci_hw-Intel_x86_APL.so"
+    },
+    {
+      "file": "pci_hw-Intel_x86.so",
+      "dir": "disk",
+      "soString": "      count variant HW module (pci_hw-Intel_x86-hdc.so) for XEON server class"
+    },
+    {
+      "file": "pci_hw-Intel_x86.so",
+      "dir": "disk",
+      "soString": "      which uses libpci.so.1.2 or later"
+    },
+    {
+      "file": "pci_hw-Intel_x86.so",
+      "dir": "disk",
+      "soString": "NAME=pci_hw-Intel_x86.so.3.1"
+    },
+    {
+      "file": "pci_hw-Intel_x86.so",
+      "dir": "disk",
+      "soString": "pci_hw-Intel_x86.so.3.1"
+    },
+    {
+      "file": "pci_hw-Intel_x86.so",
+      "dir": "disk",
+      "soString": "pci_hw-Intel_x86.so.3.1.sym"
+    },
+    {
+      "file": "pci_slog2.so",
+      "dir": "disk",
+      "soString": "NAME=pci_slog2.so.3.0"
+    },
+    {
+      "file": "pci_slog2.so",
+      "dir": "disk",
+      "soString": "instead of pci_slog.so"
+    },
+    {
+      "file": "pci_slog2.so",
+      "dir": "disk",
+      "soString": "pci_slog2.so.3.0"
+    },
+    {
+      "file": "pci_slog2.so",
+      "dir": "disk",
+      "soString": "pci_slog2.so.3.0.sym"
+    },
+    {
+      "file": "pci_strings.so",
+      "dir": "disk",
+      "soString": "1NAME=pci_strings.so.3.0"
+    },
+    {
+      "file": "pci_strings.so",
+      "dir": "disk",
+      "soString": "pci_strings.so module however it can also be dlopen()'d and the APIs defined"
+    },
+    {
+      "file": "pci_strings.so",
+      "dir": "disk",
+      "soString": "pci_strings.so.3.0"
+    },
+    {
+      "file": "pci_strings.so",
+      "dir": "disk",
+      "soString": "pci_strings.so.3.0.sym"
+    },
+    {
+      "file": "pidin",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "pidin",
+      "dir": "disk",
+      "soString": "libbacktrace.so.1"
+    },
+    {
+      "file": "pidin",
+      "dir": "disk",
+      "soString": "libsecpol.so.1"
+    },
+    {
+      "file": "procnto-smp-instr.sym",
+      "dir": "disk",
+      "soString": "-fplugin=/builds/workspace/build/qnx_sdp/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/plugin/cmdline_save.so"
+    },
+    {
+      "file": "procnto-smp-instr.sym",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "procnto-smp-instr.sym",
+      "dir": "disk",
+      "soString": "DEFAULT_LOADER \"/usr/lib/ldqnx-64.so.2\""
+    },
+    {
+      "file": "procnto-smp-instr.sym",
+      "dir": "disk",
+      "soString": "GNU C17 12.2.0 -O2 -O2 -g2 -fstack-protector-strong -fPIE -Asystem(unix) -fplugin=/builds/workspace/build/qnx_sdp/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/plugin/cmdline_save.so -fplugin=srcversion -fplugin-arg-srcversion-path=/builds/workspace/build/qnx_sdp/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/qnxos_be-800/code -fplugin-arg-srcversion-path=/builds/workspace/build/qnx_sdp/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/build/qnx_sdp/host/linux/x86_64 -fplugin-arg-srcversion-buildid=qnxos_be-800-47 -fno-strict-aliasing -fno-strict-overflow -fno-builtin -mgeneral-regs-only"
+    },
+    {
+      "file": "procnto-smp-instr.sym",
+      "dir": "disk",
+      "soString": "GNU C17 12.2.0 -O2 -g2 -ggdb3 -Asystem(unix) -fpie -fplugin=/builds/workspace/build/qnx_sdp/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/plugin/cmdline_save.so -fplugin=srcversion -fplugin-arg-srcversion-path=/builds/workspace/build/qnx_sdp/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/qnxos_be-800/code -fplugin-arg-srcversion-path=/builds/workspace/build/qnx_sdp/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/build/qnx_sdp/host/linux/x86_64 -fplugin-arg-srcversion-buildid=qnxos_be-800-47 -fstack-protector -mgeneral-regs-only -fno-common -fno-strict-aliasing -fno-delete-null-pointer-checks -fno-strict-overflow"
+    },
+    {
+      "file": "qcrypto-openssl-3.so",
+      "dir": "disk",
+      "soString": "NAME=qcrypto-openssl-3.so"
+    },
+    {
+      "file": "qcrypto-openssl-3.so",
+      "dir": "disk",
+      "soString": "qcrypto-openssl-3.so"
+    },
+    {
+      "file": "qcrypto-openssl-3.so",
+      "dir": "disk",
+      "soString": "qcrypto-openssl-3.so.sym"
+    },
+    {
+      "file": "rtc",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "rtc",
+      "dir": "disk",
+      "soString": "rtc-%s.so"
+    },
+    {
+      "file": "setfacl",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "slog2info",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "slogger2",
+      "dir": "disk",
+      "soString": "%s: cannot open libpps.so...errno=%s"
+    },
+    {
+      "file": "slogger2",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "slogger2",
+      "dir": "disk",
+      "soString": "libpps.so"
+    },
+    {
+      "file": "toybox",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    },
+    {
+      "file": "umount",
+      "dir": "disk",
+      "soString": "/usr/lib/ldqnx-64.so.2"
+    }
+  ],
+  "rows": [
+    {
+      "file": "_asyncio.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_asyncio.cpython-313.so",
+        "_asyncio.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_bisect.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "KNAME=_bisect.cpython-313.so",
+        "_bisect.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_blake2.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_blake2.cpython-313.so",
+        "_blake2.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_bz2.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libbz2.so.1",
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "/;sNAME=_bz2.cpython-313.so",
+        "_bz2.cpython-313.so.sym",
+        "libbz2.so.1",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_codecs_cn.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_codecs_cn.cpython-313.so",
+        "_codecs_cn.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_codecs_hk.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "8.NAME=_codecs_hk.cpython-313.so",
+        "_codecs_hk.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_codecs_iso2022.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_codecs_iso2022.cpython-313.so",
+        "_codecs_iso2022.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_codecs_jp.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_codecs_jp.cpython-313.so",
+        "_codecs_jp.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_codecs_kr.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_codecs_kr.cpython-313.so",
+        "_codecs_kr.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_codecs_tw.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_codecs_tw.cpython-313.so",
+        "_codecs_tw.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_contextvars.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_contextvars.cpython-313.so",
+        "_contextvars.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_csv.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_csv.cpython-313.so",
+        "_csv.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_ctypes.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libffi.so.6"
+      ],
+      "soStrings": [
+        "NAME=_ctypes.cpython-313.so",
+        "_ctypes.cpython-313.so.sym",
+        "libc.so.6",
+        "libffi.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "_ctypes_test.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libm.so.3"
+      ],
+      "soStrings": [
+        "_ctypes_test.cpython-313.so.sym",
+        "libc.so.6",
+        "libm.so.3",
+        "sNAME=_ctypes_test.cpython-313.so"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_curses.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libncursesw.so.1"
+      ],
+      "soStrings": [
+        "NAME=_curses.cpython-313.so",
+        "_curses.cpython-313.so.sym",
+        "libc.so.6",
+        "libncursesw.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_curses_panel.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libncursesw.so.1",
+        "libpanelw.so.1"
+      ],
+      "soStrings": [
+        "NAME=_curses_panel.cpython-313.so",
+        "_curses_panel.cpython-313.so.sym",
+        "libc.so.6",
+        "libncursesw.so.1",
+        "libpanelw.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_datetime.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libm.so.3"
+      ],
+      "soStrings": [
+        "_datetime.cpython-313.so.sym",
+        "haANAME=_datetime.cpython-313.so",
+        "libc.so.6",
+        "libm.so.3"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_decimal.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libm.so.3"
+      ],
+      "soStrings": [
+        "NAME=_decimal.cpython-313.so",
+        "_decimal.cpython-313.so.sym",
+        "libc.so.6",
+        "libm.so.3"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_elementtree.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_elementtree.cpython-313.so",
+        "_elementtree.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_hashlib.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libcrypto.so.3"
+      ],
+      "soStrings": [
+        "NAME=_hashlib.cpython-313.so",
+        "_hashlib.cpython-313.so.sym",
+        "libc.so.6",
+        "libcrypto.so.3"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_heapq.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_heapq.cpython-313.so",
+        "_heapq.cpython-313.so.sym",
+        "libc.so.6",
+        "without surprises: heap[0] is the smallest item, and heap.sort()"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_interpchannels.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_interpchannels.cpython-313.so",
+        "_interpchannels.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_interpqueues.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_interpqueues.cpython-313.so",
+        "_interpqueues.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_interpreters.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_interpreters.cpython-313.so",
+        "_interpreters.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_json.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "ENAME=_json.cpython-313.so",
+        "_json.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_lsprof.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "?NAME=_lsprof.cpython-313.so",
+        "_lsprof.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_lzma.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "liblzma.so.5"
+      ],
+      "soStrings": [
+        "_lzma.cpython-313.so.sym",
+        "libc.so.6",
+        "liblzma.so.5",
+        "sNAME=_lzma.cpython-313.so"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_md5.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_md5.cpython-313.so",
+        "_md5.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_multibytecodec.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_multibytecodec.cpython-313.so",
+        "_multibytecodec.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_multiprocessing.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_multiprocessing.cpython-313.so",
+        "_multiprocessing.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_opcode.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_opcode.cpython-313.so",
+        "_opcode.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_pickle.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_pickle.cpython-313.so",
+        "_pickle.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_posixshmem.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_posixshmem.cpython-313.so",
+        "_posixshmem.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_posixsubprocess.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_posixsubprocess.cpython-313.so",
+        "_posixsubprocess.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_queue.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_queue.cpython-313.so",
+        "_queue.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_random.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_random.cpython-313.so",
+        "_random.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_sha1.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_sha1.cpython-313.so",
+        "_sha1.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_sha2.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_sha2.cpython-313.so",
+        "_sha2.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_sha3.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "_sha3.cpython-313.so.sym",
+        "libc.so.6",
+        "~NAME=_sha3.cpython-313.so"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_socket.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_socket.cpython-313.so",
+        "_socket.cpython-313.so.sym",
+        "_socket.socket",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_sqlite3.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libsqlite3.so.1"
+      ],
+      "soStrings": [
+        "NAME=_sqlite3.cpython-313.so",
+        "_sqlite3.cpython-313.so.sym",
+        "libc.so.6",
+        "libsqlite3.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_ssl.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libssl.so.3"
+      ],
+      "soStrings": [
+        "NAME=_ssl.cpython-313.so",
+        "_ssl.cpython-313.so.sym",
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libssl.so.3"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_statistics.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libm.so.3"
+      ],
+      "soStrings": [
+        "NAME=_statistics.cpython-313.so",
+        "_statistics.cpython-313.so.sym",
+        "libc.so.6",
+        "libm.so.3"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_struct.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_struct.cpython-313.so",
+        "_struct.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_testbuffer.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "KfNAME=_testbuffer.cpython-313.so",
+        "_testbuffer.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_testcapi.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_testcapi.cpython-313.so",
+        "_testcapi.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_testclinic.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_testclinic.cpython-313.so",
+        "_testclinic.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_testclinic_limited.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_testclinic_limited.cpython-313.so",
+        "_testclinic_limited.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_testexternalinspection.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_testexternalinspection.cpython-313.so",
+        "_testexternalinspection.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_testimportmultiple.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "*+NAME=_testimportmultiple.cpython-313.so",
+        "_testimportmultiple.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_testinternalcapi.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        ".NAME=_testinternalcapi.cpython-313.so",
+        "_testinternalcapi.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_testlimitedcapi.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "_testlimitedcapi.cpython-313.so.sym",
+        "libc.so.6",
+        "wn.-NAME=_testlimitedcapi.cpython-313.so"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_testmultiphase.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_testmultiphase.cpython-313.so",
+        "_testmultiphase.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_testsinglephase.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_testsinglephase.cpython-313.so",
+        "_testsinglephase.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_uuid.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libsocket.so.4"
+      ],
+      "soStrings": [
+        "NAME=_uuid.cpython-313.so",
+        "_uuid.cpython-313.so.sym",
+        "freeifaddrs@libsocket.so.4",
+        "getifaddrs@libsocket.so.4",
+        "libc.so.6",
+        "libsocket.so.4"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_xxtestfuzz.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_xxtestfuzz.cpython-313.so",
+        "_xxtestfuzz.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "_zoneinfo.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=_zoneinfo.cpython-313.so",
+        "_zoneinfo.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "array.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "CNAME=array.cpython-313.so",
+        "array.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "binascii.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libz.so.2"
+      ],
+      "soStrings": [
+        "NAME=binascii.cpython-313.so",
+        "binascii.cpython-313.so.sym",
+        "libc.so.6",
+        "libz.so.2"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libcam.so.2",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "%s: dlopen io-blk.so errno %s",
+        "%s: dlsym io-blk.so errno %s",
+        "(cam-disk.so)",
+        "NAME=cam-disk.so",
+        "cam-disk.so",
+        "cam-disk.so.sym",
+        "io-blk.so",
+        "libc.so.6",
+        "libcam.so.2",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "cmath.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libm.so.3"
+      ],
+      "soStrings": [
+        "&,\"NAME=cmath.cpython-313.so",
+        "cmath.cpython-313.so.sym",
+        "libc.so.6",
+        "libm.so.3"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "curl",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libcares.so.8",
+        "libcrypto.so.3",
+        "libcurl.so.12",
+        "libsocket.so.4",
+        "libssl.so.3",
+        "libz.so.2"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libcares.so.8",
+        "libcrypto.so.3",
+        "libcurl.so.12",
+        "libsocket.so.4",
+        "libssl.so.3",
+        "libz.so.2"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "devb-eide",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libcam.so.2",
+        "libgcc_s.so.1",
+        "libsecpol.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "/lib/dll/pci/pci_bkwd_compat.so",
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libcam.so.2",
+        "libgcc_s.so.1",
+        "libsecpol.so.1",
+        "libslog2.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "devc-ser8250",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsecpol.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsecpol.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "fcntl.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=fcntl.cpython-313.so",
+        "fcntl.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "fs-dos.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=fs-dos.so",
+        "Refer also to the mount/file-system options of \"io-blk.so\".",
+        "fs-dos.so",
+        "fs-dos.so.sym",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "fs-qnx6.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=fs-qnx6.so",
+        "Refer also to the mount/file-system options of \"io-blk.so\".",
+        "fs-qnx6.so",
+        "fs-qnx6.so.sym",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libqcrypto.so.1.0"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "fs-qtd.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libgcc_s.so.1",
+        "libqcrypto.so.1.0",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "#NAME=fs-qtd.so",
+        "Refer also to the mount/file-system options of \"io-blk.so\".",
+        "fs-qtd.so",
+        "fs-qtd.so.sym",
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libgcc_s.so.1",
+        "libqcrypto.so.1.0",
+        "libslog2.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "fsevmgr",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libgcc_s.so.1",
+        "libqh.so.1",
+        "libsecpol.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libgcc_s.so.1",
+        "libqh.so.1",
+        "libsecpol.so.1",
+        "libslog2.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "getconf",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "grp.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=grp.cpython-313.so",
+        "grp.cpython-313.so.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "io-blk.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=io-blk.so",
+        "charset.so",
+        "io-blk.so",
+        "io-blk.so.sym",
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "iperf3",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libiperf.so.0",
+        "libm.so.3",
+        "libsocket.so.4"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libiperf.so.0",
+        "libm.so.3",
+        "libsocket.so.4"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "ksh",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "Unable to load libsecpol.so.1 (%s)",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsecpol.so.1",
+        "libsecpol.so.1 missing symbol secpol_open",
+        "libsecpol.so.1 missing symbol secpol_posix_spawnattr_settypeid"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "ldqnx-64.so.2",
+      "dir": "ifs",
+      "dtNeeded": [],
+      "soStrings": [
+        "'NAME=ldqnx-64.so.2",
+        "ldqnx-64.so.2",
+        "ldqnx-64.so.2.sym",
+        "libc.so."
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libEGL.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "LNAME=libEGL.so.1",
+        "implib-gen: libwayland-client.so: callback 'load_libwayland_client' failed to load library",
+        "implib-gen: libwayland-client.so: failed to resolve symbol '%s'",
+        "implib-gen: libwayland-server.so: callback 'load_libwayland_server' failed to load library",
+        "implib-gen: libwayland-server.so: failed to resolve symbol '%s'",
+        "libEGL.so.1",
+        "libEGL.so.1.sym",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libwayland-client.so",
+        "libwayland-server.so"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dladdr",
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libGLESv2.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libEGL.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libGLESv2.so.1",
+        "libEGL.so.1",
+        "libGLESv2.so.1",
+        "libGLESv2.so.1.sym",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libWFD.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libWFD.so.1",
+        "libWFD.so.1",
+        "libWFD.so.1.sym",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dladdr",
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libbz2.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=libbz2.so.1",
+        "libbz2.so.1",
+        "libbz2.so.1.sym",
+        "libc.so.6"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libc++.so.2.0",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libc.so.6",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libc.so.6",
+        "dlopen in libc.so is not implemented",
+        "libc.so.6",
+        "libc.so.6.sym",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsecpol.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "(libcam.so)",
+        "NAME=libcam.so.2",
+        "blk options:       Refer to io-blk.so.",
+        "cam-%s.so",
+        "io-blk.so",
+        "libc.so.6",
+        "libcam.so.2",
+        "libcam.so.2.sym",
+        "libgcc_s.so.1",
+        "libsecpol.so.1",
+        "libslog2.so.1",
+        "pdrvr options:     Refer to cam peripheral drivers ie cam-disk.so, cam-cdrom.so"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libcares.so.8",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libsocket.so.4"
+      ],
+      "soStrings": [
+        "DESCRIPTION=libcares.so",
+        "^.NAME=libcares.so.8",
+        "__inet_ntop@libsocket.so.4",
+        "bind@libsocket.so.4",
+        "connect@libsocket.so.4",
+        "getservbyname@libsocket.so.4",
+        "getservbyport_r@libsocket.so.4",
+        "getsockname@libsocket.so.4",
+        "if_indextoname@libsocket.so.4",
+        "libc.so.6",
+        "libcares.so.8",
+        "libcares.so.8.sym",
+        "libsocket.so.4",
+        "recv@libsocket.so.4",
+        "recvfrom@libsocket.so.4",
+        "send@libsocket.so.4",
+        "setsockopt@libsocket.so.4",
+        "socket@libsocket.so.4"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libsocket.so.4"
+      ],
+      "soStrings": [
+        "NAME=libcrypto.so.3",
+        "accept@libsocket.so.4",
+        "bind@libsocket.so.4",
+        "compiler: x86_64-pc-nto-qnx8.0.0-gcc -D__unix__ -DL_ENDIAN -Wa,--noexecstack -O2 -D_FORTIFY_SOURCE=2 -Wall -fplugin=/builds/workspace/QNXOS_800/stage_x86_64/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/plugin/cmdline_save.so -fplugin=srcversion -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/stage_x86_64/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/build_x86_64 -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/stage_x86_64/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/stage_x86_64/host/linux/x86_64 -fplugin-arg-srcversion-buildid=QNXOS_800-135 -g -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG  -I/builds/workspace/QNXOS_800/stage_x86_64/target/qnx/usr/include -I/builds/workspace/QNXOS_800/stage_x86_64/target/qnx/usr/include",
+        "connect@libsocket.so.4",
+        "freeaddrinfo@libsocket.so.4",
+        "gai_strerror@libsocket.so.4",
+        "getaddrinfo@libsocket.so.4",
+        "gethostbyname@libsocket.so.4",
+        "getnameinfo@libsocket.so.4",
+        "getsockname@libsocket.so.4",
+        "getsockopt@libsocket.so.4",
+        "lib%s.so",
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libcrypto.so.3.sym",
+        "libsocket.so.4",
+        "listen@libsocket.so.4",
+        "recvfrom@libsocket.so.4",
+        "sendto@libsocket.so.4",
+        "setsockopt@libsocket.so.4",
+        "shutdown@libsocket.so.4",
+        "socket@libsocket.so.4"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dladdr",
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libcurl.so.12",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libcares.so.8",
+        "libcrypto.so.3",
+        "libsocket.so.4",
+        "libssl.so.3",
+        "libz.so.2"
+      ],
+      "soStrings": [
+        "2NAME=libcurl.so.12",
+        "DESCRIPTION=libcurl.so",
+        "libc.so.6",
+        "libcares.so.8",
+        "libcrypto.so.3",
+        "libcurl.so.12",
+        "libcurl.so.12.sym",
+        "libsocket.so.4",
+        "libssl.so.3",
+        "libz.so.2"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libexpat.so.2",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libm.so.3"
+      ],
+      "soStrings": [
+        "#NAME=libexpat.so.2",
+        "libc.so.6",
+        "libexpat.so.2",
+        "libexpat.so.2.sym",
+        "libm.so.3"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libfsnotify.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libfsnotify.so.1.sym",
+        "libgcc_s.so.1",
+        "qXNAME=libfsnotify.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libgcc_s.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=libgcc_s.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libintl.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libiconv.so.1"
+      ],
+      "soStrings": [
+        "NAME=libintl.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libiconv.so.1",
+        "libintl.so.1",
+        "libintl.so.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libiperf.so.0",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libm.so.3",
+        "libsocket.so.4"
+      ],
+      "soStrings": [
+        "DESCRIPTION=libiperf.so",
+        "NAME=libiperf.so.0",
+        "__inet_ntop@libsocket.so.4",
+        "accept@libsocket.so.4",
+        "bind@libsocket.so.4",
+        "connect@libsocket.so.4",
+        "freeaddrinfo@libsocket.so.4",
+        "gai_strerror@libsocket.so.4",
+        "getaddrinfo@libsocket.so.4",
+        "getpeername@libsocket.so.4",
+        "getsockname@libsocket.so.4",
+        "getsockopt@libsocket.so.4",
+        "in6addr_any@libsocket.so.4",
+        "libc.so.6",
+        "libiperf.so.0",
+        "libiperf.so.0.sym",
+        "libm.so.3",
+        "libsocket.so.4",
+        "listen@libsocket.so.4",
+        "recv@libsocket.so.4",
+        "recvfrom@libsocket.so.4",
+        "sctp_bindx@libsocket.so.4",
+        "setsockopt@libsocket.so.4",
+        "socket@libsocket.so.4"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libjail.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "&NAME=libjail.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libjail.so.1",
+        "libjail.so.1.sym"
+      ],
+      "hasLibjailString": true,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libjson.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libjson.so.1",
+        "libjson.so.1.sym",
+        "uNAME=libjson.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "liblzma.so.5",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "libc.so.6",
+        "liblzma.so.5",
+        "liblzma.so.5.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libm.so.3",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libm.so.3",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.3",
+        "libm.so.3.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libncursesw.so.6.4",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libregex.so.1"
+      ],
+      "soStrings": [
+        "JNAME=libncursesw.so.6.4",
+        "libncursesw.so.1",
+        "libncursesw.so.6.4.sym",
+        "libregex.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "        This version supports the new library libpci_hw_common.so and facilitates",
+        "      environment. Similarly, libpci.so built for release 7.1 (and later) will",
+        "      libpci.so cannot be used",
+        "      libpci.so to be available on the target. See \"Using multiple compatible",
+        "      of libpci.so built for releases prior to 7.1 will not be usable in a 7.1",
+        "      the version of libc.so was updated to 5 and is binary incompatible with",
+        "%s/%s-0x%.*x-%.4x%.4x.so",
+        "%s/%s-0x%.*x.so",
+        "B%u:D%u:F%u - Check for %s/%s-0x%.*x-%.4x%.4x.so ... %s",
+        "B%u:D%u:F%u - Found %s/%s-0x%.*x-%.4x%.4x.so",
+        "B%u:D%u:F%u - Found %s/%s-0x%.*x.so",
+        "For example, if the 'pci-server' binary required libpci.so.2.1 but you have",
+        "Therefore all software with libpci.so linkage which is loaded into a given",
+        "_NAME=libpci.so.3.0",
+        "both libpci.so.2.0 and libpci.so.2.1 can be found in the library path of all",
+        "existing drivers linked against libpci.so.2.0, you are not required to relink",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libpci.so version and another linked to a different libpci.so version, although",
+        "libpci.so.%hhu.%hu",
+        "libpci.so.3.0",
+        "libpci.so.3.0.sym",
+        "process context must all be linked against the same libpci.so version",
+        "they are compatible, both libpci.so versions will be loaded if the interfaces",
+        "those drivers against libpci.so.2.1. All you need to do is to make sure that"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libpci_hw_common.so.3.0",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libpci_hw_common.so.3.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libpci_hw_common.so.3.0",
+        "libpci_hw_common.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": [
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libpython3.13.so.1.0",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libintl.so.1",
+        "libm.so.3",
+        "libsocket.so.4"
+      ],
+      "soStrings": [
+        "*source_hash* is the importlib.util.source_hash() of the source file.",
+        ".abi3.so",
+        ".cpython-313.so",
+        "NAME=libpython3.13.so.1.0",
+        "SourceLoader.source_to_code=",
+        "libc.so.6",
+        "libintl.so.1",
+        "libm.so.3",
+        "libpython3.13.so.1.0",
+        "libpython3.13.so.1.0.sym",
+        "libsocket.so.4"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libqcrypto.so.1.0",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "NAME=libqcrypto.so.1.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libqcrypto.so.1.0",
+        "libqcrypto.so.1.0.sym",
+        "libslog2.so.1",
+        "qcrypto-%s.so"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libqh.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "B+NAME=libqh.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libqh.so.1",
+        "libqh.so.1.sym",
+        "libslog2.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libregex.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NNAME=libregex.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libregex.so.1",
+        "libregex.so.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libscreen.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libscreen.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libscreen.so.1",
+        "libscreen.so.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": [
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libsecpol.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libsecpol.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsecpol.so.1",
+        "libsecpol.so.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libslog2.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libslog2.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1",
+        "libslog2.so.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libslog2parse.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libslog2parse.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2parse.so.1",
+        "libslog2parse.so.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libslog2shim.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "1NAME=libslog2shim.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1",
+        "libslog2shim.so.1",
+        "libslog2shim.so.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libsocket.so.4",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libsocket.so.4",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsocket.so.4",
+        "libsocket.so.4.sym",
+        "nss_%s.so.%d"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libssl.so.3",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libsocket.so.4"
+      ],
+      "soStrings": [
+        "NAME=libssl.so.3",
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libsocket.so.4",
+        "libssl.so.3",
+        "libssl.so.3.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libswblit.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "<libyuv.so",
+        "DNAME=libswblit.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libswblit.so",
+        "libswblit.so.1.sym",
+        "screen-sw error: Failed to load libyuv.so"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libtss2-esys.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libgcc_s.so.1",
+        "libqh.so.1",
+        "libtss2-mu.so.1",
+        "libtss2-sys.so.1",
+        "libtss2-tctildr.so.1"
+      ],
+      "soStrings": [
+        "NAME=libtss2-esys.so.1",
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libgcc_s.so.1",
+        "libqh.so.1",
+        "libtss2-esys.so.1",
+        "libtss2-esys.so.1.sym",
+        "libtss2-mu.so.1",
+        "libtss2-sys.so.1",
+        "libtss2-tctildr.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libtss2-mu.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libqh.so.1"
+      ],
+      "soStrings": [
+        " NAME=libtss2-mu.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libqh.so.1",
+        "libtss2-mu.so.1",
+        "libtss2-mu.so.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libtss2-sys.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libqh.so.1",
+        "libtss2-mu.so.1"
+      ],
+      "soStrings": [
+        "NAME=libtss2-sys.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libqh.so.1",
+        "libtss2-mu.so.1",
+        "libtss2-sys.so.1",
+        "libtss2-sys.so.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libvulkan.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.3"
+      ],
+      "soStrings": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.3",
+        "libvulkan.so.1",
+        "libvulkan.so.1.sym",
+        "o0dNAME=libvulkan.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libxml2.so.2.10.3",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libiconv.so.1",
+        "liblzma.so.5",
+        "libm.so.3",
+        "libsocket.so.4",
+        "libz.so.2"
+      ],
+      "soStrings": [
+        "NAME=libxml2.so.2.10.3",
+        "connect@libsocket.so.4",
+        "freeaddrinfo@libsocket.so.4",
+        "getaddrinfo@libsocket.so.4",
+        "gethostbyname@libsocket.so.4",
+        "getsockopt@libsocket.so.4",
+        "libc.so.6",
+        "libiconv.so.1",
+        "liblzma.so.5",
+        "libm.so.3",
+        "libsocket.so.4",
+        "libxml2.so.2",
+        "libxml2.so.2.10.3.sym",
+        "libz.so.2",
+        "recv@libsocket.so.4",
+        "send@libsocket.so.4",
+        "socket@libsocket.so.4"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libz.so.2",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libz.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libz.so.2",
+        "libz.so.2.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libzstd.so.1",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "libc.so.6",
+        "libzstd.so.1",
+        "libzstd.so.1.sym",
+        "nNAME=libzstd.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "math.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libm.so.3"
+      ],
+      "soStrings": [
+        "NAME=math.cpython-313.so",
+        "libc.so.6",
+        "libm.so.3",
+        "math.cpython-313.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "mmap.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "eNAME=mmap.cpython-313.so",
+        "libc.so.6",
+        "mmap.cpython-313.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "mount",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "    % mount -T io-pkt /lib/dll/lsm-qnet.so",
+        "    Mount a Power-Safe (fs-qnx6.so) filesystem partition",
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "on",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "%s: Unable to load libjail.so.1 (%s)",
+        "%s: Unable to load libsecpol.so.1 (%s)",
+        "%s: Unable to load libsocket.so.4 (%s)",
+        "%s: libjail.so.1 missing symbols",
+        "%s: libsecpol.so.1 missing symbols",
+        "%s: libsocket.so.4 missing symbols",
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libjail.so.1",
+        "libsecpol.so.1",
+        "libsocket.so.4"
+      ],
+      "hasLibjailString": true,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "openssl",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libsocket.so.4",
+        "libssl.so.3"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "Commands are like \"SO_PATH:/lib/libdriver.so\"",
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libsocket.so.4",
+        "libssl.so.3",
+        "setsockopt@libsocket.so.4",
+        "shutdown@libsocket.so.4"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "pci-server",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libpci.so.3.0",
+        "libsecpol.so.1"
+      ],
+      "soStrings": [
+        "            module (pci_server-event_handler.so) on a 64 bit system requires",
+        "         ln -s pci_server-buscfg-generic.so pci_server-buscfg-generic.so.1.2",
+        "        ARI capability module (pcie_xcap-0x000e.so)",
+        "        PCI_SERVER_BUSCFG_MODULE=/lib/dll/pci/pci_server-buscfg-generic.so.1.2",
+        "      (either the default /lib/dll/pci/pci_server-buscfg-generic.so or the one",
+        "      See also the 'use' information in libpci.so",
+        "      libpci.so and pci_server-error_event_handler.so",
+        "      module pci_hw-Intel_x86-hdc.so on server class systems. It will attempt",
+        "      neither required nor done (for example the pci_bkwd_compat.so module",
+        "      pci_server-buscfg-hotplug.so.1.1)",
+        "      pci_server-enable_features.so v2.1 or later",
+        "      pci_server-error_event_handler.so, adds support for error event handling",
+        "      pci_server-event_handler.so v2.1 or later",
+        "      server requires pci_server-event_handler.so.1.1 or higher",
+        "      server requires pci_server-event_handler.so.1.2 or higher",
+        "      versions 1.1 or higher (ie. pci_server-buscfg-generic.so.1.1 or",
+        "/lib/dll/pci/pci_server-buscfg-generic.so",
+        "/usr/lib/ldqnx-64.so.2",
+        "1.1 - update to libpci.so.1.1",
+        "1.2 - update to libpci.so.1.2 and added support for pci_device_reset()",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libpci.so.3.0",
+        "libsecpol.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": [
+        "dlclose",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "pci_bkwd_compat.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libpci.so.3.0"
+      ],
+      "soStrings": [
+        "NAME=pci_bkwd_compat.so.3.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libpci.so.3.0",
+        "pci_bkwd_compat.so.3.0",
+        "pci_bkwd_compat.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "pci_cap-0x01.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "mNAME=pci_cap-0x01.so.3.0",
+        "pci_cap-0x01.so.3.0",
+        "pci_cap-0x01.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "pci_cap-0x05.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=pci_cap-0x05.so.3.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "pci_cap-0x05.so.3.0",
+        "pci_cap-0x05.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": [
+        "dlsym"
+      ]
+    },
+    {
+      "file": "pci_cap-0x10.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=pci_cap-0x10.so.3.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "pci_cap-0x10.so.3.0",
+        "pci_cap-0x10.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "pci_cap-0x11.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "      libpci.so.3.1 or greater",
+        "NAME=pci_cap-0x11.so.3.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "pci_cap-0x11.so.3.0",
+        "pci_cap-0x11.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": [
+        "dlsym"
+      ]
+    },
+    {
+      "file": "pci_debug2.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "NAME=pci_debug2.so.3.0",
+        "instead of pci_debug.so",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1",
+        "pci_debug2.so.3.0",
+        "pci_debug2.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "pci_hw-Intel_x86.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "      Note that Apollo Lake must still used pci_hw-Intel_x86_APL.so",
+        "      count variant HW module (pci_hw-Intel_x86-hdc.so) for XEON server class",
+        "      which uses libpci.so.1.2 or later",
+        "NAME=pci_hw-Intel_x86.so.3.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "pci_hw-Intel_x86.so.3.1",
+        "pci_hw-Intel_x86.so.3.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": [
+        "dlsym"
+      ]
+    },
+    {
+      "file": "pci_slog2.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "NAME=pci_slog2.so.3.0",
+        "instead of pci_slog.so",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1",
+        "pci_slog2.so.3.0",
+        "pci_slog2.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "pci_strings.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "1NAME=pci_strings.so.3.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "pci_strings.so module however it can also be dlopen()'d and the APIs defined",
+        "pci_strings.so.3.0",
+        "pci_strings.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "pidin",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libbacktrace.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsecpol.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "pyexpat.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libexpat.so.2"
+      ],
+      "soStrings": [
+        "NAME=pyexpat.cpython-313.so",
+        "libc.so.6",
+        "libexpat.so.2",
+        "pyexpat.cpython-313.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "python3.13",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libintl.so.1",
+        "libm.so.3",
+        "libpython3.13.so.1.0",
+        "libsocket.so.4"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libintl.so.1",
+        "libm.so.3",
+        "libpython3.13.so.1.0",
+        "libsocket.so.4"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "qcrypto-openssl-3.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libgcc_s.so.1",
+        "libqcrypto.so.1.0"
+      ],
+      "soStrings": [
+        "NAME=qcrypto-openssl-3.so",
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libgcc_s.so.1",
+        "libqcrypto.so.1.0",
+        "qcrypto-openssl-3.so",
+        "qcrypto-openssl-3.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "readline.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libedit.so.0"
+      ],
+      "soStrings": [
+        "MNAME=readline.cpython-313.so",
+        "libc.so.6",
+        "libedit.so.0",
+        "readline.cpython-313.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "resource.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=resource.cpython-313.so",
+        "libc.so.6",
+        "resource.cpython-313.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "rtc",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "rtc-%s.so"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "select.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=select.cpython-313.so",
+        "libc.so.6",
+        "select.cpython-313.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "setfacl",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "slog2info",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2parse.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2parse.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "slogger2",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsecpol.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "%s: cannot open libpps.so...errno=%s",
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libpps.so",
+        "libsecpol.so.1",
+        "libslog2.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "syslog.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=syslog.cpython-313.so",
+        "libc.so.6",
+        "syslog.cpython-313.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "termios.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "libc.so.6",
+        "t_NAME=termios.cpython-313.so",
+        "termios.cpython-313.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "toybox",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libm.so.3",
+        "libsecpol.so.1",
+        "libz.so.2"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libm.so.3",
+        "libsecpol.so.1",
+        "libz.so.2"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "umount",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "unicodedata.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=unicodedata.cpython-313.so",
+        "libc.so.6",
+        "unicodedata.cpython-313.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "xxlimited.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=xxlimited.cpython-313.so",
+        "libc.so.6",
+        "xxlimited.cpython-313.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "xxlimited_35.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "PNAME=xxlimited_35.cpython-313.so",
+        "libc.so.6",
+        "xxlimited_35.cpython-313.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "xxsubtype.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=xxsubtype.cpython-313.so",
+        "libc.so.6",
+        "xxsubtype.cpython-313.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "zlib.cpython-313.so",
+      "dir": "ifs",
+      "dtNeeded": [
+        "libc.so.6",
+        "libz.so.2"
+      ],
+      "soStrings": [
+        "dNAME=zlib.cpython-313.so",
+        "libc.so.6",
+        "libz.so.2",
+        "zlib.cpython-313.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "cam-disk.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libcam.so.2",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "%s: dlopen io-blk.so errno %s",
+        "%s: dlsym io-blk.so errno %s",
+        "(cam-disk.so)",
+        "NAME=cam-disk.so",
+        "cam-disk.so",
+        "cam-disk.so.sym",
+        "io-blk.so",
+        "libc.so.6",
+        "libcam.so.2",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "devb-eide",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libcam.so.2",
+        "libgcc_s.so.1",
+        "libsecpol.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "/lib/dll/pci/pci_bkwd_compat.so",
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libcam.so.2",
+        "libgcc_s.so.1",
+        "libsecpol.so.1",
+        "libslog2.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "devc-ser8250",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsecpol.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsecpol.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "fs-dos.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=fs-dos.so",
+        "Refer also to the mount/file-system options of \"io-blk.so\".",
+        "fs-dos.so",
+        "fs-dos.so.sym",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "fs-qnx6.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=fs-qnx6.so",
+        "Refer also to the mount/file-system options of \"io-blk.so\".",
+        "fs-qnx6.so",
+        "fs-qnx6.so.sym",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libqcrypto.so.1.0"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "fs-qtd.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libgcc_s.so.1",
+        "libqcrypto.so.1.0",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "#NAME=fs-qtd.so",
+        "Refer also to the mount/file-system options of \"io-blk.so\".",
+        "fs-qtd.so",
+        "fs-qtd.so.sym",
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libgcc_s.so.1",
+        "libqcrypto.so.1.0",
+        "libslog2.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "fsevmgr",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libgcc_s.so.1",
+        "libqh.so.1",
+        "libsecpol.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libgcc_s.so.1",
+        "libqh.so.1",
+        "libsecpol.so.1",
+        "libslog2.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "getconf",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "io-blk.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=io-blk.so",
+        "charset.so",
+        "io-blk.so",
+        "io-blk.so.sym",
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "ksh",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "Unable to load libsecpol.so.1 (%s)",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsecpol.so.1",
+        "libsecpol.so.1 missing symbol secpol_open",
+        "libsecpol.so.1 missing symbol secpol_posix_spawnattr_settypeid"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "ldqnx-64.so.2",
+      "dir": "disk",
+      "dtNeeded": [],
+      "soStrings": [
+        "'NAME=ldqnx-64.so.2",
+        "ldqnx-64.so.2",
+        "ldqnx-64.so.2.sym",
+        "libc.so."
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libc.so.6",
+      "dir": "disk",
+      "dtNeeded": [
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libc.so.6",
+        "dlopen in libc.so is not implemented",
+        "libc.so.6",
+        "libc.so.6.sym",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libcam.so.2",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsecpol.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "(libcam.so)",
+        "NAME=libcam.so.2",
+        "blk options:       Refer to io-blk.so.",
+        "cam-%s.so",
+        "io-blk.so",
+        "libc.so.6",
+        "libcam.so.2",
+        "libcam.so.2.sym",
+        "libgcc_s.so.1",
+        "libsecpol.so.1",
+        "libslog2.so.1",
+        "pdrvr options:     Refer to cam peripheral drivers ie cam-disk.so, cam-cdrom.so"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libcrypto.so.3",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libsocket.so.4"
+      ],
+      "soStrings": [
+        "NAME=libcrypto.so.3",
+        "accept@libsocket.so.4",
+        "bind@libsocket.so.4",
+        "compiler: x86_64-pc-nto-qnx8.0.0-gcc -D__unix__ -DL_ENDIAN -Wa,--noexecstack -O2 -D_FORTIFY_SOURCE=2 -Wall -fplugin=/builds/workspace/QNXOS_800/stage_x86_64/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/plugin/cmdline_save.so -fplugin=srcversion -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/stage_x86_64/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/build_x86_64 -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/stage_x86_64/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/QNXOS_800/stage_x86_64/host/linux/x86_64 -fplugin-arg-srcversion-buildid=QNXOS_800-135 -g -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG  -I/builds/workspace/QNXOS_800/stage_x86_64/target/qnx/usr/include -I/builds/workspace/QNXOS_800/stage_x86_64/target/qnx/usr/include",
+        "connect@libsocket.so.4",
+        "freeaddrinfo@libsocket.so.4",
+        "gai_strerror@libsocket.so.4",
+        "getaddrinfo@libsocket.so.4",
+        "gethostbyname@libsocket.so.4",
+        "getnameinfo@libsocket.so.4",
+        "getsockname@libsocket.so.4",
+        "getsockopt@libsocket.so.4",
+        "lib%s.so",
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libcrypto.so.3.sym",
+        "libsocket.so.4",
+        "listen@libsocket.so.4",
+        "recvfrom@libsocket.so.4",
+        "sendto@libsocket.so.4",
+        "setsockopt@libsocket.so.4",
+        "shutdown@libsocket.so.4",
+        "socket@libsocket.so.4"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dladdr",
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libfsnotify.so.1",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libfsnotify.so.1.sym",
+        "libgcc_s.so.1",
+        "qXNAME=libfsnotify.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libgcc_s.so.1",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6"
+      ],
+      "soStrings": [
+        "NAME=libgcc_s.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libjail.so.1",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "&NAME=libjail.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libjail.so.1",
+        "libjail.so.1.sym"
+      ],
+      "hasLibjailString": true,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libjson.so.1",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libjson.so.1",
+        "libjson.so.1.sym",
+        "uNAME=libjson.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libm.so.3",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libm.so.3",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.3",
+        "libm.so.3.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libpci.so.3.0",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "        This version supports the new library libpci_hw_common.so and facilitates",
+        "      environment. Similarly, libpci.so built for release 7.1 (and later) will",
+        "      libpci.so cannot be used",
+        "      libpci.so to be available on the target. See \"Using multiple compatible",
+        "      of libpci.so built for releases prior to 7.1 will not be usable in a 7.1",
+        "      the version of libc.so was updated to 5 and is binary incompatible with",
+        "%s/%s-0x%.*x-%.4x%.4x.so",
+        "%s/%s-0x%.*x.so",
+        "B%u:D%u:F%u - Check for %s/%s-0x%.*x-%.4x%.4x.so ... %s",
+        "B%u:D%u:F%u - Found %s/%s-0x%.*x-%.4x%.4x.so",
+        "B%u:D%u:F%u - Found %s/%s-0x%.*x.so",
+        "For example, if the 'pci-server' binary required libpci.so.2.1 but you have",
+        "Therefore all software with libpci.so linkage which is loaded into a given",
+        "_NAME=libpci.so.3.0",
+        "both libpci.so.2.0 and libpci.so.2.1 can be found in the library path of all",
+        "existing drivers linked against libpci.so.2.0, you are not required to relink",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libpci.so version and another linked to a different libpci.so version, although",
+        "libpci.so.%hhu.%hu",
+        "libpci.so.3.0",
+        "libpci.so.3.0.sym",
+        "process context must all be linked against the same libpci.so version",
+        "they are compatible, both libpci.so versions will be loaded if the interfaces",
+        "those drivers against libpci.so.2.1. All you need to do is to make sure that"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libpci_hw_common.so.3.0",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libpci_hw_common.so.3.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libpci_hw_common.so.3.0",
+        "libpci_hw_common.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": [
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libqcrypto.so.1.0",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "NAME=libqcrypto.so.1.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libqcrypto.so.1.0",
+        "libqcrypto.so.1.0.sym",
+        "libslog2.so.1",
+        "qcrypto-%s.so"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libqh.so.1",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "B+NAME=libqh.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libqh.so.1",
+        "libqh.so.1.sym",
+        "libslog2.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libregex.so.1",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NNAME=libregex.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libregex.so.1",
+        "libregex.so.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libsecpol.so.1",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libsecpol.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsecpol.so.1",
+        "libsecpol.so.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libslog2.so.1",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libslog2.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1",
+        "libslog2.so.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libslog2parse.so.1",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libslog2parse.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2parse.so.1",
+        "libslog2parse.so.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "libslog2shim.so.1",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "1NAME=libslog2shim.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1",
+        "libslog2shim.so.1",
+        "libslog2shim.so.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libsocket.so.4",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libsocket.so.4",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsocket.so.4",
+        "libsocket.so.4.sym",
+        "nss_%s.so.%d"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "libz.so.2",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=libz.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libz.so.2",
+        "libz.so.2.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "mount",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "    % mount -T io-pkt /lib/dll/lsm-qnet.so",
+        "    Mount a Power-Safe (fs-qnx6.so) filesystem partition",
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "on",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "%s: Unable to load libjail.so.1 (%s)",
+        "%s: Unable to load libsecpol.so.1 (%s)",
+        "%s: Unable to load libsocket.so.4 (%s)",
+        "%s: libjail.so.1 missing symbols",
+        "%s: libsecpol.so.1 missing symbols",
+        "%s: libsocket.so.4 missing symbols",
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libjail.so.1",
+        "libsecpol.so.1",
+        "libsocket.so.4"
+      ],
+      "hasLibjailString": true,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlclose",
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "pci-server",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libpci.so.3.0",
+        "libsecpol.so.1"
+      ],
+      "soStrings": [
+        "            module (pci_server-event_handler.so) on a 64 bit system requires",
+        "         ln -s pci_server-buscfg-generic.so pci_server-buscfg-generic.so.1.2",
+        "        ARI capability module (pcie_xcap-0x000e.so)",
+        "        PCI_SERVER_BUSCFG_MODULE=/lib/dll/pci/pci_server-buscfg-generic.so.1.2",
+        "      (either the default /lib/dll/pci/pci_server-buscfg-generic.so or the one",
+        "      See also the 'use' information in libpci.so",
+        "      libpci.so and pci_server-error_event_handler.so",
+        "      module pci_hw-Intel_x86-hdc.so on server class systems. It will attempt",
+        "      neither required nor done (for example the pci_bkwd_compat.so module",
+        "      pci_server-buscfg-hotplug.so.1.1)",
+        "      pci_server-enable_features.so v2.1 or later",
+        "      pci_server-error_event_handler.so, adds support for error event handling",
+        "      pci_server-event_handler.so v2.1 or later",
+        "      server requires pci_server-event_handler.so.1.1 or higher",
+        "      server requires pci_server-event_handler.so.1.2 or higher",
+        "      versions 1.1 or higher (ie. pci_server-buscfg-generic.so.1.1 or",
+        "/lib/dll/pci/pci_server-buscfg-generic.so",
+        "/usr/lib/ldqnx-64.so.2",
+        "1.1 - update to libpci.so.1.1",
+        "1.2 - update to libpci.so.1.2 and added support for pci_device_reset()",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libpci.so.3.0",
+        "libsecpol.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": [
+        "dlclose",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "pci_bkwd_compat.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libpci.so.3.0"
+      ],
+      "soStrings": [
+        "NAME=pci_bkwd_compat.so.3.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libpci.so.3.0",
+        "pci_bkwd_compat.so.3.0",
+        "pci_bkwd_compat.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "pci_cap-0x01.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "mNAME=pci_cap-0x01.so.3.0",
+        "pci_cap-0x01.so.3.0",
+        "pci_cap-0x01.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "pci_cap-0x05.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=pci_cap-0x05.so.3.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "pci_cap-0x05.so.3.0",
+        "pci_cap-0x05.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": [
+        "dlsym"
+      ]
+    },
+    {
+      "file": "pci_cap-0x10.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "NAME=pci_cap-0x10.so.3.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "pci_cap-0x10.so.3.0",
+        "pci_cap-0x10.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "pci_cap-0x11.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "      libpci.so.3.1 or greater",
+        "NAME=pci_cap-0x11.so.3.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "pci_cap-0x11.so.3.0",
+        "pci_cap-0x11.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": [
+        "dlsym"
+      ]
+    },
+    {
+      "file": "pci_debug2.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "NAME=pci_debug2.so.3.0",
+        "instead of pci_debug.so",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1",
+        "pci_debug2.so.3.0",
+        "pci_debug2.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "pci_hw-Intel_x86.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "      Note that Apollo Lake must still used pci_hw-Intel_x86_APL.so",
+        "      count variant HW module (pci_hw-Intel_x86-hdc.so) for XEON server class",
+        "      which uses libpci.so.1.2 or later",
+        "NAME=pci_hw-Intel_x86.so.3.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "pci_hw-Intel_x86.so.3.1",
+        "pci_hw-Intel_x86.so.3.1.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": [
+        "dlsym"
+      ]
+    },
+    {
+      "file": "pci_slog2.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "NAME=pci_slog2.so.3.0",
+        "instead of pci_slog.so",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2.so.1",
+        "pci_slog2.so.3.0",
+        "pci_slog2.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "pci_strings.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "1NAME=pci_strings.so.3.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "pci_strings.so module however it can also be dlopen()'d and the APIs defined",
+        "pci_strings.so.3.0",
+        "pci_strings.so.3.0.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "pidin",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libbacktrace.so.1",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsecpol.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "procnto-smp-instr.sym",
+      "dir": "disk",
+      "dtNeeded": [],
+      "soStrings": [
+        "-fplugin=/builds/workspace/build/qnx_sdp/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/plugin/cmdline_save.so",
+        "/usr/lib/ldqnx-64.so.2",
+        "DEFAULT_LOADER \"/usr/lib/ldqnx-64.so.2\"",
+        "GNU C17 12.2.0 -O2 -O2 -g2 -fstack-protector-strong -fPIE -Asystem(unix) -fplugin=/builds/workspace/build/qnx_sdp/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/plugin/cmdline_save.so -fplugin=srcversion -fplugin-arg-srcversion-path=/builds/workspace/build/qnx_sdp/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/qnxos_be-800/code -fplugin-arg-srcversion-path=/builds/workspace/build/qnx_sdp/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/build/qnx_sdp/host/linux/x86_64 -fplugin-arg-srcversion-buildid=qnxos_be-800-47 -fno-strict-aliasing -fno-strict-overflow -fno-builtin -mgeneral-regs-only",
+        "GNU C17 12.2.0 -O2 -g2 -ggdb3 -Asystem(unix) -fpie -fplugin=/builds/workspace/build/qnx_sdp/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/plugin/cmdline_save.so -fplugin=srcversion -fplugin-arg-srcversion-path=/builds/workspace/build/qnx_sdp/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/qnxos_be-800/code -fplugin-arg-srcversion-path=/builds/workspace/build/qnx_sdp/target/qnx -fplugin-arg-srcversion-path=/builds/workspace/build/qnx_sdp/host/linux/x86_64 -fplugin-arg-srcversion-buildid=qnxos_be-800-47 -fstack-protector -mgeneral-regs-only -fno-common -fno-strict-aliasing -fno-delete-null-pointer-checks -fno-strict-overflow"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "qcrypto-openssl-3.so",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libgcc_s.so.1",
+        "libqcrypto.so.1.0"
+      ],
+      "soStrings": [
+        "NAME=qcrypto-openssl-3.so",
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libgcc_s.so.1",
+        "libqcrypto.so.1.0",
+        "qcrypto-openssl-3.so",
+        "qcrypto-openssl-3.so.sym"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "rtc",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "rtc-%s.so"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "setfacl",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "slog2info",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2parse.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libslog2parse.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "slogger2",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libsecpol.so.1",
+        "libslog2.so.1"
+      ],
+      "soStrings": [
+        "%s: cannot open libpps.so...errno=%s",
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libpps.so",
+        "libsecpol.so.1",
+        "libslog2.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": true,
+      "undefSymbols": [
+        "dlopen",
+        "dlsym"
+      ]
+    },
+    {
+      "file": "toybox",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libm.so.3",
+        "libsecpol.so.1",
+        "libz.so.2"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libfsnotify.so.1",
+        "libm.so.3",
+        "libsecpol.so.1",
+        "libz.so.2"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    },
+    {
+      "file": "umount",
+      "dir": "disk",
+      "dtNeeded": [
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soStrings": [
+        "/usr/lib/ldqnx-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "hasLibjailString": false,
+      "importsDlopen": false,
+      "undefSymbols": []
+    }
+  ]
+}

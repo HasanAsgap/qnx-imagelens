@@ -1,0 +1,6 @@
+ls: /dev/imagelens: No such file or directory
+-rwxr-x--x  1 root root 19072 2026-12-10 10:28 /tmp/imagelens-collector
+crw-rw-rw-  1 root root 0,   1 2026-12-10 11:00 /dev/imagelens
+serve-pid: 1064983
+imagelens-collector: serving snapshots at /dev/imagelens
+imagelens-collector: /dev/imagelens attached at /dev/imagelens

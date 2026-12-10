@@ -386,7 +386,7 @@ export const DependencyGraphPanel: React.FC<Props> = ({
             missing shared libraries.
           </p>
           <button type="button" className="btn-primary" onClick={onSwitchToElfMode}>
-            Inspect Graph with Synthetic ELF64 Fixtures (--elf-dir)
+            Inspect Graph with ELF Fixtures (--elf-dir)
           </button>
         </div>
       ) : (

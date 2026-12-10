@@ -99,7 +99,7 @@ interface Props {
 
 /**
  * Recorded Snapshot Replay + Live Bridge — populated with the REAL
- * Gate 1 snapshots captured by imagelens-collector on the QEMU target
+ * x86_64 validation snapshots captured by imagelens-collector on the QEMU target
  * (5 Dec 2026), and (bridge mode) with live snapshots polled from
  * `imagelens serve` over SSH.
  *

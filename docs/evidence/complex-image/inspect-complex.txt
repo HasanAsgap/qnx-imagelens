@@ -1,0 +1,638 @@
+IFS image: 40089740 bytes (file), imagefs 39892292 bytes, 634 dirent(s) (563 files, 37 dirs, 34 symlinks, 0 devices), flags [INO_BITS, SORTED, TRAILER_V2]
+  startup: version 1, machine 62, startup_size 196936, stored_size 40089228, imagefs at file offset 197448
+  stored file bytes: 39843742 (mkifs strips ELF section/symbol tables — stored size < host ELF size)
+  trailer v2: SHA-512 OK, cksum 0x8df00d96
+  dir     (root) dir
+  file    proc/boot/procnto-smp-instr 983040 bytes @+52408 (processed ELF)
+  dir     bin dir
+  symlink bin/cp -> /proc/boot/toybox
+  symlink bin/ksh -> /proc/boot/ksh
+  symlink bin/rm -> /proc/boot/toybox
+  symlink bin/sh -> /proc/boot/ksh
+  symlink etc -> /data/var/etc
+  dir     proc dir
+  dir     proc/boot dir
+  symlink proc/boot/ability -> on
+  dir     proc/boot/app dir
+  file    proc/boot/app/httpd.py 1624 bytes @+39824909
+  file    proc/boot/app/workload.py 4886 bytes @+39653007
+  dir     proc/boot/app/www dir
+  file    proc/boot/app/www/index.html 407 bytes @+39887601
+  file    proc/boot/app/www/testfile.bin 1048576 bytes @+30919864
+  dir     proc/boot/build dir
+  file    proc/boot/build.date 26 bytes @+52377
+  file    proc/boot/build/data.build 4398 bytes @+39671917
+  file    proc/boot/build/ifs.build 43223 bytes @+35769614
+  file    proc/boot/build/options 2568 bytes @+39767933
+  file    proc/boot/build/options.inc 3243 bytes @+39733470
+  file    proc/boot/build/system.build 11296 bytes @+39190310
+  file    proc/boot/cam-disk.so 16384 bytes @+4586680 (processed ELF)
+  symlink proc/boot/cat -> toybox
+  symlink proc/boot/chmod -> toybox
+  file    proc/boot/curl 294912 bytes @+10681528 (processed ELF)
+  symlink proc/boot/dd -> toybox
+  file    proc/boot/devb-eide 139264 bytes @+2055352 (processed ELF)
+  file    proc/boot/devc-ser8250 77824 bytes @+1948856 (processed ELF)
+  symlink proc/boot/echo -> toybox
+  file    proc/boot/fs-dos.so 102400 bytes @+4824248 (processed ELF)
+  file    proc/boot/fs-qnx6.so 221184 bytes @+4603064 (processed ELF)
+  file    proc/boot/fs-qtd.so 49152 bytes @+10620088 (processed ELF)
+  file    proc/boot/fsevmgr 28672 bytes @+2272440 (processed ELF)
+  file    proc/boot/getconf 32768 bytes @+1916088 (processed ELF)
+  symlink proc/boot/grep -> toybox
+  file    proc/boot/io-blk.so 315392 bytes @+4271288 (processed ELF)
+  file    proc/boot/iperf3 32768 bytes @+11959480 (processed ELF)
+  file    proc/boot/ksh 274432 bytes @+1510584 (processed ELF)
+  file    proc/boot/ldqnx-64.so.2 241664 bytes @+3583160 (processed ELF)
+  file    proc/boot/libEGL.so.1 176128 bytes @+19184824 (processed ELF)
+  file    proc/boot/libGLESv2.so.1 458752 bytes @+19360952 (processed ELF)
+  file    proc/boot/libWFD.so.1 102400 bytes @+20397240 (processed ELF)
+  file    proc/boot/libbz2.so.1 69632 bytes @+18963640 (processed ELF)
+  file    proc/boot/libc++.so.2.0 1290240 bytes @+24427704 (processed ELF)
+  file    proc/boot/libc.so.6 708608 bytes @+2874552 (processed ELF)
+  file    proc/boot/libcam.so.2 106496 bytes @+4164792 (processed ELF)
+  file    proc/boot/libcares.so.8 94208 bytes @+18619576 (processed ELF)
+  file    proc/boot/libcrypto.so.3 4612096 bytes @+4951224 (processed ELF)
+  file    proc/boot/libcurl.so.12 634880 bytes @+17984696 (processed ELF)
+  file    proc/boot/libexpat.so.2 172032 bytes @+22383800 (processed ELF)
+  file    proc/boot/libfsnotify.so.1 49152 bytes @+10288312 (processed ELF)
+  file    proc/boot/libgcc_s.so.1 122880 bytes @+3824824 (processed ELF)
+  file    proc/boot/libintl.so.1 90112 bytes @+18873528 (processed ELF)
+  file    proc/boot/libiperf.so.0 159744 bytes @+18713784 (processed ELF)
+  file    proc/boot/libjail.so.1 24576 bytes @+10263736 (processed ELF)
+  file    proc/boot/libjson.so.1 40960 bytes @+10185912 (processed ELF)
+  file    proc/boot/liblzma.so.5 151552 bytes @+19033272 (processed ELF)
+  file    proc/boot/libm.so.3 217088 bytes @+3947704 (processed ELF)
+  file    proc/boot/libncursesw.so.6.4 446464 bytes @+23981240 (processed ELF)
+  file    proc/boot/libpci.so.3.0 176128 bytes @+10009784 (processed ELF)
+  symlink proc/boot/libpci_hw_common.so -> libpci_hw_common.so.3.0
+  file    proc/boot/libpci_hw_common.so.3.0 81920 bytes @+2604216 (processed ELF)
+  file    proc/boot/libpython3.13.so.1.0 5292032 bytes @+11992248 (processed ELF)
+  file    proc/boot/libqcrypto.so.1.0 40960 bytes @+10337464 (processed ELF)
+  file    proc/boot/libqh.so.1 81920 bytes @+10464440 (processed ELF)
+  file    proc/boot/libregex.so.1 73728 bytes @+10546360 (processed ELF)
+  file    proc/boot/libscreen.so.1 94208 bytes @+20303032 (processed ELF)
+  file    proc/boot/libsecpol.so.1 24576 bytes @+9985208 (processed ELF)
+  symlink proc/boot/libslog2.so -> libslog2.so.1
+  file    proc/boot/libslog2.so.1 24576 bytes @+4926648 (processed ELF)
+  file    proc/boot/libslog2parse.so.1 36864 bytes @+10226872 (processed ELF)
+  file    proc/boot/libslog2shim.so.1 16384 bytes @+9968824 (processed ELF)
+  symlink proc/boot/libsocket.so -> libsocket.so.4
+  file    proc/boot/libsocket.so.4 294912 bytes @+9563320 (processed ELF)
+  file    proc/boot/libssl.so.3 700416 bytes @+17284280 (processed ELF)
+  file    proc/boot/libswblit.so.1 155648 bytes @+20499640 (processed ELF)
+  file    proc/boot/libtss2-esys.so.1 479232 bytes @+20655288 (processed ELF)
+  file    proc/boot/libtss2-mu.so.1 229376 bytes @+21134520 (processed ELF)
+  file    proc/boot/libtss2-sys.so.1 122880 bytes @+21363896 (processed ELF)
+  file    proc/boot/libvulkan.so.1 483328 bytes @+19819704 (processed ELF)
+  file    proc/boot/libxml2.so.2.10.3 1425408 bytes @+22555832 (processed ELF)
+  file    proc/boot/libz.so.2 110592 bytes @+9858232 (processed ELF)
+  file    proc/boot/libzstd.so.1 897024 bytes @+21486776 (processed ELF)
+  symlink proc/boot/ln -> toybox
+  symlink proc/boot/ls -> toybox
+  file    proc/boot/mount 20480 bytes @+1887416 (processed ELF)
+  file    proc/boot/mount_fs.sh 1628 bytes @+39823281
+  file    proc/boot/on 36864 bytes @+1395896 (processed ELF)
+  file    proc/boot/openssl 983040 bytes @+10976440 (processed ELF)
+  file    proc/boot/pci-server 188416 bytes @+2686136 (processed ELF)
+  symlink proc/boot/pci_bkwd_compat.so -> pci_bkwd_compat.so.3.0
+  file    proc/boot/pci_bkwd_compat.so.3.0 24576 bytes @+2567352 (processed ELF)
+  symlink proc/boot/pci_cap-0x01.so -> pci_cap-0x01.so.3.0
+  file    proc/boot/pci_cap-0x01.so.3.0 24576 bytes @+2428088 (processed ELF)
+  symlink proc/boot/pci_cap-0x05.so -> pci_cap-0x05.so.3.0
+  file    proc/boot/pci_cap-0x05.so.3.0 24576 bytes @+2452664 (processed ELF)
+  symlink proc/boot/pci_cap-0x10.so -> pci_cap-0x10.so.3.0
+  file    proc/boot/pci_cap-0x10.so.3.0 32768 bytes @+2477240 (processed ELF)
+  symlink proc/boot/pci_cap-0x11.so -> pci_cap-0x11.so.3.0
+  file    proc/boot/pci_cap-0x11.so.3.0 32768 bytes @+2510008 (processed ELF)
+  symlink proc/boot/pci_debug2.so -> pci_debug2.so.3.0
+  file    proc/boot/pci_debug2.so.3.0 12288 bytes @+2591928 (processed ELF)
+  symlink proc/boot/pci_hw-Intel_x86.so -> pci_hw-Intel_x86.so.3.1
+  file    proc/boot/pci_hw-Intel_x86.so.3.1 114688 bytes @+2301112 (processed ELF)
+  file    proc/boot/pci_hw.cfg 181 bytes @+39891370
+  file    proc/boot/pci_server.cfg 142 bytes @+39891697
+  symlink proc/boot/pci_slog2.so -> pci_slog2.so.3.0
+  file    proc/boot/pci_slog2.so.3.0 12288 bytes @+2415800 (processed ELF)
+  symlink proc/boot/pci_strings.so -> pci_strings.so.3.0
+  file    proc/boot/pci_strings.so.3.0 24576 bytes @+2542776 (processed ELF)
+  file    proc/boot/pidin 102400 bytes @+1785016 (processed ELF)
+  file    proc/boot/python3.13 12288 bytes @+10669240 (processed ELF)
+  file    proc/boot/qcrypto-openssl-3.so 86016 bytes @+10378424 (processed ELF)
+  file    proc/boot/qcrypto.conf 17 bytes @+39892206
+  file    proc/boot/qtd_public_key.pem 146 bytes @+39891551
+  symlink proc/boot/rm -> toybox
+  file    proc/boot/rtc 61440 bytes @+1432760 (processed ELF)
+  symlink proc/boot/setconf -> getconf
+  file    proc/boot/setfacl 16384 bytes @+1494200 (processed ELF)
+  symlink proc/boot/sh -> ksh
+  symlink proc/boot/sleep -> toybox
+  file    proc/boot/slog2info 28672 bytes @+2026680 (processed ELF)
+  file    proc/boot/slogger2 77824 bytes @+2194616 (processed ELF)
+  file    proc/boot/startup-script 1464 bytes @+39832718
+  file    proc/boot/startup.sh 2076 bytes @+39808058
+  file    proc/boot/toybox 360448 bytes @+1035448 (processed ELF)
+  file    proc/boot/umount 8192 bytes @+1907896 (processed ELF)
+  dir     proc/boot/usr dir
+  dir     proc/boot/usr/lib dir
+  dir     proc/boot/usr/lib/python3.13 dir
+  file    proc/boot/usr/lib/python3.13/__future__.py 5218 bytes @+39627384
+  file    proc/boot/usr/lib/python3.13/__hello__.py 227 bytes @+39891143
+  file    proc/boot/usr/lib/python3.13/_aix_support.py 4021 bytes @+39701483
+  file    proc/boot/usr/lib/python3.13/_android_support.py 6895 bytes @+39488040
+  file    proc/boot/usr/lib/python3.13/_apple_support.py 2256 bytes @+39794970
+  file    proc/boot/usr/lib/python3.13/_collections_abc.py 32264 bytes @+37095732
+  file    proc/boot/usr/lib/python3.13/_colorize.py 2848 bytes @+39751549
+  file    proc/boot/usr/lib/python3.13/_compat_pickle.py 8735 bytes @+39354191
+  file    proc/boot/usr/lib/python3.13/_compression.py 5681 bytes @+39594267
+  file    proc/boot/usr/lib/python3.13/_ios_support.py 2672 bytes @+39760020
+  file    proc/boot/usr/lib/python3.13/_markupbase.py 14653 bytes @+38268616
+  file    proc/boot/usr/lib/python3.13/_opcode_metadata.py 9265 bytes @+39327141
+  file    proc/boot/usr/lib/python3.13/_osx_support.py 22023 bytes @+37725478
+  file    proc/boot/usr/lib/python3.13/_py_abc.py 6189 bytes @+39540046
+  file    proc/boot/usr/lib/python3.13/_pydatetime.py 91983 bytes @+33438495
+  file    proc/boot/usr/lib/python3.13/_pydecimal.py 227286 bytes @+31968440
+  file    proc/boot/usr/lib/python3.13/_pyio.py 93693 bytes @+33344802
+  file    proc/boot/usr/lib/python3.13/_pylong.py 11830 bytes @+39120286
+  file    proc/boot/usr/lib/python3.13/_sitebuiltins.py 3128 bytes @+39736713
+  file    proc/boot/usr/lib/python3.13/_strptime.py 34734 bytes @+36348466
+  file    proc/boot/usr/lib/python3.13/_sysconfigdata__qnx_.py 77648 bytes @+34295059
+  file    proc/boot/usr/lib/python3.13/_threading_local.py 4363 bytes @+39676315
+  file    proc/boot/usr/lib/python3.13/_weakrefset.py 5893 bytes @+39576662
+  file    proc/boot/usr/lib/python3.13/abc.py 6538 bytes @+39508325
+  file    proc/boot/usr/lib/python3.13/antigravity.py 500 bytes @+39887101
+  file    proc/boot/usr/lib/python3.13/argparse.py 101661 bytes @+33149089
+  file    proc/boot/usr/lib/python3.13/ast.py 65339 bytes @+34732363
+  file    proc/boot/usr/lib/python3.13/base64.py 21630 bytes @+37769165
+  file    proc/boot/usr/lib/python3.13/bdb.py 35343 bytes @+36243386
+  file    proc/boot/usr/lib/python3.13/bisect.py 3423 bytes @+39719994
+  file    proc/boot/usr/lib/python3.13/bz2.py 11969 bytes @+39096361
+  file    proc/boot/usr/lib/python3.13/cProfile.py 6624 bytes @+39501701
+  file    proc/boot/usr/lib/python3.13/calendar.py 26077 bytes @+37413668
+  file    proc/boot/usr/lib/python3.13/cmd.py 15316 bytes @+38223094
+  file    proc/boot/usr/lib/python3.13/code.py 13170 bytes @+38827017
+  file    proc/boot/usr/lib/python3.13/codecs.py 36978 bytes @+36133119
+  file    proc/boot/usr/lib/python3.13/codeop.py 5828 bytes @+39588439
+  dir     proc/boot/usr/lib/python3.13/collections dir
+  file    proc/boot/usr/lib/python3.13/collections/__init__.py 52500 bytes @+35434746
+  file    proc/boot/usr/lib/python3.13/colorsys.py 4062 bytes @+39697421
+  file    proc/boot/usr/lib/python3.13/compileall.py 20665 bytes @+37897044
+  file    proc/boot/usr/lib/python3.13/configparser.py 53831 bytes @+35328209
+  file    proc/boot/usr/lib/python3.13/contextlib.py 27801 bytes @+37305736
+  file    proc/boot/usr/lib/python3.13/contextvars.py 129 bytes @+39891839
+  file    proc/boot/usr/lib/python3.13/copy.py 8975 bytes @+39336406
+  file    proc/boot/usr/lib/python3.13/copyreg.py 7614 bytes @+39451439
+  file    proc/boot/usr/lib/python3.13/csv.py 19178 bytes @+38016666
+  dir     proc/boot/usr/lib/python3.13/curses dir
+  file    proc/boot/usr/lib/python3.13/curses/__init__.py 3369 bytes @+39726787
+  file    proc/boot/usr/lib/python3.13/curses/ascii.py 2543 bytes @+39770501
+  file    proc/boot/usr/lib/python3.13/curses/has_key.py 5634 bytes @+39599948
+  file    proc/boot/usr/lib/python3.13/curses/panel.py 87 bytes @+52290
+  file    proc/boot/usr/lib/python3.13/curses/textpad.py 7754 bytes @+39420685
+  file    proc/boot/usr/lib/python3.13/dataclasses.py 64545 bytes @+34797702
+  file    proc/boot/usr/lib/python3.13/datetime.py 268 bytes @+39889672
+  dir     proc/boot/usr/lib/python3.13/dbm dir
+  file    proc/boot/usr/lib/python3.13/dbm/__init__.py 6024 bytes @+39564699
+  file    proc/boot/usr/lib/python3.13/dbm/dumb.py 11711 bytes @+39155671
+  file    proc/boot/usr/lib/python3.13/dbm/gnu.py 72 bytes @+39891968
+  file    proc/boot/usr/lib/python3.13/dbm/ndbm.py 70 bytes @+39892040
+  file    proc/boot/usr/lib/python3.13/dbm/sqlite3.py 4082 bytes @+39693339
+  file    proc/boot/usr/lib/python3.13/decimal.py 2798 bytes @+39757222
+  file    proc/boot/usr/lib/python3.13/difflib.py 83367 bytes @+33969380
+  file    proc/boot/usr/lib/python3.13/dis.py 40962 bytes @+35938179
+  file    proc/boot/usr/lib/python3.13/doctest.py 109414 bytes @+32937415
+  dir     proc/boot/usr/lib/python3.13/email dir
+  file    proc/boot/usr/lib/python3.13/email/__init__.py 1764 bytes @+39819800
+  file    proc/boot/usr/lib/python3.13/email/_encoded_words.py 8541 bytes @+39371544
+  file    proc/boot/usr/lib/python3.13/email/_header_value_parser.py 111175 bytes @+32716175
+  file    proc/boot/usr/lib/python3.13/email/_parseaddr.py 17895 bytes @+38090532
+  file    proc/boot/usr/lib/python3.13/email/_policybase.py 15535 bytes @+38207559
+  file    proc/boot/usr/lib/python3.13/email/base64mime.py 3551 bytes @+39716443
+  file    proc/boot/usr/lib/python3.13/email/charset.py 17063 bytes @+38126303
+  file    proc/boot/usr/lib/python3.13/email/contentmanager.py 10588 bytes @+39278127
+  file    proc/boot/usr/lib/python3.13/email/encoders.py 1778 bytes @+39818022
+  file    proc/boot/usr/lib/python3.13/email/errors.py 3814 bytes @+48476
+  file    proc/boot/usr/lib/python3.13/email/feedparser.py 22898 bytes @+37679914
+  file    proc/boot/usr/lib/python3.13/email/generator.py 20815 bytes @+37876229
+  file    proc/boot/usr/lib/python3.13/email/header.py 24464 bytes @+37489946
+  file    proc/boot/usr/lib/python3.13/email/headerregistry.py 20819 bytes @+37855410
+  file    proc/boot/usr/lib/python3.13/email/iterators.py 2129 bytes @+39803845
+  file    proc/boot/usr/lib/python3.13/email/message.py 48261 bytes @+35584799
+  dir     proc/boot/usr/lib/python3.13/email/mime dir
+  file    proc/boot/usr/lib/python3.13/email/mime/__init__.py 0 bytes @+52403
+  file    proc/boot/usr/lib/python3.13/email/mime/application.py 1321 bytes @+39838262
+  file    proc/boot/usr/lib/python3.13/email/mime/audio.py 3004 bytes @+39739841
+  file    proc/boot/usr/lib/python3.13/email/mime/base.py 914 bytes @+39883395
+  file    proc/boot/usr/lib/python3.13/email/mime/image.py 3726 bytes @+39705504
+  file    proc/boot/usr/lib/python3.13/email/mime/message.py 1315 bytes @+39839583
+  file    proc/boot/usr/lib/python3.13/email/mime/multipart.py 1619 bytes @+39826533
+  file    proc/boot/usr/lib/python3.13/email/mime/nonmultipart.py 689 bytes @+39885755
+  file    proc/boot/usr/lib/python3.13/email/mime/text.py 1394 bytes @+39834182
+  file    proc/boot/usr/lib/python3.13/email/parser.py 4975 bytes @+39648032
+  file    proc/boot/usr/lib/python3.13/email/policy.py 10614 bytes @+39267513
+  file    proc/boot/usr/lib/python3.13/email/quoprimime.py 9864 bytes @+39288715
+  file    proc/boot/usr/lib/python3.13/email/utils.py 16615 bytes @+38143366
+  dir     proc/boot/usr/lib/python3.13/encodings dir
+  file    proc/boot/usr/lib/python3.13/encodings/__init__.py 5884 bytes @+39582555
+  file    proc/boot/usr/lib/python3.13/encodings/aliases.py 15713 bytes @+38191846
+  file    proc/boot/usr/lib/python3.13/encodings/ascii.py 1248 bytes @+39846044
+  file    proc/boot/usr/lib/python3.13/encodings/base64_codec.py 1533 bytes @+39828152
+  file    proc/boot/usr/lib/python3.13/encodings/big5.py 1019 bytes @+39873583
+  file    proc/boot/usr/lib/python3.13/encodings/big5hkscs.py 1039 bytes @+39861227
+  file    proc/boot/usr/lib/python3.13/encodings/bz2_codec.py 2249 bytes @+39797226
+  file    proc/boot/usr/lib/python3.13/encodings/charmap.py 2084 bytes @+39805974
+  file    proc/boot/usr/lib/python3.13/encodings/cp037.py 13121 bytes @+38853343
+  file    proc/boot/usr/lib/python3.13/encodings/cp1006.py 13568 bytes @+38505257
+  file    proc/boot/usr/lib/python3.13/encodings/cp1026.py 13113 bytes @+38879585
+  file    proc/boot/usr/lib/python3.13/encodings/cp1125.py 34597 bytes @+36521813
+  file    proc/boot/usr/lib/python3.13/encodings/cp1140.py 13105 bytes @+38892698
+  file    proc/boot/usr/lib/python3.13/encodings/cp1250.py 13686 bytes @+38423350
+  file    proc/boot/usr/lib/python3.13/encodings/cp1251.py 13361 bytes @+38734203
+  file    proc/boot/usr/lib/python3.13/encodings/cp1252.py 13511 bytes @+38559447
+  file    proc/boot/usr/lib/python3.13/encodings/cp1253.py 13094 bytes @+38905803
+  file    proc/boot/usr/lib/python3.13/encodings/cp1254.py 13502 bytes @+38572958
+  file    proc/boot/usr/lib/python3.13/encodings/cp1255.py 12466 bytes @+39034782
+  file    proc/boot/usr/lib/python3.13/encodings/cp1256.py 12814 bytes @+39009373
+  file    proc/boot/usr/lib/python3.13/encodings/cp1257.py 13374 bytes @+38707465
+  file    proc/boot/usr/lib/python3.13/encodings/cp1258.py 13364 bytes @+38720839
+  file    proc/boot/usr/lib/python3.13/encodings/cp273.py 14132 bytes @+38312080
+  file    proc/boot/usr/lib/python3.13/encodings/cp424.py 12055 bytes @+39084306
+  file    proc/boot/usr/lib/python3.13/encodings/cp437.py 34564 bytes @+36556410
+  file    proc/boot/usr/lib/python3.13/encodings/cp500.py 13121 bytes @+38866464
+  file    proc/boot/usr/lib/python3.13/encodings/cp720.py 13686 bytes @+38437036
+  file    proc/boot/usr/lib/python3.13/encodings/cp737.py 34681 bytes @+36383200
+  file    proc/boot/usr/lib/python3.13/encodings/cp775.py 34476 bytes @+36590974
+  file    proc/boot/usr/lib/python3.13/encodings/cp850.py 34105 bytes @+36694098
+  file    proc/boot/usr/lib/python3.13/encodings/cp852.py 35002 bytes @+36278729
+  file    proc/boot/usr/lib/python3.13/encodings/cp855.py 33850 bytes @+36830217
+  file    proc/boot/usr/lib/python3.13/encodings/cp856.py 12423 bytes @+39047248
+  file    proc/boot/usr/lib/python3.13/encodings/cp857.py 33908 bytes @+36796309
+  file    proc/boot/usr/lib/python3.13/encodings/cp858.py 34015 bytes @+36762294
+  file    proc/boot/usr/lib/python3.13/encodings/cp860.py 34681 bytes @+36417881
+  file    proc/boot/usr/lib/python3.13/encodings/cp861.py 34633 bytes @+36452562
+  file    proc/boot/usr/lib/python3.13/encodings/cp862.py 33370 bytes @+36931295
+  file    proc/boot/usr/lib/python3.13/encodings/cp863.py 34252 bytes @+36659846
+  file    proc/boot/usr/lib/python3.13/encodings/cp864.py 33663 bytes @+36864067
+  file    proc/boot/usr/lib/python3.13/encodings/cp865.py 34618 bytes @+36487195
+  file    proc/boot/usr/lib/python3.13/encodings/cp866.py 34396 bytes @+36625450
+  file    proc/boot/usr/lib/python3.13/encodings/cp869.py 32965 bytes @+36964665
+  file    proc/boot/usr/lib/python3.13/encodings/cp874.py 12595 bytes @+39022187
+  file    proc/boot/usr/lib/python3.13/encodings/cp875.py 12854 bytes @+38983675
+  file    proc/boot/usr/lib/python3.13/encodings/cp932.py 1023 bytes @+39869491
+  file    proc/boot/usr/lib/python3.13/encodings/cp949.py 1023 bytes @+39870514
+  file    proc/boot/usr/lib/python3.13/encodings/cp950.py 1023 bytes @+39871537
+  file    proc/boot/usr/lib/python3.13/encodings/euc_jis_2004.py 1051 bytes @+39859125
+  file    proc/boot/usr/lib/python3.13/encodings/euc_jisx0213.py 1051 bytes @+39860176
+  file    proc/boot/usr/lib/python3.13/encodings/euc_jp.py 1027 bytes @+39866410
+  file    proc/boot/usr/lib/python3.13/encodings/euc_kr.py 1027 bytes @+39867437
+  file    proc/boot/usr/lib/python3.13/encodings/gb18030.py 1031 bytes @+39865379
+  file    proc/boot/usr/lib/python3.13/encodings/gb2312.py 1027 bytes @+39868464
+  file    proc/boot/usr/lib/python3.13/encodings/gbk.py 1015 bytes @+39875621
+  file    proc/boot/usr/lib/python3.13/encodings/hex_codec.py 1508 bytes @+39831210
+  file    proc/boot/usr/lib/python3.13/encodings/hp_roman8.py 13475 bytes @+38613438
+  file    proc/boot/usr/lib/python3.13/encodings/hz.py 1011 bytes @+39876636
+  file    proc/boot/usr/lib/python3.13/encodings/idna.py 13248 bytes @+38774188
+  file    proc/boot/usr/lib/python3.13/encodings/iso2022_jp.py 1053 bytes @+39857019
+  file    proc/boot/usr/lib/python3.13/encodings/iso2022_jp_1.py 1061 bytes @+39851718
+  file    proc/boot/usr/lib/python3.13/encodings/iso2022_jp_2.py 1061 bytes @+39852779
+  file    proc/boot/usr/lib/python3.13/encodings/iso2022_jp_2004.py 1073 bytes @+39848503
+  file    proc/boot/usr/lib/python3.13/encodings/iso2022_jp_3.py 1061 bytes @+39853840
+  file    proc/boot/usr/lib/python3.13/encodings/iso2022_jp_ext.py 1069 bytes @+39850649
+  file    proc/boot/usr/lib/python3.13/encodings/iso2022_kr.py 1053 bytes @+39858072
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_1.py 13176 bytes @+38813841
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_10.py 13589 bytes @+38491668
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_11.py 12335 bytes @+39059671
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_13.py 13271 bytes @+38760917
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_14.py 13652 bytes @+38464383
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_15.py 13212 bytes @+38787436
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_16.py 13557 bytes @+38518825
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_2.py 13404 bytes @+38667286
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_3.py 13089 bytes @+38918897
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_4.py 13376 bytes @+38694089
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_5.py 13015 bytes @+38931986
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_6.py 10833 bytes @+39246028
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_7.py 12844 bytes @+38996529
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_8.py 11036 bytes @+39224012
+  file    proc/boot/usr/lib/python3.13/encodings/iso8859_9.py 13156 bytes @+38840187
+  file    proc/boot/usr/lib/python3.13/encodings/johab.py 1023 bytes @+39872560
+  file    proc/boot/usr/lib/python3.13/encodings/koi8_r.py 13779 bytes @+38368365
+  file    proc/boot/usr/lib/python3.13/encodings/koi8_t.py 13193 bytes @+38800648
+  file    proc/boot/usr/lib/python3.13/encodings/koi8_u.py 13762 bytes @+38382144
+  file    proc/boot/usr/lib/python3.13/encodings/kz1048.py 13723 bytes @+38395906
+  file    proc/boot/usr/lib/python3.13/encodings/latin_1.py 1264 bytes @+39844780
+  file    proc/boot/usr/lib/python3.13/encodings/mac_arabic.py 36467 bytes @+36206919
+  file    proc/boot/usr/lib/python3.13/encodings/mac_croatian.py 13633 bytes @+38478035
+  file    proc/boot/usr/lib/python3.13/encodings/mac_cyrillic.py 13454 bytes @+38653832
+  file    proc/boot/usr/lib/python3.13/encodings/mac_farsi.py 15170 bytes @+38238410
+  file    proc/boot/usr/lib/python3.13/encodings/mac_greek.py 13721 bytes @+38409629
+  file    proc/boot/usr/lib/python3.13/encodings/mac_iceland.py 13498 bytes @+38586460
+  file    proc/boot/usr/lib/python3.13/encodings/mac_latin2.py 14118 bytes @+38326212
+  file    proc/boot/usr/lib/python3.13/encodings/mac_roman.py 13480 bytes @+38599958
+  file    proc/boot/usr/lib/python3.13/encodings/mac_romanian.py 13661 bytes @+38450722
+  file    proc/boot/usr/lib/python3.13/encodings/mac_turkish.py 13513 bytes @+38545934
+  file    proc/boot/usr/lib/python3.13/encodings/mbcs.py 1211 bytes @+39847292
+  file    proc/boot/usr/lib/python3.13/encodings/oem.py 1019 bytes @+39874602
+  file    proc/boot/usr/lib/python3.13/encodings/palmos.py 13552 bytes @+38532382
+  file    proc/boot/usr/lib/python3.13/encodings/ptcp154.py 14015 bytes @+38354350
+  file    proc/boot/usr/lib/python3.13/encodings/punycode.py 7625 bytes @+39443814
+  file    proc/boot/usr/lib/python3.13/encodings/quopri_codec.py 1525 bytes @+39829685
+  file    proc/boot/usr/lib/python3.13/encodings/raw_unicode_escape.py 1332 bytes @+39836930
+  file    proc/boot/usr/lib/python3.13/encodings/rot_13.py 2450 bytes @+39780529
+  file    proc/boot/usr/lib/python3.13/encodings/shift_jis.py 1039 bytes @+39862266
+  file    proc/boot/usr/lib/python3.13/encodings/shift_jis_2004.py 1059 bytes @+39854901
+  file    proc/boot/usr/lib/python3.13/encodings/shift_jisx0213.py 1059 bytes @+39855960
+  file    proc/boot/usr/lib/python3.13/encodings/tis_620.py 12300 bytes @+39072006
+  file    proc/boot/usr/lib/python3.13/encodings/undefined.py 1301 bytes @+39842202
+  file    proc/boot/usr/lib/python3.13/encodings/unicode_escape.py 1304 bytes @+39840898
+  file    proc/boot/usr/lib/python3.13/encodings/utf_16.py 5280 bytes @+39622104
+  file    proc/boot/usr/lib/python3.13/encodings/utf_16_be.py 1037 bytes @+39863305
+  file    proc/boot/usr/lib/python3.13/encodings/utf_16_le.py 1037 bytes @+39864342
+  file    proc/boot/usr/lib/python3.13/encodings/utf_32.py 5175 bytes @+39637805
+  file    proc/boot/usr/lib/python3.13/encodings/utf_32_be.py 930 bytes @+39881535
+  file    proc/boot/usr/lib/python3.13/encodings/utf_32_le.py 930 bytes @+39882465
+  file    proc/boot/usr/lib/python3.13/encodings/utf_7.py 946 bytes @+39879655
+  file    proc/boot/usr/lib/python3.13/encodings/utf_8.py 1005 bytes @+39877647
+  file    proc/boot/usr/lib/python3.13/encodings/utf_8_sig.py 4133 bytes @+39689206
+  file    proc/boot/usr/lib/python3.13/encodings/uu_codec.py 2851 bytes @+39748698
+  file    proc/boot/usr/lib/python3.13/encodings/zlib_codec.py 2204 bytes @+39799475
+  file    proc/boot/usr/lib/python3.13/enum.py 85593 bytes @+33800021
+  file    proc/boot/usr/lib/python3.13/filecmp.py 10652 bytes @+39256861
+  file    proc/boot/usr/lib/python3.13/fileinput.py 15717 bytes @+38176129
+  file    proc/boot/usr/lib/python3.13/fnmatch.py 6180 bytes @+39546235
+  file    proc/boot/usr/lib/python3.13/fractions.py 40090 bytes @+35979141
+  file    proc/boot/usr/lib/python3.13/ftplib.py 34735 bytes @+36313731
+  file    proc/boot/usr/lib/python3.13/functools.py 39123 bytes @+36019231
+  file    proc/boot/usr/lib/python3.13/genericpath.py 6247 bytes @+39527556
+  file    proc/boot/usr/lib/python3.13/getopt.py 7488 bytes @+39459053
+  file    proc/boot/usr/lib/python3.13/getpass.py 6342 bytes @+39521214
+  file    proc/boot/usr/lib/python3.13/gettext.py 21534 bytes @+37812363
+  file    proc/boot/usr/lib/python3.13/glob.py 19720 bytes @+37977489
+  file    proc/boot/usr/lib/python3.13/graphlib.py 9648 bytes @+39298579
+  file    proc/boot/usr/lib/python3.13/gzip.py 24633 bytes @+37465313
+  file    proc/boot/usr/lib/python3.13/hashlib.py 9446 bytes @+39317695
+  file    proc/boot/usr/lib/python3.13/heapq.py 23024 bytes @+37656890
+  file    proc/boot/usr/lib/python3.13/hmac.py 7716 bytes @+39428439
+  dir     proc/boot/usr/lib/python3.13/html dir
+  file    proc/boot/usr/lib/python3.13/html/__init__.py 4775 bytes @+39657893
+  file    proc/boot/usr/lib/python3.13/html/entities.py 75512 bytes @+34450223
+  file    proc/boot/usr/lib/python3.13/html/parser.py 19890 bytes @+37957599
+  dir     proc/boot/usr/lib/python3.13/http dir
+  file    proc/boot/usr/lib/python3.13/http/__init__.py 8446 bytes @+39380085
+  file    proc/boot/usr/lib/python3.13/http/client.py 57304 bytes @+35104483
+  file    proc/boot/usr/lib/python3.13/http/cookiejar.py 77516 bytes @+34372707
+  file    proc/boot/usr/lib/python3.13/http/cookies.py 19951 bytes @+37917709
+  file    proc/boot/usr/lib/python3.13/http/server.py 48992 bytes @+35487246
+  file    proc/boot/usr/lib/python3.13/imaplib.py 54040 bytes @+35274169
+  dir     proc/boot/usr/lib/python3.13/importlib dir
+  file    proc/boot/usr/lib/python3.13/importlib/__init__.py 4767 bytes @+39662668
+  file    proc/boot/usr/lib/python3.13/importlib/_abc.py 1354 bytes @+39835576
+  file    proc/boot/usr/lib/python3.13/importlib/_bootstrap.py 57082 bytes @+35161787
+  file    proc/boot/usr/lib/python3.13/importlib/_bootstrap_external.py 73147 bytes @+34525735
+  file    proc/boot/usr/lib/python3.13/importlib/abc.py 7659 bytes @+39436155
+  file    proc/boot/usr/lib/python3.13/importlib/machinery.py 934 bytes @+39880601
+  dir     proc/boot/usr/lib/python3.13/importlib/metadata dir
+  file    proc/boot/usr/lib/python3.13/importlib/metadata/__init__.py 34091 bytes @+36728203
+  file    proc/boot/usr/lib/python3.13/importlib/metadata/_adapters.py 2407 bytes @+39787828
+  file    proc/boot/usr/lib/python3.13/importlib/metadata/_collections.py 743 bytes @+39884309
+  file    proc/boot/usr/lib/python3.13/importlib/metadata/_functools.py 2895 bytes @+39745803
+  file    proc/boot/usr/lib/python3.13/importlib/metadata/_itertools.py 2068 bytes @+39810134
+  file    proc/boot/usr/lib/python3.13/importlib/metadata/_meta.py 1801 bytes @+39816221
+  file    proc/boot/usr/lib/python3.13/importlib/metadata/_text.py 2166 bytes @+39801679
+  file    proc/boot/usr/lib/python3.13/importlib/metadata/diagnose.py 379 bytes @+39888008
+  file    proc/boot/usr/lib/python3.13/importlib/readers.py 327 bytes @+39888741
+  dir     proc/boot/usr/lib/python3.13/importlib/resources dir
+  file    proc/boot/usr/lib/python3.13/importlib/resources/__init__.py 703 bytes @+39885052
+  file    proc/boot/usr/lib/python3.13/importlib/resources/_adapters.py 4482 bytes @+39667435
+  file    proc/boot/usr/lib/python3.13/importlib/resources/_common.py 5589 bytes @+39605582
+  file    proc/boot/usr/lib/python3.13/importlib/resources/_functional.py 2651 bytes @+39762692
+  file    proc/boot/usr/lib/python3.13/importlib/resources/_itertools.py 1277 bytes @+39843503
+  file    proc/boot/usr/lib/python3.13/importlib/resources/abc.py 5203 bytes @+39632602
+  file    proc/boot/usr/lib/python3.13/importlib/resources/readers.py 6243 bytes @+39533803
+  file    proc/boot/usr/lib/python3.13/importlib/resources/simple.py 2590 bytes @+39765343
+  file    proc/boot/usr/lib/python3.13/importlib/simple.py 354 bytes @+39888387
+  file    proc/boot/usr/lib/python3.13/importlib/util.py 11199 bytes @+39212813
+  file    proc/boot/usr/lib/python3.13/inspect.py 128276 bytes @+32473659
+  file    proc/boot/usr/lib/python3.13/io.py 3582 bytes @+39712861
+  file    proc/boot/usr/lib/python3.13/ipaddress.py 81635 bytes @+34134391
+  dir     proc/boot/usr/lib/python3.13/json dir
+  file    proc/boot/usr/lib/python3.13/json/__init__.py 14020 bytes @+38340330
+  file    proc/boot/usr/lib/python3.13/json/decoder.py 12872 bytes @+38970803
+  file    proc/boot/usr/lib/python3.13/json/encoder.py 16148 bytes @+38159981
+  file    proc/boot/usr/lib/python3.13/json/scanner.py 2434 bytes @+39782979
+  file    proc/boot/usr/lib/python3.13/json/tool.py 3370 bytes @+39723417
+  file    proc/boot/usr/lib/python3.13/keyword.py 1073 bytes @+39849576
+  dir     proc/boot/usr/lib/python3.13/lib-dynload dir
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_asyncio.cpython-313.so 73728 bytes @+25717944 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_bisect.cpython-313.so 20480 bytes @+25791672 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_blake2.cpython-313.so 45056 bytes @+25812152 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_bz2.cpython-313.so 20480 bytes @+25857208 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_codecs_cn.cpython-313.so 151552 bytes @+25877688 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_codecs_hk.cpython-313.so 159744 bytes @+26029240 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_codecs_iso2022.cpython-313.so 24576 bytes @+26188984 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_codecs_jp.cpython-313.so 266240 bytes @+26213560 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_codecs_kr.cpython-313.so 139264 bytes @+26479800 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_codecs_tw.cpython-313.so 114688 bytes @+26619064 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_contextvars.cpython-313.so 8192 bytes @+26733752 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_csv.cpython-313.so 36864 bytes @+26741944 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_ctypes.cpython-313.so 139264 bytes @+26778808 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_ctypes_test.cpython-313.so 24576 bytes @+26918072 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_curses.cpython-313.so 126976 bytes @+26942648 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_curses_panel.cpython-313.so 20480 bytes @+27069624 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_datetime.cpython-313.so 114688 bytes @+27090104 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_decimal.cpython-313.so 331776 bytes @+27204792 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_elementtree.cpython-313.so 77824 bytes @+27536568 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_hashlib.cpython-313.so 61440 bytes @+27614392 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_heapq.cpython-313.so 20480 bytes @+27675832 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_interpchannels.cpython-313.so 45056 bytes @+27696312 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_interpqueues.cpython-313.so 28672 bytes @+27741368 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_interpreters.cpython-313.so 32768 bytes @+27770040 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_json.cpython-313.so 40960 bytes @+27802808 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_lsprof.cpython-313.so 24576 bytes @+27843768 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_lzma.cpython-313.so 36864 bytes @+27868344 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_md5.cpython-313.so 20480 bytes @+27905208 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_multibytecodec.cpython-313.so 40960 bytes @+27925688 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_multiprocessing.cpython-313.so 20480 bytes @+27966648 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_opcode.cpython-313.so 20480 bytes @+27987128 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_pickle.cpython-313.so 106496 bytes @+28007608 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_posixshmem.cpython-313.so 12288 bytes @+28114104 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_posixsubprocess.cpython-313.so 20480 bytes @+28126392 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_queue.cpython-313.so 16384 bytes @+28146872 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_random.cpython-313.so 16384 bytes @+28163256 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_sha1.cpython-313.so 20480 bytes @+28179640 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_sha2.cpython-313.so 61440 bytes @+28200120 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_sha3.cpython-313.so 28672 bytes @+28261560 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_socket.cpython-313.so 90112 bytes @+28290232 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_sqlite3.cpython-313.so 126976 bytes @+28380344 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_ssl.cpython-313.so 229376 bytes @+28507320 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_statistics.cpython-313.so 12288 bytes @+28736696 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_struct.cpython-313.so 45056 bytes @+28748984 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_testbuffer.cpython-313.so 40960 bytes @+28794040 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_testcapi.cpython-313.so 315392 bytes @+28835000 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_testclinic.cpython-313.so 102400 bytes @+29150392 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_testclinic_limited.cpython-313.so 12288 bytes @+29252792 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_testexternalinspection.cpython-313.so 8192 bytes @+29265080 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_testimportmultiple.cpython-313.so 8192 bytes @+29273272 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_testinternalcapi.cpython-313.so 77824 bytes @+29281464 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_testlimitedcapi.cpython-313.so 184320 bytes @+29359288 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_testmultiphase.cpython-313.so 28672 bytes @+29543608 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_testsinglephase.cpython-313.so 16384 bytes @+29572280 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_uuid.cpython-313.so 53248 bytes @+29588664 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_xxtestfuzz.cpython-313.so 20480 bytes @+29641912 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/_zoneinfo.cpython-313.so 36864 bytes @+29662392 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/array.cpython-313.so 57344 bytes @+29699256 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/binascii.cpython-313.so 28672 bytes @+29756600 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/cmath.cpython-313.so 40960 bytes @+29785272 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/fcntl.cpython-313.so 20480 bytes @+29826232 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/grp.cpython-313.so 16384 bytes @+29846712 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/math.cpython-313.so 69632 bytes @+29863096 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/mmap.cpython-313.so 28672 bytes @+29932728 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/pyexpat.cpython-313.so 61440 bytes @+29961400 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/readline.cpython-313.so 32768 bytes @+30022840 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/resource.cpython-313.so 16384 bytes @+30055608 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/select.cpython-313.so 20480 bytes @+30071992 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/syslog.cpython-313.so 16384 bytes @+30092472 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/termios.cpython-313.so 24576 bytes @+30108856 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/unicodedata.cpython-313.so 700416 bytes @+30133432 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/xxlimited.cpython-313.so 12288 bytes @+30833848 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/xxlimited_35.cpython-313.so 12288 bytes @+30846136 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/xxsubtype.cpython-313.so 12288 bytes @+30858424 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/lib-dynload/zlib.cpython-313.so 49152 bytes @+30870712 (processed ELF)
+  file    proc/boot/usr/lib/python3.13/linecache.py 7284 bytes @+39466541
+  file    proc/boot/usr/lib/python3.13/locale.py 79033 bytes @+34216026
+  dir     proc/boot/usr/lib/python3.13/logging dir
+  file    proc/boot/usr/lib/python3.13/logging/__init__.py 83766 bytes @+33885614
+  file    proc/boot/usr/lib/python3.13/logging/config.py 42478 bytes @+35812837
+  file    proc/boot/usr/lib/python3.13/logging/handlers.py 62372 bytes @+34862247
+  file    proc/boot/usr/lib/python3.13/lzma.py 13399 bytes @+38680690
+  file    proc/boot/usr/lib/python3.13/mailbox.py 81644 bytes @+34052747
+  file    proc/boot/usr/lib/python3.13/mimetypes.py 23851 bytes @+37562853
+  file    proc/boot/usr/lib/python3.13/modulefinder.py 23792 bytes @+37586704
+  file    proc/boot/usr/lib/python3.13/netrc.py 7031 bytes @+39481009
+  file    proc/boot/usr/lib/python3.13/ntpath.py 32806 bytes @+37030520
+  file    proc/boot/usr/lib/python3.13/nturl2path.py 2374 bytes @+39790235
+  file    proc/boot/usr/lib/python3.13/numbers.py 11769 bytes @+39143902
+  file    proc/boot/usr/lib/python3.13/opcode.py 2825 bytes @+39754397
+  file    proc/boot/usr/lib/python3.13/operator.py 10980 bytes @+39235048
+  file    proc/boot/usr/lib/python3.13/optparse.py 60369 bytes @+34986450
+  file    proc/boot/usr/lib/python3.13/os.py 41627 bytes @+35855315
+  dir     proc/boot/usr/lib/python3.13/pathlib dir
+  file    proc/boot/usr/lib/python3.13/pathlib/__init__.py 296 bytes @+39889376
+  file    proc/boot/usr/lib/python3.13/pathlib/_abc.py 33565 bytes @+36897730
+  file    proc/boot/usr/lib/python3.13/pathlib/_local.py 31412 bytes @+37127996
+  file    proc/boot/usr/lib/python3.13/pdb.py 90925 bytes @+33530478
+  file    proc/boot/usr/lib/python3.13/pickle.py 66957 bytes @+34598882
+  file    proc/boot/usr/lib/python3.13/pickletools.py 94052 bytes @+33250750
+  file    proc/boot/usr/lib/python3.13/pkgutil.py 18281 bytes @+38054204
+  file    proc/boot/usr/lib/python3.13/platform.py 47346 bytes @+35633060
+  file    proc/boot/usr/lib/python3.13/plistlib.py 29794 bytes @+37159408
+  file    proc/boot/usr/lib/python3.13/poplib.py 14604 bytes @+38283269
+  file    proc/boot/usr/lib/python3.13/posixpath.py 18360 bytes @+38035844
+  file    proc/boot/usr/lib/python3.13/pprint.py 24158 bytes @+37538695
+  file    proc/boot/usr/lib/python3.13/profile.py 23140 bytes @+37633750
+  file    proc/boot/usr/lib/python3.13/pstats.py 29296 bytes @+37248375
+  file    proc/boot/usr/lib/python3.13/pty.py 6137 bytes @+39558562
+  file    proc/boot/usr/lib/python3.13/py_compile.py 7837 bytes @+39412848
+  file    proc/boot/usr/lib/python3.13/pyclbr.py 11396 bytes @+39178914
+  file    proc/boot/usr/lib/python3.13/pydoc.py 110065 bytes @+32827350
+  file    proc/boot/usr/lib/python3.13/queue.py 13455 bytes @+38640377
+  file    proc/boot/usr/lib/python3.13/quopri.py 7184 bytes @+39473825
+  file    proc/boot/usr/lib/python3.13/random.py 37006 bytes @+36096113
+  dir     proc/boot/usr/lib/python3.13/re dir
+  file    proc/boot/usr/lib/python3.13/re/__init__.py 17876 bytes @+38108427
+  file    proc/boot/usr/lib/python3.13/re/_casefix.py 5444 bytes @+39616660
+  file    proc/boot/usr/lib/python3.13/re/_compiler.py 26290 bytes @+37387378
+  file    proc/boot/usr/lib/python3.13/re/_constants.py 5939 bytes @+39570723
+  file    proc/boot/usr/lib/python3.13/re/_parser.py 41237 bytes @+35896942
+  file    proc/boot/usr/lib/python3.13/reprlib.py 8068 bytes @+39396862
+  file    proc/boot/usr/lib/python3.13/rlcompleter.py 7918 bytes @+39404930
+  file    proc/boot/usr/lib/python3.13/runpy.py 12885 bytes @+38957918
+  file    proc/boot/usr/lib/python3.13/sched.py 6351 bytes @+39514863
+  file    proc/boot/usr/lib/python3.13/secrets.py 1984 bytes @+39814237
+  file    proc/boot/usr/lib/python3.13/selectors.py 19457 bytes @+37997209
+  file    proc/boot/usr/lib/python3.13/shelve.py 8810 bytes @+39345381
+  file    proc/boot/usr/lib/python3.13/shlex.py 13353 bytes @+38747564
+  file    proc/boot/usr/lib/python3.13/shutil.py 57664 bytes @+35046819
+  file    proc/boot/usr/lib/python3.13/signal.py 2495 bytes @+39775545
+  file    proc/boot/usr/lib/python3.13/site.py 25568 bytes @+37439745
+  file    proc/boot/usr/lib/python3.13/smtplib.py 43532 bytes @+35726082
+  file    proc/boot/usr/lib/python3.13/socket.py 37759 bytes @+36058354
+  file    proc/boot/usr/lib/python3.13/socketserver.py 28065 bytes @+37277671
+  dir     proc/boot/usr/lib/python3.13/sqlite3 dir
+  file    proc/boot/usr/lib/python3.13/sqlite3/__init__.py 2501 bytes @+39773044
+  file    proc/boot/usr/lib/python3.13/sqlite3/__main__.py 4288 bytes @+39680678
+  file    proc/boot/usr/lib/python3.13/sqlite3/dbapi2.py 3631 bytes @+39709230
+  file    proc/boot/usr/lib/python3.13/sqlite3/dump.py 4240 bytes @+39684966
+  file    proc/boot/usr/lib/python3.13/sre_compile.py 231 bytes @+39890683
+  file    proc/boot/usr/lib/python3.13/sre_constants.py 232 bytes @+39890451
+  file    proc/boot/usr/lib/python3.13/sre_parse.py 229 bytes @+39890914
+  file    proc/boot/usr/lib/python3.13/ssl.py 52706 bytes @+35382040
+  file    proc/boot/usr/lib/python3.13/stat.py 6147 bytes @+39552415
+  file    proc/boot/usr/lib/python3.13/statistics.py 61831 bytes @+34924619
+  file    proc/boot/usr/lib/python3.13/string.py 11786 bytes @+39132116
+  file    proc/boot/usr/lib/python3.13/stringprep.py 12917 bytes @+38945001
+  file    proc/boot/usr/lib/python3.13/struct.py 257 bytes @+39889940
+  file    proc/boot/usr/lib/python3.13/subprocess.py 89486 bytes @+33621403
+  file    proc/boot/usr/lib/python3.13/symtable.py 14207 bytes @+38297873
+  dir     proc/boot/usr/lib/python3.13/sysconfig dir
+  file    proc/boot/usr/lib/python3.13/sysconfig/__init__.py 26893 bytes @+37360485
+  file    proc/boot/usr/lib/python3.13/sysconfig/__main__.py 8331 bytes @+39388531
+  file    proc/boot/usr/lib/python3.13/tabnanny.py 11532 bytes @+39167382
+  file    proc/boot/usr/lib/python3.13/tarfile.py 114240 bytes @+32601935
+  file    proc/boot/usr/lib/python3.13/tempfile.py 32406 bytes @+37063326
+  file    proc/boot/usr/lib/python3.13/textwrap.py 19939 bytes @+37937660
+  file    proc/boot/usr/lib/python3.13/this.py 1003 bytes @+39878652
+  file    proc/boot/usr/lib/python3.13/threading.py 55300 bytes @+35218869
+  file    proc/boot/usr/lib/python3.13/timeit.py 13464 bytes @+38626913
+  file    proc/boot/usr/lib/python3.13/token.py 2489 bytes @+39778040
+  file    proc/boot/usr/lib/python3.13/tokenize.py 21568 bytes @+37790795
+  dir     proc/boot/usr/lib/python3.13/tomllib dir
+  file    proc/boot/usr/lib/python3.13/tomllib/__init__.py 308 bytes @+39889068
+  file    proc/boot/usr/lib/python3.13/tomllib/_parser.py 22666 bytes @+37702812
+  file    proc/boot/usr/lib/python3.13/tomllib/_re.py 2958 bytes @+39742845
+  file    proc/boot/usr/lib/python3.13/tomllib/_types.py 254 bytes @+39890197
+  file    proc/boot/usr/lib/python3.13/trace.py 29715 bytes @+37189202
+  file    proc/boot/usr/lib/python3.13/traceback.py 66524 bytes @+34665839
+  file    proc/boot/usr/lib/python3.13/tracemalloc.py 18047 bytes @+38072485
+  file    proc/boot/usr/lib/python3.13/tty.py 2035 bytes @+39812202
+  file    proc/boot/usr/lib/python3.13/turtle.py 145215 bytes @+32195726
+  file    proc/boot/usr/lib/python3.13/types.py 11207 bytes @+39201606
+  file    proc/boot/usr/lib/python3.13/typing.py 132718 bytes @+32340941
+  dir     proc/boot/usr/lib/python3.13/urllib dir
+  file    proc/boot/usr/lib/python3.13/urllib/__init__.py 0 bytes @+52403
+  file    proc/boot/usr/lib/python3.13/urllib/error.py 2415 bytes @+39785413
+  file    proc/boot/usr/lib/python3.13/urllib/parse.py 45676 bytes @+35680406
+  file    proc/boot/usr/lib/python3.13/urllib/request.py 102260 bytes @+33046829
+  file    proc/boot/usr/lib/python3.13/urllib/response.py 2361 bytes @+39792609
+  file    proc/boot/usr/lib/python3.13/urllib/robotparser.py 9468 bytes @+39308227
+  file    proc/boot/usr/lib/python3.13/uuid.py 29458 bytes @+37218917
+  file    proc/boot/usr/lib/python3.13/warnings.py 26948 bytes @+37333537
+  file    proc/boot/usr/lib/python3.13/wave.py 23254 bytes @+37610496
+  file    proc/boot/usr/lib/python3.13/weakref.py 21513 bytes @+37833897
+  file    proc/boot/usr/lib/python3.13/webbrowser.py 24285 bytes @+37514410
+  dir     proc/boot/usr/lib/python3.13/wsgiref dir
+  file    proc/boot/usr/lib/python3.13/wsgiref/__init__.py 657 bytes @+39886444
+  file    proc/boot/usr/lib/python3.13/wsgiref/handlers.py 21664 bytes @+37747501
+  file    proc/boot/usr/lib/python3.13/wsgiref/headers.py 6766 bytes @+39494935
+  file    proc/boot/usr/lib/python3.13/wsgiref/simple_server.py 5052 bytes @+39642980
+  file    proc/boot/usr/lib/python3.13/wsgiref/types.py 1717 bytes @+39821564
+  file    proc/boot/usr/lib/python3.13/wsgiref/util.py 5489 bytes @+39611171
+  file    proc/boot/usr/lib/python3.13/wsgiref/validate.py 15036 bytes @+38253580
+  dir     proc/boot/usr/lib/python3.13/xmlrpc dir
+  file    proc/boot/usr/lib/python3.13/xmlrpc/__init__.py 38 bytes @+39892168
+  file    proc/boot/usr/lib/python3.13/xmlrpc/client.py 48561 bytes @+35536238
+  file    proc/boot/usr/lib/python3.13/xmlrpc/server.py 36822 bytes @+36170097
+  file    proc/boot/usr/lib/python3.13/zipapp.py 8618 bytes @+39362926
+  dir     proc/boot/usr/lib/python3.13/zipfile dir
+  file    proc/boot/usr/lib/python3.13/zipfile/__init__.py 89132 bytes @+33710889
+  file    proc/boot/usr/lib/python3.13/zipfile/__main__.py 58 bytes @+39892110
+  dir     proc/boot/usr/lib/python3.13/zipfile/_path dir
+  file    proc/boot/usr/lib/python3.13/zipfile/_path/__init__.py 11956 bytes @+39108330
+  file    proc/boot/usr/lib/python3.13/zipfile/_path/glob.py 3314 bytes @+39730156
+  file    proc/boot/usr/lib/python3.13/zipimport.py 32890 bytes @+36997630
+  symlink proc/boot/waitfor -> on
+  symlink tmp -> /data/var/tmp
+  dir     usr dir
+  dir     usr/bin dir
+  symlink usr/bin/ssh -> /system/bin/ssh
+  dir     usr/share dir
+  symlink usr/share/terminfo -> /system/etc/terminfo
+  symlink var -> /data/var

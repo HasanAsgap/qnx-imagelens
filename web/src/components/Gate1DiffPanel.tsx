@@ -1,9 +1,9 @@
 import React from "react";
-import { formatBytes, getGate1Diff } from "../data/loader";
+import { formatBytes, getGate1Diff, normalizeImagePath } from "../data/loader";
 
 /**
- * Gate 1 Diff — static-vs-runtime dead-weight verdicts, rendered verbatim
- * from the measured Gate 1 artifacts (diff-real.json / diff-optimized.json /
+ * x86_64 Diff — static-vs-runtime dead-weight verdicts, rendered verbatim
+ * from the measured x86_64 validation artifacts (diff-real.json / diff-optimized.json /
  * attack-surface-gate1.json, run 5, 5 Dec 2026) plus the 9-lib shipped
  * variant (rediff-9lib.json, 10 Dec 2026). Nothing here is computed from
  * fixtures: the 11 dead rows, the 518,160-byte finding, the shipped 9-lib
@@ -15,7 +15,9 @@ import { formatBytes, getGate1Diff } from "../data/loader";
 export const Gate1DiffPanel: React.FC = () => {
   const diff = getGate1Diff();
   const shipped = diff.shipped;
-  const keptNames = new Set(shipped.rebootDeadKept);
+  // Dead-row paths are image-root-relative in the data; the graph shows
+  // them absolute, so normalize both sides before comparing.
+  const keptNames = new Set(shipped.rebootDeadKept.map(normalizeImagePath));
 
   return (
     <section className="panel" aria-label="static-vs-runtime diff">
@@ -110,8 +112,8 @@ export const Gate1DiffPanel: React.FC = () => {
             {diff.deadRows.map((row) => (
               <tr key={row.path}>
                 <td className="mono">
-                  {row.path}
-                  {keptNames.has(row.path) && (
+                  {normalizeImagePath(row.path)}
+                  {keptNames.has(normalizeImagePath(row.path)) && (
                     <span className="badge badge-kept" title="Kept by a safety guard — see the banner above">
                       {" "}
                       KEPT

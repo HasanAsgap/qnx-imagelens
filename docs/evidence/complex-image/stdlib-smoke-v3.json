@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "app": "imagelens-stdlib-smoke",
+  "python": "3.13.7",
+  "ok": [
+    "array",
+    "ast",
+    "base64",
+    "binascii",
+    "bisect",
+    "bz2",
+    "calendar",
+    "cmath",
+    "code",
+    "collections",
+    "compileall",
+    "contextvars",
+    "copyreg",
+    "csv",
+    "dataclasses",
+    "datetime",
+    "decimal",
+    "dis",
+    "email",
+    "encodings.idna",
+    "enum",
+    "fnmatch",
+    "fractions",
+    "ftplib",
+    "functools",
+    "getpass",
+    "glob",
+    "gzip",
+    "hashlib",
+    "heapq",
+    "hmac",
+    "html.parser",
+    "http.client",
+    "http.server",
+    "imaplib",
+    "inspect",
+    "io",
+    "ipaddress",
+    "itertools",
+    "json",
+    "linecache",
+    "lzma",
+    "math",
+    "mimetypes",
+    "operator",
+    "os",
+    "pathlib",
+    "pickle",
+    "pkgutil",
+    "platform",
+    "poplib",
+    "pstats",
+    "py_compile",
+    "queue",
+    "random",
+    "re",
+    "runpy",
+    "secrets",
+    "selectors",
+    "shutil",
+    "signal",
+    "smtplib",
+    "socket",
+    "socketserver",
+    "ssl",
+    "statistics",
+    "string",
+    "stringprep",
+    "struct",
+    "subprocess",
+    "symtable",
+    "sys",
+    "sysconfig",
+    "tarfile",
+    "tempfile",
+    "textwrap",
+    "threading",
+    "time",
+    "tokenize",
+    "traceback",
+    "typing",
+    "unicodedata",
+    "urllib.parse",
+    "urllib.request",
+    "uuid",
+    "wave",
+    "zipfile",
+    "zlib"
+  ],
+  "failed": [
+    "asyncio",
+    "cProfile",
+    "concurrent.futures",
+    "ctypes",
+    "curses",
+    "doctest",
+    "multiprocessing",
+    "pydoc",
+    "readline",
+    "sqlite3",
+    "xml.etree.ElementTree",
+    "zoneinfo"
+  ],
+  "detail": {
+    "bisect": {
+      "ok": true
+    },
+    "heapq": {
+      "ok": true
+    },
+    "struct": {
+      "ok": true
+    },
+    "array": {
+      "ok": true
+    },
+    "math": {
+      "ok": true
+    },
+    "cmath": {
+      "ok": true
+    },
+    "statistics": {
+      "ok": true
+    },
+    "decimal": {
+      "ok": true
+    },
+    "fractions": {
+      "ok": true
+    },
+    "random": {
+      "ok": true
+    },
+    "datetime": {
+      "ok": true
+    },
+    "calendar": {
+      "ok": true
+    },
+    "time": {
+      "ok": true
+    },
+    "json": {
+      "ok": true
+    },
+    "csv": {
+      "ok": true
+    },
+    "pickle": {
+      "ok": true
+    },
+    "copyreg": {
+      "ok": true
+    },
+    "collections": {
+      "ok": true
+    },
+    "functools": {
+      "ok": true
+    },
+    "itertools": {
+      "ok": true
+    },
+    "operator": {
+      "ok": true
+    },
+    "enum": {
+      "ok": true
+    },
+    "typing": {
+      "ok": true
+    },
+    "dataclasses": {
+      "ok": true
+    },
+    "urllib.request": {
+      "ok": true
+    },
+    "urllib.parse": {
+      "ok": true
+    },
+    "http.client": {
+      "ok": true
+    },
+    "http.server": {
+      "ok": true
+    },
+    "email": {
+      "ok": true
+    },
+    "mimetypes": {
+      "ok": true
+    },
+    "base64": {
+      "ok": true
+    },
+    "binascii": {
+      "ok": true
+    },
+    "hashlib": {
+      "ok": true
+    },
+    "hmac": {
+      "ok": true
+    },
+    "ssl": {
+      "ok": true
+    },
+    "socket": {
+      "ok": true
+    },
+    "socketserver": {
+      "ok": true
+    },
+    "threading": {
+      "ok": true
+    },
+    "queue": {
+      "ok": true
+    },
+    "selectors": {
+      "ok": true
+    },
+    "bz2": {
+      "ok": true
+    },
+    "lzma": {
+      "ok": true
+    },
+    "gzip": {
+      "ok": true
+    },
+    "zipfile": {
+      "ok": true
+    },
+    "tarfile": {
+      "ok": true
+    },
+    "zlib": {
+      "ok": true
+    },
+    "xml.etree.ElementTree": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'xml'"
+    },
+    "html.parser": {
+      "ok": true
+    },
+    "re": {
+      "ok": true
+    },
+    "string": {
+      "ok": true
+    },
+    "textwrap": {
+      "ok": true
+    },
+    "io": {
+      "ok": true
+    },
+    "os": {
+      "ok": true
+    },
+    "sys": {
+      "ok": true
+    },
+    "pathlib": {
+      "ok": true
+    },
+    "glob": {
+      "ok": true
+    },
+    "fnmatch": {
+      "ok": true
+    },
+    "shutil": {
+      "ok": true
+    },
+    "tempfile": {
+      "ok": true
+    },
+    "subprocess": {
+      "ok": true
+    },
+    "signal": {
+      "ok": true
+    },
+    "contextvars": {
+      "ok": true
+    },
+    "uuid": {
+      "ok": true
+    },
+    "secrets": {
+      "ok": true
+    },
+    "asyncio": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'asyncio'"
+    },
+    "concurrent.futures": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'concurrent'"
+    },
+    "multiprocessing": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'multiprocessing'"
+    },
+    "sqlite3": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_sqlite3'"
+    },
+    "ctypes": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'ctypes'"
+    },
+    "curses": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_curses'"
+    },
+    "readline": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'readline'"
+    },
+    "unicodedata": {
+      "ok": true
+    },
+    "stringprep": {
+      "ok": true
+    },
+    "encodings.idna": {
+      "ok": true
+    },
+    "zoneinfo": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'zoneinfo'"
+    },
+    "ipaddress": {
+      "ok": true
+    },
+    "cProfile": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_lsprof'"
+    },
+    "pstats": {
+      "ok": true
+    },
+    "dis": {
+      "ok": true
+    },
+    "inspect": {
+      "ok": true
+    },
+    "pkgutil": {
+      "ok": true
+    },
+    "pydoc": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named '_pyrepl'"
+    },
+    "platform": {
+      "ok": true
+    },
+    "sysconfig": {
+      "ok": true
+    },
+    "getpass": {
+      "ok": true
+    },
+    "ftplib": {
+      "ok": true
+    },
+    "smtplib": {
+      "ok": true
+    },
+    "poplib": {
+      "ok": true
+    },
+    "imaplib": {
+      "ok": true
+    },
+    "wave": {
+      "ok": true
+    },
+    "code": {
+      "ok": true
+    },
+    "compileall": {
+      "ok": true
+    },
+    "py_compile": {
+      "ok": true
+    },
+    "runpy": {
+      "ok": true
+    },
+    "doctest": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'unittest'"
+    },
+    "traceback": {
+      "ok": true
+    },
+    "linecache": {
+      "ok": true
+    },
+    "tokenize": {
+      "ok": true
+    },
+    "ast": {
+      "ok": true
+    },
+    "symtable": {
+      "ok": true
+    }
+  }
+}

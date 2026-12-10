@@ -1,0 +1,40 @@
+tracelogger - logs events into an event file
+
+tracelogger [-acrw] [-n num] [-k num] [-b num] [-F [0-7]] [-s seconds] [-f file] [-d1] [-P] [-R] [-M -S max_filesize]
+            [-A key=value] [-v]
+
+tracelogger - logs events into an event file - default
+            event file is /dev/shmem/tracebuffer.kev.
+
+Options:
+            -a Enable Security Class events
+            -A <key=value> Add an additional attribute setting whose key is <key>
+            and whose value is the string <value>.  Multiple -A's can be specified
+            -b <num> maximum number of dynamic buffers allocated in tracelogger
+            	( default is 64 of ~11k each )
+            -c continuous mode
+            	( default is iterations mode )
+            -d1 Launch in daemon mode
+            -D <seconds> enable a periodic flush of kernel events
+            	( default is off )
+            -E  Enable events, even when in daemon mode
+            -f <file> name of the file to store logged events
+            	( default is /dev/shmem/tracebuffer.kev )
+            	if file is - then the logged events will be streamed to stdout
+            	if file is an existing FIFO special file created with mkfifo()
+            	or the mkfifo utility the logged events will be streamed to the FIFO
+            -F <num> Filtering
+            	( 0 - Do not set any filtering )
+            	( 1 - disable Kernel calls Class )
+            	( 2 - disable Interrupt Class )
+            	( 3 - disable Process Class )
+            	( 4 - disable Thread Class )
+            	( 5 - unused )
+            	( 6 - disable Communication Class )
+            	( 7 - disable System Class )
+            	( 8 - disable Hypervisor Class )
+            -k <num> number of buffers allocated in the kernel per CPU
+            	( default is 8 of ~16k each )
+            -M  use direct mapping mode (-S option is required)
+            -n <num> number of iterations to be logged in iterations mode
+            	( default is 32, 0 for unlimited )
