@@ -3,7 +3,7 @@
   "label": "aarch64 \u2014 real image",
   "title": "aarch64 \u2014 Real QNX 8.0 Image (QEMU virt boot, 10 Dec 2026)",
   "buildFilePath": "aarch64/full-aarch64.build",
-  "description": "Real aarch64 QEMU virt image (full stock, 25 libraries, IFS 9,588,804 B), booted live 10 Dec 2026 with a hand-written board startup: 5 processes, 0 errors. Diff vs the live snapshot: 18 dead / 7,215,768 B (75.25%); safety check 15 SAFE to remove, 3 LATENT kept (libm, libz for toybox; libslog2parse for slog2info). Optimized image IFS 3,760,196 B (saving 5,828,608 B, 60.79%), re-boot clean, re-diff only the 3 latent libs. Honest scope: diskless image with no network, so 75.25% / 60.79% measure that configuration \u2014 not a full production image; generic timer PPI 27/28 does not tick.",
+  "description": "Real aarch64 QEMU virt image (full stock, 25 libraries, IFS 9,588,804 B), booted live 10 Dec 2026 with a hand-written board startup: 5 processes, 0 errors. Diff vs the live snapshot: 18 dead / 7,215,768 B (75.25%); safety check 15 SAFE to remove, 3 LATENT kept (libm, libz for toybox; libslog2parse for slog2info). Optimized image IFS 3,760,196 B (saving 5,828,608 B, 60.79%), re-boot clean, re-diff only the 3 latent libs. Honest scope: diskless image with no network, so 75.25% / 60.79% measure that configuration \u2014 not a full production image; generic timer FIXED 10 Dec 2026: sleep 2 returns, mount completes (tick IRQ 27 + GICC enable).",
   "syntheticElfNotice": "REAL data \u2014 no synthetic fixtures. ELF sizes and DT_NEEDED edges parsed from the real QNX SDP 8.0 aarch64 sysroot binaries (72 files, 96 DT_NEEDED edges, 0 unresolved).",
   "cliCommands": {
     "parse": "node dist/src/cli.js parse aarch64/full-aarch64.build --json",
