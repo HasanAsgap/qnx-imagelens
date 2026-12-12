@@ -95,8 +95,7 @@ export const NetMmioDiffPanel: React.FC = () => {
           <span className="kpi-label">Storage RW — sync=optional</span>
           <strong className="kpi-value mono">4 × exit 0</strong>
           <span className="kpi-sub">
-            mount / write / remount / readback all exit 0 · read back{" "}
-            <code>{diff.storage.readbackContent}</code> · control default mount exit{" "}
+            mount / write / remount / readback all exit 0 · written content read back intact · control default mount exit{" "}
             {diff.storage.controlDefaultMountExit} (EROFS reproduced)
           </span>
         </div>

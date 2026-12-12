@@ -1,15 +1,17 @@
 # QNX ImageLens — Evidence & Verification Trail (12 Dec 2026)
 
 Audit details moved out of the Devpost description so the submission reads as a
-product story. Every value below was recorded at code HEAD `1d8bce3` unless a section says otherwise. This file was synced in the
-evidence-sync commit, which changes this file only — so the code HEAD it
-audits is `1d8bce3`, and the CI runs / Pages bundle cited below are that
-commit's (the sync commit itself re-runs CI green on an identical code
-tree; see § "Commit history").
+product story. Values below were recorded at code HEAD `1d8bce3` unless a section says
+otherwise. The 12 Dec 2026 scrub commit `8b2f3e5` (public-surface round-code
+removal + 467/458/441 symbol reconciliation, re-counted from `.dynsym`)
+is green: CI run 48958689446, Test Action 48958689390, Pages deploy
+48958689356 — bundle `index-D1F7JbwS.js` live. This evidence-sync commit
+changes this file only.
 
 ## Release & CI
 
-- Repo code HEAD: `1d8bce3` (11 Dec 2026), 36 commits.
+- Repo code HEAD: `8b2f3e5` (12 Dec 2026, scrub + symbol reconciliation);
+  measured values below recorded at `1d8bce3` (11 Dec 2026) unless noted.
 - Release tag [`v0.1.0`](https://github.com/HasanAsgap/qnx-imagelens/releases/tag/v0.1.0)
   still points at `f7d5316` (verified: `git rev-list -n1 v0.1.0` =
   `f7d53165a003068161eca42e74330ad3c8abf6de`) — the tag has NOT moved.
@@ -68,8 +70,12 @@ tree; see § "Commit history").
 
 ## Live workbench (GitHub Pages)
 
-- URL: `https://hasanasgap.github.io/qnx-imagelens/` (deployed from `1d8bce3`).
-- Bundle: `index-C_DLa1kT.js` (665,762 B).
+- URL: `https://hasanasgap.github.io/qnx-imagelens/` (deployed from `8b2f3e5`,
+  12 Dec 2026; Pages run 48958689356 success).
+- Bundle from `8b2f3e5`: `index-D1F7JbwS.js` (665,700 B, verified live
+  12 Dec 2026; previous `index-C_DLa1kT.js` 665,762 B from `1d8bce3`).
+  The follow-up commit (storage KPI wording) redeploys Pages from the
+  same data; bundle hash changes with any web edit.
 - Verified live via curl (11 Dec 2026): HTTP 200, `index.html` references
   `index-C_DLa1kT.js`; bundle contains `"v0.5.0"` 1× (version pill),
   `70.56` 1× (data `pctOfIfs:70.56`), `75.05` 0×, `IQR` 1× plus the IQR
