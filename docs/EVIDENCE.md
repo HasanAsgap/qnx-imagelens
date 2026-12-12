@@ -1,29 +1,28 @@
-# QNX ImageLens — Evidence & Verification Trail (A21, 11 Des 2026)
+# QNX ImageLens — Evidence & Verification Trail (12 Dec 2026)
 
 Audit details moved out of the Devpost description so the submission reads as a
-product story. Every value below was recorded at code HEAD `1d8bce3` (A21
-part 1) unless a section says otherwise. This file was synced in the A21
+product story. Every value below was recorded at code HEAD `1d8bce3` unless a section says otherwise. This file was synced in the
 evidence-sync commit, which changes this file only — so the code HEAD it
 audits is `1d8bce3`, and the CI runs / Pages bundle cited below are that
 commit's (the sync commit itself re-runs CI green on an identical code
-tree; see § "A21 commit history").
+tree; see § "Commit history").
 
 ## Release & CI
 
-- Repo code HEAD: `1d8bce3` (11 Des 2026), 36 commits.
+- Repo code HEAD: `1d8bce3` (11 Dec 2026), 36 commits.
 - Release tag [`v0.1.0`](https://github.com/HasanAsgap/qnx-imagelens/releases/tag/v0.1.0)
   still points at `f7d5316` (verified: `git rev-list -n1 v0.1.0` =
   `f7d53165a003068161eca42e74330ad3c8abf6de`) — the tag has NOT moved.
-  Tag `v0.2.0` is cut on the A17 evidence-sync commit (`7a1b040a`); tag
-  `v0.3.0` is cut on the A18 evidence-sync commit (`1c865a60`); tag
-  `v0.4.0` is cut on the A19 evidence-sync commit (`a6947fb`); tag
-  `v0.5.0` is cut on the A20 evidence-sync commit (`12456f0`) and has
-  NOT moved in A21 (verified: `git rev-list -n1 v0.5.0` =
-  `12456f0504df100e053ecca7740fcc885cd92e42`) — no new tag in A21;
+  Tag `v0.2.0` is cut on the evidence-sync commit (`7a1b040a`); tag
+  `v0.3.0` is cut on the evidence-sync commit (`1c865a60`); tag
+  `v0.4.0` is cut on the evidence-sync commit (`a6947fb`); tag
+  `v0.5.0` is cut on the evidence-sync commit (`12456f0`) and has
+  NOT moved since (verified: `git rev-list -n1 v0.5.0` =
+  `12456f0504df100e053ecca7740fcc885cd92e42`) — no new tag since;
   verify at
   [`v0.5.0`](https://github.com/HasanAsgap/qnx-imagelens/releases/tag/v0.5.0).
 - Tests: **214/214 passing** at `1d8bce3` (`npm test`, `node:test`;
-  local + CI green). A21 adds 5 tests on top of A20's 209: 5 net-mmio
+  local + CI green). This update adds 5 tests on top of the previous 209: 5 net-mmio
   dataset tests (`tests/netMmioData.test.ts`, validating the 4th pill
   against the real CLI analyze output, the diff headline numbers
   (13 dead / 1,567,768 B), the dead rows with CLI node sizes, the
@@ -38,19 +37,19 @@ tree; see § "A21 commit history").
   - Pages deploy: run
     [48613289360](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48613289360).
 - The same code was already green one commit earlier (`12456f0`,
-  A20 part 2): CI
+  the follow-up update): CI
   [48606435408](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48606435408),
   Test Action
   [48606435441](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48606435441).
   Its Pages deploy did not re-run (path filter — only docs changed);
   the bundle live then was `index-CgOyH1wJ.js` from `e4e303d`.
-- The A20 code HEAD (`e4e303d`) was green: CI
+- The earlier code HEAD (`e4e303d`) was green: CI
   [48605666901](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48605666901),
   Test Action
   [48605666787](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48605666787),
   Pages deploy
   [48605667109](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48605667109).
-- The A17 part 1 code (`26cdb06e`) was green on CI
+- The earlier code (`26cdb06e`) was green on CI
   [48563321120](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48563321120)
   + Test Action
   [48563321138](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48563321138).
@@ -71,7 +70,7 @@ tree; see § "A21 commit history").
 
 - URL: `https://hasanasgap.github.io/qnx-imagelens/` (deployed from `1d8bce3`).
 - Bundle: `index-C_DLa1kT.js` (665,762 B).
-- Verified live via curl (11 Des 2026): HTTP 200, `index.html` references
+- Verified live via curl (11 Dec 2026): HTTP 200, `index.html` references
   `index-C_DLa1kT.js`; bundle contains `"v0.5.0"` 1× (version pill),
   `70.56` 1× (data `pctOfIfs:70.56`), `75.05` 0×, `IQR` 1× plus the IQR
   data values `26084` / `27918` (ms, rendered by the panel as 26.08 s /
@@ -92,7 +91,7 @@ tree; see § "A21 commit history").
 
 - YouTube (public, 2:53): `https://www.youtube.com/watch?v=XTIHQa0Tv6Q`
   — "QNX ImageLens — live demo v6.2 for QNX Global Hackathon", live since
-  11 Dec 2026 (A21 re-render: CLI optimize/diff/transient re-captured
+  11 Dec 2026 (re-render: CLI optimize/diff/transient re-captured
   from HEAD `1d8bce3`, 4-pill workbench incl. net-mmio, net-mmio stills
   labelled as stills, end card current).
 - File: `~/workspace/goals/qnx-global-hackathon/files/qnx-imagelens-demo-v6.2.mp4`,
@@ -114,20 +113,20 @@ tree; see § "A21 commit history").
   `imagelens-a20-syncopt`); t=41 pill 4 net-mmio LIVE; t=170 end card
   "214 tests pass · HEAD 1d8bce3 · CI green". No frame shows 4.2% /
   33.2% / 29.1% / 188 tests / `bab67c57` / `7a1b040a` / 209/209 /
-  "diskless with no network stack" — the A20 contradictions are fixed.
+  "diskless with no network stack" — the earlier contradictions are fixed.
   Honest deviations: the 33.21% line appears at ~t=122.4 (not t=120);
   narration s8 trimmed 95→81 words; "thirty-three point two one" is
   by construction from verbatim TTS text (no independent ASR in the
   VM); the net-mmio panel shows both 803,408 B (dead-safe sum) and
   673,324 B (IFS delta) with different roles.
-- Note (A22): this section replaces the v6.1 section. The A21 note
-  that "the video is NOT re-rendered in A21" was written before the
-  v6.2 render finished; v6.2 WAS rendered and uploaded in A21
+- Note: this section replaces the v6.1 section. The earlier note
+  that "the video is NOT re-rendered in the follow-up update" was written before the
+  v6.2 render finished; v6.2 WAS rendered and uploaded in the follow-up update
   (11 Dec 2026, 02:13–02:15 WIB) and the live Devpost video URL was
-  updated to it the same morning. CORRECTION (A21, kept): an earlier
+  updated to it the same morning. CORRECTION (kept): an earlier
   draft of the v6.1 note wrongly said "the video shows storage RW
   failing EROFS" — that sentence was false; the v6.1 video shows no storage
-  at all — RW failing EROFS was the A19 state, FIXED in A20 via
+  at all — RW failing EROFS was the earlier state, FIXED in the follow-up update via
   `sync=optional`, evidence in `docs/evidence/aarch64-net-mmio/`.
   (v6.2 DOES show storage: labelled stills at t=112/117 with
   MOUNT/WRITE/READBACK-EXIT:0 — see the frame list above.)
@@ -156,19 +155,19 @@ tree; see § "A21 commit history").
   `2607b9ed811db6792ccddea5de38b879b2f1cce2c321b0d78b03184e750f7a8d`
 - aarch64 net-mmio image `net9-mmio.ifs` (18,254,432 B):
   `996810d38bb19e4ad07cbc66dec7bc022a7c373c2d41ac3eca99bdbbcc05c2a7`
-  (rebuilt from the repo in A19; same size as the A18 probe image,
+  (rebuilt from the repo in the follow-up update; same size as the earlier probe image,
   sha256 differs in 117 bytes of the mkifs-patched startup area +
   trailer; startup binary byte-identical).
 - aarch64 net-mmio optimized image `net9-mmio-opt.ifs` (17,581,256 B):
   `a2b9a89e11ca81da1b92c5d8f9536a7dc889549af8d01e65b73232796900f2ea`
-- aarch64 net-mmio image, A20 rebuild `net9-mmio.ifs` (18,256,916 B):
+- aarch64 net-mmio image, rebuilt `net9-mmio.ifs` (18,256,916 B):
   `c87f08c92140f1a46b72e3c3771b1ed111ce3a0979f4dbc27bc0f6285bd57ec2`
-  (rebuilt from the repo in A20; +2,484 B vs the A19 image from the
+  (rebuilt from the repo in the follow-up update; +2,484 B vs the earlier image from the
   `a20-test-storage.sh` payload + `-mgeneral-regs-only` rebuild).
-- aarch64 net-mmio optimized image, A20 rebuild `net9-mmio-opt.ifs`
+- aarch64 net-mmio optimized image, rebuilt `net9-mmio-opt.ifs`
   (17,583,592 B):
   `1636b9426b2e38d1687bbe78e3f408300f553d74109b004f79d70f50ac804493`
-  (+2,336 B vs A19).
+  (+2,336 B vs the previous build).
 - Full per-file SHA-256 manifests live in each evidence directory
   (`docs/evidence/complex-image/SHA256SUMS`,
   `docs/evidence/live-bridge/SHA256SUMS`, `docs/evidence/aarch64/`,
@@ -185,7 +184,7 @@ tree; see § "A21 commit history").
   CI run [48420253484](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48420253484)
   green.
 
-## aarch64 network/storage workload attempt (A16, 10 Dec 2026 — honest failure)
+## aarch64 network/storage workload attempt (10 Dec 2026 — honest failure)
 
 - 10 QEMU boots (9 variants + 1 reproduction) tried to add a network/storage
   workload to the aarch64 image (io-sock + vtnet PCI/MMIO, devb-ram + qnx6).
@@ -203,13 +202,13 @@ tree; see § "A21 commit history").
   is workload-dependent, as the honest-scope note already states.
 - Precise blockers: (1) MMIO — `mods-fdt` needs an FDT entry in the asinfo
   syspage, which the hand-written startup does not register (startup code
-  change required) — **FIXED in A19, see § "aarch64 networked e2e via
+  change required) — **FIXED in the follow-up update, see § "aarch64 networked e2e via
   MMIO" below**; (2) PCI — `pci-server` dies silently (no `/dev/pci`,
   `pci-tool` exit 255, no slog2 lines), likely needs ECAM/PCI host-bridge
-  registration in startup — **still open in A20** (cause narrowed: no
+  registration in startup — **still open in the follow-up update** (cause narrowed: no
   `pci_hw-*.so` aarch64 module exists in SDP 8.0 at all); (3) qnx6 RW mount over
   `/dev/hd0` consistently read-only (RO mount works; RW fails `Read-only
-  file system`) — **FIXED in A20, see § "aarch64 storage RW via
+  file system`) — **FIXED in the follow-up update, see § "aarch64 storage RW via
   sync=optional" below** (root cause: `fs-qnx6` default
   `sync=mandatory` demands sync support `devb-ram` does not have;
   `mount -o sync=optional` fixes it).
@@ -217,11 +216,11 @@ tree; see § "A21 commit history").
   `docs/evidence/aarch64-net-attempt/` (`BOOT-NET9-A16-20261210.log`,
   `NET9-A16-20261210.build`, `A16-TEST9-20261210.sh`, README, SHA256SUMS;
   73,723 B total). The log is the round-9 reproduction boot; the 9 earlier
-  variants are summarized in the A16 fix record, not logged here.
+  variants are summarized in the fix record, not logged here.
 
-## aarch64 networked e2e via MMIO (A19, 10 Dec 2026 — FIXED, folded from the A18 probe)
+## aarch64 networked e2e via MMIO (10 Dec 2026 — FIXED, folded from the earlier probe)
 
-- The A16 blocker (1) is fixed. The startup now gives `fdt_init()` the
+- The earlier blocker (1) is fixed. The startup now gives `fdt_init()` the
   DTB shim copy at `0x4f000000` (the QEMU DTB at RAM base `0x40000000` is
   overwritten by `add_ram()` / `reloc_syspage_memory`) and registers it
   with the official `fdt_asinfo()` helper (`libstartup.a`) before
@@ -230,11 +229,11 @@ tree; see § "A21 commit history").
   `-device virtio-net-device` brings the interface up
   (`aarch64/startup/startup-qemu-virt.c`, +74/−2; build infrastructure
   committed under `aarch64/net/` — buildfiles, build/run scripts,
-  `a16-test9.sh` byte-identical to the A16 evidence, `fdt-diff.py`,
+  `a16-test9.sh` byte-identical to the recorded evidence, `fdt-diff.py`,
   README; `.ifs`/`.elf`/`.dtb` are build outputs and are NOT committed).
 - Verified from the repo (rebuild, not the probe): full image
   `net9-mmio.ifs` **18,254,432 B** (sha256 `996810d3…`, same size as the
-  A18 probe image; the 117 differing bytes are in the mkifs-patched
+  earlier probe image; the 117 differing bytes are in the mkifs-patched
   startup area + trailer; the startup binary is byte-identical).
   Boot log (`boot-net-mmio.log`, 906 lines): `fdt_asinfo done` (paddr
   `0x4f000000`, size `0x100000`), `virtio_mmio0: <VirtIO MMIO adapter>
@@ -261,16 +260,16 @@ tree; see § "A21 commit history").
   modules are removed with the dead set, so there is no PCI fallback);
   the full image stays available.
 - Still open (honest scope): storage RW was still EROFS on every boot
-  in A19 — **FIXED in A20, see § "aarch64 storage RW via sync=optional"
+  in the follow-up update — **FIXED in the follow-up update, see § "aarch64 storage RW via sync=optional"
   below** — and `pci-server` is still dead (`pci-tool` 255, no
-  `/dev/pci`) — neither was claimed fixed in A19. Stretch work on both
+  `/dev/pci`) — neither was claimed fixed in the follow-up update. Stretch work on both
   continued separately and did not block that round.
 - Proof: `docs/evidence/aarch64-net-mmio/` (README, both boot logs,
   both snapshots, both diff JSONs, SHA256SUMS verified 6/6 OK).
 
-## aarch64 storage RW via sync=optional + NEON-free startup (A20, 11 Des 2026 — FIXED)
+## aarch64 storage RW via sync=optional + NEON-free startup (11 Dec 2026 — FIXED)
 
-- The A16 blocker (3) is fixed. `fs-qnx6` defaults to `sync=mandatory`,
+- The earlier blocker (3) is fixed. `fs-qnx6` defaults to `sync=mandatory`,
   which demands the drive support synchronization; `devb-ram` (the RAM
   disk) does not, so every RW mount failed EROFS (`MOUNT-RW-EXIT:1`,
   `WRITE-EXIT:1`, RO mount still 0). The fix is folded into the new
@@ -293,7 +292,7 @@ tree; see § "A21 commit history").
 - Verified from the repo (rebuild + re-boot + re-diff, Gate 2
   methodology): full image `net9-mmio.ifs` **18,256,916 B** (sha256
   `c87f08c9…`), opt **17,583,592 B** (sha256 `1636b942…`).
-  Both A20 boots (`boot-net9-mmio-a20.log`,
+  Both boots (`boot-net9-mmio-a20.log`,
   `boot-net9-mmio-opt-a20.log`, 934 lines each): `vtnet0: <VirtIO
   Networking Adapter>`, ether `52:54:00:12:34:56`, `ping -c 2 10.0.2.2`
   → **2/2, 0.0% packet loss**; storage control
@@ -302,7 +301,7 @@ tree; see § "A21 commit history").
   `MOUNT-RW-REMOUNT-EXIT:0`, `READBACK-EXIT:0` with content
   `imagelens-a20-syncopt` read back after remount.
 - Formal diff (`diff-full-a20.json`): **LIVE 19 lib / 8,542,904 B;
-  DEAD-SAFE 8 / 803,408 B** (the same 8 libs as A19 — nothing new
+  DEAD-SAFE 8 / 803,408 B** (the same 8 libs as before — nothing new
   removed in this round); **DEAD-LATENT 5 / 764,360 B**; 32 `.so` in
   image, 9 processes, 0 errors. The storage libraries are all LIVE
   with the storage workload running at snapshot time (`fs-qnx6.so`,
@@ -317,16 +316,15 @@ tree; see § "A21 commit history").
   the 0 DEAD-SAFE re-diff, the IFS savings, and vtnet0 + ping 2/2 +
   the storage exit markers in both logs.
 - Still open (honest scope): `pci-server` is still dead (`pci-tool`
-  255, no `/dev/pci`, both A20 logs line 82). Cause narrowed in A20:
+  255, no `/dev/pci`, both logs line 82). Cause narrowed in the follow-up update:
   **no `pci_hw-*.so` aarch64 module exists in SDP 8.0 at all** — the
   `hwibus_add_pci()`/ECAM path was not attempted because without a HW
   module `pci-server` still has nothing to load; writing an aarch64 HW
   module is a separate round.
-- Proof: `docs/evidence/aarch64-net-mmio/` (README with the A20
-  section, both A20 boot logs, both A20 snapshots, both A20 diff
+- Proof: `docs/evidence/aarch64-net-mmio/` (README with the storage section, both boot logs, both snapshots, both diff
   JSONs, SHA256SUMS verified 12/12 OK).
 
-## Transient-load guard (A16)
+## Transient-load guard
 
 - `diff`/`optimize --transient-log <file>` (repeatable): the proactive
   `LD_DEBUG=libs` trace alone reproduces the shipped 9-lib variant —
@@ -340,7 +338,7 @@ tree; see § "A21 commit history").
   transient vs boot-log + logs, `trace-a15-processes.json`, README,
   SHA256SUMS verified OK).
 
-## CycloneDX SBOM + advisor (A16)
+## CycloneDX SBOM + advisor
 
 - `--format cyclonedx` (`diff`/`optimize`): CycloneDX 1.6, 1 component per
   library, scope `excluded` / `required`, real SHA-256 hashes only when
@@ -351,7 +349,7 @@ tree; see § "A21 commit history").
   heuristics, no AI/LLM. Gate 1: **KEEP libjail.so.1 (high, loader
   ifconfig cited), KEEP libslog2parse.so.1 (medium, cold `slog2info`
   needer), REMOVE 9, KEEP 24 loaded**.
-- **A18 dead-export grouping (10 Dec 2026):** `--advise` now groups the
+- **Dead-export grouping (10 Dec 2026):** `--advise` now groups the
   exported symbols each removed library takes with it, by kind
   (FUNC → OBJECT → NOTYPE → OTHER, max 3 example names per group,
   alphabetical, deterministic). Pure-TypeScript `.dynsym` reader
@@ -361,14 +359,17 @@ tree; see § "A21 commit history").
   425 FUNC / 13 OBJECT / 20 NOTYPE (across 10 libraries)**; the shipped
   9-lib `optimize --transient-log --advise` variant: **441 total —
   411 FUNC / 12 OBJECT / 18 NOTYPE (across 9 libraries)**. The 467-symbol
-  headline (A15) is the 11-library total; the CLI shows 458 by default
-  because `libslog2parse.so.1` is cold-kept (9 symbols) and `libjail.so.1`
-  is guard-kept (17 symbols) — the gap is explained, not hidden. No CVE/
+  headline is the 11-library total; the CLI shows 458 by default
+  because `libslog2parse.so.1` is cold-kept (9 FUNC symbols), and the
+  shipped variant removes 441 because `libjail.so.1` is additionally
+  guard-kept (17 symbols) — 467 − 9 = 458, 458 − 17 = 441. Re-counted
+  12 Dec 2026 with `readelf --dyn-syms` on the sysroot files (GLOBAL/WEAK,
+  defined): per-library counts match `attack-surface-gate1.json` exactly. No CVE/
   OSV mapping is claimed: no offline CVE data was available, so the
   symbol-level grouping was chosen instead (documented choice).
 - Proof in `docs/evidence/sbom/` (3 SBOM JSON + README + SHA256SUMS OK).
 
-## External buildfile validation (A17, 10 Dec 2026)
+## External buildfile validation (10 Dec 2026)
 
 - First run against a buildfile the author did not write: the official
   QNX SDP 8.0 Raspberry Pi 4 BSP buildfile, `qnx/bsp_raspberrypi-bcm2711-rpi4`
@@ -380,20 +381,20 @@ tree; see § "A21 commit history").
   static-only limit, stated honestly: no `--elf-dir` (BSP ELFs are not
   public) and no runtime snapshot, so no `diff` was possible and
   `missingLibraries: []` means "nothing to check against", not a proven
-  clean image. The A17 run logged 5 parser warnings (unknown `[-optional]`
+  clean image. The first run logged 5 parser warnings (unknown `[-optional]`
   attribute, 4 named script blocks treated generically) — nothing crashed
-  or dropped. **A18 (10 Dec 2026, same day) fixes all 5 at the parser root:
+  or dropped. **The follow-up (10 Dec 2026, same day) fixes all 5 at the parser root:
   `[-optional]` is now a known mkifs attribute, the 4 named `.sh` blocks
   are parsed as `script` entries (with shebang + block lines), and only
   canonical `.script`/`startup-script` sets `build.script`. Re-run on the
   same file: exit 0, 310 files, 98 shared-object nodes, 0 missing,
-  0 warnings** (`analyze-rpi4.json` byte-identical to the A17 run — only
+  0 warnings** (`analyze-rpi4.json` byte-identical to the first run — only
   the 5 warning lines left the log). 3 regression tests in
   `tests/buildFile-rpi4.test.ts` (verbatim rpi4.build excerpts).
 - Proof in `docs/evidence/external-build/` (source buildfile, `analyze`
   log + JSON, README, SHA256SUMS).
 
-## CLI percent precision (A17, 10 Dec 2026)
+## CLI percent precision (10 Dec 2026)
 
 - The CLI printed savings with 1 decimal (`4.2%`) while every
   doc/video headline says `4.16%`. Fixed to 2 decimals at all 3 sites:
@@ -409,7 +410,7 @@ tree; see § "A21 commit history").
   518,160 B = 4.77% — the 4.16% figure belongs to the optimize-with-guard
   run, and the test asserts that run.)
 
-## Boot Latency IQR row (A17, 10 Dec 2026)
+## Boot Latency IQR row (10 Dec 2026)
 
 - The workbench Boot Latency panel now renders an explicit IQR row
   (median + IQR + range per variant, Q1–Q3 in the cell) so a panel
@@ -425,15 +426,15 @@ tree; see § "A21 commit history").
   almost completely. Verified in the deployed web build
   (`index-B-ceh76p.js`, live: `IQR` 1×, `26084` / `27918` present).
 
-## Complex-image dataset live in the workbench (A18, 10 Dec 2026)
+## Complex-image dataset live in the workbench (10 Dec 2026)
 
-- The 40 MB complex image (Python 3.13 app server, A15 evidence) is now a
+- The 40 MB complex image (Python 3.13 app server, recorded evidence) is now a
   third dataset in the live workbench switcher — **87 dead / 13,314,640 B
   (33.21%), 76 removed / 11,654,352 B (29.07%), 8,933 symbols,
   IFS 40,089,740 → 29,727,972 B (−25.85%)**, workload 20/20 HTTP GET,
   iperf3 629 Mbits/s, 0 `ldd:FATAL` on re-boot. All numbers copied verbatim
   from `docs/evidence/complex-image/` (diff/optimize/re-diff JSON), never
-  re-measured in A18; coordinator cross-checked every figure against the
+  re-measured in the follow-up update; coordinator cross-checked every figure against the
   evidence files (dead rows Σ 13,314,640 B; symbols 7,805 + 976 + 152 =
   8,933; maps 1,324/1,496; processes 21/22).
 - Honest limits: no DT_NEEDED graph for this image (no `--elf-dir`
@@ -449,7 +450,7 @@ tree; see § "A21 commit history").
   all in the repo; live bundle `index-B-ceh76p.js` carries the markers
   (`"complex-real"`, `"11654352"`, `"Diff — 87 dead"` — see § Live workbench).
 
-## Benchmark: 40 MB → 29.73 MB trim (A18, 10 Dec 2026)
+## Benchmark: 40 MB → 29.73 MB trim (10 Dec 2026)
 
 - **OTA / transfer bytes (measured, file size only): −10,361,768 B raw
   (−25.85%) per IFS update; −3,819,332 B gzip -9 (−25.41%)**
@@ -466,7 +467,7 @@ tree; see § "A21 commit history").
   7 runs were degraded (`No system file system, giving up`, mount
   `Invalid argument`, ~2.0–2.4 s) and are not comparable — same bimodal
   pattern as Round 2. Do NOT claim any boot speedup.
-- **Guest RSS: no measurable change.** From the existing A15 snapshots
+- **Guest RSS: no measurable change.** From the existing snapshots
   (n=1 per variant/state, Σ `privateMemBytes`): idle 61,825,024 B →
   61,591,552 B (−0.38%), loaded 75,624,448 B → 75,235,328 B (−0.51%);
   the workload.py process is identical at 12,767,232 B in both variants
@@ -485,7 +486,7 @@ tree; see § "A21 commit history").
   `runs.jsonl` — 20 rows, 20 raw serial logs, batch transcript, boot
   script, raw `.ifs.gz` files, SHA256SUMS verified 27/27 OK).
 
-## A21 commit history (11 Des 2026)
+## Commit history (11 Dec 2026)
 
 - Part 1 — `1d8bce3` (7 files): aarch64 net-mmio dataset as the 4th
   workbench pill (`web/src/data/net-mmio-analysis.json` +
@@ -502,28 +503,28 @@ tree; see § "A21 commit history").
   stays at `12456f0` (no new tag).
   CI 48613289348 + Test action 48613289425 + Pages 48613289360 green;
   live bundle `index-C_DLa1kT.js` (665,762 B). Tests 214/214.
-- Part 2 — evidence-sync commit (this file only): corrects the A20
+- Part 2 — evidence-sync commit (this file only): corrects the earlier
   video-note slip (video v6.1 shows no storage at all; RW failing
-  EROFS was the A19 state, FIXED in A20 — see video note above) and
+  EROFS was the earlier state, FIXED in the follow-up update — see video note above) and
   fills this file with the part 1 HEAD + CI runs + Pages bundle
   verified live. The code tree is identical to `1d8bce3` except this
   file; tag `v0.5.0` is NOT moved (still `12456f0`).
 - Hygiene v5.2: every new/changed file in parts 1–2 scanned with
   `jin_flag_ledger.py scan-file` — 0 findings (see coordinator report).
-  No security notice execution-risk during A21 core work.
-- Not in A21: pci-server (still dead — no `pci_hw-*.so` aarch64 module
+  No security notice execution-risk during this core work.
+- Not done: pci-server (still dead — no `pci_hw-*.so` aarch64 module
   in SDP 8.0; the net-mmio dataset description confirms it), npm
-  publish (blocked on NPM_TOKEN, carried from A20), PR #105
-  follow-up (unposted). CORRECTION (A22): the first draft of this
-  history listed "video v6.2 re-render" as not in A21 — wrong; v6.2
-  WAS rendered + uploaded in A21 (see video note above).
+  publish (blocked on NPM_TOKEN, carried over), PR #105
+  follow-up (unposted). CORRECTION: the first draft of this
+  history listed "video v6.2 re-render" as not done — wrong; v6.2
+  WAS rendered + uploaded in the follow-up update (see video note above).
 
-## A20 commit history (11 Des 2026)
+## Commit history (11 Dec 2026)
 
 - Part 1 — `e4e303d` (22 files): storage RW fix folded into
   `aarch64/net/a20-test-storage.sh` + both `.build` files (repo-relative
   script paths) + `aarch64/net/README.md`, `-mgeneral-regs-only` in all
-  5 startup build scripts, `docs/evidence/aarch64-net-mmio/` (A20 boot
+  5 startup build scripts, `docs/evidence/aarch64-net-mmio/` (boot
   logs, snapshots, diffs, SHA256SUMS 12/12 OK), 6 evidence regression
   tests (`tests/evidence-a20.test.ts`), version 0.4.0 → 0.5.0
   (package.json, web/package.json, workbench version pill, README).
@@ -535,14 +536,14 @@ tree; see § "A21 commit history").
   this commit.
 - Hygiene v5.2: every new/changed file in parts 1–2 scanned with
   `jin_flag_ledger.py scan-file` — 0 findings (see coordinator report).
-  No security notice execution-risk during A20 core work.
-- Not in A20: pci-server (still dead — no `pci_hw-*.so` aarch64 module
+  No security notice execution-risk during this core work.
+- Not done: pci-server (still dead — no `pci_hw-*.so` aarch64 module
   in SDP 8.0; writing one is a separate round), npm publish (blocked on
   NPM_TOKEN), PR #105 follow-up (unposted); the net-mmio dataset is
   NOT yet a pill in the workbench switcher (evidence is in the repo;
   a 4th pill is a candidate for a later round if the judge asks).
 
-## A19 commit history (10 Dec 2026)
+## Commit history (10 Dec 2026)
 
 - Part 1 — `9e27a2ae` (23 files): aarch64 MMIO startup fix (+74/−2:
   DTB shim copy at `0x4f000000` + `fdt_asinfo()` before
@@ -560,17 +561,17 @@ tree; see § "A21 commit history").
   this commit.
 - Hygiene v5.2: every new/changed file in parts 1–2 scanned with
   `jin_flag_ledger.py scan-file` — 0 findings (see coordinator report).
-  No security notice execution-risk during A19 core work.
-- Not in A19: storage RW (still EROFS) and pci-server (still dead) —
+  No security notice execution-risk during this core work.
+- Not done: storage RW (still EROFS) and pci-server (still dead) —
   stretch work continues separately; npm publish (blocked on
   NPM_TOKEN), PR #105 follow-up (unposted); the net-mmio dataset is
   NOT yet a pill in the workbench switcher (evidence is in the repo;
   a 4th pill is a candidate for a later round if the judge asks).
 
-## A18 commit history (10 Dec 2026)
+## Commit history (10 Dec 2026)
 
 - Part 1 — `bc2da9fd` (46 files): EVIDENCE.md video v6.1 sync (this file
-  at its A17 state), README + package version 0.1.0 → 0.3.0 (package.json,
+  at its earlier state), README + package version 0.1.0 → 0.3.0 (package.json,
   web/package.json, workbench version pill), parser fix for the 5
   rpi4.build warnings + 3 regression tests, complex-image dataset live
   in the Pages workbench, symbol-level dead-export grouping in `--advise`
@@ -584,14 +585,14 @@ tree; see § "A21 commit history").
   these two files; tag `v0.3.0` is cut on this commit.
 - Hygiene v5.2: every new/changed file in parts 1–2 scanned with
   `jin_flag_ledger.py scan-file` — 0 findings (see coordinator report).
-  No security notice execution-risk during A18.
-- Not in A18: aarch64 networked/storage e2e (Rank 5 probe runs separately
+  No security notice execution-risk during this work.
+- Not done: aarch64 networked/storage e2e (Rank 5 probe runs separately
   in /tmp and does not block this round), npm publish (blocked on
   NPM_TOKEN), PR #105 follow-up (unposted).
 
-## A17 commit history (10 Dec 2026)
+## Commit history (10 Dec 2026)
 
-- Part 1 — `26cdb06e` (17 files): EVIDENCE.md rewrite to true A16
+- Part 1 — `26cdb06e` (17 files): EVIDENCE.md rewrite to the true earlier
   numbers, CLI 2-decimal percent + `cli-a17` test, Boot Latency IQR row,
   `docs/evidence/aarch64-net-attempt/` (verbatim logs), `docs/evidence/
   external-build/` (RPi 4 BSP validation). CI 48563321120 + Test action
@@ -627,7 +628,7 @@ tree; see § "A21 commit history").
 | `docs/evidence/merge-a13/` | Two-workload merge proof (`libslog2parse.so.1` rescued, 11 → 10 dead) |
 | `docs/evidence/transient-load/` | Proactive transient-load guard: Gate 1 diff before/after, optimize transient vs boot-log (byte-identical, 9 removed / 451,952 B), `trace-a15-processes.json`, SHA-256 |
 | `docs/evidence/sbom/` | CycloneDX 1.6 SBOM export + advisor: Gate 1 diff (35 components, 11 excluded, 24 required, 35/35 hashed), optimize-transient SBOM, Gate 0 synthetic SBOM, SHA-256 |
-| `docs/evidence/aarch64-net-attempt/` | A16 network/storage attempt: round-9 reproduction boot log, buildfile, test script (verbatim), README, SHA-256 |
-| `docs/evidence/aarch64-net-mmio/` | A19 networked e2e via MMIO: full + optimized boot logs (vtnet0 + ping 2/2), snapshots, diff/optimize/re-diff JSON, README, SHA-256 (6/6 OK); A20 storage RW fix (`sync=optional`, mount/write/remount/readback 0 in both A20 logs) + NEON-free startup (`-mgeneral-regs-only`, 0 NEON uses), A20 logs/snapshots/diffs, README, SHA-256 (12/12 OK) |
-| `docs/evidence/external-build/` | A17 external validation: official QNX SDP 8.0 RPi 4 BSP `rpi4.build` + `analyze` log/JSON (310 files, 98 shared objects), README, SHA-256; A18 parser fix → 0 warnings, 3 regression tests |
-| `docs/evidence/benchmark-complex/` | A18 benchmark: 40 MB → 29.73 MB trim — gzip -9 sizes, OTA bytes, 10+10 QEMU boot batch (null result), guest RSS from A15 snapshots, `numbers.json`, `runs.jsonl`, SHA-256 (27/27 OK) |
+| `docs/evidence/aarch64-net-attempt/` | Network/storage attempt: round-9 reproduction boot log, buildfile, test script (verbatim), README, SHA-256 |
+| `docs/evidence/aarch64-net-mmio/` | Networked e2e via MMIO: full + optimized boot logs (vtnet0 + ping 2/2), snapshots, diff/optimize/re-diff JSON, README, SHA-256 (6/6 OK); storage RW fix (`sync=optional`, mount/write/remount/readback 0 in both logs) + NEON-free startup (`-mgeneral-regs-only`, 0 NEON uses), logs/snapshots/diffs, README, SHA-256 (12/12 OK) |
+| `docs/evidence/external-build/` | External validation: official QNX SDP 8.0 RPi 4 BSP `rpi4.build` + `analyze` log/JSON (310 files, 98 shared objects), README, SHA-256; parser fix → 0 warnings, 3 regression tests |
+| `docs/evidence/benchmark-complex/` | Benchmark: 40 MB → 29.73 MB trim — gzip -9 sizes, OTA bytes, 10+10 QEMU boot batch (null result), guest RSS from recorded snapshots, `numbers.json`, `runs.jsonl`, SHA-256 (27/27 OK) |

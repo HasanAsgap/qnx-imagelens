@@ -1,9 +1,9 @@
 {
  "id": "net-mmio-real",
- "label": "aarch64 net-mmio — networked + storage (A19/A20)",
+ "label": "aarch64 net-mmio — networked + storage",
  "title": "aarch64 net-mmio — Networked + Storage (QEMU virt boot, 10–11 Dec 2026)",
  "buildFilePath": "aarch64/net/net9-mmio.build",
- "description": "Real aarch64 QEMU virt image with network + storage (IFS 18,256,916 B, 32 .so), booted live 10–11 Dec 2026 (A19 network, A20 storage): io-sock -m fdt -d vtnet_mmio, vtnet0 ether 52:54:00:12:34:56, ping 2/2 to 10.0.2.2, storage RW via mount -o sync=optional (mount/write/remount/readback exit 0, content imagelens-a20-syncopt), NEON-free board startup (0 NEON in board.o). 9 processes, 0 errors. Diff vs the live snapshot: 13 dead / 1,567,768 B (8.59%); safety check 8 SAFE to remove, 5 LATENT kept (libexpat, libjail, libm, libpci, libslog2parse). Optimized image IFS 17,583,592 B (saving 673,324 B, 3.69%), re-boot clean, re-diff 0 DEAD-SAFE. Honest scope: the optimized image is MMIO-only (the 8 removed libs include the PCI network path); pci-server still dead in both boots (no pci_hw-*.so in SDP 8.0).",
+ "description": "Real aarch64 QEMU virt image with network + storage (IFS 18,256,916 B, 32 .so), booted live 10–11 Dec 2026: io-sock -m fdt -d vtnet_mmio, vtnet0 ether 52:54:00:12:34:56, ping 2/2 to 10.0.2.2, storage RW via mount -o sync=optional (mount/write/remount/readback exit 0, written content read back intact), NEON-free board startup (0 NEON in board.o). 9 processes, 0 errors. Diff vs the live snapshot: 13 dead / 1,567,768 B (8.59%); safety check 8 SAFE to remove, 5 LATENT kept (libexpat, libjail, libm, libpci, libslog2parse). Optimized image IFS 17,583,592 B (saving 673,324 B, 3.69%), re-boot clean, re-diff 0 DEAD-SAFE. Honest scope: the optimized image is MMIO-only (the 8 removed libs include the PCI network path); pci-server still dead in both boots (no pci_hw-*.so in SDP 8.0).",
  "syntheticElfNotice": "REAL data — no synthetic fixtures. ELF sizes and DT_NEEDED edges parsed from the real QNX SDP 8.0 aarch64 sysroot binaries (55 ELFs staged, 152 edges, 0 unresolved).",
  "cliCommands": {
   "parse": "node dist/src/cli.js parse aarch64/net/net9-mmio.build --json",

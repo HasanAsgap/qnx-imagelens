@@ -6,7 +6,7 @@ import { formatBytes, getNetMmioDiff, normalizeImagePath } from "../data/loader"
  * networked + storage aarch64 image, rendered from the measured evidence
  * (docs/evidence/aarch64-net-mmio/diff-full-a20.json, diff-opt-a20.json,
  * snapshot-full-a20.json, snapshot-opt-a20.json, boot-net9-mmio-a20.log,
- * A20 11 Dec 2026; A19 diff-net-mmio.json, 10 Dec 2026) plus per-library
+ * 11 Dec 2026; diff-net-mmio.json, 10 Dec 2026) plus per-library
  * sizes from the workbench analysis nodes (the 13 dead rows sum to
  * exactly the 1,567,768 deadBytes in the evidence; the CLI diff re-run
  * reproduces it). The 13-lib numbers are the FINDING; the 8-lib safe set
@@ -81,7 +81,7 @@ export const NetMmioDiffPanel: React.FC = () => {
 
       <div className="kpi-grid">
         <div className="kpi-card kpi-ok">
-          <span className="kpi-label">Network — vtnet0 (A19)</span>
+          <span className="kpi-label">Network — vtnet0</span>
           <strong className="kpi-value mono">
             ping {diff.network.pingReceived}/{diff.network.pingTransmitted}
           </strong>
@@ -92,7 +92,7 @@ export const NetMmioDiffPanel: React.FC = () => {
           </span>
         </div>
         <div className="kpi-card kpi-ok">
-          <span className="kpi-label">Storage RW — sync=optional (A20)</span>
+          <span className="kpi-label">Storage RW — sync=optional</span>
           <strong className="kpi-value mono">4 × exit 0</strong>
           <span className="kpi-sub">
             mount / write / remount / readback all exit 0 · read back{" "}
@@ -101,7 +101,7 @@ export const NetMmioDiffPanel: React.FC = () => {
           </span>
         </div>
         <div className="kpi-card kpi-ok">
-          <span className="kpi-label">Startup — NEON-free (A20)</span>
+          <span className="kpi-label">Startup — NEON-free</span>
           <strong className="kpi-value mono">{diff.startup.neonUsesInBoardO} NEON</strong>
           <span className="kpi-sub">
             board.o built with <code>{diff.startup.flag}</code> · 0 NEON/FP register uses in

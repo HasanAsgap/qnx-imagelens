@@ -98,7 +98,7 @@ const evOpt = readJson<EvidenceDiffJson>(evDir, "diff-opt-a20.json");
 test("net-mmio dataset is the 4th real pill, from the real CLI analyze", () => {
   assert.equal(dataset.id, "net-mmio-real");
   assert.equal(dataset.isNetMmioReal, true);
-  assert.equal(dataset.label, "aarch64 net-mmio — networked + storage (A19/A20)");
+  assert.equal(dataset.label, "aarch64 net-mmio — networked + storage");
   assert.equal(dataset.buildFilePath, "aarch64/net/net9-mmio.build");
   // Fresh CLI analyze --elf-dir: 74 files, 22,934,776 B, 152 DT_NEEDED edges, 0 missing.
   assert.equal(dataset.analysisWithElfs.fileCount, 74);

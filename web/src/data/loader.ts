@@ -85,7 +85,7 @@ export function getSampleBundle(): SampleBundle {
  * the workbench now opens on measured QEMU-boot data, not on synthetic
  * fixtures. The aarch64 real-image dataset is SECOND, the complex
  * application-heavy real-image dataset THIRD, the aarch64 net-mmio
- * (networked + storage, A19/A20) real-image dataset FOURTH. Sample
+ * (networked + storage) real-image dataset FOURTH. Sample
  * datasets follow, still clearly labelled as samples.
  */
 export function getSampleImages(): SampleImageDataset[] {

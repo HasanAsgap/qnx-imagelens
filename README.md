@@ -82,7 +82,7 @@ All numbers below are **measured on the real QNX SDP 8.0 image booted in QEMU** 
 | `libjail.so.1` | 25,280 |
 | `libslog2shim.so.1` | 17,352 |
 
-**Attack surface:** the 11 found files carry **467 exported symbols (3.7% of the 12,734 exported symbols in the image's 50 ELF files)** — 434 FUNC + 13 OBJECT + 20 NOTYPE. The **shipped 9-library variant removes 441 of them (411 FUNC + 12 OBJECT + 18 NOTYPE, 3.5% of 12,734)** — the other 26 belong to the two kept libraries.
+**Attack surface:** the 11 found files carry **467 exported symbols (3.7% of the 12,734 exported symbols in the image's 50 ELF files)** — 434 FUNC + 13 OBJECT + 20 NOTYPE. The **shipped 9-library variant removes 441 of them (411 FUNC + 12 OBJECT + 18 NOTYPE, 3.5% of 12,734)** — the other 26 belong to the two kept libraries (`libjail.so.1` 17 + `libslog2parse.so.1` 9). The CLI `--advise` default shows **458** (425 FUNC + 13 OBJECT + 20 NOTYPE, 10 libraries): the 11-library total 467 minus cold-kept `libslog2parse.so.1`'s 9 FUNC symbols. All three figures (467 / 458 / 441) were re-counted from the sysroot `.dynsym` tables with `readelf` on 12 Dec 2026 and reconcile exactly — different denominators, not different measurements.
 
 **Shipped image (9-library variant):** 10,453,972 bytes — **398,956 bytes smaller** (compressed) than the original 10,852,928 bytes; 74 files (83 − 9), 92 dirents (55 files, 8 dirs, 29 symlinks), SHA-512 OK. **Re-boot proof:** the shipped image boots in QEMU (banner, `Startup complete`, PCI, mount, SSH all up, 0 `ldd:FATAL`), `pidin` shows the same 19 processes, and a re-run Diff reports **0 `[missing-lib]` anomalies and 0 parser warnings** — the only dead verdicts are the two kept libraries themselves, and re-running the Optimizer with the same guards removes **0 more** (fixpoint). **Comparison image (11-library variant):** 10,392,388 bytes — 460,540 bytes smaller compressed; 72 files (83 − 11). Its re-boot prints one `ldd:FATAL: Could not load library libjail.so.1` and its re-diff flags one `[missing-lib]` anomaly (`libslog2parse.so.1`, needed by `slog2info`) — that is why it is kept for comparison only and not shipped. **Second image validated:** a stock `mkqnximage` image plus a custom hello app was built, optimized the same way (all 11 dead removed), booted, and diffed end-to-end: parse 0 warnings, re-diff 0 dead / 0 removable / 0 warnings. It reproduces both known edges (1 `ldd:FATAL libjail.so.1` at boot, 1 `[missing-lib]` anomaly for `libslog2parse.so.1`) — independent confirmation that the two caveats are systematic, and that keeping those two libraries is the fix.
 
@@ -412,10 +412,10 @@ node dist/src/cli.js optimize <ifs.build> \
 
 ### Proactive transient-load capture (`--transient-log`)
 
-The reactive `--boot-log` guard above only works after a boot has already failed. `--transient-log <file>` (repeatable, `diff` / `optimize`) closes that gap proactively: feed it an `LD_DEBUG=libs` trace of a short-lived boot binary and the guard protects the libraries it loads **before** the optimized image is built — no boot failure needed. Each trace is the stderr of one process invocation, so the loader binary is recorded only when the trace itself names it (`# loader: <binary>`, an `=== LD_DEBUG=libs <binary>:` header, or an `=== TEST <n>: <binary>:` header); otherwise the load is still protected, with the trace file + line cited and the loader reported as unknown — never guessed. The parser reads `libs: dlopen("...",N)` and `libs: load_object: attempt load of ...` lines (plus `object ... loaded` / `searchpath ... success` as the success signal); `find_file` / `searchpath` / `init` / `fini` lines are ignored as restatements. A traceprinter-decoded kernel trace is auto-detected by content and parsed the other way: it names transient *processes* (PROCCREATE_NAME, 23 events / 21 unique in the A15 capture) but no libraries, so it is reported as processes only, never as library evidence.
+The reactive `--boot-log` guard above only works after a boot has already failed. `--transient-log <file>` (repeatable, `diff` / `optimize`) closes that gap proactively: feed it an `LD_DEBUG=libs` trace of a short-lived boot binary and the guard protects the libraries it loads **before** the optimized image is built — no boot failure needed. Each trace is the stderr of one process invocation, so the loader binary is recorded only when the trace itself names it (`# loader: <binary>`, an `=== LD_DEBUG=libs <binary>:` header, or an `=== TEST <n>: <binary>:` header); otherwise the load is still protected, with the trace file + line cited and the loader reported as unknown — never guessed. The parser reads `libs: dlopen("...",N)` and `libs: load_object: attempt load of ...` lines (plus `object ... loaded` / `searchpath ... success` as the success signal); `find_file` / `searchpath` / `init` / `fini` lines are ignored as restatements. A traceprinter-decoded kernel trace is auto-detected by content and parsed the other way: it names transient *processes* (PROCCREATE_NAME, 23 events / 21 unique in the recorded capture) but no libraries, so it is reported as processes only, never as library evidence.
 
 ```bash
-# Capture on the target (examples from the A15 evidence):
+# Capture on the target (examples from the recorded evidence):
 LD_DEBUG=libs /system/bin/ifconfig > /tmp/ifconfig.lddebug.txt 2>&1
 tracelogger -n 2 -s 3 -f /tmp/trace.kev && traceprinter -f /tmp/trace.kev > /tmp/trace.txt
 # Use on the host (Gate 1 data):
@@ -426,7 +426,7 @@ node dist/src/cli.js optimize <ifs.build> \
 # -> + lib/libjail.so.1: transient LD_DEBUG ...:11: ifconfig loads libjail.so.1 ...
 ```
 
-**Measured on the real Gate 1 data (10 Dec 2026):** the single real A15 `ifconfig` trace alone — no `--boot-log`, no failed boot — reproduces the shipped 9-library variant exactly: 9 removed, 451,952 bytes, and the optimized `.build` is byte-identical to the `--boot-log` variant. `diff --transient-log` shows the same loads and names which dead libraries they would protect. Honest limits: a trace only covers the processes it was run against (capture the boot binaries you care about and feed every trace); a library loaded by a binary nobody traced is still invisible, and `--boot-log` remains the safety net. Evidence + full before/after outputs: [`docs/evidence/transient-load/`](docs/evidence/transient-load/).
+**Measured on the real Gate 1 data (10 Dec 2026):** the single real recorded `ifconfig` trace alone — no `--boot-log`, no failed boot — reproduces the shipped 9-library variant exactly: 9 removed, 451,952 bytes, and the optimized `.build` is byte-identical to the `--boot-log` variant. `diff --transient-log` shows the same loads and names which dead libraries they would protect. Honest limits: a trace only covers the processes it was run against (capture the boot binaries you care about and feed every trace); a library loaded by a binary nobody traced is still invisible, and `--boot-log` remains the safety net. Evidence + full before/after outputs: [`docs/evidence/transient-load/`](docs/evidence/transient-load/).
 
 ### CycloneDX SBOM diff export (`--format cyclonedx`) + heuristic advisor (`--advise`)
 
@@ -564,7 +564,7 @@ Verified on the Gate 0 fixture: 30 results (12 × IMAGELENS101, 10 × IMAGELENS1
 │   ├── ifs.test.ts                  # IFS table reader (synthetic images + trailer SHA-512)
 │   ├── merge.test.ts                # Multi-snapshot merge (union semantics, dedup, synthetic flag)
 │   ├── optimizer.test.ts            # Optimizer removal + round-trip + safety guards
-│   └── snapshot.test.ts             # Snapshot round-trip + live-map deletion flips (A2)
+│   └── snapshot.test.ts             # Snapshot round-trip + live-map deletion flips
 ├── samples/
 │   ├── minimal-qemu.build           # Minimal QNX 8.0 QEMU x86_64 sample buildfile
 │   ├── desktop.build                # Fuller sample exercising search/filter/optional/duplicate warn
