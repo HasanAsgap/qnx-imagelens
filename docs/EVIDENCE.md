@@ -373,6 +373,16 @@ changes this file only.
   defined): per-library counts match `attack-surface-gate1.json` exactly. No CVE/
   OSV mapping is claimed: no offline CVE data was available, so the
   symbol-level grouping was chosen instead (documented choice).
+
+**Symbol scope table.** Symbol totals differ solely by library scope; every count below is reproducible from one command on HEAD.
+
+| Scope | Libraries | Exported symbols removed | Breakdown (FUNC / OBJECT / NOTYPE) |
+|---|---:|---:|---|
+| Shipped image (both guard-kept libraries retained) | 9 | 441 | 411 / 12 / 18 |
+| CLI `--advise` default (cold-kept `libslog2parse.so.1` retained) | 10 | 458 | 425 / 13 / 20 |
+| Full dead-library corpus found in the stock image | 11 | 467 | 434 / 13 / 20 |
+
+The differences are exactly the retained libraries: 467 − 9 (`libslog2parse.so.1`) = 458, and 458 − 17 (`libjail.so.1`) = 441. Counts are defined GLOBAL/WEAK `.dynsym` entries in the QNX SDP 8.0 sysroot files, re-counted 12 Dec 2026; see [`examples/sample-report.md`](../examples/sample-report.md) for the recount command and its output.
 - Proof in `docs/evidence/sbom/` (3 SBOM JSON + README + SHA256SUMS OK).
 
 ## External buildfile validation (10 Dec 2026)
