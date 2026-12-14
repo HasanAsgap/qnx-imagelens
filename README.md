@@ -129,7 +129,7 @@ Every row below can be checked in under a minute with no SDP, no target, and no 
 | Static-vs-runtime Diff on a live QEMU boot: 19 processes, 53 objects, 1,055 maps, 0 errors; 11 dead libs | x86_64 validation run `20261205-003940`; `docs/evidence/` (boot log, pidin); `src/collector/*.c`, `src/diff/*.ts` | README § x86_64 Validation — read the dead table |
 | Shrink proven by re-boot: shipped 9-lib IFS 10,453,972 (−398,956 compressed), 0 `ldd:FATAL`; re-boot banner + SSH + same 19 processes; re-diff 0 `[missing-lib]`, 0 warnings; optimizer fixpoint (re-run with same guards removes 0). 11-lib comparison: 10,392,388 (−460,540), 1 `ldd:FATAL`, 1 `[missing-lib]` — kept in `docs/evidence/` only | `docs/evidence/qemu-9lib.log`, `rediff-9lib.json`, `optimized-9lib.build` | README § x86_64 Validation — "Shipped image" + "Re-boot proof" lines |
 | IFS table verified host-side: `inspect-ifs`, 106 vs 92 dirents (shipped 9-lib) / 90 (11-lib comparison); SHA-512 OK on all three; 0 mismatch vs independent Python parse | `src/parser/ifs.ts`; CLI `inspect-ifs`; `docs/evidence/inspect-ifs-9lib.txt` | README § CLI Usage — "Inspect a real IFS image" |
-| Tests 188/188, fresh-clone verified | `tests/` (22 files); `npm test` | README § Install — "Tests: 188/188 passing" + `tests/` tree |
+| Tests 217/217, fresh-clone verified | `tests/`; `npm test` | README § Install — "Tests: 217/217 passing" + `tests/` tree |
 | MAPINFO refuted (QNX 8.0.0): 12-call probe, same first mapping every time; fix PAGEDATA, 47 entries for sshd = `pidin -f O` | `src/collector/PORTING-NOTES.md` assumption 1 (REFUTED); README § MAPINFO | README § "A publishable QNX 8.0 finding" |
 
 ### Design (25)
@@ -180,7 +180,7 @@ npm run build
 npm test
 ```
 
-Tests: **188/188 passing** (verified 10 Dec 2026 at HEAD `a13eb9b0`; GitHub Actions CI green on Node 20.x + 22.x — CLI build + tests + web build, CI run [48564536212](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48564536212) + Test Action run [48564536292](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/48564536292)).
+Tests: **217/217 passing** (verified 14 Dec 2026 at code HEAD `0bb3ece`; GitHub Actions CI green on Node 20.x + 22.x — CLI build + tests + web build, CI run [49265923526](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/49265923526) + Test Action run [49265923501](https://github.com/HasanAsgap/qnx-imagelens/actions/runs/49265923501)).
 
 Optional — regenerate `web/src/data/sample-analysis.json` and the synthetic ELF64 test fixtures by running the compiled CLI:
 
