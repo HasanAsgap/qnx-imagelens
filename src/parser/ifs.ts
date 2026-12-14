@@ -217,13 +217,19 @@ function readCString(buf: Buffer, start: number, limit: number): string {
   return buf.toString("utf8", start, end);
 }
 
-/** Parse a QNX IFS image from a Buffer. Throws on corrupt input. */
-export function parseIfs(buf: Buffer): IfsImage {
-  const warnings: string[] = [];
-  if (buf.length < 64) throw new Error("file too small to be a QNX IFS image (< 64 bytes)");
+interface ImageHeaderFields {
+  flags: number;
+  imageSize: number;
+  hdrDirSize: number;
+  dirOffset: number;
+  bootIno: number[];
+  scriptIno: number;
+  chainPaddr: number;
+  mountflags: number;
+  mountpoint: string;
+}
 
-  const hdrOff = findStartupHeaderOffset(buf);
-  const startup = parseStartupHeader(buf, hdrOff);
+function checkStartup(buf: Buffer, hdrOff: number, startup: IfsStartupHeader, warnings: string[]): number {
   if (startup.version !== 1) {
     warnings.push(`startup header version ${startup.version} (want 1) — parsed anyway`);
   }
@@ -234,10 +240,9 @@ export function parseIfs(buf: Buffer): IfsImage {
   if (imagefsOffset + 88 > buf.length) {
     throw new Error("imagefs header lies past the end of the file (truncated image?)");
   }
-  // The file is [preboot (hdrOff bytes)][startup header + stored_size]:
-  // stored_size is measured from the startup header, so the file must
-  // be at least hdrOff + stored_size long. (preboot_size == hdrOff for
-  // ELF-wrapped images; it is NOT added on top of stored_size.)
+  // stored_size is measured from the startup header, so the file must be
+  // at least hdrOff + stored_size long (preboot_size == hdrOff for
+  // ELF-wrapped images; it is NOT added on top of stored_size).
   if (hdrOff + startup.storedSize > buf.length) {
     warnings.push(
       "file is shorter than the startup header offset + stored_size — image may be truncated",
@@ -249,10 +254,19 @@ export function parseIfs(buf: Buffer): IfsImage {
         `!= stored_size (${startup.storedSize})`,
     );
   }
+  return imagefsOffset;
+}
 
-  // image_header (sys/image.h): signature[7], flags, image_size,
-  // hdr_dir_size, dir_offset, boot_ino[4], script_ino, chain_paddr,
-  // spare[10], mountflags, mountpoint[].
+function readMountpoint(buf: Buffer, imagefsOffset: number, dirOffset: number): string {
+  try {
+    return readCString(buf, imagefsOffset + 88, imagefsOffset + dirOffset);
+  } catch {
+    return "";
+  }
+}
+
+/** image_header (sys/image.h): signature[7], flags, sizes, inos, mountpoint. */
+function readImageHeader(buf: Buffer, imagefsOffset: number): ImageHeaderFields {
   if (buf.toString("latin1", imagefsOffset, imagefsOffset + 7) !== IMAGE_SIGNATURE) {
     throw new Error(
       `not a QNX IFS image: imagefs signature missing at offset ${imagefsOffset}`,
@@ -262,37 +276,102 @@ export function parseIfs(buf: Buffer): IfsImage {
   if (flags & IMAGE_FLAGS_BIGENDIAN) {
     throw new Error("big-endian IFS images are not supported (fields need swapping)");
   }
-  const imageSize = readU32(buf, imagefsOffset + 8);
-  const hdrDirSize = readU32(buf, imagefsOffset + 12);
-  const dirOffset = readU32(buf, imagefsOffset + 16);
-  const bootIno = [
-    readU32(buf, imagefsOffset + 20),
-    readU32(buf, imagefsOffset + 24),
-    readU32(buf, imagefsOffset + 28),
-    readU32(buf, imagefsOffset + 32),
-  ];
-  const scriptIno = readU32(buf, imagefsOffset + 36);
-  const chainPaddr = readU32(buf, imagefsOffset + 40);
-  const mountflags = readU32(buf, imagefsOffset + 84);
-  let mountpoint = "";
-  try {
-    mountpoint = readCString(buf, imagefsOffset + 88, imagefsOffset + dirOffset);
-  } catch {
-    mountpoint = "";
-  }
-  if (imageSize === 0 || imagefsOffset + imageSize > buf.length) {
+  const fields: ImageHeaderFields = {
+    flags,
+    imageSize: readU32(buf, imagefsOffset + 8),
+    hdrDirSize: readU32(buf, imagefsOffset + 12),
+    dirOffset: readU32(buf, imagefsOffset + 16),
+    bootIno: [
+      readU32(buf, imagefsOffset + 20),
+      readU32(buf, imagefsOffset + 24),
+      readU32(buf, imagefsOffset + 28),
+      readU32(buf, imagefsOffset + 32),
+    ],
+    scriptIno: readU32(buf, imagefsOffset + 36),
+    chainPaddr: readU32(buf, imagefsOffset + 40),
+    mountflags: readU32(buf, imagefsOffset + 84),
+    mountpoint: "",
+  };
+  fields.mountpoint = readMountpoint(buf, imagefsOffset, fields.dirOffset);
+  if (fields.imageSize === 0 || imagefsOffset + fields.imageSize > buf.length) {
     throw new Error("imagefs image_size is 0 or runs past the end of the file");
   }
-  if (dirOffset < 88 || dirOffset >= hdrDirSize) {
-    throw new Error(`implausible dir_offset ${dirOffset} (hdr_dir_size ${hdrDirSize})`);
+  if (fields.dirOffset < 88 || fields.dirOffset >= fields.hdrDirSize) {
+    throw new Error(`implausible dir_offset ${fields.dirOffset} (hdr_dir_size ${fields.hdrDirSize})`);
   }
+  return fields;
+}
 
-  // Walk the dirents.
+type DirentBase = Omit<IfsEntry, "kind" | "path" | "size" | "offset">;
+
+function readDirentBase(buf: Buffer, pos: number, warnings: string[]): DirentBase {
+  const extattrOffset = readU16(buf, pos + 2);
+  const ino = readU32(buf, pos + 4);
+  if (extattrOffset !== 0) {
+    warnings.push(`entry at offset ${pos} carries extattr data (not parsed)`);
+  }
+  return {
+    mode: readU32(buf, pos + 8),
+    uid: readU32(buf, pos + 16),
+    gid: readU32(buf, pos + 12),
+    mtime: readU32(buf, pos + 20),
+    ino,
+    extattrOffset,
+    processedElf: (ino & IFS_INO_PROCESSED_ELF) !== 0,
+  };
+}
+
+function readFileDirent(
+  buf: Buffer, pos: number, size: number, base: DirentBase,
+  imageSize: number, warnings: string[],
+): IfsEntry {
+  const offset = readU32(buf, pos + 24);
+  const fsize = readU32(buf, pos + 28);
+  const path = readCString(buf, pos + 32, pos + size);
+  if (offset + fsize > imageSize) {
+    warnings.push(`${path}: data range (offset ${offset} + size ${fsize}) exceeds image_size`);
+  }
+  return { ...base, kind: "file", path, size: fsize, offset };
+}
+
+function readSymlinkDirent(buf: Buffer, pos: number, size: number, base: DirentBase): IfsEntry {
+  const symOffset = readU16(buf, pos + 24);
+  const symSize = readU16(buf, pos + 26);
+  const path = readCString(buf, pos + 28, pos + size);
+  const linkStart = pos + 28 + symOffset;
+  if (linkStart + symSize > pos + size) {
+    throw new Error(`symlink ${path}: link target runs past the dirent`);
+  }
+  const linkTarget = buf.toString("utf8", linkStart, linkStart + symSize);
+  return { ...base, kind: "symlink", path, size: 0, offset: 0, linkTarget };
+}
+
+function readDirent(
+  buf: Buffer, pos: number, size: number,
+  imageSize: number, warnings: string[],
+): IfsEntry {
+  const base = readDirentBase(buf, pos, warnings);
+  const fmt = base.mode & S_IFMT;
+  if (fmt === S_IFREG) return readFileDirent(buf, pos, size, base, imageSize, warnings);
+  if (fmt === S_IFDIR) {
+    const path = readCString(buf, pos + 24, pos + size);
+    return { ...base, kind: "dir", path, size: 0, offset: 0 };
+  }
+  if (fmt === S_IFLNK) return readSymlinkDirent(buf, pos, size, base);
+  // device (CHR/BLK/FIFO/NAM/SOCK): dev + rdev, then path.
+  const dev = readU32(buf, pos + 24);
+  const rdev = readU32(buf, pos + 28);
+  const path = readCString(buf, pos + 32, pos + size);
+  return { ...base, kind: "device", path, size: 0, offset: 0, device: { dev, rdev } };
+}
+
+function walkDirents(
+  buf: Buffer, imagefsOffset: number, hdr: ImageHeaderFields, warnings: string[],
+): IfsEntry[] {
   const entries: IfsEntry[] = [];
   const seen = new Set<string>();
-  const dirStart = imagefsOffset + dirOffset;
-  const dirEnd = imagefsOffset + hdrDirSize;
-  let pos = dirStart;
+  const dirEnd = imagefsOffset + hdr.hdrDirSize;
+  let pos = imagefsOffset + hdr.dirOffset;
   while (pos + 24 <= dirEnd) {
     const size = readU16(buf, pos);
     if (size === 0) break; // zero dirent terminates the directory
@@ -302,102 +381,71 @@ export function parseIfs(buf: Buffer): IfsImage {
     if (pos + size > dirEnd) {
       throw new Error(`dirent at offset ${pos} (size ${size}) runs past the directory end`);
     }
-    const extattrOffset = readU16(buf, pos + 2);
-    const ino = readU32(buf, pos + 4);
-    const mode = readU32(buf, pos + 8);
-    const gid = readU32(buf, pos + 12);
-    const uid = readU32(buf, pos + 16);
-    const mtime = readU32(buf, pos + 20);
-    const fmt = mode & S_IFMT;
-    const base: Omit<IfsEntry, "kind" | "path" | "size" | "offset"> = {
-      mode,
-      uid,
-      gid,
-      mtime,
-      ino,
-      extattrOffset,
-      processedElf: (ino & IFS_INO_PROCESSED_ELF) !== 0,
-    };
-    if (extattrOffset !== 0) {
-      warnings.push(`entry at offset ${pos} carries extattr data (not parsed)`);
-    }
-    if (fmt === S_IFREG) {
-      const offset = readU32(buf, pos + 24);
-      const fsize = readU32(buf, pos + 28);
-      const path = readCString(buf, pos + 32, pos + size);
-      if (offset + fsize > imageSize) {
-        warnings.push(`${path}: data range (offset ${offset} + size ${fsize}) exceeds image_size`);
-      }
-      entries.push({ ...base, kind: "file", path, size: fsize, offset });
-    } else if (fmt === S_IFDIR) {
-      const path = readCString(buf, pos + 24, pos + size);
-      entries.push({ ...base, kind: "dir", path, size: 0, offset: 0 });
-    } else if (fmt === S_IFLNK) {
-      const symOffset = readU16(buf, pos + 24);
-      const symSize = readU16(buf, pos + 26);
-      const path = readCString(buf, pos + 28, pos + size);
-      const linkStart = pos + 28 + symOffset;
-      if (linkStart + symSize > pos + size) {
-        throw new Error(`symlink ${path}: link target runs past the dirent`);
-      }
-      const linkTarget = buf.toString("utf8", linkStart, linkStart + symSize);
-      entries.push({ ...base, kind: "symlink", path, size: 0, offset: 0, linkTarget });
-    } else {
-      // device (CHR/BLK/FIFO/NAM/SOCK): dev + rdev, then path.
-      const dev = readU32(buf, pos + 24);
-      const rdev = readU32(buf, pos + 28);
-      const path = readCString(buf, pos + 32, pos + size);
-      entries.push({ ...base, kind: "device", path, size: 0, offset: 0, device: { dev, rdev } });
-    }
-    const last = entries[entries.length - 1];
-    if (seen.has(last.path)) warnings.push(`duplicate path in IFS directory: ${last.path}`);
-    seen.add(last.path);
+    const entry = readDirent(buf, pos, size, hdr.imageSize, warnings);
+    if (seen.has(entry.path)) warnings.push(`duplicate path in IFS directory: ${entry.path}`);
+    seen.add(entry.path);
+    entries.push(entry);
     pos += size;
   }
+  return entries;
+}
 
-  // Trailer v2 (flags 0x10): SHA-512 + cksum, last 68 bytes of the image.
-  let trailer: IfsTrailer | null = null;
-  if (flags & IMAGE_FLAGS_TRAILER_V2) {
-    const trailerStart = imagefsOffset + imageSize - 68;
-    if (trailerStart < imagefsOffset + hdrDirSize) {
-      warnings.push("image too small for a trailer_v2 — skipped");
-    } else {
-      const stored = buf.subarray(trailerStart, trailerStart + 64);
-      const calc = crypto.createHash("sha512").update(buf.subarray(imagefsOffset, trailerStart)).digest();
-      trailer = {
-        sha512: Buffer.from(stored).toString("hex"),
-        sha512Ok: crypto.timingSafeEqual(Buffer.from(stored), calc),
-        cksum: readU32(buf, trailerStart + 64),
-      };
-      if (!trailer.sha512Ok) {
-        warnings.push("trailer SHA-512 mismatch — image bytes differ from the recorded hash");
-      }
-    }
+/** Trailer v2 (flags 0x10): SHA-512 + cksum, last 68 bytes of the image. */
+function readTrailer(
+  buf: Buffer, imagefsOffset: number, hdr: ImageHeaderFields, warnings: string[],
+): IfsTrailer | null {
+  if (!(hdr.flags & IMAGE_FLAGS_TRAILER_V2)) return null;
+  const trailerStart = imagefsOffset + hdr.imageSize - 68;
+  if (trailerStart < imagefsOffset + hdr.hdrDirSize) {
+    warnings.push("image too small for a trailer_v2 — skipped");
+    return null;
   }
+  const stored = buf.subarray(trailerStart, trailerStart + 64);
+  const calc = crypto.createHash("sha512").update(buf.subarray(imagefsOffset, trailerStart)).digest();
+  const trailer: IfsTrailer = {
+    sha512: Buffer.from(stored).toString("hex"),
+    sha512Ok: crypto.timingSafeEqual(Buffer.from(stored), calc),
+    cksum: readU32(buf, trailerStart + 64),
+  };
+  if (!trailer.sha512Ok) {
+    warnings.push("trailer SHA-512 mismatch — image bytes differ from the recorded hash");
+  }
+  return trailer;
+}
 
-  const fileCount = entries.filter((e) => e.kind === "file").length;
-  const dirCount = entries.filter((e) => e.kind === "dir").length;
-  const linkCount = entries.filter((e) => e.kind === "symlink").length;
-  const deviceCount = entries.filter((e) => e.kind === "device").length;
+function countKind(entries: IfsEntry[], kind: IfsEntryKind): number {
+  return entries.filter((e) => e.kind === kind).length;
+}
+
+/** Parse a QNX IFS image from a Buffer. Throws on corrupt input. */
+export function parseIfs(buf: Buffer): IfsImage {
+  const warnings: string[] = [];
+  if (buf.length < 64) throw new Error("file too small to be a QNX IFS image (< 64 bytes)");
+  const hdrOff = findStartupHeaderOffset(buf);
+  const startup = parseStartupHeader(buf, hdrOff);
+  const imagefsOffset = checkStartup(buf, hdrOff, startup, warnings);
+  const hdr = readImageHeader(buf, imagefsOffset);
+  const entries = walkDirents(buf, imagefsOffset, hdr, warnings);
+  const trailer = readTrailer(buf, imagefsOffset, hdr, warnings);
   return {
     startup,
     imagefsOffset,
-    flags,
-    imageSize,
-    hdrDirSize,
-    dirOffset,
-    bootIno,
-    scriptIno,
-    chainPaddr,
-    mountflags,
-    mountpoint,
+    flags: hdr.flags,
+    imageSize: hdr.imageSize,
+    hdrDirSize: hdr.hdrDirSize,
+    dirOffset: hdr.dirOffset,
+    bootIno: hdr.bootIno,
+    scriptIno: hdr.scriptIno,
+    chainPaddr: hdr.chainPaddr,
+    mountflags: hdr.mountflags,
+    mountpoint: hdr.mountpoint,
     entries,
-    fileCount,
-    dirCount,
-    linkCount,
-    deviceCount,
+    fileCount: countKind(entries, "file"),
+    dirCount: countKind(entries, "dir"),
+    linkCount: countKind(entries, "symlink"),
+    deviceCount: countKind(entries, "device"),
     totalStoredBytes: entries.reduce((s, e) => s + e.size, 0),
-    totalFileSize: imagefsOffset + imageSize,
+    totalFileSize: imagefsOffset + hdr.imageSize,
     trailer,
     warnings,
   };

@@ -4,9 +4,10 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { parseBuildFile } from "../src/parser/buildFile";
 import { parseElf } from "../src/parser/elf";
+import { parseIfs } from "../src/parser/ifs";
 import { diffStaticVsRuntime } from "../src/diff/diff";
 import { optimizeBuildfile } from "../src/diff/optimizer";
-import { buildSyntheticElf, loadGate0, IMAGE_BYTES, samplesDir } from "./helpers";
+import { buildSyntheticElf, buildSyntheticIfs, loadGate0, IMAGE_BYTES, samplesDir } from "./helpers";
 
 /**
  * Fuzzing with a SEEDED PRNG (mulberry32) — every run explores the
@@ -169,5 +170,82 @@ test("fuzz: Optimizer survives 50 mutated buildfiles (removed stays inside dead 
       // Optimized text must re-parse without throwing.
       parseBuildFile(result.optimizedText, "optimized.build");
     }
+  }
+});
+
+test("fuzz: IFS parser survives 300 random buffers (Error or IfsImage, never a crash)", () => {
+  const rng = mulberry32(0x1f5);
+  for (let i = 0; i < 300; i++) {
+    const len = Math.floor(rng() * 600);
+    const buf = Buffer.alloc(len);
+    for (let j = 0; j < len; j++) buf[j] = Math.floor(rng() * 256);
+    let threw: unknown = null;
+    let result: unknown = null;
+    try {
+      result = parseIfs(buf);
+    } catch (e) {
+      threw = e;
+    }
+    if (threw !== null) {
+      assert.ok(threw instanceof Error, `iter ${i}: non-Error throw`);
+    } else {
+      assert.ok(Array.isArray((result as { entries: unknown }).entries), `iter ${i}: no entries[]`);
+    }
+  }
+});
+
+test("fuzz: IFS parser survives 300 mutations/truncations of a valid IFS", () => {
+  const valid = buildSyntheticIfs([
+    { kind: "file", path: "proc/boot/libc.so.6", data: Buffer.alloc(100, 0x41), mode: 0o100555, ino: 0x80000034 },
+    { kind: "dir", path: "proc/boot/build", mode: 0o040755 },
+    { kind: "symlink", path: "proc/boot/cat", linkTarget: "/proc/boot/toybox" },
+    { kind: "device", path: "proc/boot/null", mode: 0o020666, dev: 1, rdev: 3 },
+  ]);
+  const rng = mulberry32(0x5a17);
+  for (let i = 0; i < 300; i++) {
+    let mutated = mutateByte(rng, valid);
+    if (rng() < 0.5) mutated = mutated.subarray(0, Math.floor(rng() * mutated.length));
+    let threw: unknown = null;
+    let result: unknown = null;
+    try {
+      result = parseIfs(Buffer.from(mutated));
+    } catch (e) {
+      threw = e;
+    }
+    if (threw !== null) {
+      assert.ok(threw instanceof Error, `iter ${i}: non-Error throw`);
+    } else {
+      const img = result as { entries: unknown[]; fileCount: number };
+      assert.ok(Array.isArray(img.entries), `iter ${i}: no entries[]`);
+      assert.ok(img.fileCount <= img.entries.length, `iter ${i}: fileCount exceeds entries`);
+    }
+  }
+});
+
+test("fuzz: boundary corpus — empty/zero/0xff/max inputs to all three parsers", () => {
+  const buffers = [
+    Buffer.alloc(0),
+    Buffer.alloc(1),
+    Buffer.alloc(63),
+    Buffer.alloc(64),
+    Buffer.alloc(4096),
+    Buffer.alloc(4096, 0xff),
+    Buffer.from([0x7f, 0x45, 0x4c, 0x46]),
+    Buffer.alloc(1024, 0x7f),
+  ];
+  for (const buf of buffers) {
+    for (const parse of [parseElf, parseIfs]) {
+      try {
+        parse(buf);
+      } catch (e) {
+        assert.ok(e instanceof Error, "non-Error throw on boundary buffer");
+      }
+    }
+  }
+  const texts = ["", "\n", "[", "[]", "= {", "}", "include", "include ".repeat(50),
+    "[".repeat(500), "a = {".repeat(50), "\0\0\0", "x".repeat(100000)];
+  for (const text of texts) {
+    const a = parseBuildFile(text, "boundary.build");
+    assert.ok(Array.isArray(a.entries));
   }
 });

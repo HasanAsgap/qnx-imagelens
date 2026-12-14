@@ -280,6 +280,187 @@ function readDynsymEntries(
   return out;
 }
 
+interface Elf64Header {
+  phoff: number;
+  shoff: number;
+  phentsize: number;
+  phnum: number;
+  shentsize: number;
+  shnum: number;
+}
+
+/** ELF64 little-endian header fields, or null when not such a file. */
+function readElf64Header(buf: Buffer): Elf64Header | null {
+  if (buf.length < 64) return null;
+  if (buf[0] !== 0x7f || buf[1] !== 0x45 || buf[2] !== 0x4c || buf[3] !== 0x46) return null;
+  if (buf[4] !== 2 || buf[5] !== 1) return null; // ELFCLASS64, little-endian only
+  return {
+    phoff: Number(buf.readBigUInt64LE(32)),
+    shoff: Number(buf.readBigUInt64LE(40)),
+    phentsize: buf.readUInt16LE(54),
+    phnum: buf.readUInt16LE(56),
+    shentsize: buf.readUInt16LE(58),
+    shnum: buf.readUInt16LE(60),
+  };
+}
+
+/**
+ * Path 1: section headers. Returns undefined when there is no usable
+ * .dynsym section (caller falls through to PT_DYNAMIC); null when a
+ * .dynsym exists but is malformed.
+ */
+function symbolsViaSections(
+  buf: Buffer, hdr: Elf64Header,
+): ExportedSymbol[] | null | undefined {
+  const { shoff, shnum, shentsize } = hdr;
+  if (shoff <= 0 || shnum === 0 || shentsize < 64 || shoff + shnum * shentsize > buf.length) {
+    return undefined;
+  }
+  let dynsym: { offset: number; size: number; link: number; entsize: number } | null = null;
+  const sections: { offset: number; size: number }[] = [];
+  for (let i = 0; i < shnum; i++) {
+    const o = shoff + i * shentsize;
+    const shType = buf.readUInt32LE(o + 4);
+    const shOffset = Number(buf.readBigUInt64LE(o + 24));
+    const shSize = Number(buf.readBigUInt64LE(o + 32));
+    const shLink = buf.readUInt32LE(o + 40);
+    const shEntsize = Number(buf.readBigUInt64LE(o + 56));
+    sections.push({ offset: shOffset, size: shSize });
+    if (shType === 11) dynsym = { offset: shOffset, size: shSize, link: shLink, entsize: shEntsize };
+  }
+  if (dynsym === null) return undefined;
+  const strtab = sections[dynsym.link];
+  if (strtab === undefined) return null;
+  const entsize = dynsym.entsize === 0 ? 24 : dynsym.entsize;
+  if (entsize !== 24 || dynsym.size % 24 !== 0) return null;
+  return readDynsymEntries(buf, dynsym.offset, dynsym.size / 24, strtab.offset, strtab.size);
+}
+
+interface LoadSegment {
+  vaddr: number;
+  offset: number;
+  filesz: number;
+}
+
+/** PT_LOAD segments + the PT_DYNAMIC segment, or null when unusable. */
+function scanProgramHeaders(
+  buf: Buffer, hdr: Elf64Header,
+): { loads: LoadSegment[]; dynamic: { offset: number; filesz: number } } | null {
+  const { phoff, phentsize, phnum } = hdr;
+  if (phoff <= 0 || phentsize < 56 || phnum === 0) return null;
+  if (phoff + phnum * phentsize > buf.length) return null;
+  const loads: LoadSegment[] = [];
+  let dynamic: { offset: number; filesz: number } | null = null;
+  for (let i = 0; i < phnum; i++) {
+    const o = phoff + i * phentsize;
+    const pType = buf.readUInt32LE(o);
+    const pOffset = Number(buf.readBigUInt64LE(o + 8));
+    const pVaddr = Number(buf.readBigUInt64LE(o + 16));
+    const pFilesz = Number(buf.readBigUInt64LE(o + 32));
+    if (pType === 1) loads.push({ vaddr: pVaddr, offset: pOffset, filesz: pFilesz });
+    if (pType === 2) dynamic = { offset: pOffset, filesz: pFilesz };
+  }
+  if (dynamic === null) return null;
+  return { loads, dynamic };
+}
+
+function vaddrToOffset(loads: LoadSegment[], vaddr: number): number | null {
+  for (const seg of loads) {
+    if (vaddr >= seg.vaddr && vaddr < seg.vaddr + seg.filesz) {
+      return seg.offset + (vaddr - seg.vaddr);
+    }
+  }
+  return null;
+}
+
+interface DynamicTags {
+  symtab: number | null;
+  strtab: number | null;
+  hash: number | null;
+  gnuHash: number | null;
+}
+
+/** DT_SYMTAB / DT_STRTAB / DT_HASH / DT_GNU_HASH values, or null if malformed. */
+function scanDynamicTags(
+  buf: Buffer, dynamic: { offset: number; filesz: number },
+): DynamicTags | null {
+  const tags: DynamicTags = { symtab: null, strtab: null, hash: null, gnuHash: null };
+  const dynCount = Math.floor(dynamic.filesz / 16);
+  for (let i = 0; i < dynCount; i++) {
+    const o = dynamic.offset + i * 16;
+    if (o + 16 > buf.length) return null;
+    const tag = Number(buf.readBigInt64LE(o));
+    const val = Number(buf.readBigUInt64LE(o + 8));
+    if (tag === 0) break;
+    if (tag === 6) tags.symtab = val;
+    else if (tag === 5) tags.strtab = val;
+    else if (tag === 4) tags.hash = val;
+    else if (tag === 0x6ffffef5) tags.gnuHash = val;
+  }
+  return tags;
+}
+
+/** Symbol count from a DT_GNU_HASH table, or null when malformed. */
+function gnuHashSymbolCount(buf: Buffer, ghOff: number): number | null {
+  if (ghOff + 16 > buf.length) return null;
+  const nbuckets = buf.readUInt32LE(ghOff);
+  const symoffset = buf.readUInt32LE(ghOff + 4);
+  const bloomSize = buf.readUInt32LE(ghOff + 8);
+  const bucketsOff = ghOff + 16 + bloomSize * 8;
+  if (bucketsOff + nbuckets * 4 > buf.length) return null;
+  let maxSym = symoffset;
+  for (let b = 0; b < nbuckets; b++) {
+    const bucket = buf.readUInt32LE(bucketsOff + b * 4);
+    if (bucket === 0) continue;
+    // Chain entries live right after the buckets; walk until the
+    // low bit of a chain hash is set (last symbol in the chain).
+    let sym = bucket;
+    for (;;) {
+      const chainOff = bucketsOff + nbuckets * 4 + (sym - symoffset) * 4;
+      if (chainOff + 4 > buf.length) return null;
+      const h = buf.readUInt32LE(chainOff);
+      if (sym + 1 > maxSym) maxSym = sym + 1;
+      if ((h & 1) !== 0) break;
+      sym++;
+    }
+  }
+  return maxSym;
+}
+
+/** .dynsym entry count from DT_HASH nchain or DT_GNU_HASH, else null. */
+function dynamicSymbolCount(
+  buf: Buffer, loads: LoadSegment[], tags: DynamicTags,
+): number | null {
+  if (tags.hash !== null) {
+    const hashOff = vaddrToOffset(loads, tags.hash);
+    if (hashOff === null || hashOff + 8 > buf.length) return null;
+    return buf.readUInt32LE(hashOff + 4); // DT_HASH nchain
+  }
+  if (tags.gnuHash !== null) {
+    const ghOff = vaddrToOffset(loads, tags.gnuHash);
+    if (ghOff === null) return null;
+    return gnuHashSymbolCount(buf, ghOff);
+  }
+  return null;
+}
+
+/** Path 2: PT_DYNAMIC (section headers stripped, e.g. by mkifs). */
+function symbolsViaDynamic(buf: Buffer, hdr: Elf64Header): ExportedSymbol[] | null {
+  const scanned = scanProgramHeaders(buf, hdr);
+  if (scanned === null) return null;
+  const tags = scanDynamicTags(buf, scanned.dynamic);
+  if (tags === null || tags.symtab === null || tags.strtab === null) return null;
+  const symtabOff = vaddrToOffset(scanned.loads, tags.symtab);
+  const strtabOff = vaddrToOffset(scanned.loads, tags.strtab);
+  if (symtabOff === null || strtabOff === null) return null;
+  // .dynstr size is not in PT_DYNAMIC; bound it by the end of the
+  // file (readCString enforces the limit) — names past the buffer
+  // fail the read and are skipped, never fabricated.
+  const count = dynamicSymbolCount(buf, scanned.loads, tags);
+  if (count === null) return null;
+  return readDynsymEntries(buf, symtabOff, count, strtabOff, buf.length - strtabOff);
+}
+
 /**
  * Parse exported dynamic symbols from an ELF64 little-endian buffer.
  * Returns null when no dynamic symbol table can be read (not an ELF,
@@ -288,116 +469,11 @@ function readDynsymEntries(
  */
 export function parseExportedSymbols(buf: Buffer): ExportedSymbol[] | null {
   try {
-    if (buf.length < 64) return null;
-    if (buf[0] !== 0x7f || buf[1] !== 0x45 || buf[2] !== 0x4c || buf[3] !== 0x46) return null;
-    if (buf[4] !== 2 || buf[5] !== 1) return null; // ELFCLASS64, little-endian only
-    const e_phoff = Number(buf.readBigUInt64LE(32));
-    const e_shoff = Number(buf.readBigUInt64LE(40));
-    const e_phentsize = buf.readUInt16LE(54);
-    const e_phnum = buf.readUInt16LE(56);
-    const e_shentsize = buf.readUInt16LE(58);
-    const e_shnum = buf.readUInt16LE(60);
-
-    // Path 1: section headers.
-    if (e_shoff > 0 && e_shnum > 0 && e_shentsize >= 64 && e_shoff + e_shnum * e_shentsize <= buf.length) {
-      let dynsym: { offset: number; size: number; link: number; entsize: number } | null = null;
-      const sections: { offset: number; size: number }[] = [];
-      for (let i = 0; i < e_shnum; i++) {
-        const o = e_shoff + i * e_shentsize;
-        const shType = buf.readUInt32LE(o + 4);
-        const shOffset = Number(buf.readBigUInt64LE(o + 24));
-        const shSize = Number(buf.readBigUInt64LE(o + 32));
-        const shLink = buf.readUInt32LE(o + 40);
-        const shEntsize = Number(buf.readBigUInt64LE(o + 56));
-        sections.push({ offset: shOffset, size: shSize });
-        if (shType === 11) dynsym = { offset: shOffset, size: shSize, link: shLink, entsize: shEntsize };
-      }
-      if (dynsym !== null) {
-        const strtab = sections[dynsym.link];
-        if (strtab === undefined) return null;
-        const entsize = dynsym.entsize === 0 ? 24 : dynsym.entsize;
-        if (entsize !== 24 || dynsym.size % 24 !== 0) return null;
-        return readDynsymEntries(buf, dynsym.offset, dynsym.size / 24, strtab.offset, strtab.size);
-      }
-    }
-
-    // Path 2: PT_DYNAMIC (section headers stripped, e.g. by mkifs).
-    if (e_phoff <= 0 || e_phentsize < 56 || e_phnum === 0) return null;
-    if (e_phoff + e_phnum * e_phentsize > buf.length) return null;
-    const loads: { vaddr: number; offset: number; filesz: number }[] = [];
-    let dynamic: { offset: number; filesz: number } | null = null;
-    for (let i = 0; i < e_phnum; i++) {
-      const o = e_phoff + i * e_phentsize;
-      const pType = buf.readUInt32LE(o);
-      const pOffset = Number(buf.readBigUInt64LE(o + 8));
-      const pVaddr = Number(buf.readBigUInt64LE(o + 16));
-      const pFilesz = Number(buf.readBigUInt64LE(o + 32));
-      if (pType === 1) loads.push({ vaddr: pVaddr, offset: pOffset, filesz: pFilesz });
-      if (pType === 2) dynamic = { offset: pOffset, filesz: pFilesz };
-    }
-    if (dynamic === null) return null;
-    const vaddrToOffset = (vaddr: number): number | null => {
-      for (const seg of loads) {
-        if (vaddr >= seg.vaddr && vaddr < seg.vaddr + seg.filesz) return seg.offset + (vaddr - seg.vaddr);
-      }
-      return null;
-    };
-    let symtab: number | null = null;
-    let strtab: number | null = null;
-    let hash: number | null = null;
-    let gnuHash: number | null = null;
-    const dynCount = Math.floor(dynamic.filesz / 16);
-    for (let i = 0; i < dynCount; i++) {
-      const o = dynamic.offset + i * 16;
-      if (o + 16 > buf.length) return null;
-      const tag = Number(buf.readBigInt64LE(o));
-      const val = Number(buf.readBigUInt64LE(o + 8));
-      if (tag === 0) break;
-      if (tag === 6) symtab = val;
-      else if (tag === 5) strtab = val;
-      else if (tag === 4) hash = val;
-      else if (tag === 0x6ffffef5) gnuHash = val;
-    }
-    if (symtab === null || strtab === null) return null;
-    const symtabOff = vaddrToOffset(symtab);
-    const strtabOff = vaddrToOffset(strtab);
-    if (symtabOff === null || strtabOff === null) return null;
-    // .dynstr size is not in PT_DYNAMIC; bound it by the end of the
-    // file (readCString enforces the limit) — names past the buffer
-    // fail the read and are skipped, never fabricated.
-    let count: number | null = null;
-    if (hash !== null) {
-      const hashOff = vaddrToOffset(hash);
-      if (hashOff === null || hashOff + 8 > buf.length) return null;
-      count = buf.readUInt32LE(hashOff + 4); // DT_HASH nchain
-    } else if (gnuHash !== null) {
-      const ghOff = vaddrToOffset(gnuHash);
-      if (ghOff === null || ghOff + 16 > buf.length) return null;
-      const nbuckets = buf.readUInt32LE(ghOff);
-      const symoffset = buf.readUInt32LE(ghOff + 4);
-      const bloomSize = buf.readUInt32LE(ghOff + 8);
-      const bucketsOff = ghOff + 16 + bloomSize * 8;
-      if (bucketsOff + nbuckets * 4 > buf.length) return null;
-      let maxSym = symoffset;
-      for (let b = 0; b < nbuckets; b++) {
-        const bucket = buf.readUInt32LE(bucketsOff + b * 4);
-        if (bucket === 0) continue;
-        // Chain entries live right after the buckets; walk until the
-        // low bit of a chain hash is set (last symbol in the chain).
-        let sym = bucket;
-        for (;;) {
-          const chainOff = bucketsOff + nbuckets * 4 + (sym - symoffset) * 4;
-          if (chainOff + 4 > buf.length) return null;
-          const h = buf.readUInt32LE(chainOff);
-          if (sym + 1 > maxSym) maxSym = sym + 1;
-          if ((h & 1) !== 0) break;
-          sym++;
-        }
-      }
-      count = maxSym;
-    }
-    if (count === null) return null;
-    return readDynsymEntries(buf, symtabOff, count, strtabOff, buf.length - strtabOff);
+    const hdr = readElf64Header(buf);
+    if (hdr === null) return null;
+    const viaSections = symbolsViaSections(buf, hdr);
+    if (viaSections !== undefined) return viaSections;
+    return symbolsViaDynamic(buf, hdr);
   } catch {
     return null;
   }
@@ -451,13 +527,14 @@ function unknownSymbolsReason(input: AdvisorInput, lib: string): string {
   return "symbols unknown (no .dynsym in ELF file)";
 }
 
-/**
- * Build one advice entry per shared-object row: every dead library
- * plus every loaded library (a loaded `.so` is "kept" by definition).
- * Rows are returned in input order.
- */
-export function buildAdvice(input: AdvisorInput): AdviceEntry[] {
-  const out: AdviceEntry[] = [];
+interface EvidenceIndex {
+  transientByLib: Map<string, TransientLoad[]>;
+  fatalByLib: Map<string, BootLogFatal>;
+  dlopenByLib: Map<string, string[]>;
+  verdictOf: (imagePath: string) => string;
+}
+
+function indexEvidence(input: AdvisorInput): EvidenceIndex {
   const transientByLib = new Map<string, TransientLoad[]>();
   for (const load of input.transientLoads ?? []) {
     const list = transientByLib.get(load.library) ?? [];
@@ -479,125 +556,195 @@ export function buildAdvice(input: AdvisorInput): AdviceEntry[] {
     const row = input.rows.find((r) => r.path === imagePath);
     return row?.verdict ?? "unknown";
   };
+  return { transientByLib, fatalByLib, dlopenByLib, verdictOf };
+}
 
-  for (const row of input.rows) {
-    const lib = row.name;
-    const reasons: string[] = [];
-    const evidence: string[] = [];
-    let recommendation: AdviceRecommendation;
-    let risk: AdviceRisk;
+interface RowVerdict {
+  recommendation: AdviceRecommendation;
+  risk: AdviceRisk;
+  reasons: string[];
+  evidence: string[];
+}
 
-    if (row.verdict === "loaded") {
-      recommendation = "keep";
-      risk = "low";
-      reasons.push(
-        `Mapped by ${row.loadedByPids.length} live process(es) in the runtime snapshot — removing it breaks running processes.`,
-      );
-      evidence.push(`mapped by pid(s) ${row.loadedByPids.join(", ")}`);
-    } else {
-      // Dead library: walk the evidence ladder, strongest first.
-      const fatal = fatalByLib.get(lib);
-      const transient = transientByLib.get(lib) ?? [];
-      const needers = input.neededBy[lib] ?? [];
-      const liveNeeders = needers.filter((n) => verdictOf(n) === "loaded");
-      const coldNeeders = needers.filter((n) => verdictOf(n) === "cold");
-      // A needer that is itself dead protects nothing: a chain of
-      // dead libraries is removed as a group (same fixpoint as the
-      // Optimizer's closure guard). It is recorded only so the
-      // REMOVE reason can say the needer goes with it.
-      const deadNeeders = needers.filter((n) => verdictOf(n) === "dead");
-      const otherNeeders = needers.filter(
-        (n) =>
-          verdictOf(n) !== "loaded" &&
-          verdictOf(n) !== "cold" &&
-          verdictOf(n) !== "dead",
-      );
-      const dlopen = dlopenByLib.get(lib) ?? [];
+function loadedVerdict(row: AdvisorInput["rows"][number]): RowVerdict {
+  return {
+    recommendation: "keep",
+    risk: "low",
+    reasons: [
+      `Mapped by ${row.loadedByPids.length} live process(es) in the runtime snapshot — removing it breaks running processes.`,
+    ],
+    evidence: [`mapped by pid(s) ${row.loadedByPids.join(", ")}`],
+  };
+}
 
-      if (fatal) {
-        recommendation = "keep";
-        risk = "high";
-        reasons.push(
-          "A re-boot of the optimized image printed ldd:FATAL for this library — removing it reproduces the boot-time load failure.",
-        );
-        evidence.push(fatal.text);
-      } else if (transient.length > 0) {
-        recommendation = "keep";
-        risk = "high";
-        const loaders = [...new Set(transient.map((t) => t.loader).filter((l): l is string => l !== null))];
-        reasons.push(
-          loaders.length > 0
-            ? `Transient loader(s) ${loaders.join(", ")} load(s) it (LD_DEBUG=libs trace) — a /proc snapshot never sees a short-lived boot binary, so the Diff calls it dead by mistake.`
-            : "An LD_DEBUG=libs trace shows it being loaded (the trace does not name the loader binary) — a /proc snapshot never sees a short-lived boot binary, so the Diff calls it dead by mistake.",
-        );
-        for (const t of transient) evidence.push(`${t.source}:${t.line}: ${t.text}`);
-      } else if (liveNeeders.length > 0) {
-        recommendation = "keep";
-        risk = "high";
-        reasons.push(
-          `Live file(s) ${liveNeeders.join(", ")} DT_NEEDED it — the Diff already refuses to call it removable.`,
-        );
-        evidence.push(`DT_NEEDED by live ${liveNeeders.join(", ")}`);
-      } else if (coldNeeders.length > 0) {
-        recommendation = "keep";
-        risk = "medium";
-        reasons.push(
-          `Cold binary ${coldNeeders.join(", ")} DT_NEEDEDs it — that binary never ran during the snapshot but may run later, and would break without this library (the Optimizer's closure guard keeps it for the same reason).`,
-        );
-        evidence.push(`DT_NEEDED by cold ${coldNeeders.join(", ")}`);
-      } else if (otherNeeders.length > 0) {
-        recommendation = "keep";
-        risk = "medium";
-        reasons.push(`Image file(s) ${otherNeeders.join(", ")} DT_NEEDED it.`);
-        evidence.push(`DT_NEEDED by ${otherNeeders.join(", ")}`);
-      } else if (dlopen.length > 0) {
-        recommendation = "keep";
-        risk = "medium";
-        reasons.push(
-          "A disk-loaded binary references it by name in its bytes (dlopen string) — a conditional dlopen may load it at runtime, and no DT_NEEDED edge can prove otherwise.",
-        );
-        for (const e of dlopen) evidence.push(e);
-      } else {
-        recommendation = "remove";
-        risk = "low";
-        reasons.push(
-          "No DT_NEEDED needer in the image, no dlopen string reference in the scanned disk binaries, and no transient-load or boot-log observation in the evidence given — nothing observed needs it." +
-            (deadNeeders.length > 0
-              ? ` Its only needer(s), ${deadNeeders.join(", ")}, ${deadNeeders.length === 1 ? "is" : "are"} itself dead and removed with it (a chain of dead libraries goes as a group).`
-              : ""),
-        );
-        evidence.push("no needer, no dlopen reference, no transient/boot-log observation in the evidence given");
-      }
-    }
-    // A18: symbol-level dead-export grouping, REMOVE entries only.
-    // KEEP/INVESTIGATE entries keep their symbols — nothing to group.
-    let deadExports: DeadExports | undefined;
-    if (recommendation === "remove") {
-      const symbols = input.exportedSymbols?.[lib];
-      if (symbols !== undefined) {
-        const groups = groupExportedSymbols(symbols);
-        deadExports = {
-          known: true,
-          groups,
-          total: groups.reduce((s, g) => s + g.count, 0),
-        };
-      } else {
-        deadExports = { known: false, reason: unknownSymbolsReason(input, lib) };
-      }
-    }
-    out.push({
-      library: lib,
-      path: row.path,
-      sizeBytes: row.size,
-      verdict: row.verdict,
-      recommendation,
-      risk,
-      reasons,
-      evidence,
-      ...(deadExports !== undefined ? { deadExports } : {}),
-    });
+interface NeederSplit {
+  live: string[];
+  cold: string[];
+  dead: string[];
+  other: string[];
+}
+
+function splitNeeders(input: AdvisorInput, idx: EvidenceIndex, lib: string): NeederSplit {
+  const needers = input.neededBy[lib] ?? [];
+  // A needer that is itself dead protects nothing: a chain of dead
+  // libraries is removed as a group (same fixpoint as the
+  // Optimizer's closure guard). It is recorded only so the REMOVE
+  // reason can say the needer goes with it.
+  return {
+    live: needers.filter((n) => idx.verdictOf(n) === "loaded"),
+    cold: needers.filter((n) => idx.verdictOf(n) === "cold"),
+    dead: needers.filter((n) => idx.verdictOf(n) === "dead"),
+    other: needers.filter(
+      (n) =>
+        idx.verdictOf(n) !== "loaded" &&
+        idx.verdictOf(n) !== "cold" &&
+        idx.verdictOf(n) !== "dead",
+    ),
+  };
+}
+
+function transientVerdict(transient: TransientLoad[]): RowVerdict {
+  const loaders = [...new Set(transient.map((t) => t.loader).filter((l): l is string => l !== null))];
+  return {
+    recommendation: "keep",
+    risk: "high",
+    reasons: [
+      loaders.length > 0
+        ? `Transient loader(s) ${loaders.join(", ")} load(s) it (LD_DEBUG=libs trace) — a /proc snapshot never sees a short-lived boot binary, so the Diff calls it dead by mistake.`
+        : "An LD_DEBUG=libs trace shows it being loaded (the trace does not name the loader binary) — a /proc snapshot never sees a short-lived boot binary, so the Diff calls it dead by mistake.",
+    ],
+    evidence: transient.map((t) => `${t.source}:${t.line}: ${t.text}`),
+  };
+}
+
+function neederVerdict(split: NeederSplit): RowVerdict | null {
+  if (split.live.length > 0) {
+    return {
+      recommendation: "keep",
+      risk: "high",
+      reasons: [
+        `Live file(s) ${split.live.join(", ")} DT_NEEDED it — the Diff already refuses to call it removable.`,
+      ],
+      evidence: [`DT_NEEDED by live ${split.live.join(", ")}`],
+    };
   }
-  return out;
+  if (split.cold.length > 0) {
+    return {
+      recommendation: "keep",
+      risk: "medium",
+      reasons: [
+        `Cold binary ${split.cold.join(", ")} DT_NEEDEDs it — that binary never ran during the snapshot but may run later, and would break without this library (the Optimizer's closure guard keeps it for the same reason).`,
+      ],
+      evidence: [`DT_NEEDED by cold ${split.cold.join(", ")}`],
+    };
+  }
+  if (split.other.length > 0) {
+    return {
+      recommendation: "keep",
+      risk: "medium",
+      reasons: [`Image file(s) ${split.other.join(", ")} DT_NEEDED it.`],
+      evidence: [`DT_NEEDED by ${split.other.join(", ")}`],
+    };
+  }
+  return null;
+}
+
+function removeVerdict(split: NeederSplit): RowVerdict {
+  return {
+    recommendation: "remove",
+    risk: "low",
+    reasons: [
+      "No DT_NEEDED needer in the image, no dlopen string reference in the scanned disk binaries, and no transient-load or boot-log observation in the evidence given — nothing observed needs it." +
+        (split.dead.length > 0
+          ? ` Its only needer(s), ${split.dead.join(", ")}, ${split.dead.length === 1 ? "is" : "are"} itself dead and removed with it (a chain of dead libraries goes as a group).`
+          : ""),
+    ],
+    evidence: ["no needer, no dlopen reference, no transient/boot-log observation in the evidence given"],
+  };
+}
+
+/** Dead library: walk the evidence ladder, strongest first. */
+function deadVerdict(
+  input: AdvisorInput, idx: EvidenceIndex, lib: string,
+): RowVerdict {
+  const fatal = idx.fatalByLib.get(lib);
+  if (fatal) {
+    return {
+      recommendation: "keep",
+      risk: "high",
+      reasons: [
+        "A re-boot of the optimized image printed ldd:FATAL for this library — removing it reproduces the boot-time load failure.",
+      ],
+      evidence: [fatal.text],
+    };
+  }
+  const transient = idx.transientByLib.get(lib) ?? [];
+  if (transient.length > 0) return transientVerdict(transient);
+  const split = splitNeeders(input, idx, lib);
+  const byNeeder = neederVerdict(split);
+  if (byNeeder !== null) return byNeeder;
+  const dlopen = idx.dlopenByLib.get(lib) ?? [];
+  if (dlopen.length > 0) {
+    return {
+      recommendation: "keep",
+      risk: "medium",
+      reasons: [
+        "A disk-loaded binary references it by name in its bytes (dlopen string) — a conditional dlopen may load it at runtime, and no DT_NEEDED edge can prove otherwise.",
+      ],
+      evidence: [...dlopen],
+    };
+  }
+  return removeVerdict(split);
+}
+
+/**
+ * A18: symbol-level dead-export grouping, REMOVE entries only.
+ * KEEP/INVESTIGATE entries keep their symbols — nothing to group.
+ */
+function deadExportsFor(
+  input: AdvisorInput, lib: string, recommendation: AdviceRecommendation,
+): DeadExports | undefined {
+  if (recommendation !== "remove") return undefined;
+  const symbols = input.exportedSymbols?.[lib];
+  if (symbols === undefined) {
+    return { known: false, reason: unknownSymbolsReason(input, lib) };
+  }
+  const groups = groupExportedSymbols(symbols);
+  return {
+    known: true,
+    groups,
+    total: groups.reduce((s, g) => s + g.count, 0),
+  };
+}
+
+function adviceForRow(
+  input: AdvisorInput, idx: EvidenceIndex, row: AdvisorInput["rows"][number],
+): AdviceEntry {
+  const verdict = row.verdict === "loaded"
+    ? loadedVerdict(row)
+    : deadVerdict(input, idx, row.name);
+  const deadExports = deadExportsFor(input, row.name, verdict.recommendation);
+  return {
+    library: row.name,
+    path: row.path,
+    sizeBytes: row.size,
+    verdict: row.verdict,
+    recommendation: verdict.recommendation,
+    risk: verdict.risk,
+    reasons: verdict.reasons,
+    evidence: verdict.evidence,
+    ...(deadExports !== undefined ? { deadExports } : {}),
+  };
+}
+
+/**
+ * Build one advice entry per shared-object row: every dead library
+ * plus every loaded library (a loaded `.so` is "kept" by definition).
+ * Rows are returned in input order.
+ */
+export function buildAdvice(input: AdvisorInput): AdviceEntry[] {
+  const idx = indexEvidence(input);
+  return input.rows.map((row) => adviceForRow(input, idx, row));
 }
 
 /**
