@@ -33,90 +33,129 @@ interface Segment {
   memsz: number;
 }
 
-export function parseElf(buf: Buffer): ElfInfo {
+interface ElfHeader {
+  type: number;
+  machine: number;
+  phoff: number;
+  phentsize: number;
+  phnum: number;
+  is64Bit: boolean;
+  isLittleEndian: boolean;
+}
+
+function readElfHeader(buf: Buffer): ElfHeader {
   if (buf.length < 64) throw new Error("ELF file too small (< 64 bytes)");
-  if (buf[0] !== 0x7f || buf[1] !== 0x45 || buf[2] !== 0x4c || buf[3] !== 0x46) {
-    throw new Error("not an ELF file (bad magic)");
-  }
+  const badMagic = buf[0] !== 0x7f || buf[1] !== 0x45 || buf[2] !== 0x4c || buf[3] !== 0x46;
+  if (badMagic) throw new Error("not an ELF file (bad magic)");
   const is64Bit = buf[4] === 2;
   if (!is64Bit) throw new Error("only 64-bit ELF is supported");
   const isLittleEndian = buf[5] === 1;
   if (!isLittleEndian) throw new Error("only little-endian ELF is supported");
-
-  const read16 = (off: number) => buf.readUInt16LE(off);
-  const read32 = (off: number) => buf.readUInt32LE(off);
-  const read64 = (off: number) => Number(buf.readBigUInt64LE(off));
-
-  const type = read16(16);
-  const machine = read16(18);
-  const phoff = read64(32);
-  const phentsize = read16(54);
-  const phnum = read16(56);
-  if (phentsize < 56) throw new Error("unexpected program-header entry size");
-  if (phoff + phnum * phentsize > buf.length) {
+  const header: ElfHeader = {
+    type: buf.readUInt16LE(16),
+    machine: buf.readUInt16LE(18),
+    phoff: Number(buf.readBigUInt64LE(32)),
+    phentsize: buf.readUInt16LE(54),
+    phnum: buf.readUInt16LE(56),
+    is64Bit,
+    isLittleEndian,
+  };
+  if (header.phentsize < 56) throw new Error("unexpected program-header entry size");
+  if (header.phoff + header.phnum * header.phentsize > buf.length) {
     throw new Error("program header table extends past end of file");
   }
+  return header;
+}
 
+function readSegments(buf: Buffer, header: ElfHeader): Segment[] {
   const segments: Segment[] = [];
+  for (let i = 0; i < header.phnum; i++) {
+    const o = header.phoff + i * header.phentsize;
+    segments.push({
+      type: buf.readUInt32LE(o),
+      offset: Number(buf.readBigUInt64LE(o + 8)),
+      vaddr: Number(buf.readBigUInt64LE(o + 16)),
+      filesz: Number(buf.readBigUInt64LE(o + 32)),
+      memsz: Number(buf.readBigUInt64LE(o + 40)),
+    });
+  }
+  return segments;
+}
+
+function findDynamicSegment(segments: Segment[]): Segment {
   let dynamic: Segment | undefined;
-  for (let i = 0; i < phnum; i++) {
-    const o = phoff + i * phentsize;
-    const seg: Segment = {
-      type: read32(o),
-      offset: read64(o + 8),
-      vaddr: read64(o + 16),
-      filesz: read64(o + 32),
-      memsz: read64(o + 40),
-    };
-    segments.push(seg);
+  for (const seg of segments) {
     if (seg.type === PT_DYNAMIC) dynamic = seg;
   }
   if (!dynamic) throw new Error("no PT_DYNAMIC segment (not a dynamically linked ELF)");
+  return dynamic;
+}
 
-  const vaddrToOffset = (vaddr: number): number => {
-    for (const seg of segments) {
-      if (seg.type !== PT_LOAD) continue;
-      if (vaddr >= seg.vaddr && vaddr < seg.vaddr + seg.memsz) {
-        const off = seg.offset + (vaddr - seg.vaddr);
-        if (off > buf.length) throw new Error("string table address outside file");
-        return off;
-      }
+function vaddrToOffset(buf: Buffer, segments: Segment[], vaddr: number): number {
+  for (const seg of segments) {
+    if (seg.type !== PT_LOAD) continue;
+    if (vaddr >= seg.vaddr && vaddr < seg.vaddr + seg.memsz) {
+      const off = seg.offset + (vaddr - seg.vaddr);
+      if (off > buf.length) throw new Error("string table address outside file");
+      return off;
     }
-    throw new Error(`virtual address 0x${vaddr.toString(16)} not covered by any PT_LOAD segment`);
-  };
+  }
+  throw new Error(`virtual address 0x${vaddr.toString(16)} not covered by any PT_LOAD segment`);
+}
 
-  // First pass over .dynamic: collect DT_NEEDED / DT_SONAME string offsets
-  // plus DT_STRTAB / DT_STRSZ so we can resolve them.
-  const neededOffsets: number[] = [];
-  let sonameOffset: number | undefined;
-  let strtabVaddr: number | undefined;
-  let strsz: number | undefined;
-  const dynOff = dynamic.offset;
-  const dynEnd = Math.min(dynOff + dynamic.filesz, buf.length);
-  for (let o = dynOff; o + 16 <= dynEnd; o += 16) {
+interface DynamicTags {
+  neededOffsets: number[];
+  sonameOffset: number | undefined;
+  strtabVaddr: number | undefined;
+  strsz: number | undefined;
+}
+
+/** First pass over .dynamic: collect string offsets plus DT_STRTAB/DT_STRSZ. */
+function readDynamicTags(buf: Buffer, dynamic: Segment): DynamicTags {
+  const tags: DynamicTags = {
+    neededOffsets: [],
+    sonameOffset: undefined,
+    strtabVaddr: undefined,
+    strsz: undefined,
+  };
+  const dynEnd = Math.min(dynamic.offset + dynamic.filesz, buf.length);
+  for (let o = dynamic.offset; o + 16 <= dynEnd; o += 16) {
     const tag = Number(buf.readBigInt64LE(o));
     const val = Number(buf.readBigUInt64LE(o + 8));
     if (tag === DT_NULL) break;
-    if (tag === DT_NEEDED) neededOffsets.push(val);
-    else if (tag === DT_SONAME) sonameOffset = val;
-    else if (tag === DT_STRTAB) strtabVaddr = val;
-    else if (tag === DT_STRSZ) strsz = val;
+    if (tag === DT_NEEDED) tags.neededOffsets.push(val);
+    else if (tag === DT_SONAME) tags.sonameOffset = val;
+    else if (tag === DT_STRTAB) tags.strtabVaddr = val;
+    else if (tag === DT_STRSZ) tags.strsz = val;
   }
-  if (strtabVaddr === undefined) throw new Error("DT_STRTAB missing from .dynamic");
-  const strtabOff = vaddrToOffset(strtabVaddr);
-  const readStr = (off: number): string => {
-    const end = buf.indexOf(0, strtabOff + off);
-    if (end === -1) throw new Error("unterminated string in .dynstr");
-    if (strsz !== undefined && off >= strsz) throw new Error("string offset past DT_STRSZ");
-    return buf.toString("utf8", strtabOff + off, end);
-  };
+  return tags;
+}
 
+function readDynStr(buf: Buffer, strtabOff: number, strsz: number | undefined, off: number): string {
+  const end = buf.indexOf(0, strtabOff + off);
+  if (end === -1) throw new Error("unterminated string in .dynstr");
+  if (strsz !== undefined && off >= strsz) throw new Error("string offset past DT_STRSZ");
+  return buf.toString("utf8", strtabOff + off, end);
+}
+
+export function parseElf(buf: Buffer): ElfInfo {
+  const header = readElfHeader(buf);
+  const segments = readSegments(buf, header);
+  const dynamic = findDynamicSegment(segments);
+  const tags = readDynamicTags(buf, dynamic);
+  if (tags.strtabVaddr === undefined) throw new Error("DT_STRTAB missing from .dynamic");
+  const strtabOff = vaddrToOffset(buf, segments, tags.strtabVaddr);
+  const needed = tags.neededOffsets.map((off) => readDynStr(buf, strtabOff, tags.strsz, off));
+  let soname: string | undefined;
+  if (tags.sonameOffset !== undefined) {
+    soname = readDynStr(buf, strtabOff, tags.strsz, tags.sonameOffset);
+  }
   return {
-    needed: neededOffsets.map(readStr),
-    soname: sonameOffset !== undefined ? readStr(sonameOffset) : undefined,
-    type,
-    machine,
-    is64Bit,
-    isLittleEndian,
+    needed,
+    soname,
+    type: header.type,
+    machine: header.machine,
+    is64Bit: header.is64Bit,
+    isLittleEndian: header.isLittleEndian,
   };
 }

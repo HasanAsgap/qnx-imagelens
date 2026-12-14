@@ -294,19 +294,26 @@ function embedAdviceInCycloneDx(sbom: object, advice: AdviceEntry[]): object {
   return doc;
 }
 
-function main(): void {
-  const args = process.argv.slice(2);
-  const cmd = args[0];
-  // serve takes no <file.build> — route it before the file-based parsing.
-  if (cmd === "serve") {
-    runServe(args.slice(1));
-    return;
-  }
-  if (cmd !== "parse" && cmd !== "analyze" && cmd !== "diff" && cmd !== "optimize" && cmd !== "inspect-ifs") usage();
-  const file = args[1];
-  if (!file) usage();
-  const asJson = args.includes("--json");
-  const format = flagValue(args, "--format");
+type Build = ReturnType<typeof parseBuildFile>;
+type Analysis = ReturnType<typeof analyzeImage>;
+type Diff = ReturnType<typeof diffStaticVsRuntime>;
+type OptimizeResult = ReturnType<typeof optimizeBuildfile>;
+
+interface CliOptions {
+  args: string[];
+  cmd: string;
+  file: string;
+  asJson: boolean;
+  asSarif: boolean;
+  asCycloneDx: boolean;
+  wantAdvice: boolean;
+  elfDir: string | undefined;
+  outPath: string | undefined;
+  imageBytes: number | undefined;
+}
+
+/** Validate the command + format/advise flags; exit(2) on misuse. */
+function validateFormatFlags(cmd: string, format: string | undefined, wantAdvice: boolean): void {
   if (format !== undefined && format !== "sarif" && format !== "cyclonedx") {
     console.error(`imagelens: --format must be 'sarif' or 'cyclonedx' (got '${format}')`);
     process.exit(2);
@@ -315,117 +322,142 @@ function main(): void {
     console.error("imagelens: --format cyclonedx is only supported for 'diff' and 'optimize'");
     process.exit(2);
   }
-  const asSarif = format === "sarif";
-  const asCycloneDx = format === "cyclonedx";
-  const wantAdvice = args.includes("--advise");
   if (wantAdvice && cmd !== "analyze" && cmd !== "diff" && cmd !== "optimize") {
     console.error("imagelens: --advise is only supported for 'analyze', 'diff' and 'optimize'");
     process.exit(2);
   }
+}
 
-  // inspect-ifs takes a binary IFS image, not a .build file.
-  if (cmd === "inspect-ifs") {
-    let img;
-    try {
-      img = parseIfs(fs.readFileSync(file));
-    } catch (err) {
-      console.error(`imagelens: cannot inspect '${file}': ${(err as Error).message}`);
-      process.exit(1);
-    }
-    if (asJson) {
-      console.log(JSON.stringify(img, null, 2));
-    } else {
-      console.log(summarizeIfs(img));
-    }
-    return;
-  }
-
-  const elfDir = flagValue(args, "--elf-dir");
-  const outPath = flagValue(args, "--out");
-  const imageBytesRaw = flagValue(args, "--image-bytes");
-  const imageBytes = imageBytesRaw !== undefined ? Number(imageBytesRaw) : undefined;
-  if (imageBytesRaw !== undefined && (!Number.isFinite(imageBytes) || imageBytes! <= 0)) {
-    console.error(`imagelens: --image-bytes must be a positive number (got '${imageBytesRaw}')`);
+function parseImageBytes(args: string[]): number | undefined {
+  const raw = flagValue(args, "--image-bytes");
+  const value = raw !== undefined ? Number(raw) : undefined;
+  if (raw !== undefined && (!Number.isFinite(value) || value! <= 0)) {
+    console.error(`imagelens: --image-bytes must be a positive number (got '${raw}')`);
     process.exit(2);
   }
+  return value;
+}
 
-  const text = fs.readFileSync(file, "utf8");
-  const dir = path.dirname(path.resolve(file));
-  const build = parseBuildFile(text, file, (inc) => {
+function parseCliOptions(args: string[]): CliOptions {
+  const cmd = args[0];
+  if (cmd !== "parse" && cmd !== "analyze" && cmd !== "diff" && cmd !== "optimize" && cmd !== "inspect-ifs") usage();
+  const file = args[1];
+  if (!file) usage();
+  const format = flagValue(args, "--format");
+  const wantAdvice = args.includes("--advise");
+  validateFormatFlags(cmd, format, wantAdvice);
+  return {
+    args,
+    cmd,
+    file,
+    asJson: args.includes("--json"),
+    asSarif: format === "sarif",
+    asCycloneDx: format === "cyclonedx",
+    wantAdvice,
+    elfDir: flagValue(args, "--elf-dir"),
+    outPath: flagValue(args, "--out"),
+    imageBytes: cmd === "inspect-ifs" ? undefined : parseImageBytes(args),
+  };
+}
+
+/** inspect-ifs takes a binary IFS image, not a .build file. */
+function runInspectIfs(opts: CliOptions): void {
+  let img;
+  try {
+    img = parseIfs(fs.readFileSync(opts.file));
+  } catch (err) {
+    console.error(`imagelens: cannot inspect '${opts.file}': ${(err as Error).message}`);
+    process.exit(1);
+  }
+  if (opts.asJson) {
+    console.log(JSON.stringify(img, null, 2));
+  } else {
+    console.log(summarizeIfs(img));
+  }
+}
+
+function loadBuild(opts: CliOptions): { text: string; build: Build } {
+  const text = fs.readFileSync(opts.file, "utf8");
+  const dir = path.dirname(path.resolve(opts.file));
+  const build = parseBuildFile(text, opts.file, (inc) => {
     const p = path.resolve(dir, inc);
     return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : undefined;
   });
+  return { text, build };
+}
 
-  if (cmd === "parse") {
-    if (asJson) {
-      console.log(JSON.stringify(build, null, 2));
-    } else {
-      console.log(`Parsed ${file}: ${build.entries.length} entries, ` +
-        `${build.searchPaths.length} search path(s), ${build.warnings.length} warning(s)`);
-      for (const e of build.entries) {
-        const src = e.source ? ` = ${e.source}` : "";
-        const attrs = e.attributes.length
-          ? ` [${e.attributes.map((a) => a.raw).join(", ")}]` : "";
-        console.log(`  ${e.kind.padEnd(9)} ${e.target}${src}${attrs}`);
-      }
-      for (const w of build.warnings) console.log(`  WARN: ${w}`);
-    }
+function printBuildWarnings(build: Build): void {
+  for (const w of build.warnings) console.error(`WARN: ${w}`);
+}
+
+function runParse(opts: CliOptions, build: Build): void {
+  if (opts.asJson) {
+    console.log(JSON.stringify(build, null, 2));
     return;
   }
+  console.log(`Parsed ${opts.file}: ${build.entries.length} entries, ` +
+    `${build.searchPaths.length} search path(s), ${build.warnings.length} warning(s)`);
+  for (const e of build.entries) {
+    const src = e.source ? ` = ${e.source}` : "";
+    const attrs = e.attributes.length
+      ? ` [${e.attributes.map((a) => a.raw).join(", ")}]` : "";
+    console.log(`  ${e.kind.padEnd(9)} ${e.target}${src}${attrs}`);
+  }
+  for (const w of build.warnings) console.log(`  WARN: ${w}`);
+}
 
-  // analyze / diff / optimize share the static analysis.
-  const { elfByPath, sizes } = elfDir
-    ? readElfDir(elfDir)
+function analyzeBuild(opts: CliOptions, build: Build): Analysis {
+  const { elfByPath, sizes } = opts.elfDir
+    ? readElfDir(opts.elfDir)
     : { elfByPath: new Map(), sizes: new Map() };
-  const analysis = analyzeImage({ build, elfByPath, sizes });
+  return analyzeImage({ build, elfByPath, sizes });
+}
 
-  if (cmd === "analyze") {
-    const advice = wantAdvice ? buildStaticAdvice(analysis) : undefined;
-    if (asSarif) {
-      console.log(JSON.stringify(analysisToSarif(analysis, build, file), null, 2));
-      if (advice) {
-        for (const line of adviceSectionLines(advice)) console.error(line);
-      }
-    } else if (asJson) {
-      console.log(
-        JSON.stringify(
-          advice ? { ...analysis, advice } : analysis,
-          null,
-          2,
-        ),
-      );
-    } else {
-      console.log(`Image: ${file}`);
-      console.log(`  files: ${analysis.fileCount}, total size: ${analysis.totalSize} bytes`);
-      console.log(`  dependency edges: ${analysis.edges.length}`);
-      for (const e of analysis.edges) console.log(`    ${e.from} -> ${e.to}`);
-      if (analysis.missingLibraries.length) {
-        console.log(`  MISSING LIBRARIES (${analysis.missingLibraries.length}):`);
-        for (const m of analysis.missingLibraries) {
-          console.log(`    ${m.library} (needed by ${m.neededBy})`);
-        }
-      } else {
-        console.log("  missing libraries: none");
-      }
-      const top = [...analysis.nodes].sort((a, b) => b.closureSize - a.closureSize).slice(0, 5);
-      console.log("  largest by closure size:");
-      for (const n of top) console.log(`    ${n.path}: ${n.size} bytes (closure ${n.closureSize})`);
-      if (advice) {
-        for (const line of adviceSectionLines(advice)) console.log(line);
-      }
+function printAnalyzeText(opts: CliOptions, analysis: Analysis, advice: AdviceEntry[] | undefined): void {
+  console.log(`Image: ${opts.file}`);
+  console.log(`  files: ${analysis.fileCount}, total size: ${analysis.totalSize} bytes`);
+  console.log(`  dependency edges: ${analysis.edges.length}`);
+  for (const e of analysis.edges) console.log(`    ${e.from} -> ${e.to}`);
+  if (analysis.missingLibraries.length) {
+    console.log(`  MISSING LIBRARIES (${analysis.missingLibraries.length}):`);
+    for (const m of analysis.missingLibraries) {
+      console.log(`    ${m.library} (needed by ${m.neededBy})`);
     }
-    if (build.warnings.length) {
-      for (const w of build.warnings) console.error(`WARN: ${w}`);
-    }
-    return;
+  } else {
+    console.log("  missing libraries: none");
   }
+  const top = [...analysis.nodes].sort((a, b) => b.closureSize - a.closureSize).slice(0, 5);
+  console.log("  largest by closure size:");
+  for (const n of top) console.log(`    ${n.path}: ${n.size} bytes (closure ${n.closureSize})`);
+  if (advice) {
+    for (const line of adviceSectionLines(advice)) console.log(line);
+  }
+}
 
-  // diff / optimize need a runtime snapshot. --runtime is repeatable:
-  // one file behaves exactly as before; several are merged into their
-  // union first (src/diff/merge.ts) and the union is what gets diffed.
-  const runtimePaths = flagValues(args, "--runtime");
+function runAnalyze(opts: CliOptions, build: Build, analysis: Analysis): void {
+  const advice = opts.wantAdvice ? buildStaticAdvice(analysis) : undefined;
+  if (opts.asSarif) {
+    console.log(JSON.stringify(analysisToSarif(analysis, build, opts.file), null, 2));
+    if (advice) {
+      for (const line of adviceSectionLines(advice)) console.error(line);
+    }
+  } else if (opts.asJson) {
+    console.log(JSON.stringify(advice ? { ...analysis, advice } : analysis, null, 2));
+  } else {
+    printAnalyzeText(opts, analysis, advice);
+  }
+  printBuildWarnings(build);
+}
+
+/**
+ * diff / optimize need a runtime snapshot. --runtime is repeatable:
+ * one file behaves exactly as before; several are merged into their
+ * union first (src/diff/merge.ts) and the union is what gets diffed.
+ */
+function loadRuntime(opts: CliOptions): RuntimeSnapshot {
+  const runtimePaths = flagValues(opts.args, "--runtime");
   if (runtimePaths.length === 0) {
-    console.error(`imagelens: '${cmd}' requires --runtime <snapshot.json>`);
+    console.error(`imagelens: '${opts.cmd}' requires --runtime <snapshot.json>`);
     process.exit(2);
   }
   const snapshots: RuntimeSnapshot[] = [];
@@ -437,48 +469,60 @@ function main(): void {
       process.exit(1);
     }
   }
+  if (snapshots.length === 1) return snapshots[0];
   let runtime: RuntimeSnapshot;
-  if (snapshots.length === 1) {
-    runtime = snapshots[0];
-  } else {
-    try {
-      runtime = mergeRuntimeSnapshots(snapshots);
-    } catch (err) {
-      console.error(`imagelens: cannot merge runtime snapshots: ${(err as Error).message}`);
-      process.exit(1);
-    }
-    if (!asJson && !asSarif) {
-      console.error(
-        `imagelens: merged ${snapshots.length} runtime snapshots ` +
-          `(${runtime.processes.length} processes, ` +
-          `${runtime.generatedIso})`,
-      );
-    }
+  try {
+    runtime = mergeRuntimeSnapshots(snapshots);
+  } catch (err) {
+    console.error(`imagelens: cannot merge runtime snapshots: ${(err as Error).message}`);
+    process.exit(1);
   }
-  const diff = diffStaticVsRuntime(analysis, file, runtime, { imageBytes });
+  if (!opts.asJson && !opts.asSarif) {
+    console.error(
+      `imagelens: merged ${snapshots.length} runtime snapshots ` +
+        `(${runtime.processes.length} processes, ${runtime.generatedIso})`,
+    );
+  }
+  return runtime;
+}
 
-  // Rank 5 (A16): proactive transient-load capture. --transient-log
-  // is repeatable; each file is an LD_DEBUG=libs trace or
-  // traceprinter-decoded kernel trace (auto-detected by content).
-  // The parsed loads feed the optimize guard below (no --boot-log
-  // and no failed boot needed) and the diff advisor.
-  const transientLogPaths = flagValues(args, "--transient-log");
+interface DiffContext {
+  diff: Diff;
+  transientLogPaths: string[];
+  transientLoads: TransientLoad[];
+  transientProcesses: TransientProcess[];
+  bootLogPath: string | undefined;
+  bootLogText: string | undefined;
+  diskElfDir: string | undefined;
+  diskSubjects: string[];
+  deadCandidates: string[];
+  diskElfRefs: ReturnType<typeof scanDiskElfNeeds>;
+}
+
+function readBootLog(bootLogPath: string | undefined): string | undefined {
+  if (bootLogPath === undefined) return undefined;
+  try {
+    return fs.readFileSync(bootLogPath, "utf8");
+  } catch (err) {
+    console.error(`imagelens: cannot read boot log '${bootLogPath}': ${(err as Error).message}`);
+    process.exit(1);
+  }
+}
+
+/**
+ * Shared diff/optimize evidence: transient loads (A16 Rank 5,
+ * proactive short-lived-binary capture), --boot-log / --disk-elf-dir
+ * (Rule 1d; on diff they feed the advisor only — a diff removes
+ * nothing). Read once here for both branches.
+ */
+function prepareDiffContext(opts: CliOptions, analysis: Analysis): DiffContext {
+  const runtime = loadRuntime(opts);
+  const diff = diffStaticVsRuntime(analysis, opts.file, runtime, { imageBytes: opts.imageBytes });
+  const transientLogPaths = flagValues(opts.args, "--transient-log");
   const { loads: transientLoads, processes: transientProcesses } =
     readTransientLogs(transientLogPaths);
-  // --boot-log / --disk-elf-dir evidence, shared by the diff advisor
-  // and the optimize guard (Rule 1d). The boot log is read once here;
-  // on diff it feeds the advisor only (a diff removes nothing).
-  const bootLogPath = flagValue(args, "--boot-log");
-  const diskElfDir = flagValue(args, "--disk-elf-dir");
-  let bootLogText: string | undefined;
-  if (bootLogPath !== undefined) {
-    try {
-      bootLogText = fs.readFileSync(bootLogPath, "utf8");
-    } catch (err) {
-      console.error(`imagelens: cannot read boot log '${bootLogPath}': ${(err as Error).message}`);
-      process.exit(1);
-    }
-  }
+  const bootLogPath = flagValue(opts.args, "--boot-log");
+  const diskElfDir = flagValue(opts.args, "--disk-elf-dir");
   const diskSubjects = diff.anomalies
     .filter((a) => a.kind === "mapped-but-not-in-image")
     .map((a) => a.subject.split("/").pop()!)
@@ -488,166 +532,99 @@ function main(): void {
     diskElfDir !== undefined
       ? scanDiskElfNeeds(diskElfDir, diskSubjects, deadCandidates)
       : [];
-  /** Advice entries for this diff (shared by the diff/optimize branches). */
-  function buildDiffAdvice(): AdviceEntry[] {
-    const rows = diff.rows
-      .filter(
-        (r) => r.verdict === "dead" || (r.verdict === "loaded" && /\.so(\.|$)/.test(r.name)),
-      )
-      .map((r) => ({
-        path: r.path,
-        name: r.name,
-        size: r.size,
-        verdict: r.verdict as "dead" | "loaded",
-        removable: r.removable,
-        loadedByPids: r.loadedByPids,
-      }));
-    // A18: symbol-level dead-export grouping from --elf-dir (when
-    // given). Without --elf-dir every REMOVE entry is honestly
-    // labelled "symbols unknown (no --elf-dir)".
-    const { exportedSymbols, elfDirFiles } =
-      elfDir !== undefined
-        ? readElfDirExportedSymbols(elfDir, new Set(rows.map((r) => r.name)))
-        : { exportedSymbols: {}, elfDirFiles: [] as string[] };
-    return buildAdvice({
-      rows,
-      neededBy: diff.neededBy,
-      verdictByPath: new Map(diff.rows.map((r) => [r.path, r.verdict])),
-      ...(transientLoads.length > 0 ? { transientLoads } : {}),
-      ...(bootLogText !== undefined
-        ? { bootLogFatals: parseBootLogFatals(bootLogText) }
-        : {}),
-      ...(diskElfRefs.length > 0
-        ? {
-            dlopenRefs: diskElfRefs.map((e) => ({
-              library: e.library,
-              evidence: e.evidence,
-            })),
-          }
-        : {}),
-      ...(elfDir !== undefined ? { exportedSymbols, elfDirGiven: true, elfDirFiles } : {}),
-    });
-  }
+  return {
+    diff,
+    transientLogPaths,
+    transientLoads,
+    transientProcesses,
+    bootLogPath,
+    bootLogText: readBootLog(bootLogPath),
+    diskElfDir,
+    diskSubjects,
+    deadCandidates,
+    diskElfRefs,
+  };
+}
 
-  if (cmd === "diff") {
-    const deadNames = new Set(diff.deadWeight.map((r) => r.name));
-    const transientLines = transientSummaryLines(transientLoads, transientProcesses, deadNames);
-    const advice = wantAdvice ? buildDiffAdvice() : undefined;
-    if (asSarif) {
-      console.log(JSON.stringify(diffToSarif(diff, build, file), null, 2));
-      for (const line of transientLines) console.error(line);
-      if (advice) {
-        for (const line of adviceSectionLines(advice)) console.error(line);
-      }
-    } else if (asCycloneDx) {
-      let sbom = diffToCycloneDx(diff, file, {
-        ...(elfDir ? { hashes: hashElfDir(elfDir) } : {}),
-        ...(transientLoads.length > 0 ? { transientLoads } : {}),
-        command: "diff",
-      });
-      if (advice) sbom = embedAdviceInCycloneDx(sbom, advice);
-      console.log(JSON.stringify(sbom, null, 2));
-    } else if (asJson) {
-      console.log(
-        JSON.stringify(
-          {
-            ...diff,
-            ...(transientLogPaths.length > 0 ? { transientLoads, transientProcesses } : {}),
-            ...(advice ? { advice } : {}),
-          },
-          null,
-          2,
-        ),
-      );
-    } else {
-      console.log(summarizeDiff(diff));
-      for (const line of transientLines) console.log(line);
-      if (advice) {
-        for (const line of adviceSectionLines(advice)) console.log(line);
-      }
-    }
-    if (build.warnings.length) {
-      for (const w of build.warnings) console.error(`WARN: ${w}`);
-    }
-    return;
-  }
-
-  // optimize
-  if (!outPath) {
-    console.error("imagelens: 'optimize' requires --out <file>");
-    process.exit(2);
-  }
-  const ifsPath = flagValue(args, "--ifs");
-  let ifs;
-  if (ifsPath) {
-    try {
-      ifs = parseIfs(fs.readFileSync(ifsPath));
-    } catch (err) {
-      console.error(`imagelens: cannot read IFS '${ifsPath}': ${(err as Error).message}`);
-      process.exit(1);
-    }
-  }
-  // Rule 1d (automatic runtime-load guard): derive protection from
-  // machine evidence instead of a hand-typed --protect list. Boot-log
-  // ldd:FATAL lines name libraries the re-boot actually failed to
-  // load; transient LD_DEBUG traces name libraries a short-lived
-  // boot binary loads (proactive — no failed boot needed);
-  // disk-loaded binaries' ELFs name libraries they need at runtime.
-  // --boot-log / --disk-elf-dir / --transient-log are read once
-  // above (shared with the diff advisor); with none of them given,
-  // autoProtected is [] and behavior is exactly as before.
-  let autoProtected: { library: string; evidence: string }[] = [];
-  if (
-    bootLogPath !== undefined ||
-    diskElfDir !== undefined ||
-    transientLoads.length > 0
-  ) {
-    autoProtected = detectRuntimeLoads({
-      ...(bootLogText !== undefined
-        ? { bootLogText, bootLogLabel: bootLogPath }
-        : {}),
-      ...(transientLoads.length > 0 ? { transientLoads } : {}),
-      ...(diskElfDir !== undefined ? { diskElfDir } : {}),
-      diskSubjects,
-      candidates: deadCandidates,
-    });
-  }
-  const result = optimizeBuildfile(build, text, diff, {
-    imageBytes,
-    ...(ifs ? { ifs, ifsFile: ifsPath } : {}),
-    ...(cmd === "optimize"
-      ? { protectedLibraries: flagValues(args, "--protect") }
+/** Advice entries for this diff (shared by the diff/optimize branches). */
+function buildDiffAdvice(opts: CliOptions, ctx: DiffContext): AdviceEntry[] {
+  const { diff } = ctx;
+  const rows = diff.rows
+    .filter(
+      (r) => r.verdict === "dead" || (r.verdict === "loaded" && /\.so(\.|$)/.test(r.name)),
+    )
+    .map((r) => ({
+      path: r.path,
+      name: r.name,
+      size: r.size,
+      verdict: r.verdict as "dead" | "loaded",
+      removable: r.removable,
+      loadedByPids: r.loadedByPids,
+    }));
+  // A18: symbol-level dead-export grouping from --elf-dir (when
+  // given). Without --elf-dir every REMOVE entry is honestly
+  // labelled "symbols unknown (no --elf-dir)".
+  const { exportedSymbols, elfDirFiles } =
+    opts.elfDir !== undefined
+      ? readElfDirExportedSymbols(opts.elfDir, new Set(rows.map((r) => r.name)))
+      : { exportedSymbols: {}, elfDirFiles: [] as string[] };
+  return buildAdvice({
+    rows,
+    neededBy: diff.neededBy,
+    verdictByPath: new Map(diff.rows.map((r) => [r.path, r.verdict])),
+    ...(ctx.transientLoads.length > 0 ? { transientLoads: ctx.transientLoads } : {}),
+    ...(ctx.bootLogText !== undefined
+      ? { bootLogFatals: parseBootLogFatals(ctx.bootLogText) }
       : {}),
-    ...(autoProtected.length > 0 ? { autoProtected } : {}),
-    outFile: outPath,
+    ...(ctx.diskElfRefs.length > 0
+      ? {
+          dlopenRefs: ctx.diskElfRefs.map((e) => ({
+            library: e.library,
+            evidence: e.evidence,
+          })),
+        }
+      : {}),
+    ...(opts.elfDir !== undefined ? { exportedSymbols, elfDirGiven: true, elfDirFiles } : {}),
   });
-  fs.writeFileSync(outPath, result.optimizedText, "utf8");
-  const deadNames = new Set(diff.deadWeight.map((r) => r.name));
-  const transientLines = transientSummaryLines(transientLoads, transientProcesses, deadNames);
-  const advice = wantAdvice ? buildDiffAdvice() : undefined;
-  if (asSarif) {
-    console.log(JSON.stringify(diffToSarif(diff, build, file), null, 2));
-    for (const line of transientLines) console.error(line);
-    if (advice) {
-      for (const line of adviceSectionLines(advice)) console.error(line);
-    }
-  } else if (asCycloneDx) {
-    let sbom = diffToCycloneDx(diff, file, {
-      ...(elfDir ? { hashes: hashElfDir(elfDir) } : {}),
-      ...(transientLoads.length > 0 ? { transientLoads } : {}),
-      removedPaths: new Set(result.removed.map((r) => r.path)),
-      command: "optimize",
+}
+
+function transientLinesFor(ctx: DiffContext): string[] {
+  const deadNames = new Set(ctx.diff.deadWeight.map((r) => r.name));
+  return transientSummaryLines(ctx.transientLoads, ctx.transientProcesses, deadNames);
+}
+
+function printSarifWithSideLines(
+  sarif: object, transientLines: string[], advice: AdviceEntry[] | undefined,
+): void {
+  console.log(JSON.stringify(sarif, null, 2));
+  for (const line of transientLines) console.error(line);
+  if (advice) {
+    for (const line of adviceSectionLines(advice)) console.error(line);
+  }
+}
+
+function runDiff(opts: CliOptions, build: Build, ctx: DiffContext): void {
+  const { diff } = ctx;
+  const transientLines = transientLinesFor(ctx);
+  const advice = opts.wantAdvice ? buildDiffAdvice(opts, ctx) : undefined;
+  if (opts.asSarif) {
+    printSarifWithSideLines(diffToSarif(diff, build, opts.file), transientLines, advice);
+  } else if (opts.asCycloneDx) {
+    let sbom = diffToCycloneDx(diff, opts.file, {
+      ...(opts.elfDir ? { hashes: hashElfDir(opts.elfDir) } : {}),
+      ...(ctx.transientLoads.length > 0 ? { transientLoads: ctx.transientLoads } : {}),
+      command: "diff",
     });
     if (advice) sbom = embedAdviceInCycloneDx(sbom, advice);
     console.log(JSON.stringify(sbom, null, 2));
-  } else if (asJson) {
+  } else if (opts.asJson) {
     console.log(
       JSON.stringify(
         {
-          ...result,
-          optimizedText: undefined,
-          out: outPath,
-          ...(transientLogPaths.length > 0 ? { transientLoads, transientProcesses } : {}),
+          ...diff,
+          ...(ctx.transientLogPaths.length > 0
+            ? { transientLoads: ctx.transientLoads, transientProcesses: ctx.transientProcesses }
+            : {}),
           ...(advice ? { advice } : {}),
         },
         null,
@@ -655,43 +632,173 @@ function main(): void {
       ),
     );
   } else {
-    console.log(`Optimized ${file} -> ${outPath}`);
-    console.log(
-      `  removed ${result.removed.length} dead shared object(s), ` +
-        `saving ${result.savingsBytes} bytes (${result.savingsPct.toFixed(2)}% of image)`,
-    );
-    for (const r of result.removed) console.log(`  - ${r.path} (${r.size} bytes)`);
-    if (result.kept.length) {
-      console.log(`  kept (dead but not removable): ${result.kept.length}`);
-      for (const k of result.kept) console.log(`  ! ${k.path}: ${k.reason}`);
-    }
-    if (result.autoProtected.length) {
-      console.log(`  auto-protected by runtime guard (Rule 1d, no --protect needed): ${result.autoProtected.length}`);
-      for (const a of result.autoProtected) console.log(`  + ${a.path}: ${a.evidence}`);
-    }
-    for (const line of transientLines) console.log(`  ${line}`);
+    console.log(summarizeDiff(diff));
+    for (const line of transientLines) console.log(line);
     if (advice) {
-      for (const line of adviceSectionLines(advice)) console.log(`  ${line}`);
+      for (const line of adviceSectionLines(advice)) console.log(line);
     }
-    if (result.ifsCheck) {
-      const soname = result.ifsCheck.matched.filter((m) => m.match === "soname").length;
-      console.log(
-        `  IFS cross-check (${result.ifsCheck.imageFile}): ` +
-          `${result.ifsCheck.matched.length}/${result.removed.length} removed files ` +
-          `found in the IFS table` +
-          (soname ? ` (${soname} by SONAME versioned name)` : "") +
-          `, ${result.ifsCheck.missingInIfs.length} missing`,
-      );
-      for (const m of result.ifsCheck.missingInIfs) console.log(`  ! NOT in IFS: ${m}`);
-    }
-    console.log(`  rebuild: ${result.rebuildCommand}`);
-    console.log("  verification checklist (run before shipping this image):");
-    for (const c of result.verificationChecklist) console.log(`    [ ] ${c}`);
+  }
+  printBuildWarnings(build);
+}
+
+function loadIfsArg(opts: CliOptions): { ifs: ReturnType<typeof parseIfs> | undefined; ifsPath: string | undefined } {
+  const ifsPath = flagValue(opts.args, "--ifs");
+  if (!ifsPath) return { ifs: undefined, ifsPath };
+  try {
+    return { ifs: parseIfs(fs.readFileSync(ifsPath)), ifsPath };
+  } catch (err) {
+    console.error(`imagelens: cannot read IFS '${ifsPath}': ${(err as Error).message}`);
+    process.exit(1);
+  }
+}
+
+/**
+ * Rule 1d (automatic runtime-load guard): derive protection from
+ * machine evidence instead of a hand-typed --protect list. Boot-log
+ * ldd:FATAL lines name libraries the re-boot actually failed to
+ * load; transient LD_DEBUG traces name libraries a short-lived
+ * boot binary loads (proactive — no failed boot needed);
+ * disk-loaded binaries' ELFs name libraries they need at runtime.
+ * With none of the flags given, autoProtected is [] and behavior
+ * is exactly as before.
+ */
+function computeAutoProtected(ctx: DiffContext): { library: string; evidence: string }[] {
+  if (
+    ctx.bootLogPath === undefined &&
+    ctx.diskElfDir === undefined &&
+    ctx.transientLoads.length === 0
+  ) {
+    return [];
+  }
+  return detectRuntimeLoads({
+    ...(ctx.bootLogText !== undefined
+      ? { bootLogText: ctx.bootLogText, bootLogLabel: ctx.bootLogPath }
+      : {}),
+    ...(ctx.transientLoads.length > 0 ? { transientLoads: ctx.transientLoads } : {}),
+    ...(ctx.diskElfDir !== undefined ? { diskElfDir: ctx.diskElfDir } : {}),
+    diskSubjects: ctx.diskSubjects,
+    candidates: ctx.deadCandidates,
+  });
+}
+
+function printOptimizeText(
+  opts: CliOptions, ctx: DiffContext, result: OptimizeResult,
+  transientLines: string[], advice: AdviceEntry[] | undefined,
+): void {
+  console.log(`Optimized ${opts.file} -> ${opts.outPath}`);
+  console.log(
+    `  removed ${result.removed.length} dead shared object(s), ` +
+      `saving ${result.savingsBytes} bytes (${result.savingsPct.toFixed(2)}% of image)`,
+  );
+  for (const r of result.removed) console.log(`  - ${r.path} (${r.size} bytes)`);
+  if (result.kept.length) {
+    console.log(`  kept (dead but not removable): ${result.kept.length}`);
+    for (const k of result.kept) console.log(`  ! ${k.path}: ${k.reason}`);
+  }
+  if (result.autoProtected.length) {
+    console.log(`  auto-protected by runtime guard (Rule 1d, no --protect needed): ${result.autoProtected.length}`);
+    for (const a of result.autoProtected) console.log(`  + ${a.path}: ${a.evidence}`);
+  }
+  for (const line of transientLines) console.log(`  ${line}`);
+  if (advice) {
+    for (const line of adviceSectionLines(advice)) console.log(`  ${line}`);
+  }
+  if (result.ifsCheck) {
+    const soname = result.ifsCheck.matched.filter((m) => m.match === "soname").length;
+    console.log(
+      `  IFS cross-check (${result.ifsCheck.imageFile}): ` +
+        `${result.ifsCheck.matched.length}/${result.removed.length} removed files ` +
+        `found in the IFS table` +
+        (soname ? ` (${soname} by SONAME versioned name)` : "") +
+        `, ${result.ifsCheck.missingInIfs.length} missing`,
+    );
+    for (const m of result.ifsCheck.missingInIfs) console.log(`  ! NOT in IFS: ${m}`);
+  }
+  console.log(`  rebuild: ${result.rebuildCommand}`);
+  console.log("  verification checklist (run before shipping this image):");
+  for (const c of result.verificationChecklist) console.log(`    [ ] ${c}`);
+}
+
+function runOptimize(opts: CliOptions, text: string, build: Build, ctx: DiffContext): void {
+  if (!opts.outPath) {
+    console.error("imagelens: 'optimize' requires --out <file>");
+    process.exit(2);
+  }
+  const { ifs, ifsPath } = loadIfsArg(opts);
+  const autoProtected = computeAutoProtected(ctx);
+  const result = optimizeBuildfile(build, text, ctx.diff, {
+    imageBytes: opts.imageBytes,
+    ...(ifs ? { ifs, ifsFile: ifsPath } : {}),
+    protectedLibraries: flagValues(opts.args, "--protect"),
+    ...(autoProtected.length > 0 ? { autoProtected } : {}),
+    outFile: opts.outPath,
+  });
+  fs.writeFileSync(opts.outPath, result.optimizedText, "utf8");
+  const transientLines = transientLinesFor(ctx);
+  const advice = opts.wantAdvice ? buildDiffAdvice(opts, ctx) : undefined;
+  if (opts.asSarif) {
+    printSarifWithSideLines(diffToSarif(ctx.diff, build, opts.file), transientLines, advice);
+  } else if (opts.asCycloneDx) {
+    let sbom = diffToCycloneDx(ctx.diff, opts.file, {
+      ...(opts.elfDir ? { hashes: hashElfDir(opts.elfDir) } : {}),
+      ...(ctx.transientLoads.length > 0 ? { transientLoads: ctx.transientLoads } : {}),
+      removedPaths: new Set(result.removed.map((r) => r.path)),
+      command: "optimize",
+    });
+    if (advice) sbom = embedAdviceInCycloneDx(sbom, advice);
+    console.log(JSON.stringify(sbom, null, 2));
+  } else if (opts.asJson) {
+    console.log(
+      JSON.stringify(
+        {
+          ...result,
+          optimizedText: undefined,
+          out: opts.outPath,
+          ...(ctx.transientLogPaths.length > 0
+            ? { transientLoads: ctx.transientLoads, transientProcesses: ctx.transientProcesses }
+            : {}),
+          ...(advice ? { advice } : {}),
+        },
+        null,
+        2,
+      ),
+    );
+  } else {
+    printOptimizeText(opts, ctx, result, transientLines, advice);
   }
   for (const w of result.warnings) console.error(`WARN: ${w}`);
-  if (build.warnings.length) {
-    for (const w of build.warnings) console.error(`WARN: ${w}`);
+  printBuildWarnings(build);
+}
+
+function main(): void {
+  const args = process.argv.slice(2);
+  // serve takes no <file.build> — route it before the file-based parsing.
+  if (args[0] === "serve") {
+    runServe(args.slice(1));
+    return;
   }
+  const opts = parseCliOptions(args);
+  if (opts.cmd === "inspect-ifs") {
+    runInspectIfs(opts);
+    return;
+  }
+  const { text, build } = loadBuild(opts);
+  if (opts.cmd === "parse") {
+    runParse(opts, build);
+    return;
+  }
+  // analyze / diff / optimize share the static analysis.
+  const analysis = analyzeBuild(opts, build);
+  if (opts.cmd === "analyze") {
+    runAnalyze(opts, build, analysis);
+    return;
+  }
+  const ctx = prepareDiffContext(opts, analysis);
+  if (opts.cmd === "diff") {
+    runDiff(opts, build, ctx);
+    return;
+  }
+  runOptimize(opts, text, build, ctx);
 }
 
 main();

@@ -213,6 +213,205 @@ function attrValue(attrs: BuildAttribute[], name: string): string | true | undef
   return found?.value;
 }
 
+interface ParseState {
+  sourceName: string;
+  warnings: string[];
+  entries: BuildEntry[];
+  searchPaths: string[];
+  includes: string[];
+  seenTargets: Map<string, number>;
+  bootstrap: BuildEntry | undefined;
+  script: BuildEntry | undefined;
+  pendingAttrs: BuildAttribute[];
+}
+
+type ResolveInclude = (path: string) => string | undefined;
+
+/** Consume leading [attr] groups; they may stand alone or prefix an entry. */
+function consumeAttrGroups(
+  line: string, lineNo: number, warnings: string[],
+): { rest: string; attrs: BuildAttribute[] } {
+  let rest = line;
+  const attrs: BuildAttribute[] = [];
+  while (rest.startsWith("[")) {
+    const close = rest.indexOf("]");
+    if (close === -1) {
+      warnings.push(`line ${lineNo}: unterminated attribute list`);
+      break;
+    }
+    attrs.push(...parseAttributes(rest.slice(1, close), lineNo, warnings));
+    rest = rest.slice(close + 1).trim();
+  }
+  return { rest, attrs };
+}
+
+/** Standalone attribute line: next entry, except [search=...] directive. */
+function handleStandaloneAttrs(state: ParseState, attrs: BuildAttribute[]): void {
+  const search = attrValue(attrs, "search");
+  if (typeof search === "string") {
+    state.searchPaths.push(...search.split(":").filter(Boolean));
+  } else {
+    state.pendingAttrs = attrs;
+  }
+}
+
+function mergeIncluded(state: ParseState, sub: BuildFile): void {
+  state.searchPaths.push(...sub.searchPaths);
+  state.includes.push(...sub.includes);
+  state.warnings.push(...sub.warnings);
+  for (const e of sub.entries) {
+    if (e.kind === "bootstrap" && !state.bootstrap) state.bootstrap = e;
+    if (e.kind === "script" && !state.script) state.script = e;
+    state.entries.push(e);
+  }
+}
+
+function handleInclude(
+  state: ParseState, incPath: string, attrs: BuildAttribute[],
+  lineNo: number, resolveInclude: ResolveInclude | undefined, depth: number,
+): void {
+  state.includes.push(incPath);
+  state.entries.push({
+    kind: "include", target: incPath, attributes: attrs,
+    line: lineNo, sourceFile: state.sourceName,
+  });
+  if (!resolveInclude) return;
+  if (depth >= 10) {
+    state.warnings.push(`line ${lineNo}: include depth limit reached for '${incPath}'`);
+    return;
+  }
+  const incText = resolveInclude(incPath);
+  if (incText === undefined) {
+    state.warnings.push(`line ${lineNo}: included file not found: '${incPath}'`);
+    return;
+  }
+  mergeIncluded(state, parseBuildFile(incText, incPath, resolveInclude, depth + 1));
+}
+
+interface BlockBody {
+  blockLines: string[];
+  closed: boolean;
+  nextIndex: number;
+}
+
+/**
+ * Read block lines until the closing `}`. Config blocks track brace
+ * depth, so a nested `X.cfg = {` inside one is consumed as part of the
+ * outer block instead of closing it early and leaking its `}`.
+ */
+function readBlockBody(
+  lines: { text: string; lineNo: number }[], start: number, isConfig: boolean,
+): BlockBody {
+  const blockLines: string[] = [];
+  let closed = false;
+  let braceDepth = 1;
+  let i = start;
+  for (; i < lines.length; i++) {
+    const innerLine = stripComment(lines[i].text).trim();
+    if (innerLine === "}") {
+      braceDepth--;
+      if (braceDepth === 0 || !isConfig) {
+        closed = true;
+        break;
+      }
+      blockLines.push(lines[i].text.trimEnd());
+      continue;
+    }
+    if (isConfig && /^([A-Za-z0-9_.\-/]+)\s*=\s*\{\s*$/.test(innerLine)) {
+      braceDepth++;
+    }
+    blockLines.push(lines[i].text.trimEnd());
+  }
+  return { blockLines, closed, nextIndex: i };
+}
+
+function classifyBlock(
+  state: ParseState, name: string, isConfig: boolean, lineNo: number,
+): { kind: EntryKind; target: string; isStartupScript: boolean } {
+  if (name === "boot" || name === ".bootstrap") {
+    return { kind: "bootstrap", target: ".bootstrap", isStartupScript: false };
+  }
+  if (name === ".script" || name === "startup-script") {
+    // Only the canonical startup script sets build.script.
+    return { kind: "script", target: name, isStartupScript: true };
+  }
+  if (name.endsWith(".sh")) {
+    // Named shell-script block (SDP BSP buildfiles): an inline script
+    // file, not the image startup script — no warning, documented mkifs.
+    return { kind: "script", target: name, isStartupScript: false };
+  }
+  if (isConfig) return { kind: "config", target: name, isStartupScript: false };
+  if (name.includes("/")) {
+    // Inline-data file (SDP mkqnximage inputs): `etc/pam/login = {`
+    // defines a real file whose content is the block. No warning.
+    return { kind: "file", target: name, isStartupScript: false };
+  }
+  state.warnings.push(`line ${lineNo}: unknown block '${name}' — treating as script`);
+  return { kind: "script", target: name, isStartupScript: false };
+}
+
+/**
+ * Block: `NAME = {` ... `}`. mkifs spells the bootstrap block `boot = {`
+ * and the startup script `[+script] startup-script = {`; the classic
+ * forms are `.bootstrap = {` and `.script = {`. Inline config blocks
+ * `NAME.cfg = { ... }` / `NAME.conf = { ... }` are `config` entries.
+ * Any other NAME = { is consumed as a script-kind block with a warning,
+ * so its inner lines never leak out as fake file entries.
+ * Returns the index of the closing line.
+ */
+function handleBlock(
+  state: ParseState, name: string, attrs: BuildAttribute[], lineNo: number,
+  lines: { text: string; lineNo: number }[], start: number,
+): number {
+  const isConfig = name.endsWith(".cfg") || name.endsWith(".conf");
+  const body = readBlockBody(lines, start, isConfig);
+  if (!body.closed) state.warnings.push(`line ${lineNo}: unterminated ${name} block`);
+  const { kind, target, isStartupScript } = classifyBlock(state, name, isConfig, lineNo);
+  const entry: BuildEntry = {
+    kind,
+    target,
+    attributes: attrs,
+    line: lineNo,
+    sourceFile: state.sourceName,
+    blockLines: body.blockLines,
+  };
+  if (kind === "bootstrap") state.bootstrap = entry;
+  else if (isStartupScript) state.script = entry;
+  state.entries.push(entry);
+  return body.nextIndex;
+}
+
+/** Plain entry: `target = source` or bare `target`. */
+function handlePlainEntry(
+  state: ParseState, rest: string, attrs: BuildAttribute[], lineNo: number,
+): void {
+  const eqIdx = rest.indexOf("=");
+  let target: string;
+  let source: string | undefined;
+  if (eqIdx !== -1) {
+    target = rest.slice(0, eqIdx).trim();
+    source = rest.slice(eqIdx + 1).trim();
+    if (source === "") source = undefined;
+  } else {
+    target = rest.trim();
+  }
+  if (!target) {
+    state.warnings.push(`line ${lineNo}: empty entry`);
+    return;
+  }
+  const typeAttr = attrValue(attrs, "type");
+  let kind: EntryKind = "file";
+  if (typeAttr === "link") kind = "link";
+  else if (typeAttr === "dir") kind = "dir";
+  const prev = state.seenTargets.get(target);
+  if (prev !== undefined) {
+    state.warnings.push(`line ${lineNo}: duplicate target '${target}' (first at line ${prev})`);
+  } else {
+    state.seenTargets.set(target, lineNo);
+  }
+  state.entries.push({ kind, target, source, attributes: attrs, line: lineNo, sourceFile: state.sourceName });
+}
+
 /**
  * Parse a QNX .build / IFS file.
  * `resolveInclude` (optional) returns the text of an included file, or
@@ -222,205 +421,57 @@ function attrValue(attrs: BuildAttribute[], name: string): string | true | undef
 export function parseBuildFile(
   text: string,
   sourceName = "<input>",
-  resolveInclude?: (path: string) => string | undefined,
+  resolveInclude?: ResolveInclude,
   depth = 0,
 ): BuildFile {
-  const warnings: string[] = [];
-  const entries: BuildEntry[] = [];
-  const searchPaths: string[] = [];
-  const includes: string[] = [];
-  const seenTargets = new Map<string, number>();
-  let bootstrap: BuildEntry | undefined;
-  let script: BuildEntry | undefined;
-  let pendingAttrs: BuildAttribute[] = [];
-
+  const state: ParseState = {
+    sourceName,
+    warnings: [],
+    entries: [],
+    searchPaths: [],
+    includes: [],
+    seenTargets: new Map(),
+    bootstrap: undefined,
+    script: undefined,
+    pendingAttrs: [],
+  };
   const lines = logicalLines(text);
   for (let i = 0; i < lines.length; i++) {
     const { text: rawLine, lineNo } = lines[i];
     const line = stripComment(rawLine).trim();
     if (!line) continue;
-
-    // Consume leading [attr] groups; they may stand alone or prefix an entry.
-    let rest = line;
-    const attrs: BuildAttribute[] = [...pendingAttrs];
-    pendingAttrs = [];
-    while (rest.startsWith("[")) {
-      const close = rest.indexOf("]");
-      if (close === -1) {
-        warnings.push(`line ${lineNo}: unterminated attribute list`);
-        break;
-      }
-      const inner = rest.slice(1, close);
-      attrs.push(...parseAttributes(inner, lineNo, warnings));
-      rest = rest.slice(close + 1).trim();
-    }
-
+    const pending = state.pendingAttrs;
+    state.pendingAttrs = [];
+    const consumed = consumeAttrGroups(line, lineNo, state.warnings);
+    const attrs = [...pending, ...consumed.attrs];
+    const rest = consumed.rest;
     if (!rest) {
-      // Standalone attribute line: applies to the NEXT entry, except
-      // [search=...] which is a directive in its own right.
-      const search = attrValue(attrs, "search");
-      if (typeof search === "string") {
-        searchPaths.push(...search.split(":").filter(Boolean));
-      } else {
-        pendingAttrs = attrs;
-      }
+      handleStandaloneAttrs(state, attrs);
       continue;
     }
-
-    // include directive
     const includeMatch = rest.match(/^include\s+(\S+)$/);
     if (includeMatch) {
-      const incPath = includeMatch[1];
-      includes.push(incPath);
-      entries.push({ kind: "include", target: incPath, attributes: attrs, line: lineNo, sourceFile: sourceName });
-      if (resolveInclude) {
-        if (depth >= 10) {
-          warnings.push(`line ${lineNo}: include depth limit reached for '${incPath}'`);
-        } else {
-          const incText = resolveInclude(incPath);
-          if (incText === undefined) {
-            warnings.push(`line ${lineNo}: included file not found: '${incPath}'`);
-          } else {
-            const sub = parseBuildFile(incText, incPath, resolveInclude, depth + 1);
-            searchPaths.push(...sub.searchPaths);
-            includes.push(...sub.includes);
-            warnings.push(...sub.warnings);
-            for (const e of sub.entries) {
-              if (e.kind === "bootstrap" && !bootstrap) bootstrap = e;
-              if (e.kind === "script" && !script) script = e;
-              entries.push(e);
-            }
-          }
-        }
-      }
+      handleInclude(state, includeMatch[1], attrs, lineNo, resolveInclude, depth);
       continue;
     }
-
-    // Block: `NAME = {` ... `}`. mkifs spells the bootstrap block
-    // `boot = {` and the startup script `[+script] startup-script = {`;
-    // the classic forms are `.bootstrap = {` and `.script = {`.
-    // mkqnximage also emits inline config blocks `NAME.cfg = { ... }`
-    // and `NAME.conf = { ... }` (pci_server.cfg, pci_hw.cfg,
-    // qcrypto.conf): those are `config` entries, no warning.
-    // A `PATH = { ... }` block (name contains `/`, e.g. the SDP
-    // mkqnximage inputs' `etc/pam/login = { ... }`) is an inline-data
-    // FILE: its content is the file's bytes, recorded in blockLines.
-    // A `NAME.sh = { ... }` block (SDP 8.0 BSP buildfiles: the RPi 4
-    // `.storage-server.sh`, `.ssh-server.sh`, `customize_startup.sh`,
-    // `usb_start.sh`) is an inline shell-SCRIPT file: same mkifs
-    // construct, parsed as a `script` entry, no warning.
-    // Any other NAME = { is consumed as a script-kind block with a
-    // warning, so its inner lines never leak out as fake file entries.
-    // Config blocks track brace depth, so a nested `X.cfg = {` inside
-    // one is consumed as part of the outer block instead of closing it
-    // early and leaking its `}` as a fake entry.
+    // Block: `NAME = {` ... `}` — bootstrap/script/config/.sh/path-file
+    // classification lives in handleBlock/classifyBlock.
     const blockMatch = rest.match(/^([A-Za-z0-9_.\-/]+)\s*=\s*\{\s*$/);
     if (blockMatch) {
-      const name = blockMatch[1];
-      const isConfig = name.endsWith(".cfg") || name.endsWith(".conf");
-      const blockLines: string[] = [];
-      let closed = false;
-      let depth = 1;
-      i++;
-      for (; i < lines.length; i++) {
-        const innerLine = stripComment(lines[i].text).trim();
-        if (innerLine === "}") {
-          depth--;
-          if (depth === 0 || !isConfig) {
-            closed = true;
-            break;
-          }
-          blockLines.push(lines[i].text.trimEnd());
-          continue;
-        }
-        if (isConfig && /^([A-Za-z0-9_.\-/]+)\s*=\s*\{\s*$/.test(innerLine)) {
-          depth++;
-        }
-        blockLines.push(lines[i].text.trimEnd());
-      }
-      if (!closed) warnings.push(`line ${lineNo}: unterminated ${name} block`);
-      let kind: EntryKind;
-      let target: string;
-      // Only the canonical startup script (`.script` / `startup-script`)
-      // sets build.script. Named `.sh` blocks are script FILES in the
-      // image, not the startup script — they must not overwrite it.
-      let isStartupScript = false;
-      if (name === "boot" || name === ".bootstrap") {
-        kind = "bootstrap";
-        target = ".bootstrap";
-      } else if (name === ".script" || name === "startup-script") {
-        kind = "script";
-        target = name;
-        isStartupScript = true;
-      } else if (name.endsWith(".sh")) {
-        // Named shell-script block (SDP BSP buildfiles): an inline
-        // script file, not the image startup script. Parsed as a
-        // `script` entry with its lines in blockLines — no warning,
-        // this is documented mkifs syntax, not an unknown block.
-        kind = "script";
-        target = name;
-      } else if (isConfig) {
-        kind = "config";
-        target = name;
-      } else if (name.includes("/")) {
-        // Inline-data file (SDP mkqnximage inputs): `etc/pam/login = {`
-        // defines a real file whose content is the block. No warning —
-        // this is a documented mkifs construct, not an unknown block.
-        kind = "file";
-        target = name;
-      } else {
-        warnings.push(`line ${lineNo}: unknown block '${name}' — treating as script`);
-        kind = "script";
-        target = name;
-      }
-      const entry: BuildEntry = {
-        kind,
-        target,
-        attributes: attrs,
-        line: lineNo,
-        sourceFile: sourceName,
-        blockLines,
-      };
-      if (kind === "bootstrap") bootstrap = entry;
-      else if (isStartupScript) script = entry;
-      entries.push(entry);
+      i = handleBlock(state, blockMatch[1], attrs, lineNo, lines, i + 1);
       continue;
     }
-
-    // Plain entry: `target = source` or bare `target`.
-    const eqIdx = rest.indexOf("=");
-    let target: string;
-    let source: string | undefined;
-    if (eqIdx !== -1) {
-      target = rest.slice(0, eqIdx).trim();
-      source = rest.slice(eqIdx + 1).trim();
-      if (source === "") source = undefined;
-    } else {
-      target = rest.trim();
-    }
-    if (!target) {
-      warnings.push(`line ${lineNo}: empty entry`);
-      continue;
-    }
-
-    const typeAttr = attrValue(attrs, "type");
-    let kind: EntryKind = "file";
-    if (typeAttr === "link") kind = "link";
-    else if (typeAttr === "dir") kind = "dir";
-
-    if (kind === "file" && source === undefined && !target.startsWith("/")) {
-      // Bare filename: resolved via [search=...] at image-build time.
-    }
-    const prev = seenTargets.get(target);
-    if (prev !== undefined) {
-      warnings.push(`line ${lineNo}: duplicate target '${target}' (first at line ${prev})`);
-    } else {
-      seenTargets.set(target, lineNo);
-    }
-    entries.push({ kind, target, source, attributes: attrs, line: lineNo, sourceFile: sourceName });
+    handlePlainEntry(state, rest, attrs, lineNo);
   }
-
-  return { sourceName, entries, searchPaths, includes, bootstrap, script, warnings };
+  return {
+    sourceName,
+    entries: state.entries,
+    searchPaths: state.searchPaths,
+    includes: state.includes,
+    bootstrap: state.bootstrap,
+    script: state.script,
+    warnings: state.warnings,
+  };
 }
 
 /** Convenience: list every file the image will contain (kind file/link/dir). */

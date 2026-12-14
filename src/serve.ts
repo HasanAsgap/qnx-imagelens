@@ -204,6 +204,19 @@ export function createBridgeServer(
   return server;
 }
 
+/** Optional positive-number flag; throws with the flag name when invalid. */
+function positiveNumberFlag(
+  value: (flag: string) => string | undefined, flag: string,
+): number | undefined {
+  const raw = value(flag);
+  if (raw === undefined) return undefined;
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed) || parsed <= 0) {
+    throw new Error(`${flag} must be a positive number (got '${raw}')`);
+  }
+  return parsed;
+}
+
 /** Parse `serve` flags out of the argv tail (after the `serve` word). */
 export function parseServeArgs(args: string[]): ServeOptions {
   const value = (flag: string): string | undefined => {
@@ -214,21 +227,9 @@ export function parseServeArgs(args: string[]): ServeOptions {
   if (!ssh) {
     throw new Error("serve requires --ssh <user@host>");
   }
-  const sshPortRaw = value("--ssh-port");
-  const intervalRaw = value("--interval");
-  const portRaw = value("--port");
-  const sshPort = sshPortRaw !== undefined ? Number(sshPortRaw) : undefined;
-  const intervalSeconds = intervalRaw !== undefined ? Number(intervalRaw) : undefined;
-  const port = portRaw !== undefined ? Number(portRaw) : undefined;
-  if (sshPort !== undefined && (!Number.isFinite(sshPort) || sshPort <= 0)) {
-    throw new Error(`--ssh-port must be a positive number (got '${sshPortRaw}')`);
-  }
-  if (intervalSeconds !== undefined && (!Number.isFinite(intervalSeconds) || intervalSeconds <= 0)) {
-    throw new Error(`--interval must be a positive number (got '${intervalRaw}')`);
-  }
-  if (port !== undefined && (!Number.isFinite(port) || port <= 0)) {
-    throw new Error(`--port must be a positive number (got '${portRaw}')`);
-  }
+  const sshPort = positiveNumberFlag(value, "--ssh-port");
+  const intervalSeconds = positiveNumberFlag(value, "--interval");
+  const port = positiveNumberFlag(value, "--port");
   return {
     ssh,
     ...(sshPort !== undefined ? { sshPort } : {}),
