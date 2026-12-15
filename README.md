@@ -8,6 +8,15 @@ QNX ImageLens is an open-source, host-based developer workbench (Node.js/TypeScr
 
 ---
 
+## For judges — 60-second path (no SDP, no target, no account)
+
+1. **Try it now:** live workbench https://hasanasgap.github.io/qnx-imagelens/ — opens on the real x86_64 validation image (83 files, 128 `DT_NEEDED` edges, 0 missing libraries).
+2. **Watch it:** demo video https://youtu.be/fQOB2A0OuLg
+3. **The measured result:** on a complex multi-service QNX 8.0 image (40,089,740 B), ImageLens removed **76 dead libraries / 11,654,352 bytes**, re-booted with **0 `ldd:FATAL`**, re-verified the full workload, and re-diffed to a fixpoint (0 further removable). On the stock x86_64 image it shipped 9 libraries removed (451,952 B, 441 exported symbols) with the same re-boot + re-diff proof. Details and caveats: [Current Project Status](#current-project-status-honest-scope) below.
+4. **Verify the code:** `npm install && npm run build && npm test` → **217/217 tests passing**. Full claim-by-claim evidence map: [For judges — claims, evidence, and how to verify](#for-judges--claims-evidence-and-how-to-verify-under-1-minute-each).
+
+---
+
 ## Why ImageLens? (Differentiation)
 
 In QNX Neutrino, deployment is image-centric: you assemble a bootable IFS via a `.build` file (`mkifs` / `mkqnximage`) and ship the whole image to the target. When an image bloats unexpectedly or a binary fails at runtime because a transitive `.so` dependency was omitted from the `.build` file, developers usually resort to manual `readelf` pipelines and trial-and-error boots.
